@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../state/preferences.dart';
+import '../widgets/kodlearn_page.dart';
 
-// Design tokens — kept in sync with the rest of the app.
-const _kAccent   = Color(0xFFAF4C00);
-const _kBg       = Color(0xFFE3E2E2);
-const _kText     = Color(0xFF111111);
+// ─────────────────────────────────────────────────────────────────────────────
+// Palette — matches dashboard_page.dart.
+// ─────────────────────────────────────────────────────────────────────────────
+const _kText = Color(0xFF111111);
 const _kSubtitle = Color(0xAA000000);
+const _kAccent = Color(0xFFAF4C00);
+const _kAccentLight = Color(0xFFD65C00);
+const _kSuccess = Color(0xFF10B981);
 
 /// One row on the settings page. [available] is false for settings whose
 /// feature isn't built yet (see docs/accessibility-plan.md): they show a
@@ -18,8 +21,16 @@ class _Item {
   final String description;
   final bool available;
   final List<(Object, String)>? choiceLabels; // (value, label); null → on/off switch
-  const _Item(this.key, this.title, this.description,
-      {this.available = false, this.choiceLabels});
+  const _Item(this.key, this.title, this.description, {this.available = false, this.choiceLabels});
+
+  String labelFor(Object value) {
+    final labels = choiceLabels;
+    if (labels == null) return value == true ? 'Açık' : 'Kapalı';
+    for (final (choice, label) in labels) {
+      if (choice == value) return label;
+    }
+    return '$value';
+  }
 }
 
 class _Group {
@@ -31,40 +42,81 @@ class _Group {
 
 const _groups = <_Group>[
   _Group('Görünüm ve hareket', Icons.visibility_rounded, [
-    _Item('textScale', 'Yazı boyutu', 'Tüm sayfalardaki yazıları büyütür.',
-        available: true, choiceLabels: [(1.0, 'Normal'), (1.15, 'Büyük'), (1.3, 'Çok büyük')]),
-    _Item('reduceMotion', 'Hareketi azalt',
-        'Sayfa geçişleri, kayarak gelen kartlar, videolar ve konfeti durur. "Sistem" cihazının ayarını izler.',
-        available: true, choiceLabels: [('system', 'Sistem'), ('on', 'Açık'), ('off', 'Kapalı')]),
-    _Item('calmVisuals', 'Sade görünüm', 'Arka plan videosu ve parıltılar olmaz, renkler yumuşar.',
-        available: true),
-    _Item('celebration', 'Doğru cevapta kutlama', 'Konfeti, sade bir ✓ mesajı ya da hiçbiri.',
-        available: true, choiceLabels: [('full', 'Konfeti'), ('quiet', 'Sade'), ('off', 'Kapalı')]),
-    _Item('lineSpacing', 'Satır aralığı', 'Okumayı kolaylaştırmak için satırları açar.',
-        available: true, choiceLabels: [('normal', 'Normal'), ('relaxed', 'Geniş')]),
-    _Item('readingFont', 'Okuma dostu yazı tipi',
-        'Lexend: okuma akıcılığı için tasarlanmış, harfleri daha kolay ayırt edilen bir yazı tipi.',
-        available: true),
+    _Item(
+      'textScale',
+      'Yazı boyutu',
+      'Tüm sayfalardaki yazıları büyütür.',
+      available: true,
+      choiceLabels: [(1.0, 'Normal'), (1.15, 'Büyük'), (1.3, 'Çok büyük')],
+    ),
+    _Item(
+      'reduceMotion',
+      'Hareketi azalt',
+      'Sayfa geçişleri, kayarak gelen kartlar, videolar ve konfeti durur. "Sistem" cihazının ayarını izler.',
+      available: true,
+      choiceLabels: [('system', 'Sistem'), ('on', 'Açık'), ('off', 'Kapalı')],
+    ),
+    _Item('calmVisuals', 'Sade görünüm', 'Arka plan videosu ve parıltılar olmaz, renkler yumuşar.', available: true),
+    _Item(
+      'celebration',
+      'Doğru cevapta kutlama',
+      'Konfeti, sade bir ✓ mesajı ya da hiçbiri.',
+      available: true,
+      choiceLabels: [('full', 'Konfeti'), ('quiet', 'Sade'), ('off', 'Kapalı')],
+    ),
+    _Item(
+      'lineSpacing',
+      'Satır aralığı',
+      'Okumayı kolaylaştırmak için satırları açar.',
+      available: true,
+      choiceLabels: [('normal', 'Normal'), ('relaxed', 'Geniş')],
+    ),
+    _Item(
+      'readingFont',
+      'Okuma dostu yazı tipi',
+      'Lexend: okuma akıcılığı için tasarlanmış, harfleri daha kolay ayırt edilen bir yazı tipi.',
+      available: true,
+    ),
   ]),
   _Group('Odak', Icons.center_focus_strong_rounded, [
     _Item('editorFocus', 'Sade editör', 'Editörde yalnızca kod ve terminal görünür; Koda bir tık uzakta.'),
     _Item('simpleDashboard', 'Tek kartlık ana ekran', 'Ana ekranda yalnızca sıradaki problem gösterilir.'),
     _Item('currentLineHighlight', 'Bulunduğun satırı vurgula', 'İmlecin olduğu satır hafifçe renklenir.'),
-    _Item('focusTimer', 'Odak zamanlayıcısı', 'Çalışma ve mola sürelerini hatırlatır. Durdurmanın cezası yok.',
-        choiceLabels: [('off', 'Kapalı'), ('15-5', '15 / 5 dk'), ('25-5', '25 / 5 dk')]),
+    _Item(
+      'focusTimer',
+      'Odak zamanlayıcısı',
+      'Çalışma ve mola sürelerini hatırlatır. Durdurmanın cezası yok.',
+      choiceLabels: [('off', 'Kapalı'), ('15-5', '15 / 5 dk'), ('25-5', '25 / 5 dk')],
+    ),
     _Item('movementReminder', 'Hareket molası hatırlatıcısı', 'Uzun süre çalışınca kısa bir mola önerir.'),
   ]),
   _Group('Koda ve ipuçları', Icons.chat_bubble_outline_rounded, [
-    _Item('kodaTone', 'Koda\'nın üslubu', 'Sade: düz ve net cümleler, emoji ya da deyim yok.',
-        choiceLabels: [('warm', 'Sıcak'), ('plain', 'Sade')]),
-    _Item('kodaLength', 'Cevap uzunluğu', 'Kısa: en fazla 2–3 cümle.',
-        choiceLabels: [('normal', 'Normal'), ('short', 'Kısa')]),
+    _Item(
+      'kodaTone',
+      'Koda\'nın üslubu',
+      'Sade: düz ve net cümleler, emoji ya da deyim yok.',
+      choiceLabels: [('warm', 'Sıcak'), ('plain', 'Sade')],
+    ),
+    _Item(
+      'kodaLength',
+      'Cevap uzunluğu',
+      'Kısa: en fazla 2–3 cümle.',
+      choiceLabels: [('normal', 'Normal'), ('short', 'Kısa')],
+    ),
     _Item('progressiveHints', 'İpuçları teker teker', 'Her seferinde bir ipucu; istersen sonrakini açarsın.'),
     _Item('stepChecklists', 'Adım adım problemler', 'Her problem küçük, işaretlenebilir adımlara bölünür.'),
-    _Item('showToasts', 'Bilgi mesajları', 'Örneğin "Son oturum" bildirimi. Hata mesajları her zaman gösterilir.',
-        available: true),
-    _Item('rotateTips', 'İpucu kartı kendiliğinden değişsin', 'Kapalıyken ipucu sen istediğinde değişir.',
-        available: true),
+    _Item(
+      'showToasts',
+      'Bilgi mesajları',
+      'Örneğin "Son oturum" bildirimi. Hata mesajları her zaman gösterilir.',
+      available: true,
+    ),
+    _Item(
+      'rotateTips',
+      'İpucu kartı kendiliğinden değişsin',
+      'Kapalıyken ipucu sen istediğinde değişir.',
+      available: true,
+    ),
   ]),
   _Group('Baskıyı azalt', Icons.spa_rounded, [
     _Item('showStreak', 'Günlük seriyi göster', 'Kapalıyken seri sayacı ve gün noktaları görünmez.'),
@@ -77,118 +129,87 @@ const _groups = <_Group>[
   ]),
 ];
 
+Iterable<_Item> get _allItems => _groups.expand((g) => g.items);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// Page — dashboard layout (widgets/kodlearn_page.dart): back button | banner +
+// "Ayarlar" panel | summary cards.
+// ─────────────────────────────────────────────────────────────────────────────
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final prefs = PreferencesScope.of(context);
+    final changed = prefs.toMap().length;
+    final activePresets = kPreferencePresets.where(prefs.presetActive).map((p) => p.title).toList();
 
-    return Scaffold(
-      backgroundColor: _kBg,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 880),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      TextButton.icon(
-                        onPressed: () => context.go('/dashboard'),
-                        icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                        label: const Text("Dashboard'a Dön"),
-                        style: TextButton.styleFrom(foregroundColor: _kAccent),
-                      ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () => _confirmReset(context),
-                        style: TextButton.styleFrom(foregroundColor: _kSubtitle),
-                        child: const Text('Varsayılanlara dön'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Semantics(
-                    header: true,
-                    child: const Text('Erişilebilirlik',
-                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: _kText)),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'KodLearn\'ü sana uygun hâle getir. Değişiklikler hemen uygulanır ve hesabına kaydedilir.',
-                    style: TextStyle(fontSize: 14, color: _kSubtitle, height: 1.5),
-                  ),
-                  const SizedBox(height: 24),
-                  _sectionTitle('Hazır modlar'),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Bir mod birkaç ayarı birlikte açar. İstediğin kadar modu birleştirebilir, sonra tek tek ayarları değiştirebilirsin.',
-                    style: TextStyle(fontSize: 13, color: _kSubtitle, height: 1.5),
-                  ),
-                  const SizedBox(height: 12),
-                  LayoutBuilder(builder: (context, c) {
-                    final wide = c.maxWidth > 640;
-                    final cards = [
-                      for (final p in kPreferencePresets)
-                        _PresetCard(preset: p, active: prefs.presetActive(p)),
-                    ];
-                    return wide
-                        ? IntrinsicHeight(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                for (var i = 0; i < cards.length; i++) ...[
-                                  if (i > 0) const SizedBox(width: 12),
-                                  Expanded(child: cards[i]),
-                                ],
-                              ],
-                            ),
-                          )
-                        : Column(
-                            children: [
-                              for (final card in cards)
-                                Padding(padding: const EdgeInsets.only(bottom: 12), child: card),
-                            ],
-                          );
-                  }),
-                  const SizedBox(height: 28),
-                  for (final g in _groups) ...[
-                    _GroupCard(group: g, prefs: prefs),
-                    const SizedBox(height: 16),
-                  ],
-                  const Text(
-                    '"Yakında" yazan ayarlar henüz hazır değil. Bir mod seçersen bu ayarlar da kaydedilir ve hazır olduklarında kendiliğinden çalışır.',
-                    style: TextStyle(fontSize: 12, color: _kSubtitle, height: 1.5),
-                  ),
-                ],
-              ),
-            ),
+    return KodPageLayout(
+      banner: PageBanner(
+        leading: const BannerIconTile(icon: Icons.accessibility_new_rounded),
+        title: 'Erişilebilirlik',
+        subtitle: "KodLearn'ü sana uygun hâle getir. Değişiklikler hemen uygulanır.",
+        actions: [
+          BannerButton(
+            icon: Icons.restart_alt_rounded,
+            label: 'Varsayılanlara dön',
+            onPressed: changed == 0 ? null : () => _confirmReset(context),
           ),
+        ],
+        summary: BannerSummaryCard(
+          stats: [
+            BannerStat(
+              icon: Icons.tune_rounded,
+              label: 'Açık modlar',
+              value: activePresets.isEmpty ? 'Yok' : activePresets.join(', '),
+            ),
+            BannerStat(
+              icon: Icons.edit_note_rounded,
+              label: 'Değişen ayar',
+              value: changed == 0 ? 'Varsayılan' : '$changed',
+            ),
+          ],
         ),
       ),
+      panel: (scrollable) => ContentPanel(
+        title: 'Ayarlar',
+        subtitle: 'Hazır modlar ve tüm erişilebilirlik ayarları',
+        scrollable: scrollable,
+        child: _SettingsContent(prefs: prefs),
+      ),
+      right: [
+        _ChangedCard(prefs: prefs),
+        const _ComingSoonCard(),
+        const _ShortcutCard(),
+      ],
     );
   }
-
-  Widget _sectionTitle(String text) => Semantics(
-        header: true,
-        child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _kText)),
-      );
 
   Future<void> _confirmReset(BuildContext context) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Varsayılanlara dön'),
-        content: const Text('Tüm erişilebilirlik ayarların ilk hâline döner.'),
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text(
+          'Varsayılanlara dön',
+          style: TextStyle(fontWeight: FontWeight.bold, color: _kText),
+        ),
+        content: const Text('Tüm erişilebilirlik ayarların ilk hâline döner.', style: TextStyle(color: _kSubtitle)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          FilledButton(
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
+          ),
+          ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(backgroundColor: _kAccent),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _kAccent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
             child: const Text('Sıfırla'),
           ),
         ],
@@ -198,10 +219,65 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
-class _PresetCard extends StatelessWidget {
+/// Inside the "Ayarlar" panel: presets first, then every settings group.
+class _SettingsContent extends StatelessWidget {
+  final AppPreferences prefs;
+  const _SettingsContent({required this.prefs});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SectionHeader(Icons.auto_awesome_rounded, 'Hazır Modlar'),
+        const SizedBox(height: 4),
+        Text(
+          'Bir mod birkaç ayarı birlikte açar. İstediğin kadar modu birleştirebilir, sonra tek tek değiştirebilirsin.',
+          style: TextStyle(fontSize: 12, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.45)),
+        ),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, c) {
+            final chips = [for (final p in kPreferencePresets) _PresetChip(preset: p, active: prefs.presetActive(p))];
+            // Side by side when each chip gets a comfortable width; stacked
+            // otherwise (narrow screens, very large text).
+            final perChip = (c.maxWidth - 24) / chips.length;
+            final scale = MediaQuery.textScalerOf(context).scale(1);
+            if (perChip >= 190 * scale) {
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = 0; i < chips.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 12),
+                      Expanded(child: chips[i]),
+                    ],
+                  ],
+                ),
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < chips.length; i++) ...[if (i > 0) const SizedBox(height: 12), chips[i]],
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 24),
+        for (var i = 0; i < _groups.length; i++) ...[
+          if (i > 0) const SizedBox(height: 12),
+          _GroupCard(group: _groups[i], prefs: prefs),
+        ],
+      ],
+    );
+  }
+}
+
+class _PresetChip extends StatelessWidget {
   final PreferencePreset preset;
   final bool active;
-  const _PresetCard({required this.preset, required this.active});
+  const _PresetChip({required this.preset, required this.active});
 
   @override
   Widget build(BuildContext context) {
@@ -210,47 +286,66 @@ class _PresetCard extends StatelessWidget {
       toggled: active,
       label: '${preset.title}. ${preset.description}',
       excludeSemantics: true,
-      child: Material(
-        color: active ? _kAccent.withValues(alpha: 0.08) : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(
-            color: active ? _kAccent : _kAccent.withValues(alpha: 0.18),
-            width: active ? 2 : 1.5,
-          ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: () => appPreferences.togglePreset(preset),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(preset.icon, color: _kAccent, size: 26),
-                    const Spacer(),
-                    Icon(
-                      active ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                      color: active ? _kAccent : _kSubtitle,
-                      size: 22,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(preset.title,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: _kText)),
-                const SizedBox(height: 4),
-                Text(preset.description,
-                    style: const TextStyle(fontSize: 13, color: _kSubtitle, height: 1.45)),
-                const SizedBox(height: 10),
-                Text(active ? 'Açık · kapatmak için dokun' : 'Açmak için dokun',
+      child: GlassCard(
+        borderColor: active ? _kAccent : null,
+        borderWidth: active ? 2 : 1.5,
+        child: Material(
+          color: active ? _kAccent.withValues(alpha: 0.06) : Colors.transparent,
+          child: InkWell(
+            onTap: () => appPreferences.togglePreset(preset),
+            focusColor: _kAccent.withValues(alpha: 0.10),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Icon and check on their own row, so the title below gets
+                  // the chip's full width.
+                  Row(
+                    children: [
+                      Container(
+                        width: 46,
+                        height: 46,
+                        decoration: BoxDecoration(
+                          gradient: active
+                              ? const LinearGradient(
+                                  colors: [_kAccent, _kAccentLight],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                )
+                              : null,
+                          color: active ? null : _kAccent.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(preset.icon, color: active ? Colors.white : _kAccent, size: 22),
+                      ),
+                      const Spacer(),
+                      Icon(
+                        active ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                        color: active ? _kAccent : _kSubtitle.withValues(alpha: 0.4),
+                        size: 22,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    active ? 'AÇIK' : 'HAZIR MOD',
                     style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: active ? _kAccent : _kSubtitle)),
-              ],
+                      fontSize: 11,
+                      color: active ? _kAccent : _kSubtitle,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.4,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    preset.title,
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _kText),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(preset.description, style: const TextStyle(fontSize: 12, color: _kSubtitle, height: 1.45)),
+                ],
+              ),
             ),
           ),
         ),
@@ -266,33 +361,38 @@ class _GroupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: _kAccent.withValues(alpha: 0.18), width: 1.5),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Row(
+    final changed = group.items.where((i) => prefs.toMap().containsKey(i.key)).length;
+    return GlassCard(
+      borderColor: changed > 0 ? _kAccent.withValues(alpha: 0.35) : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
               children: [
-                Icon(group.icon, color: _kAccent, size: 20),
-                const SizedBox(width: 10),
-                Text(group.title,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: _kText)),
+                Expanded(child: SectionHeader(group.icon, group.title)),
+                if (changed > 0)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: _kAccent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      '$changed değişti',
+                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kAccent),
+                    ),
+                  ),
               ],
             ),
-          ),
-          const SizedBox(height: 8),
-          for (var i = 0; i < group.items.length; i++) ...[
-            if (i > 0) Divider(height: 1, color: Colors.black.withValues(alpha: 0.06)),
-            _ItemRow(item: group.items[i], value: prefs.get(group.items[i].key)),
+            const SizedBox(height: 6),
+            for (var i = 0; i < group.items.length; i++) ...[
+              if (i > 0) Divider(height: 1, color: _kText.withValues(alpha: 0.06)),
+              _ItemRow(item: group.items[i], value: prefs.get(group.items[i].key)),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -313,31 +413,40 @@ class _ItemRow extends StatelessWidget {
       children: [
         Wrap(
           spacing: 8,
+          runSpacing: 4,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(item.title,
-                style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: enabled ? _kText : _kText.withValues(alpha: 0.55))),
+            Text(
+              item.title,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: enabled ? _kText : _kText.withValues(alpha: 0.5),
+              ),
+            ),
             if (!enabled)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.06),
+                  color: _kText.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: const Text('Yakında',
-                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: _kSubtitle)),
+                child: const Text(
+                  'Yakında',
+                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: _kSubtitle),
+                ),
               ),
           ],
         ),
         const SizedBox(height: 3),
-        Text(item.description,
-            style: TextStyle(
-                fontSize: 12.5,
-                height: 1.45,
-                color: enabled ? _kSubtitle : _kSubtitle.withValues(alpha: 0.45))),
+        Text(
+          item.description,
+          style: TextStyle(
+            fontSize: 12,
+            height: PreferencesScope.readingHeight(context, 1.45),
+            color: enabled ? _kSubtitle : _kSubtitle.withValues(alpha: 0.45),
+          ),
+        ),
       ],
     );
 
@@ -355,12 +464,12 @@ class _ItemRow extends StatelessWidget {
         style: SegmentedButton.styleFrom(
           selectedBackgroundColor: _kAccent.withValues(alpha: 0.12),
           selectedForegroundColor: _kAccent,
+          foregroundColor: _kText,
+          side: BorderSide(color: _kAccent.withValues(alpha: 0.25)),
           visualDensity: VisualDensity.compact,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        segments: [
-          for (final (choice, label) in labels)
-            ButtonSegment<Object>(value: choice, label: Text(label)),
-        ],
+        segments: [for (final (choice, label) in labels) ButtonSegment<Object>(value: choice, label: Text(label))],
         selected: {value},
         onSelectionChanged: enabled ? (s) => appPreferences.set(item.key, s.first) : null,
       );
@@ -368,26 +477,192 @@ class _ItemRow extends StatelessWidget {
 
     final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
-      child: LayoutBuilder(builder: (context, c) {
-        // Side by side on wide screens; stacked when the row is narrow or
-        // the text is scaled up, so nothing gets squeezed.
-        if (c.maxWidth > 560) {
-          return Row(
-            children: [
-              Expanded(child: text),
-              const SizedBox(width: 16),
-              control,
-            ],
+      child: LayoutBuilder(
+        builder: (context, c) {
+          // Side by side when there's room; stacked when the row is narrow or
+          // the text is scaled up, so nothing gets squeezed.
+          if (c.maxWidth > 520) {
+            return Row(
+              children: [
+                Expanded(child: text),
+                const SizedBox(width: 16),
+                control,
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [text, const SizedBox(height: 10), control],
           );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [text, const SizedBox(height: 10), control],
-        );
-      }),
+        },
+      ),
     );
     // A switch row reads as one control ("Bilgi mesajları, switch, off").
     // Segmented rows stay separate so each segment can be chosen.
     return labels == null ? MergeSemantics(child: row) : row;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Right: summary cards
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// What differs from the defaults — so the learner can always see exactly
+/// what they changed (predictability).
+class _ChangedCard extends StatelessWidget {
+  final AppPreferences prefs;
+  const _ChangedCard({required this.prefs});
+
+  @override
+  Widget build(BuildContext context) {
+    final changed = _allItems.where((i) => prefs.toMap().containsKey(i.key)).toList();
+    return GlassCard(
+      borderColor: _kAccent.withValues(alpha: 0.3),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeader(Icons.tune_rounded, 'Değişen Ayarlar'),
+            const SizedBox(height: 14),
+            if (changed.isEmpty)
+              const Text('Tüm ayarlar varsayılan.', style: TextStyle(fontSize: 12, color: _kSubtitle))
+            else
+              for (final item in changed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 22,
+                        height: 22,
+                        decoration: BoxDecoration(
+                          color: (item.available ? _kSuccess : _kSubtitle).withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Icon(
+                          item.available ? Icons.check_rounded : Icons.schedule_rounded,
+                          size: 13,
+                          color: item.available ? _kSuccess : _kSubtitle,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: '${item.title}: ',
+                                style: const TextStyle(color: _kSubtitle),
+                              ),
+                              TextSpan(
+                                text: item.labelFor(prefs.get(item.key)),
+                                style: const TextStyle(fontWeight: FontWeight.w700, color: _kText),
+                              ),
+                            ],
+                          ),
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ComingSoonCard extends StatelessWidget {
+  const _ComingSoonCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final upcoming = _allItems.where((i) => !i.available).length;
+    final ready = _allItems.length - upcoming;
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeader(Icons.schedule_rounded, 'Yakında'),
+            const SizedBox(height: 14),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Hazır',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
+                ),
+                Text('$ready/${_allItems.length}', style: const TextStyle(fontSize: 11, color: _kSubtitle)),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: ready / _allItems.length,
+                minHeight: 6,
+                backgroundColor: _kAccent.withValues(alpha: 0.12),
+                valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '"Yakında" yazan $upcoming ayar henüz hazır değil. Bir mod seçersen onlar da kaydedilir ve hazır olduklarında kendiliğinden çalışır.',
+              style: TextStyle(fontSize: 12, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.5)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShortcutCard extends StatelessWidget {
+  const _ShortcutCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeader(Icons.keyboard_rounded, 'Kısayol'),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (final k in const ['⌘ / Ctrl', 'K'])
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: _kText.withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: _kText.withValues(alpha: 0.1)),
+                    ),
+                    child: Text(
+                      k,
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kText),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Her sayfadan bu ekrana gelmek için kısayola bas ve "Erişilebilirlik" yaz.',
+              style: TextStyle(fontSize: 12, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.5)),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

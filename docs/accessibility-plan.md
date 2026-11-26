@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phase 0 done (2026-11-26), Phase 1 next · **Last updated:** 2026-11-26
+**Status:** Phases 0–1 done (2026-11-26), Phase 3 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -89,17 +89,18 @@ Everything else plugs into this.
 
 **Done when:** toggling a setting is saved, survives reload and sign-out/sign-in, and the rules test passes.
 
-### Phase 1 — Sakin Mod (Calm) · M
+### Phase 1 — Sakin Mod (Calm) · M · ✅ done
 Biggest effect for the least work. Most of the motion goes through one widget.
 
 - `StaggeredChild` / `StaggeredFadeIn`: with reduced motion, jump straight to the end state (one change covers 8 files).
 - `_fadePage` route transition: zero duration with reduced motion.
-- `_LoginVideoBackground`, `_HeaderVideoBackground`: a still gradient when `calmVisuals` is on (also saves CPU and battery).
+- `_LoginVideoBackground`, `_HeaderVideoBackground`: a frozen, softly blurred, darkened frame of the ink video (`assets/images/orange-ink-still.jpg`, 146 KB) when `calmVisuals` or reduced motion is on; the 58 MB video isn't downloaded. The same frame is the poster while the video loads.
 - `_AuroraBackground`: paint one still frame.
 - Dashboard header glow and other heavy shadows: softer when `calmVisuals` is on.
 - `ConfettiBurst`: `celebration: quiet` shows a calm "✓ Doğru!" banner, `off` shows only the accuracy badge.
 - Dashboard "Koda'dan İpucu": no rotation timer when `rotateTips` is off; a "sonraki ipucu" (next tip) button instead.
-- Low-saturation palette variant; reading font and relaxed line spacing.
+- Low-saturation palette (app-wide colour filter, 60% saturation); Lexend reading font, loaded on demand; relaxed line spacing.
+- Also done: the accessibility and profile pages redesigned on the dashboard layout, sharing `widgets/kodlearn_page.dart`.
 
 **Done when:** with Sakin Mod on, nothing on any page moves unless the user causes it.
 

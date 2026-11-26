@@ -1,32 +1,31 @@
-import 'dart:math' as math;
-import 'dart:ui';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/problems.dart';
-import '../state/preferences.dart';
 import '../widgets/activity_heatmap.dart';
-
-import '../widgets/staggered_fade_in.dart';
+import '../widgets/kodlearn_page.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Palette
+// Profile — same layout as the accessibility page and the dashboard
+// (widgets/kodlearn_page.dart): back button | banner with name, level and
+// stats + "İlerleme" panel (heatmap, chapters) | progress summary cards.
 // ─────────────────────────────────────────────────────────────────────────────
-const _kBg          = Color(0xFFF4F2EF);
-const _kSurface     = Color(0xFFFFFFFF);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kSuccess     = Color(0xFF10B981);
-const _kWarning     = Color(0xFFF59E0B);
-const _kDanger      = Color(0xFFEF4444);
+const _kText = Color(0xFF111111);
+const _kSubtitle = Color(0xAA000000);
+const _kAccent = Color(0xFFAF4C00);
+const _kSuccess = Color(0xFF10B981);
+const _kWarning = Color(0xFFF59E0B);
+const _kDanger = Color(0xFFEF4444);
+const _kSurface = Color(0xFFFFFFFF);
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+  const ProfilePage({super.key, this.testUserData});
+
+  /// Tests only: show this user doc instead of loading from Firebase.
+  @visibleForTesting
+  final Map<String, dynamic>? testUserData;
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -53,7 +52,13 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
-    _loadUserData();
+    final testData = widget.testUserData;
+    if (testData != null) {
+      _userData = testData;
+      _isLoading = false;
+    } else {
+      _loadUserData();
+    }
   }
 
   Future<void> _loadUserData() async {
@@ -94,8 +99,11 @@ class _ProfilePageState extends State<ProfilePage> {
         children: [
           const Icon(Icons.error_outline_rounded, size: 40, color: _kDanger),
           const SizedBox(height: 12),
-          Text(_loadError!,
-              style: const TextStyle(fontSize: 14, color: _kText), textAlign: TextAlign.center),
+          Text(
+            _loadError!,
+            style: const TextStyle(fontSize: 14, color: _kText),
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: 16),
           Row(
             mainAxisSize: MainAxisSize.min,
@@ -158,8 +166,10 @@ class _ProfilePageState extends State<ProfilePage> {
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: _kSurface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: const Text('Profili Düzenle',
-              style: TextStyle(fontWeight: FontWeight.bold, color: _kText)),
+          title: const Text(
+            'Profili Düzenle',
+            style: TextStyle(fontWeight: FontWeight.bold, color: _kText),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -215,7 +225,11 @@ class _ProfilePageState extends State<ProfilePage> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               child: isSaving
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    )
                   : const Text('Kaydet'),
             ),
           ],
@@ -277,28 +291,40 @@ class _ProfilePageState extends State<ProfilePage> {
 
   String _levelText(String? level) {
     switch (level) {
-      case 'beginner': return 'Başlangıç';
-      case 'intermediate': return 'Orta Seviye';
-      case 'advanced': return 'İleri Seviye';
-      default: return 'Başlangıç';
+      case 'beginner':
+        return 'Başlangıç';
+      case 'intermediate':
+        return 'Orta Seviye';
+      case 'advanced':
+        return 'İleri Seviye';
+      default:
+        return 'Başlangıç';
     }
   }
 
   Color _levelColor(String? level) {
     switch (level) {
-      case 'beginner': return _kSuccess;
-      case 'intermediate': return _kAccent;
-      case 'advanced': return _kDanger;
-      default: return _kSuccess;
+      case 'beginner':
+        return _kSuccess;
+      case 'intermediate':
+        return _kAccent;
+      case 'advanced':
+        return _kDanger;
+      default:
+        return _kSuccess;
     }
   }
 
   Color _difficultyColor(String difficulty) {
     switch (difficulty) {
-      case 'Kolay': return _kSuccess;
-      case 'Orta':  return _kWarning;
-      case 'Zor':   return _kDanger;
-      default:      return Colors.grey;
+      case 'Kolay':
+        return _kSuccess;
+      case 'Orta':
+        return _kWarning;
+      case 'Zor':
+        return _kDanger;
+      default:
+        return Colors.grey;
     }
   }
 
@@ -329,66 +355,6 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildGlassCard({required Widget child, Color? borderColor, double radius = 24}) {
-    final defaultBorder = const Color.fromARGB(30, 175, 76, 0);
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(radius),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 20, offset: const Offset(0, 10)),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.85),
-              borderRadius: BorderRadius.circular(radius),
-              border: Border.all(color: borderColor ?? defaultBorder, width: 1.5),
-            ),
-            child: child,
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ── Stat chip (score / completed / streak) ──
-  Widget _buildStatChip(IconData icon, Color iconBg, Color iconColor, String label, String value) {
-    return _buildGlassCard(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-        child: Row(
-          children: [
-            Container(
-              width: 46, height: 46,
-              decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(14)),
-              child: Icon(icon, color: iconColor, size: 22),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label,
-                      style: const TextStyle(
-                          fontSize: 11, color: _kSubtitle, fontWeight: FontWeight.w600, letterSpacing: 0.4),
-                      overflow: TextOverflow.ellipsis),
-                  const SizedBox(height: 2),
-                  Text(value,
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
-                      overflow: TextOverflow.ellipsis),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   // ── Per-chapter progress row ──
   Widget _buildChapterProgress(Map<String, dynamic> chapter, List<String> completed) {
     final int done = chapter['done'] as int;
@@ -396,10 +362,11 @@ class _ProfilePageState extends State<ProfilePage> {
     final double pct = total == 0 ? 0 : done / total;
     final bool allDone = done == total;
 
-    return _buildGlassCard(
+    return GlassCard(
       borderColor: allDone ? _kSuccess.withOpacity(0.35) : null,
       child: Theme(
-        data: ThemeData(dividerColor: Colors.transparent),
+        // copyWith keeps the app theme (reading font, line spacing).
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -409,7 +376,8 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               // progress circle
               SizedBox(
-                width: 38, height: 38,
+                width: 38,
+                height: 38,
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
@@ -417,17 +385,11 @@ class _ProfilePageState extends State<ProfilePage> {
                       value: pct,
                       strokeWidth: 3,
                       backgroundColor: _kText.withOpacity(0.08),
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        allDone ? _kSuccess : _kAccent,
-                      ),
+                      valueColor: AlwaysStoppedAnimation<Color>(allDone ? _kSuccess : _kAccent),
                     ),
                     Text(
                       '$done',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: allDone ? _kSuccess : _kText,
-                      ),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: allDone ? _kSuccess : _kText),
                     ),
                   ],
                 ),
@@ -437,23 +399,23 @@ class _ProfilePageState extends State<ProfilePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(chapter['name'],
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
+                    Text(
+                      chapter['name'],
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText),
+                    ),
                     const SizedBox(height: 2),
-                    Text('$done / $total problem',
-                        style: const TextStyle(fontSize: 11, color: _kSubtitle)),
+                    Text('$done / $total problem', style: const TextStyle(fontSize: 11, color: _kSubtitle)),
                   ],
                 ),
               ),
               if (allDone)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: _kSuccess.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(6),
+                  decoration: BoxDecoration(color: _kSuccess.withOpacity(0.15), borderRadius: BorderRadius.circular(6)),
+                  child: const Text(
+                    '✓ Tamam',
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kSuccess),
                   ),
-                  child: const Text('✓ Tamam',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kSuccess)),
                 ),
             ],
           ),
@@ -471,11 +433,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(p['title'],
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: isDone ? _kText : _kSubtitle,
-                            fontWeight: isDone ? FontWeight.w600 : FontWeight.w400)),
+                    child: Text(
+                      p['title'],
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: isDone ? _kText : _kSubtitle,
+                        fontWeight: isDone ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                    ),
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -483,8 +448,10 @@ class _ProfilePageState extends State<ProfilePage> {
                       color: diffColor.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: Text(p['difficulty'],
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: diffColor)),
+                    child: Text(
+                      p['difficulty'],
+                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: diffColor),
+                    ),
                   ),
                 ],
               ),
@@ -495,89 +462,186 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  // ── Section header used on the right column ──
-  Widget _sectionHeader(IconData icon, String label) {
-    return Row(
-      children: [
-        Container(
-          width: 28, height: 28,
-          decoration: BoxDecoration(
-            color: _kAccent.withOpacity(0.12),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: const Icon(Icons.bolt_rounded, size: 16, color: _kAccent),
-        ),
-        const SizedBox(width: 10),
-        Text(label,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
-      ],
-    );
-  }
+  // ── Right column cards ──
 
-  // ── Overall progress card (right column, top) ──
   Widget _buildOverallProgress(int completedCount, int totalCount) {
     final pct = totalCount == 0 ? 0.0 : completedCount / totalCount;
-    final percentRound = (pct * 100).round();
-
-    return _buildGlassCard(
-      borderColor: _kAccent.withOpacity(0.3),
+    return GlassCard(
+      borderColor: _kAccent.withValues(alpha: 0.3),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 28, height: 28,
-                  decoration: BoxDecoration(
-                    color: _kAccent.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(Icons.donut_large_rounded, size: 16, color: _kAccent),
-                ),
-                const SizedBox(width: 10),
-                const Text('Genel İlerleme',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
-              ],
-            ),
+            const SectionHeader(Icons.donut_large_rounded, 'Genel İlerleme'),
             const SizedBox(height: 16),
             Center(
-              child: SizedBox(
-                width: 110, height: 110,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    SizedBox(
-                      width: 110, height: 110,
-                      child: CircularProgressIndicator(
-                        value: pct,
-                        strokeWidth: 10,
-                        backgroundColor: _kText.withOpacity(0.08),
-                        valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
-                        strokeCap: StrokeCap.round,
-                      ),
-                    ),
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '$percentRound%',
-                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
+              child: Semantics(
+                label: 'Genel ilerleme yüzde ${(pct * 100).round()}',
+                excludeSemantics: true,
+                child: SizedBox(
+                  width: 110,
+                  height: 110,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox(
+                        width: 110,
+                        height: 110,
+                        child: CircularProgressIndicator(
+                          value: pct,
+                          strokeWidth: 10,
+                          backgroundColor: _kText.withValues(alpha: 0.08),
+                          valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
+                          strokeCap: StrokeCap.round,
                         ),
-                        const Text('tamam',
-                            style: TextStyle(fontSize: 10, color: _kSubtitle)),
-                      ],
-                    ),
-                  ],
+                      ),
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${(pct * 100).round()}%',
+                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
+                          ),
+                          const Text('tamam', style: TextStyle(fontSize: 10, color: _kSubtitle)),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 14),
             Center(
-              child: Text('$completedCount / $totalCount problem',
-                  style: const TextStyle(fontSize: 12, color: _kSubtitle, fontWeight: FontWeight.w500)),
+              child: Text(
+                '$completedCount / $totalCount problem',
+                style: const TextStyle(fontSize: 12, color: _kSubtitle, fontWeight: FontWeight.w500),
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDifficultyCard(List<String> completed) {
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeader(Icons.bar_chart_rounded, 'Zorluk Dağılımı'),
+            const SizedBox(height: 16),
+            for (final (diff, color) in const [('Kolay', _kSuccess), ('Orta', _kWarning), ('Zor', _kDanger)])
+              Builder(
+                builder: (context) {
+                  final total = problems.where((p) => p['difficulty'] == diff).length;
+                  final done = problems.where((p) => p['difficulty'] == diff && completed.contains(p['id'])).length;
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                diff,
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
+                              ),
+                            ),
+                            Text('$done/$total', style: const TextStyle(fontSize: 11, color: _kSubtitle)),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: total == 0 ? 0 : done / total,
+                            minHeight: 6,
+                            backgroundColor: color.withValues(alpha: 0.12),
+                            valueColor: AlwaysStoppedAnimation<Color>(color),
+                            semanticsLabel: '$diff: $done / $total tamamlandı',
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRecentCard(List<String> completed) {
+    // Most recently completed first (completedProblems is in solve order).
+    final recent = completed.reversed.take(5).toList();
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeader(Icons.history_rounded, 'Son Tamamlananlar'),
+            const SizedBox(height: 12),
+            if (recent.isEmpty)
+              const Text('Henüz tamamlanan problem yok.', style: TextStyle(fontSize: 12, color: _kSubtitle))
+            else
+              for (final id in recent)
+                Builder(
+                  builder: (context) {
+                    final prob = problems.firstWhere(
+                      (p) => p['id'] == id,
+                      orElse: () => <String, dynamic>{'title': id, 'difficulty': ''},
+                    );
+                    final diff = (prob['difficulty'] ?? '') as String;
+                    final diffColor = _difficultyColor(diff);
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 28,
+                            height: 28,
+                            decoration: BoxDecoration(
+                              color: _kSuccess.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Icon(Icons.check_rounded, size: 14, color: _kSuccess),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              prob['title'] as String,
+                              style: const TextStyle(fontSize: 12, color: _kText, fontWeight: FontWeight.w500),
+                            ),
+                          ),
+                          if (diff.isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: diffColor.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Text(
+                                diff,
+                                style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: diffColor),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
           ],
         ),
       ),
@@ -586,713 +650,103 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Scaffold(
+        backgroundColor: kPageBg,
+        body: Center(child: CircularProgressIndicator(color: _kAccent)),
+      );
+    }
+    if (_loadError != null) {
+      return Scaffold(backgroundColor: kPageBg, body: _buildLoadError());
+    }
+
     final completed = List<String>.from(_userData?['completedProblems'] ?? []);
     final totalScore = _userData?['totalScore'] ?? 0;
     final streak = _userData?['streak'] ?? 0;
-    final level = _userData?['level'];
+    final level = _userData?['level'] as String?;
     final name = (_userData?['name'] ?? '') as String;
     final surname = (_userData?['surname'] ?? '') as String;
-    final email = FirebaseAuth.instance.currentUser?.email ?? '';
+    final fullName = '$name $surname'.trim();
+    final email = widget.testUserData != null
+        ? (_userData?['email'] ?? '') as String
+        : FirebaseAuth.instance.currentUser?.email ?? '';
     final chapterStats = _getChapterStats(completed);
 
-    return Scaffold(
-      backgroundColor: _kBg,
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: _kAccent))
-          : _loadError != null
-          ? _buildLoadError()
-          : SafeArea(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-
-                  // ── LEFT: Profile card ──
-                  SizedBox(
-                    width: 300,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 40, 12, 24),
-                      child: StaggeredGroup(
-                        interval: const Duration(milliseconds: 90),
-                        child: Column(
-                        children: [
-                          // Back to dashboard button
-                          StaggeredChild(
-                            index: 0,
-                            child: _HoverNavButton(
-                            onTap: () => context.go('/dashboard'),
-                            child: _buildGlassCard(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: 30, height: 30,
-                                      decoration: BoxDecoration(
-                                        color: _kAccent.withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: const Icon(Icons.arrow_back_rounded, color: _kAccent, size: 16),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    const Text("Dashboard'a Dön",
-                                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // Hero profile card with animated aurora background
-                          StaggeredChild(
-                            index: 1,
-                            child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
-                              // Orange glow, or a plain soft shadow with
-                              // calm visuals.
-                              boxShadow: PreferencesScope.of(context).calmVisuals
-                                  ? [BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 20, offset: const Offset(0, 8))]
-                                  : [
-                                      BoxShadow(color: _kAccent.withOpacity(0.35), blurRadius: 30, offset: const Offset(0, 12)),
-                                      BoxShadow(color: _kAccent.withOpacity(0.15), blurRadius: 60, spreadRadius: 6),
-                                    ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(24),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(24),
-                                  border: Border.all(color: _kAccent.withOpacity(0.5), width: 1.5),
-                                ),
-                                child: Stack(
-                                  children: [
-                                    // Animated gradient background
-                                    const Positioned.fill(child: _AuroraBackground()),
-                                    Padding(
-                                      padding: const EdgeInsets.all(20),
-                                      child: Column(
-                                        children: [
-                                          // Avatar
-                                          Container(
-                                            width: 84, height: 84,
-                                            decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                colors: [_kAccent, _kAccentLight, Colors.white],
-                                                begin: Alignment.topLeft,
-                                                end: Alignment.bottomRight,
-                                              ),
-                                              borderRadius: BorderRadius.circular(24),
-                                              border: Border.all(color: Colors.white.withOpacity(0.4), width: 2),
-                                              boxShadow: [
-                                                BoxShadow(
-                                                    color: Colors.black.withOpacity(0.35),
-                                                    blurRadius: 20,
-                                                    offset: const Offset(0, 8)),
-                                              ],
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                name.isNotEmpty ? name[0].toUpperCase() : '?',
-                                                style: const TextStyle(
-                                                    fontSize: 32, color: Colors.white, fontWeight: FontWeight.bold),
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(height: 16),
-                                          // Name & email
-                                          Text('$name $surname',
-                                              style: const TextStyle(
-                                                  fontSize: 17,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white),
-                                              textAlign: TextAlign.center),
-                                          const SizedBox(height: 4),
-                                          Text(email,
-                                              style: TextStyle(
-                                                  fontSize: 11, color: Colors.white.withOpacity(0.7)),
-                                              textAlign: TextAlign.center,
-                                              overflow: TextOverflow.ellipsis),
-                                          const SizedBox(height: 14),
-                                          // Level badge
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                                            decoration: BoxDecoration(
-                                              color: _levelColor(level).withOpacity(0.2),
-                                              borderRadius: BorderRadius.circular(10),
-                                              border: Border.all(color: _levelColor(level).withOpacity(0.55)),
-                                            ),
-                                            child: Text(_levelText(level),
-                                                style: TextStyle(
-                                                    color: _levelColor(level),
-                                                    fontWeight: FontWeight.w700,
-                                                    fontSize: 12)),
-                                          ),
-                                          const SizedBox(height: 20),
-                                          // Accessibility settings
-                                          SizedBox(
-                                            width: double.infinity,
-                                            child: OutlinedButton.icon(
-                                              onPressed: () => context.go('/settings'),
-                                              icon: const Icon(Icons.accessibility_new_rounded, size: 16),
-                                              label: const Text('Erişilebilirlik'),
-                                              style: OutlinedButton.styleFrom(
-                                                foregroundColor: Colors.white,
-                                                side: BorderSide(color: Colors.white.withOpacity(0.4)),
-                                                padding: const EdgeInsets.symmetric(vertical: 12),
-                                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(height: 10),
-                                          // Edit button
-                                          _HoverNavButton(
-                                            onTap: _showEditDialog,
-                                            child: Container(
-                                              width: double.infinity,
-                                              height: 46,
-                                              decoration: BoxDecoration(
-                                                gradient: const LinearGradient(
-                                                  colors: [_kAccent, _kAccentLight],
-                                                  begin: Alignment.centerLeft,
-                                                  end: Alignment.centerRight,
-                                                ),
-                                                borderRadius: BorderRadius.circular(14),
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                      color: _kAccent.withOpacity(0.4),
-                                                      blurRadius: 14,
-                                                      offset: const Offset(0, 5)),
-                                                ],
-                                              ),
-                                              child: const Row(
-                                                mainAxisAlignment: MainAxisAlignment.center,
-                                                children: [
-                                                  Icon(Icons.edit_rounded, color: Colors.white, size: 16),
-                                                  SizedBox(width: 8),
-                                                  Text('Profili Düzenle',
-                                                      style: TextStyle(
-                                                          fontSize: 13,
-                                                          fontWeight: FontWeight.bold,
-                                                          color: Colors.white)),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          ),
-                        ],
-                      ),
-                      ),
-                    ),
-                  ),
-
-                  // ── CENTRE: Stats + Chapter progress ──
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 40, 12, 24),
-                      child: StaggeredGroup(
-                        interval: const Duration(milliseconds: 70),
-                        child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          // Stat chips row — each chip is its own
-                          // StaggeredChild so they cascade left → right.
-                          Row(
-                            children: [
-                              Expanded(
-                                child: StaggeredChild(
-                                  index: 0,
-                                  child: _buildStatChip(
-                                    Icons.star_rounded,
-                                    _kWarning.withOpacity(0.15),
-                                    _kWarning,
-                                    'TOPLAM PUAN',
-                                    '$totalScore',
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: StaggeredChild(
-                                  index: 1,
-                                  child: _buildStatChip(
-                                    Icons.check_circle_rounded,
-                                    _kSuccess.withOpacity(0.15),
-                                    _kSuccess,
-                                    'TAMAMLANAN',
-                                    '${completed.length}/${problems.length}',
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: StaggeredChild(
-                                  index: 2,
-                                  child: _buildStatChip(
-                                    Icons.local_fire_department_rounded,
-                                    _kAccent.withOpacity(0.15),
-                                    _kAccent,
-                                    'GÜNLÜK SERİ',
-                                    '$streak gün',
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-
-                          // Activity heatmap — GitHub-style 52-week grid of
-                          // daily engagement intensity. Reads dailyActivity
-                          // straight from the user doc.
-                          StaggeredChild(
-                            index: 3,
-                            child: Container(
-                              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.92),
-                                borderRadius: BorderRadius.circular(24),
-                                border: Border.all(color: _kAccent.withOpacity(0.12), width: 1.5),
-                                boxShadow: [
-                                  BoxShadow(
-                                      color: Colors.black.withOpacity(0.06),
-                                      blurRadius: 20,
-                                      offset: const Offset(0, 6)),
-                                ],
-                              ),
-                              child: ActivityHeatmap(
-                                activity: _readActivity(),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-
-                          // Chapter progress list — wrapped via Expanded so
-                          // it fills remaining space; StaggeredChild lives
-                          // *inside* the Expanded so the parent-data rule
-                          // (Expanded must be a direct Flex child) is kept.
-                          Expanded(
-                            child: StaggeredChild(
-                              index: 4,
-                              child: Container(
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.92),
-                                borderRadius: BorderRadius.circular(24),
-                                border: Border.all(color: _kAccent.withOpacity(0.12), width: 1.5),
-                                boxShadow: [
-                                  BoxShadow(
-                                      color: Colors.black.withOpacity(0.06),
-                                      blurRadius: 20,
-                                      offset: const Offset(0, 6)),
-                                ],
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(24),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          const Text('Bölüm İlerlemesi',
-                                              style: TextStyle(
-                                                  fontSize: 20, fontWeight: FontWeight.bold, color: _kText)),
-                                          const SizedBox(height: 4),
-                                          Text('Her bölümdeki problemlerin detaylı görünümü',
-                                              style: TextStyle(
-                                                  fontSize: 13, color: Colors.black.withOpacity(0.45))),
-                                        ],
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: ListView.separated(
-                                        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                                        itemCount: chapterStats.length,
-                                        separatorBuilder: (_, __) => const SizedBox(height: 10),
-                                        itemBuilder: (context, i) =>
-                                            _buildChapterProgress(chapterStats[i], completed),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      ),
-                    ),
-                  ),
-
-                  // ── RIGHT: Overall progress + difficulty + recent ──
-                  SizedBox(
-                    width: 280,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 40, 24, 24),
-                      child: StaggeredGroup(
-                        interval: const Duration(milliseconds: 90),
-                        child: Column(
-                        children: [
-                          // Overall ring
-                          StaggeredChild(
-                            index: 0,
-                            child: _buildOverallProgress(completed.length, problems.length),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // Difficulty breakdown
-                          StaggeredChild(
-                            index: 1,
-                            child: _buildGlassCard(
-                            child: Padding(
-                              padding: const EdgeInsets.all(20),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        width: 28, height: 28,
-                                        decoration: BoxDecoration(
-                                          color: _kAccent.withOpacity(0.12),
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                        child: const Icon(Icons.bar_chart_rounded,
-                                            size: 16, color: _kAccent),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      const Text('Zorluk Dağılımı',
-                                          style: TextStyle(
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.bold,
-                                              color: _kText)),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 16),
-                                  ...[
-                                    ('Kolay', _kSuccess),
-                                    ('Orta',  _kWarning),
-                                    ('Zor',   _kDanger),
-                                  ].map((entry) {
-                                    final diff = entry.$1;
-                                    final color = entry.$2;
-                                    final total = problems.where((p) => p['difficulty'] == diff).length;
-                                    final done  = problems
-                                        .where((p) => p['difficulty'] == diff && completed.contains(p['id']))
-                                        .length;
-                                    final pct   = total == 0 ? 0.0 : done / total;
-                                    return Padding(
-                                      padding: const EdgeInsets.only(bottom: 14),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Row(children: [
-                                                Container(
-                                                    width: 8,
-                                                    height: 8,
-                                                    decoration: BoxDecoration(
-                                                        color: color, shape: BoxShape.circle)),
-                                                const SizedBox(width: 8),
-                                                Text(diff,
-                                                    style: const TextStyle(
-                                                        fontSize: 12,
-                                                        fontWeight: FontWeight.w600,
-                                                        color: _kText)),
-                                              ]),
-                                              Text('$done/$total',
-                                                  style: const TextStyle(fontSize: 11, color: _kSubtitle)),
-                                            ],
-                                          ),
-                                          const SizedBox(height: 6),
-                                          ClipRRect(
-                                            borderRadius: BorderRadius.circular(4),
-                                            child: LinearProgressIndicator(
-                                              value: pct,
-                                              minHeight: 6,
-                                              backgroundColor: color.withOpacity(0.12),
-                                              valueColor: AlwaysStoppedAnimation<Color>(color),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  }),
-                                ],
-                              ),
-                            ),
-                          ),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // Recent completions — StaggeredChild lives
-                          // inside the Expanded.
-                          Expanded(
-                            child: StaggeredChild(
-                              index: 2,
-                              child: _buildGlassCard(
-                              child: Padding(
-                                padding: const EdgeInsets.all(20),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    _sectionHeader(Icons.history_rounded, 'Son Tamamlananlar'),
-                                    const SizedBox(height: 12),
-                                    Expanded(
-                                      child: completed.isEmpty
-                                          ? const Center(
-                                              child: Text(
-                                                'Henüz tamamlanan problem yok.',
-                                                style: TextStyle(fontSize: 12, color: _kSubtitle),
-                                                textAlign: TextAlign.center,
-                                              ),
-                                            )
-                                          : ListView.builder(
-                                              itemCount: completed.length > 5 ? 5 : completed.length,
-                                              itemBuilder: (context, i) {
-                                                // Show most recently completed (last in list)
-                                                final id = completed[completed.length - 1 - i];
-                                                final prob = problems.firstWhere(
-                                                  (p) => p['id'] == id,
-                                                  orElse: () => {'title': id, 'difficulty': ''},
-                                                );
-                                                final diffColor = _difficultyColor(prob['difficulty'] ?? '');
-                                                return Padding(
-                                                  padding: const EdgeInsets.only(bottom: 10),
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        width: 28, height: 28,
-                                                        decoration: BoxDecoration(
-                                                            color: _kSuccess.withOpacity(0.12),
-                                                            borderRadius: BorderRadius.circular(8)),
-                                                        child: const Icon(Icons.check_rounded,
-                                                            size: 14, color: _kSuccess),
-                                                      ),
-                                                      const SizedBox(width: 10),
-                                                      Expanded(
-                                                        child: Text(prob['title'] ?? id,
-                                                            style: const TextStyle(
-                                                                fontSize: 12,
-                                                                color: _kText,
-                                                                fontWeight: FontWeight.w500),
-                                                            overflow: TextOverflow.ellipsis),
-                                                      ),
-                                                      if ((prob['difficulty'] ?? '').isNotEmpty)
-                                                        Container(
-                                                          padding: const EdgeInsets.symmetric(
-                                                              horizontal: 6, vertical: 2),
-                                                          decoration: BoxDecoration(
-                                                              color: diffColor.withOpacity(0.12),
-                                                              borderRadius: BorderRadius.circular(5)),
-                                                          child: Text(prob['difficulty'],
-                                                              style: TextStyle(
-                                                                  fontSize: 9,
-                                                                  fontWeight: FontWeight.bold,
-                                                                  color: diffColor)),
-                                                        ),
-                                                    ],
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+    return KodPageLayout(
+      banner: PageBanner(
+        leading: BannerIconTile(letter: name.isNotEmpty ? name[0].toUpperCase() : '?', size: 56, radius: 18),
+        title: fullName.isEmpty ? 'Profilim' : fullName,
+        subtitle: email,
+        badge: _LevelBadge(text: _levelText(level), color: _levelColor(level)),
+        actions: [
+          BannerButton(
+            icon: Icons.accessibility_new_rounded,
+            label: 'Erişilebilirlik',
+            iconOnly: true,
+            onPressed: () => context.go('/settings'),
+          ),
+          BannerButton(icon: Icons.edit_rounded, label: 'Profili Düzenle', onPressed: _showEditDialog),
+        ],
+        summary: BannerSummaryCard(
+          stats: [
+            BannerStat(icon: Icons.star_rounded, label: 'Toplam Puan', value: '$totalScore'),
+            BannerStat(
+              icon: Icons.check_circle_rounded,
+              label: 'Tamamlanan',
+              value: '${completed.length}/${problems.length}',
             ),
+            BannerStat(icon: Icons.local_fire_department_rounded, label: 'Günlük Seri', value: '$streak gün'),
+          ],
+        ),
+      ),
+      panel: (scrollable) => ContentPanel(
+        title: 'İlerleme',
+        subtitle: 'Aktiviten ve bölüm bölüm ilerlemen',
+        scrollable: scrollable,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // GitHub-style 52-week activity grid, from dailyActivity on the
+            // user doc. Scrolls sideways when the panel is narrower.
+            ActivityHeatmap(activity: _readActivity()),
+            const SizedBox(height: 28),
+            const SectionHeader(Icons.menu_book_rounded, 'Bölüm İlerlemesi'),
+            const SizedBox(height: 12),
+            for (var i = 0; i < chapterStats.length; i++) ...[
+              if (i > 0) const SizedBox(height: 10),
+              _buildChapterProgress(chapterStats[i], completed),
+            ],
+          ],
+        ),
+      ),
+      right: [
+        _buildOverallProgress(completed.length, problems.length),
+        _buildDifficultyCard(completed),
+        _buildRecentCard(completed),
+      ],
     );
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Animated nav button (subtle hover lift)
-// ─────────────────────────────────────────────────────────────────────────────
-class _HoverNavButton extends StatefulWidget {
-  final Widget child;
-  final VoidCallback onTap;
-  const _HoverNavButton({required this.child, required this.onTap});
-
-  @override
-  State<_HoverNavButton> createState() => _HoverNavButtonState();
-}
-
-class _HoverNavButtonState extends State<_HoverNavButton> {
-  bool _hovered = false;
+/// Level pill under the name — same shape as before, on the dark banner.
+class _LevelBadge extends StatelessWidget {
+  final String text;
+  final Color color;
+  const _LevelBadge({required this.text, required this.color});
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOut,
-          transform: Matrix4.translationValues(0, _hovered ? -2 : 0, 0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: _hovered
-                ? [BoxShadow(color: _kAccent.withOpacity(0.25), blurRadius: 14, offset: const Offset(0, 4))]
-                : [],
-          ),
-          child: widget.child,
-        ),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withValues(alpha: 0.6)),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12),
       ),
     );
   }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Animated aurora background — replaces the video, light on CPU, looks clean
-// ─────────────────────────────────────────────────────────────────────────────
-class _AuroraBackground extends StatefulWidget {
-  const _AuroraBackground();
-
-  @override
-  State<_AuroraBackground> createState() => _AuroraBackgroundState();
-}
-
-class _AuroraBackgroundState extends State<_AuroraBackground>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 14),
-    );
-  }
-
-  // Calm visuals / reduced motion: hold one pleasant frame instead of
-  // drifting. Turning the setting off resumes the drift.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (PreferencesScope.stillBackgroundsOf(context)) {
-      _controller
-        ..stop()
-        ..value = 0.15;
-    } else if (!_controller.isAnimating) {
-      _controller.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) {
-        return CustomPaint(
-          painter: _AuroraPainter(t: _controller.value),
-          size: Size.infinite,
-        );
-      },
-    );
-  }
-}
-
-class _AuroraPainter extends CustomPainter {
-  final double t;
-  _AuroraPainter({required this.t});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-
-    // Base dark gradient
-    final basePaint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFF1A0F08), Color(0xFF0A0A0F)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ).createShader(rect);
-    canvas.drawRect(rect, basePaint);
-
-    // Two slow-moving radial "auroras" that drift across the card
-    final angle1 = t * 2 * math.pi;
-    final angle2 = (t + 0.5) * 2 * math.pi;
-
-    final orb1 = Offset(
-      size.width  * (0.30 + 0.18 * math.sin(angle1)),
-      size.height * (0.25 + 0.18 * math.cos(angle1 * 0.8)),
-    );
-    final orb2 = Offset(
-      size.width  * (0.70 + 0.18 * math.cos(angle2)),
-      size.height * (0.70 + 0.18 * math.sin(angle2 * 0.9)),
-    );
-
-    final r1 = size.longestSide * 0.55;
-    final r2 = size.longestSide * 0.45;
-
-    final orb1Paint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          const Color(0xFFAF4C00).withOpacity(0.55),
-          const Color(0xFFAF4C00).withOpacity(0.00),
-        ],
-      ).createShader(Rect.fromCircle(center: orb1, radius: r1));
-    canvas.drawCircle(orb1, r1, orb1Paint);
-
-    final orb2Paint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          const Color(0xFFD65C00).withOpacity(0.40),
-          const Color(0xFFD65C00).withOpacity(0.00),
-        ],
-      ).createShader(Rect.fromCircle(center: orb2, radius: r2));
-    canvas.drawCircle(orb2, r2, orb2Paint);
-
-    // A few subtle drifting "stars" for depth
-    final starPaint = Paint()..color = Colors.white.withOpacity(0.10);
-    final rng = math.Random(7); // deterministic seed
-    for (var i = 0; i < 18; i++) {
-      final baseX = rng.nextDouble();
-      final baseY = rng.nextDouble();
-      final drift = math.sin((t * 2 * math.pi) + i) * 0.015;
-      final dx = ((baseX + drift) % 1.0) * size.width;
-      final dy = ((baseY + drift * 0.6) % 1.0) * size.height;
-      final radius = 0.6 + rng.nextDouble() * 1.4;
-      canvas.drawCircle(Offset(dx, dy), radius, starPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_AuroraPainter old) => old.t != t;
 }

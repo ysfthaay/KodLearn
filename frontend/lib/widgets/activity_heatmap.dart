@@ -70,13 +70,18 @@ class ActivityHeatmap extends StatelessWidget {
                 color: _kText,
               ),
             ),
-            const Spacer(),
-            Text(
-              'Son 12 ay · $totalContrib aktivite',
-              style: const TextStyle(
-                fontSize: 11,
-                color: _kSubtitle,
-                fontWeight: FontWeight.w500,
+            const SizedBox(width: 12),
+            // Expanded + right-aligned so it wraps instead of overflowing on
+            // narrow screens or with large text.
+            Expanded(
+              child: Text(
+                'Son 12 ay · $totalContrib aktivite',
+                textAlign: TextAlign.end,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: _kSubtitle,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ],
