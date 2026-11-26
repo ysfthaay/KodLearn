@@ -13,6 +13,7 @@ import '../data/problems.dart';
 import '../services/api.dart';
 import '../state/preferences.dart';
 import '../logic/focus_timer.dart';
+import '../logic/hint_sequence.dart';
 import '../widgets/confetti_burst.dart';
 import '../widgets/focus_widgets.dart';
 import '../widgets/editor_clarity.dart';
@@ -92,6 +93,11 @@ int main() {
   // `_errorLine` is 1-indexed; 0 means "no line to highlight". When > 0, an
   // overlay band is painted behind the code area at that line.
   bool _isHintLoading = false;
+  // "İpuçları teker teker": the current 1 → 2 → 3 sequence.
+  final _hints = HintSequence();
+  // Whether the hint button currently reads "Sonraki İpucu"; editing the
+  // code ends the sequence, so the label is refreshed when this flips.
+  bool _hintButtonContinues = false;
   int _errorLine = 0;
   // Must match TextField fontSize * height in the code area. Keep them in
   // lock-step so the highlight band lines up exactly with the row glyphs.
@@ -251,6 +257,14 @@ int main() {
     if (_codeController.text != _lastCodeText) {
       _lastCodeText = _codeController.text;
       _codeChangedThisMinute = true;
+      _refreshHintButton();
+    }
+  }
+
+  void _refreshHintButton() {
+    final continues = appPreferences.prefs.progressiveHints && _hints.canContinue(_codeController.text);
+    if (continues != _hintButtonContinues && mounted) {
+      setState(() => _hintButtonContinues = continues);
     }
   }
 
@@ -540,6 +554,7 @@ int main() {
           'code': _codeController.text,
           'problemId': _problem?['id'],
           'stdin': _stdinLog.join(),
+          'style': appPreferences.prefs.kodaStyle,
         }),
       );
       if (response.statusCode != 200) {
@@ -592,13 +607,19 @@ int main() {
     setState(() {
       _isHintLoading = true;
     });
+    final code = _codeController.text;
+    final progressive = appPreferences.prefs.progressiveHints;
+    final level = progressive ? _hints.nextLevel(code) : null;
     try {
       final response = await http.post(
         apiUri('/hint'),
         headers: await authHeaders(),
         body: jsonEncode({
-          'code': _codeController.text,
+          'code': code,
           'problemId': _problem?['id'],
+          'style': appPreferences.prefs.kodaStyle,
+          if (level != null) 'level': level,
+          if (level != null) 'previousHints': _hints.previousFor(level),
         }),
       );
       if (response.statusCode != 200) {
@@ -609,16 +630,21 @@ int main() {
       final errorLine = (data['errorLine'] as num?)?.toInt() ?? 0;
       final hint = (data['hint'] as String?) ?? '';
 
+      final hasMore = data['hasMore'] == true;
+
       if (!mounted) return;
       setState(() {
         _errorLine = errorLine;
         if (hint.isNotEmpty) {
+          if (level != null) _hints.record(code: code, level: level, hint: hint, hasMore: hasMore);
           _chatHistory.add({
             'role': 'hint',
             'content': success ? '✅ $hint' : hint,
+            if (level != null) 'level': '$level',
           });
         }
       });
+      _refreshHintButton();
       _scrollChatToBottom();
     } catch (e) {
       debugPrint('Hint hatası: $e');
@@ -650,6 +676,7 @@ int main() {
           'message': message,
           'problemId': _problem?['id'],
           'chatHistory': history,
+          'style': appPreferences.prefs.kodaStyle,
         }),
       );
       if (response.statusCode != 200) {
@@ -852,9 +879,12 @@ int main() {
                             : const Icon(Icons.lightbulb_rounded,
                                 color: accentColor, size: 16),
                         const SizedBox(width: 6),
-                        const Text(
-                          'İpucu Al',
-                          style: TextStyle(
+                        Text(
+                          // Continuing a sequence says so, with the level.
+                          _hintButtonContinues
+                              ? 'Sonraki İpucu (${_hints.level + 1}/${HintSequence.maxLevel})'
+                              : 'İpucu Al',
+                          style: const TextStyle(
                             color: accentColor,
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
@@ -1325,6 +1355,11 @@ int main() {
                                     final role = msg['role'];
                                     final isUser = role == 'user';
                                     final isHint = role == 'hint';
+                                    final hintLevel = msg['level'];
+                                    final showNextHint = isHint &&
+                                        hintLevel != null &&
+                                        index == _chatHistory.lastIndexWhere((m) => m['role'] == 'hint') &&
+                                        _hints.canContinue(_codeController.text);
                                     return Align(
                                       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
                                       child: Container(
@@ -1368,13 +1403,45 @@ int main() {
                                                   ),
                                                   const SizedBox(width: 8),
                                                   Flexible(
-                                                    child: Text(
-                                                      msg['content'] ?? '',
-                                                      style: TextStyle(
-                                                        color: textColor,
-                                                        fontSize: 13,
-                                                        height: PreferencesScope.readingHeight(context, 1.5),
-                                                      ),
+                                                    child: Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      children: [
+                                                        if (hintLevel != null)
+                                                          Padding(
+                                                            padding: const EdgeInsets.only(bottom: 4),
+                                                            child: Text(
+                                                              'İpucu $hintLevel/${HintSequence.maxLevel}',
+                                                              style: const TextStyle(
+                                                                color: accentColor,
+                                                                fontSize: 11,
+                                                                fontWeight: FontWeight.w700,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        Text(
+                                                          msg['content'] ?? '',
+                                                          style: TextStyle(
+                                                            color: textColor,
+                                                            fontSize: 13,
+                                                            height: PreferencesScope.readingHeight(context, 1.5),
+                                                          ),
+                                                        ),
+                                                        if (showNextHint)
+                                                          Padding(
+                                                            padding: const EdgeInsets.only(top: 6),
+                                                            child: TextButton.icon(
+                                                              onPressed: _isHintLoading ? null : _fetchHint,
+                                                              icon: const Icon(Icons.lightbulb_outline_rounded, size: 16),
+                                                              label: const Text('Bir sonraki ipucu'),
+                                                              style: TextButton.styleFrom(
+                                                                foregroundColor: accentColor,
+                                                                visualDensity: VisualDensity.compact,
+                                                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                      ],
                                                     ),
                                                   ),
                                                 ],

@@ -65,12 +65,50 @@ function toGeminiHistory(chatHistory) {
 // The expected output without its final newline, for prompts.
 const _expectedForPrompt = (problem) => problem.expectedOutput.replace(/\n$/, '');
 
-const buildTutorSystemPrompt = (problem, extraLines = '') => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
+// ─────────────────────────────────────────────────────────────────────────────
+// Koda's style (accessibility Phase 4, docs/accessibility-plan.md).
+//
+//   tone:   'warm'  — the original encouraging teacher (default)
+//           'plain' — literal, calm sentences: no emoji, idioms, metaphors
+//                     or jokes; one idea per line; concrete words
+//   length: 'normal' | 'short' (at most 2–3 sentences)
+//
+// Whatever the style, Koda never gives the solution away.
+// ─────────────────────────────────────────────────────────────────────────────
+function normalizeStyle(style) {
+  return {
+    tone: style && style.tone === 'plain' ? 'plain' : 'warm',
+    length: style && style.length === 'short' ? 'short' : 'normal',
+  };
+}
+
+function styleRules(style) {
+  const { tone, length } = normalizeStyle(style);
+  const lines = [];
+  if (tone === 'plain') {
+    lines.push(
+      'Üslubun sade ve net:',
+      '- Kısa, düz cümleler kur. Her cümlede tek bir fikir olsun.',
+      '- Emoji, ünlem, deyim, mecaz, espri ve abartılı övgü kullanma.',
+      '- Somut ol: "bazı yerler" yerine "5. satır", "biraz" yerine sayı söyle.',
+      '- Birden fazla adım varsa numaralı liste kullan.',
+      '- Sakin ve saygılı ol; öğrenciyi suçlayan ifadeler kullanma.',
+    );
+  } else {
+    lines.push('Her zaman cesaretlendirici ve pozitif bir ton kullanıyorsun.');
+  }
+  if (length === 'short') {
+    lines.push('Cevabın en fazla 2-3 cümle olsun.');
+  }
+  return lines.join('\n');
+}
+
+const buildTutorSystemPrompt = (problem, extraLines = '', style = null) => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
 Türkçe konuşuyorsun.
 Öğrenciye asla direkt cevabı söylemiyorsun.
 Onları düşündürecek sorular soruyorsun.
 Hataları nazikçe işaret ediyorsun.
-Her zaman cesaretlendirici ve pozitif bir ton kullanıyorsun.
+${styleRules(style)}
 ${problem ? `
 Şu an öğrenci "${problem.title}" problemini çözmeye çalışıyor.
 Problem açıklaması: ${problem.description}
@@ -79,7 +117,7 @@ Bu problemde öğrencinin öğrenmesi gereken kavramlar: ${problem.concepts.join
 Yönlendirmelerini bu kavramlara göre yap.
 ` : ''}${extraLines}`;
 
-const getFeedback = async (code, result, problemId = null, chatHistory = []) => {
+const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null } = {}) => {
   try {
     const statusMessages = {
       SUCCESS: 'Kod başarıyla çalıştı.',
@@ -88,7 +126,7 @@ const getFeedback = async (code, result, problemId = null, chatHistory = []) => 
     };
 
     const problem = getProblem(problemId);
-    const systemPrompt = buildTutorSystemPrompt(problem);
+    const systemPrompt = buildTutorSystemPrompt(problem, '', style);
 
     const prompt = `Öğrencinin yazdığı C kodu:
 \`\`\`c
@@ -115,12 +153,13 @@ Lütfen öğrenciye bu problemi çözmesi için yardımcı ol.`;
   }
 };
 
-const chat = async (userMessage, problemId = null, chatHistory = []) => {
+const chat = async (userMessage, problemId = null, chatHistory = [], style = null) => {
   try {
     const problem = getProblem(problemId);
     const systemPrompt = buildTutorSystemPrompt(
       problem,
       '\nCevapların çok uzun olmamalı, kısa ve öz olmalı.',
+      style,
     );
 
     const model = genAI().getGenerativeModel({
@@ -147,7 +186,7 @@ const chat = async (userMessage, problemId = null, chatHistory = []) => {
 // ─────────────────────────────────────────────────────────────────────────────
 // getHint — structured JSON output via Gemini's responseSchema.
 //
-// Always returns an object of shape { success, errorLine, hint }. The schema
+// Always returns { success, errorLine, hint, level, hasMore }. The schema
 // is enforced server-side by Gemini, so we don't have to defensively re-parse
 // free-form text. errorLine is 1-indexed; 0 means "no specific line".
 // ─────────────────────────────────────────────────────────────────────────────
@@ -172,16 +211,41 @@ const HINT_SCHEMA = {
   required: ['success', 'errorLine', 'hint'],
 };
 
-const getHint = async (code, problemId = null) => {
-  const fallback = {
-    success: false,
-    errorLine: 0,
-    hint: 'Şu an ipucu üretilemiyor, lütfen birazdan tekrar dene.',
-  };
-  try {
-    const problem = getProblem(problemId);
+// Progressive hints: each level reveals a little more, and never the code.
+const HINT_LEVELS = {
+  1: `İpucu seviyesi 1/3 (yönlendirme): Hatanın NEREDE olduğunu söyleme.
+Öğrencinin kontrol etmesi gereken kavramı ya da kendine sorması gereken soruyu ver.
+"errorLine" 0 olmalı.`,
+  2: `İpucu seviyesi 2/3 (yer): Sorunun hangi satırda olduğunu söyle ve "errorLine" ver.
+O satırda neyin yanlış olduğunu henüz tam söyleme; neye bakması gerektiğini söyle.`,
+  3: `İpucu seviyesi 3/3 (somut): "errorLine" ver ve o satırda neyin yanlış olduğunu açıkça anlat.
+Düzeltilmiş kodu yazma; öğrenci düzeltmeyi kendisi yapmalı.`,
+};
+const MAX_HINT_LEVEL = 3;
 
-    const systemPrompt = `Sen "Koda" adında bir C programlama eğitmenisin.
+/** 1..3 for a progressive hint, or null for the classic single hint. */
+function normalizeHintLevel(level) {
+  // Number(null) is 0, which would clamp to level 1: treat "no level" as
+  // the classic single hint.
+  if (level === null || level === undefined || level === '') return null;
+  const n = Number(level);
+  if (!Number.isInteger(n)) return null;
+  return Math.min(MAX_HINT_LEVEL, Math.max(1, n));
+}
+
+/** Up to 3 earlier hints of this sequence, each cut to 500 characters. */
+function normalizePreviousHints(previousHints) {
+  if (!Array.isArray(previousHints)) return [];
+  return previousHints
+    .filter((h) => typeof h === 'string' && h.trim() !== '')
+    .slice(-MAX_HINT_LEVEL)
+    .map((h) => h.slice(0, 500));
+}
+
+function buildHintSystemPrompt(problem, { style = null, level = null, previousHints = [] } = {}) {
+  const lvl = normalizeHintLevel(level);
+  const earlier = normalizePreviousHints(previousHints);
+  return `Sen "Koda" adında bir C programlama eğitmenisin.
 Aşağıdaki C kodunu analiz et ve yalnızca şema ile uyumlu bir JSON nesnesi döndür.
 ${problem ? `Şu an çözülmesi gereken problem: "${problem.title}"
 Açıklama: ${problem.description}
@@ -189,7 +253,26 @@ Beklenen çıktı: ${_expectedForPrompt(problem)}
 Kavramlar: ${problem.concepts.join(', ')}
 ` : ''}
 Kural: "hint" alanı Türkçe olmalı, kısa olmalı, doğrudan cevabı vermemeli.
-"errorLine" 1'den başlar. Belirgin bir tek satır işaret edilemiyorsa 0 ver.`;
+"errorLine" 1'den başlar. Belirgin bir tek satır işaret edilemiyorsa 0 ver.
+${lvl ? HINT_LEVELS[lvl] : ''}
+${earlier.length ? `Bu kod için daha önce verilen ipuçları (tekrarlama, bir adım ileri git):
+${earlier.map((h, i) => `${i + 1}. ${h}`).join('\n')}` : ''}
+"hint" alanının üslubu için:
+${styleRules(style)}`;
+}
+
+const getHint = async (code, problemId = null, { style = null, level = null, previousHints = [] } = {}) => {
+  const lvl = normalizeHintLevel(level);
+  const fallback = {
+    success: false,
+    errorLine: 0,
+    hint: 'Şu an ipucu üretilemiyor, lütfen birazdan tekrar dene.',
+    level: lvl,
+    hasMore: false,
+  };
+  try {
+    const problem = getProblem(problemId);
+    const systemPrompt = buildHintSystemPrompt(problem, { style, level: lvl, previousHints });
 
     const userPrompt = `Öğrencinin kodu:
 \`\`\`c
@@ -217,10 +300,17 @@ ${code}
     }
 
     // Coerce shapes defensively just in case the model surprises us.
+    const success = typeof parsed.success === 'boolean' ? parsed.success : false;
+    let errorLine = Number.isInteger(parsed.errorLine) ? parsed.errorLine : 0;
+    // Level 1 must not say where the problem is, whatever the model did.
+    if (lvl === 1) errorLine = 0;
     return {
-      success: typeof parsed.success === 'boolean' ? parsed.success : false,
-      errorLine: Number.isInteger(parsed.errorLine) ? parsed.errorLine : 0,
+      success,
+      errorLine,
       hint: typeof parsed.hint === 'string' ? parsed.hint : fallback.hint,
+      level: lvl,
+      // More levels only make sense while the code still has a problem.
+      hasMore: lvl !== null && lvl < MAX_HINT_LEVEL && !success,
     };
 
   } catch (error) {
@@ -229,4 +319,14 @@ ${code}
   }
 };
 
-module.exports = { getFeedback, chat, getHint };
+module.exports = {
+  getFeedback,
+  chat,
+  getHint,
+  // Exported for tests.
+  normalizeStyle,
+  buildTutorSystemPrompt,
+  buildHintSystemPrompt,
+  normalizeHintLevel,
+  normalizePreviousHints,
+};

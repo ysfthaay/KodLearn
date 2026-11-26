@@ -187,6 +187,13 @@ class AppPreferences {
   bool get simpleDashboard => get('simpleDashboard') as bool;
   String get focusTimer => get('focusTimer') as String;
   bool get movementReminder => get('movementReminder') as bool;
+  bool get progressiveHints => get('progressiveHints') as bool;
+
+  /// Koda's style, sent with every Koda request: {tone, length}.
+  Map<String, String> get kodaStyle => {
+        'tone': get('kodaTone') as String,
+        'length': get('kodaLength') as String,
+      };
 
   @override
   bool operator ==(Object other) =>

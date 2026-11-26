@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0–3 done (2026-11-26), Phase 4 next · **Last updated:** 2026-11-26
+**Status:** Phases 0–4 done (2026-11-26), Phase 6 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -126,7 +126,7 @@ Benefits every learner, not just neurodivergent ones.
 
 **Done when:** a wrong answer always shows *where* it is wrong.
 
-### Phase 4 — Koda settings · M (mostly backend)
+### Phase 4 — Koda settings · M (mostly backend) · ✅ done
 - `aiTutor.js`: `getFeedback`, `chat` and `getHint` take a `style` of `{ tone, length }`.
   - **plain:** literal sentences, no emoji or idioms, bullet points, one idea per line.
   - **short:** 2–3 sentences max.
@@ -134,6 +134,8 @@ Benefits every learner, not just neurodivergent ones.
 - Frontend sends `style` from preferences with every Koda call.
 
 **Done when:** the same buggy code gets visibly different, setting-appropriate replies (checked by hand on 5 sample problems).
+
+Checked with real Gemini replies on problem 5: warm/normal stays encouraging (exclamations, emoji); plain/short gives two literal sentences; hints go 1 (no line, a question about the formula) → 2 (points at line 4) → 3 (says what's wrong on line 4, no code). Editing the code restarts a hint sequence at level 1.
 
 ### Phase 5 — Adım Adım problems · L (mostly content)
 - Add `steps` (3–5 short steps) to each of the 30 problems in `problems.dart`, e.g. ① değişkenleri tanımla (declare the variables) → ② hesapla (calculate) → ③ "Cevre: 22" formatında yazdır (print in the "Cevre: 22" format).

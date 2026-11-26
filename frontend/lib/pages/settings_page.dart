@@ -121,16 +121,23 @@ const _groups = <_Group>[
     _Item(
       'kodaTone',
       'Koda\'nın üslubu',
-      'Sade: düz ve net cümleler, emoji ya da deyim yok.',
+      'Sade: kısa, düz, somut cümleler; emoji, deyim ya da abartılı övgü yok. Sıcak: cesaretlendirici öğretmen.',
+      available: true,
       choiceLabels: [('warm', 'Sıcak'), ('plain', 'Sade')],
     ),
     _Item(
       'kodaLength',
       'Cevap uzunluğu',
       'Kısa: en fazla 2–3 cümle.',
+      available: true,
       choiceLabels: [('normal', 'Normal'), ('short', 'Kısa')],
     ),
-    _Item('progressiveHints', 'İpuçları teker teker', 'Her seferinde bir ipucu; istersen sonrakini açarsın.'),
+    _Item(
+      'progressiveHints',
+      'İpuçları teker teker',
+      'Önce yönlendirme, sonra satır, sonra neyin yanlış olduğu. Kodu hiç vermez; sonrakini sen istersin.',
+      available: true,
+    ),
     _Item('stepChecklists', 'Adım adım problemler', 'Her problem küçük, işaretlenebilir adımlara bölünür.'),
     _Item(
       'showToasts',
