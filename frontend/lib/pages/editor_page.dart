@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
@@ -36,6 +37,16 @@ int main() {
   final _chatController = TextEditingController();
   final _chatScrollController = ScrollController();
   final _terminalScrollController = ScrollController();
+
+  // ── Line bands in the code area (current line + compile/hint error) ──
+  // Positions come from the text engine itself (RenderEditable), so they
+  // stay on the right line regardless of padding, font or scrolling.
+  final _codeScrollController = ScrollController();
+  final _codeFieldKey = GlobalKey();
+  final _codeStackKey = GlobalKey();
+  Rect? _cursorBand;
+  Rect? _errorBand;
+  bool _bandUpdateScheduled = false;
   final _terminalInputController = TextEditingController();
   final _terminalFocusNode = FocusNode();
 
@@ -52,7 +63,6 @@ int main() {
   String? _expectedOutput;
   bool _taskLoading = false;
   bool _taskRequested = false;
-  bool _taskExpanded = true;
   RunPhase _phase = RunPhase.idle;
   RunOutcome? _outcome;
   int _bottomTab = 0; // 0 = terminal, 1 = comparison
@@ -112,6 +122,65 @@ int main() {
     }
   }
 
+  // ───────────────────────────────────────────────────────────────────────────
+  // Line bands
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// Recomputes the band rectangles after the next layout. Cheap; only
+  /// rebuilds when a band actually moved.
+  void _scheduleBandUpdate() {
+    if (_bandUpdateScheduled) return;
+    _bandUpdateScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _bandUpdateScheduled = false;
+      if (!mounted) return;
+      final cursorLine = appPreferences.prefs.currentLineHighlight ? _cursorLineNumber() : 0;
+      final cursor = _bandFor(cursorLine);
+      final error = _bandFor(_errorLine);
+      if (cursor != _cursorBand || error != _errorBand) {
+        setState(() {
+          _cursorBand = cursor;
+          _errorBand = error;
+        });
+      }
+    });
+  }
+
+  /// 1-based line of the caret, or 0 when there is no caret.
+  int _cursorLineNumber() {
+    final offset = _codeController.selection.baseOffset;
+    if (offset < 0) return 0;
+    final text = _codeController.text;
+    return '\n'.allMatches(text.substring(0, offset.clamp(0, text.length))).length + 1;
+  }
+
+  /// Where 1-based [line] is drawn, in the code-area Stack's coordinates
+  /// (already scrolled), or null if there is no such line.
+  Rect? _bandFor(int line) {
+    if (line <= 0) return null;
+    final stack = _codeStackKey.currentContext?.findRenderObject() as RenderBox?;
+    final editable = _findEditable(_codeFieldKey.currentContext?.findRenderObject());
+    if (stack == null || editable == null || !stack.hasSize || !editable.hasSize) return null;
+    final text = _codeController.text;
+    var start = 0;
+    for (var l = 1; l < line; l++) {
+      final next = text.indexOf('\n', start);
+      if (next < 0) return null; // line beyond the end of the code
+      start = next + 1;
+    }
+    final caret = editable.getLocalRectForCaret(TextPosition(offset: start));
+    final centre = stack.globalToLocal(editable.localToGlobal(caret.center)).dy;
+    return Rect.fromLTWH(0, centre - _kCodeLineHeight / 2, stack.size.width, _kCodeLineHeight);
+  }
+
+  static RenderEditable? _findEditable(RenderObject? node) {
+    if (node == null) return null;
+    if (node is RenderEditable) return node;
+    RenderEditable? found;
+    node.visitChildren((child) => found ??= _findEditable(child));
+    return found;
+  }
+
   // Full task text + exact expected output from the backend catalog.
   Future<void> _loadTask() async {
     setState(() => _taskLoading = true);
@@ -132,7 +201,16 @@ int main() {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _codeController.addListener(_scheduleBandUpdate);
+    _codeScrollController.addListener(_scheduleBandUpdate);
+  }
+
+  @override
   void dispose() {
+    _codeController.removeListener(_scheduleBandUpdate);
+    _codeScrollController.dispose();
     _autoSaveTimer?.cancel();
     // Best-effort final save when leaving the page. Fire-and-forget; we don't
     // await because dispose is sync. The Firestore client batches and ships.
@@ -489,6 +567,9 @@ int main() {
 
   @override
   Widget build(BuildContext context) {
+    // Error line, highlight setting or layout may have changed: re-place
+    // the line bands after this frame (no-op if nothing moved).
+    _scheduleBandUpdate();
     return Scaffold(
       backgroundColor: bg,
       body: Stack(
@@ -701,8 +782,10 @@ int main() {
                           expectedOutput: _expectedOutput,
                           fallbackSummary: _problemDescription(),
                           loading: _taskLoading,
-                          expanded: _taskExpanded,
-                          onToggle: () => setState(() => _taskExpanded = !_taskExpanded),
+                          // Remembered as a setting (Odak Modu default: open).
+                          expanded: PreferencesScope.of(context).taskCardOpen,
+                          onToggle: () => appPreferences.set(
+                              'taskCardOpen', !appPreferences.prefs.taskCardOpen),
                         ),
                       ),
                     Expanded(
@@ -749,13 +832,27 @@ int main() {
                               // why _kCodeLineHeight is derived from the same
                               // fontSize × height used by the TextField.
                               child: Stack(
+                                key: _codeStackKey,
                                 children: [
-                                  if (_errorLine > 0)
-                                    Positioned(
-                                      top: (_errorLine - 1) * _kCodeLineHeight,
-                                      left: 0,
-                                      right: 0,
-                                      height: _kCodeLineHeight,
+                                  // Current line: a soft band + thin accent
+                                  // edge (Odak Modu, on by default).
+                                  if (_cursorBand != null && PreferencesScope.of(context).currentLineHighlight)
+                                    Positioned.fromRect(
+                                      rect: _cursorBand!,
+                                      child: IgnorePointer(
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: Colors.white.withValues(alpha: 0.06),
+                                            border: Border(
+                                              left: BorderSide(color: accentColor.withValues(alpha: 0.8), width: 2),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (_errorBand != null)
+                                    Positioned.fromRect(
+                                      rect: _errorBand!,
                                       child: Container(
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFEF4444).withOpacity(0.18),
@@ -781,7 +878,9 @@ int main() {
                                       },
                                     },
                                     child: TextField(
+                                      key: _codeFieldKey,
                                       controller: _codeController,
+                                      scrollController: _codeScrollController,
                                       maxLines: null,
                                       expands: true,
                                       style: const TextStyle(

@@ -11,6 +11,11 @@ void main() {
     expect(p.showToasts, false);
     expect(p.get('celebration'), 'full');
     expect(p.textScale, 1.0);
+    // Odak Modu defaults for everyone (decision 6).
+    expect(p.currentLineHighlight, isTrue);
+    expect(p.taskCardOpen, isTrue);
+    expect(p.get('editorFocus'), false);
+    expect(p.get('simpleDashboard'), false);
     expect(p.toMap(), isEmpty);
   });
 

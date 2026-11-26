@@ -39,7 +39,8 @@ const Map<String, PreferenceSpec> kPreferenceSpecs = {
   // Focus
   'editorFocus': PreferenceSpec(false),
   'simpleDashboard': PreferenceSpec(false),
-  'currentLineHighlight': PreferenceSpec(false),
+  'currentLineHighlight': PreferenceSpec(true), // focus default for everyone (decision 6)
+  'taskCardOpen': PreferenceSpec(true), // focus default for everyone (decision 6)
   'focusTimer': PreferenceSpec('off', ['off', '15-5', '25-5']),
   'movementReminder': PreferenceSpec(false),
 
@@ -100,6 +101,7 @@ const List<PreferencePreset> kPreferencePresets = [
       'editorFocus': true,
       'simpleDashboard': true,
       'currentLineHighlight': true,
+      'taskCardOpen': true,
     },
   ),
   PreferencePreset(
@@ -179,6 +181,8 @@ class AppPreferences {
   String get celebration => get('celebration') as String;
   bool get relaxedLineSpacing => get('lineSpacing') == 'relaxed';
   bool get readingFont => get('readingFont') as bool;
+  bool get currentLineHighlight => get('currentLineHighlight') as bool;
+  bool get taskCardOpen => get('taskCardOpen') as bool;
 
   @override
   bool operator ==(Object other) =>

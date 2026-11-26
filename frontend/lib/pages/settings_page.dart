@@ -81,7 +81,18 @@ const _groups = <_Group>[
   _Group('Odak', Icons.center_focus_strong_rounded, [
     _Item('editorFocus', 'Sade editör', 'Editörde yalnızca kod ve terminal görünür; Koda bir tık uzakta.'),
     _Item('simpleDashboard', 'Tek kartlık ana ekran', 'Ana ekranda yalnızca sıradaki problem gösterilir.'),
-    _Item('currentLineHighlight', 'Bulunduğun satırı vurgula', 'İmlecin olduğu satır hafifçe renklenir.'),
+    _Item(
+      'currentLineHighlight',
+      'Bulunduğun satırı vurgula',
+      'Editörde imlecin olduğu satır hafifçe renklenir; yerini kaybetmezsin.',
+      available: true,
+    ),
+    _Item(
+      'taskCardOpen',
+      'Görev kartı açık başlasın',
+      'Editörde görev metni ve beklenen çıktı en üstte açık durur.',
+      available: true,
+    ),
     _Item(
       'focusTimer',
       'Odak zamanlayıcısı',

@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0, 1 and 3 done (2026-11-26) · **Last updated:** 2026-11-26
+**Status:** Phases 0, 1 and 3 done, Phase 2 partly (2026-11-26) · **Last updated:** 2026-11-26
 
 ---
 
@@ -104,9 +104,10 @@ Biggest effect for the least work. Most of the motion goes through one widget.
 
 **Done when:** with Sakin Mod on, nothing on any page moves unless the user causes it.
 
-### Phase 2 — Odak Modu (Focus) · L
+### Phase 2 — Odak Modu (Focus) · L · 🟡 partly done
 - **Editor focus toggle:** hides the chat panel (slides away), accuracy badge and description. Koda stays one click away.
-- **Current-line highlight:** reuse the error-line band in `editor_page.dart` and drive it from the cursor position.
+- ✅ **Current-line highlight:** on by default. Its band and the error-line band are both placed from the text engine's caret position, so they stay on the right line when scrolling (the old error band ignored padding and scrolling).
+- ✅ **Task card open by default** (`taskCardOpen`), remembered when hidden; part of the Odak Modu preset.
 - **"Sıradaki Adım" dashboard:** one large card showing the next unlocked, unsolved problem with a start button, plus a small link to the full list.
 - **"Kaldığın yerden devam et"** (pick up where you left off): the most recent `editorSessions` doc (by `updatedAt`) shown on the dashboard. The data already exists.
 - **Optional focus timer** (15/5 or 25/5): a small, calm countdown in the editor; the break screen suggests standing up; stopping it has no penalty.
@@ -185,3 +186,4 @@ Recommended order: **0 → 1 → 3 → 2 → 4 → 6 → 5 → 7 → 8**. Phase 
 3. **Step content:** Claude drafts the steps for all 30 problems; Yusuf reviews them.
 4. **User testing:** Yusuf has contacts for 3–5 testers. Testing can start after Phase 1.
 5. **Read aloud:** the browser's built-in voice; hide the button where no Turkish voice exists.
+6. **Focus defaults (2026-11-26):** current-line highlight and the open task card are on for everyone. The single-card dashboard and the distraction-free editor stay opt-in (hiding Koda by default could stop new learners from finding it).
