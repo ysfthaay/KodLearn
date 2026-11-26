@@ -27,6 +27,9 @@ class PreferenceSpec {
 }
 
 const Map<String, PreferenceSpec> kPreferenceSpecs = {
+  // Appearance: "system" follows the device's light/dark setting.
+  'theme': PreferenceSpec('system', ['system', 'light', 'dark']),
+
   // Calm
   'reduceMotion': PreferenceSpec('system', ['system', 'on', 'off']),
   'calmVisuals': PreferenceSpec(false),
@@ -190,6 +193,7 @@ class AppPreferences {
   bool get progressiveHints => get('progressiveHints') as bool;
   bool get stepChecklists => get('stepChecklists') as bool;
   bool get readAloud => get('readAloud') as bool;
+  String get theme => get('theme') as String;
   bool get showStreak => get('showStreak') as bool;
   bool get showLeaderboard => get('showLeaderboard') as bool;
   bool get hideMeFromLeaderboard => get('hideMeFromLeaderboard') as bool;

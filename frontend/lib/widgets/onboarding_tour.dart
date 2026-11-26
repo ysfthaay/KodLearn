@@ -8,12 +8,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
 import 'tap_target.dart';
+import '../theme/kod_palette.dart';
 
 // Design tokens.
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// Four-step welcome tour shown to first-time users on the dashboard.
 ///
@@ -176,8 +177,8 @@ class _PresetChoices extends StatelessWidget {
               activeColor: _kAccent,
               secondary: Icon(preset.icon, color: _kAccent),
               title: Text(preset.title,
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: _kText)),
-              subtitle: Text(preset.description, style: const TextStyle(fontSize: 12, color: _kSubtitle)),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: _kText)),
+              subtitle: Text(preset.description, style: TextStyle(fontSize: 12, color: _kSubtitle)),
             ),
         ],
       ),
@@ -235,7 +236,7 @@ class _TourSheetState extends State<_TourSheet> {
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(28, 28, 28, 20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: kod.surface,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: _kAccent.withOpacity(0.18), width: 1.5),
                     boxShadow: [
@@ -284,7 +285,7 @@ class _TourSheetState extends State<_TourSheet> {
                                       width: 52,
                                       height: 52,
                                       decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
+                                        gradient: LinearGradient(
                                           colors: [_kAccent, _kAccentLight],
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
@@ -311,7 +312,7 @@ class _TourSheetState extends State<_TourSheet> {
                                       ),
                                       child: Text(
                                         '${_index + 1} / ${_kSteps.length}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w700,
                                           color: _kAccent,
@@ -327,7 +328,7 @@ class _TourSheetState extends State<_TourSheet> {
                                 index: 1,
                                 child: Text(
                                   step.title,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w800,
                                     color: _kText,
@@ -468,7 +469,7 @@ class _NextButtonState extends State<_NextButton> {
           transform: Matrix4.translationValues(0, _hovered ? -2 : 0, 0),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [_kAccent, _kAccentLight],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,

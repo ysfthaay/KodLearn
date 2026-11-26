@@ -6,11 +6,12 @@ import 'package:go_router/go_router.dart';
 
 import '../data/course_content.dart';
 import '../data/problems.dart';
+import '../theme/kod_palette.dart';
 
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// Wrap the app body in [GlobalShortcuts] for Cmd+K / Ctrl+K. Opens
 /// the command palette modal from anywhere in the app.
@@ -276,7 +277,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                   color: Colors.transparent,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: kod.surface,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: _kAccent.withOpacity(0.18), width: 1.5),
                       boxShadow: [
@@ -301,7 +302,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                           padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
                           child: Row(
                             children: [
-                              const Icon(Icons.search_rounded,
+                              Icon(Icons.search_rounded,
                                   color: _kAccent, size: 20),
                               const SizedBox(width: 12),
                               Expanded(
@@ -315,12 +316,12 @@ class _CommandPaletteState extends State<_CommandPalette> {
                                     onSubmitted: (_) {
                                       if (_results.isNotEmpty) _select(_results[_activeIndex]);
                                     },
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 16,
                                       color: _kText,
                                       fontWeight: FontWeight.w500,
                                     ),
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintText: 'Konu, problem veya sayfa ara…',
                                       hintStyle: TextStyle(color: _kSubtitle, fontSize: 15),
                                       border: InputBorder.none,
@@ -334,10 +335,10 @@ class _CommandPaletteState extends State<_CommandPalette> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.06),
+                                  color: kod.ink.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
-                                child: const Text(
+                                child: Text(
                                   'esc',
                                   style: TextStyle(
                                     fontSize: 10,
@@ -350,12 +351,12 @@ class _CommandPaletteState extends State<_CommandPalette> {
                             ],
                           ),
                         ),
-                        const Divider(height: 1, color: Color(0x14000000)),
+                        Divider(height: 1, color: kod.ink.withValues(alpha: 0.08)),
                         // Results.
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxHeight: 380),
                           child: _results.isEmpty
-                              ? const Padding(
+                              ? Padding(
                                   padding: EdgeInsets.symmetric(
                                       horizontal: 20, vertical: 28),
                                   child: Text(
@@ -414,7 +415,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                                                   const SizedBox(height: 2),
                                                   Text(
                                                     it.subtitle,
-                                                    style: const TextStyle(
+                                                    style: TextStyle(
                                                       fontSize: 11.5,
                                                       color: _kSubtitle,
                                                     ),
@@ -435,7 +436,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 9),
-                          color: Colors.black.withOpacity(0.025),
+                          color: kod.ink.withValues(alpha: 0.025),
                           child: Row(
                             children: [
                               const _KbdHint(label: '↑↓', desc: 'gez'),
@@ -444,7 +445,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                               const Spacer(),
                               Text(
                                 '${_results.length} sonuç',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
                                   color: _kSubtitle,
                                   fontWeight: FontWeight.w500,
@@ -509,12 +510,12 @@ class _KbdHint extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.06),
+            color: kod.ink.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(4),
           ),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w700,
               color: _kSubtitle,
@@ -524,7 +525,7 @@ class _KbdHint extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           desc,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11,
             color: _kSubtitle,
             fontWeight: FontWeight.w500,

@@ -19,6 +19,7 @@ import '../widgets/onboarding_tour.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/still_ink_background.dart';
 import '../widgets/tap_target.dart';
+import '../theme/kod_palette.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -353,7 +354,7 @@ class _DashboardPageState extends State<DashboardPage> {
     Color? borderColor,
     bool enableBlur = true,
   }) {
-    final baseColor = Colors.white;
+    final baseColor = kod.surface;
     final opacity = isLocked ? 0.5 : (enableBlur ? 0.88 : 0.94);
     final finalColor = baseColor.withOpacity(opacity);
 
@@ -491,10 +492,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    const bg = Color.fromARGB(255, 227, 226, 226);
-    const textColor = Color.fromARGB(255, 0, 0, 0);
-    final subtitleColor = const Color.fromARGB(170, 0, 0, 0);
-    const accentColor = Color.fromARGB(255, 175, 76, 0);
+    final bg = kod.bg;
+    final textColor = kod.ink;
+    final subtitleColor = kod.inkMuted;
+    final accentColor = kod.accent;
     
     final filteredList = _filteredProblems;
     final prefs = PreferencesScope.of(context);
@@ -512,7 +513,7 @@ class _DashboardPageState extends State<DashboardPage> {
       backgroundColor: bg,
       // ── YÜKLEME KONTROLÜ EKLENDİ ──
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: accentColor))
+          ? Center(child: CircularProgressIndicator(color: accentColor))
           : SafeArea(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch, 
@@ -786,7 +787,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             width: double.infinity,
                             margin: const EdgeInsets.fromLTRB(24, 16, 24, 24),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.94),
+                              color: kod.surface.withValues(alpha: 0.94),
                               borderRadius: BorderRadius.circular(24),
                               border: Border.all(
                                 color: const Color(0xFFAF4C00).withOpacity(0.22),
@@ -842,7 +843,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                         onPressed: () => setState(() => _showFullList = true),
                                         icon: const Icon(Icons.list_rounded, size: 18),
                                         label: const Text('Tüm problemleri göster'),
-                                        style: TextButton.styleFrom(foregroundColor: const Color(0xFFAF4C00)),
+                                        style: TextButton.styleFrom(foregroundColor: kod.accent),
                                       ),
                                     ] else ...[
                                     if (prefs.simpleDashboard)
@@ -852,7 +853,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                           onPressed: () => setState(() => _showFullList = false),
                                           icon: const Icon(Icons.arrow_back_rounded, size: 18),
                                           label: const Text('Sıradaki adıma dön'),
-                                          style: TextButton.styleFrom(foregroundColor: const Color(0xFFAF4C00)),
+                                          style: TextButton.styleFrom(foregroundColor: kod.accent),
                                         ),
                                       ),
                                     Row(
@@ -862,9 +863,9 @@ class _DashboardPageState extends State<DashboardPage> {
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start, 
                                             children: [
-                                              const Text('Problemler', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF111111))), 
+                                              Text('Problemler', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: kod.ink)), 
                                               const SizedBox(height: 4), 
-                                              Text(_courseContent[_currentTopicIndex].title, style: const TextStyle(fontSize: 13, color: Color(0xFFAF4C00), fontWeight: FontWeight.w600)),
+                                              Text(_courseContent[_currentTopicIndex].title, style: TextStyle(fontSize: 13, color: kod.accent, fontWeight: FontWeight.w600)),
                                             ],
                                           ),
                                         ),
@@ -880,7 +881,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                                   child: Icon(
                                                     Icons.arrow_back_ios_new_rounded,
                                                     size: 18,
-                                                    color: _currentTopicIndex > 0 ? const Color(0xFF111111) : Colors.black26,
+                                                    color: _currentTopicIndex > 0 ? kod.ink : kod.ink.withValues(alpha: 0.26),
                                                   ),
                                                 ),
                                               ),
@@ -896,7 +897,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                                   child: Icon(
                                                     Icons.arrow_forward_ios_rounded,
                                                     size: 18,
-                                                    color: _currentTopicIndex < _courseContent.length - 1 ? const Color(0xFF111111) : Colors.black26,
+                                                    color: _currentTopicIndex < _courseContent.length - 1 ? kod.ink : kod.ink.withValues(alpha: 0.26),
                                                   ),
                                                 ),
                                               ),
@@ -910,7 +911,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       Center(
                                         child: Padding(
                                           padding: const EdgeInsets.all(20.0),
-                                          child: Text('Bu bölüme ait problem bulunamadı.', style: TextStyle(color: Colors.black.withOpacity(0.4))),
+                                          child: Text('Bu bölüme ait problem bulunamadı.', style: TextStyle(color: kod.ink.withValues(alpha: 0.4))),
                                         )
                                       )
                                     else ListView.builder(
@@ -930,9 +931,9 @@ class _DashboardPageState extends State<DashboardPage> {
                                               ? const Color(0xFFAF4C00).withOpacity(0.35)
                                               : (unlocked
                                                   ? const Color(0xFFAF4C00).withOpacity(0.15)
-                                                  : Colors.black.withOpacity(0.08)),
-                                          defaultTextColor: const Color(0xFF111111),
-                                          defaultSubtitleColor: Colors.black54,
+                                                  : kod.ink.withValues(alpha: 0.08)),
+                                          defaultTextColor: kod.ink,
+                                          defaultSubtitleColor: kod.inkMuted,
                                           buildGlassCard: _buildGlassCard,
                                         );
                                       },
@@ -999,7 +1000,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                             child: active
                                                 ? const Icon(Icons.check, size: 12, color: Colors.white)
                                                 : (isRest
-                                                    ? const Icon(Icons.bedtime_rounded, size: 12, color: accentColor)
+                                                    ? Icon(Icons.bedtime_rounded, size: 12, color: accentColor)
                                                     : null),
                                           );
                                         return Column(children: [
@@ -1222,7 +1223,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
   @override
   Widget build(BuildContext context) {
     final bool isInteractable = widget.isUnlocked || widget.isCompleted;
-    const accentColor = Color(0xFFAF4C00);
+    final accentColor = kod.accent;
 
     return RepaintBoundary(
       child: MouseRegion(
@@ -1271,7 +1272,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
                           : (isInteractable
                               ? (widget.isCompleted
                                   ? Colors.grey.withOpacity(0.15)
-                                  : Colors.black.withOpacity(0.12))
+                                  : kod.ink.withValues(alpha: 0.12))
                               : Colors.grey.withOpacity(0.1)),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1282,7 +1283,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
                       color: widget.isCompleted
                           ? accentColor
                           : (isInteractable
-                              ? (_hovered ? accentColor : Colors.black)
+                              ? (_hovered ? accentColor : kod.ink)
                               : Colors.grey),
                       size: 22,
                     ),
@@ -1422,7 +1423,7 @@ class _HoverFilterChipState extends State<_HoverFilterChip> {
             border: Border.all(
               color: (widget.isActive || _hovered)
                   ? color
-                  : const Color.fromARGB(40, 0, 0, 0),
+                  : kod.ink.withValues(alpha: 0.16),
               width: 1,
             ),
           ),
@@ -1438,7 +1439,7 @@ class _HoverFilterChipState extends State<_HoverFilterChip> {
             style: TextStyle(
               fontSize: 11,
               fontWeight: widget.isActive ? FontWeight.bold : FontWeight.w600,
-              color: (widget.isActive || _hovered) ? color : Colors.black.withOpacity(0.7),
+              color: (widget.isActive || _hovered) ? color : kod.ink.withValues(alpha: 0.7),
               letterSpacing: 0.2,
             ),
           ),

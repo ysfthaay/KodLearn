@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import '../theme/kod_palette.dart';
 
-const _kAccent      = Color(0xFFAF4C00);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// GitHub-style activity heatmap.
 ///
@@ -62,7 +63,7 @@ class ActivityHeatmap extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Text(
+            Text(
               'Aktivite',
               style: TextStyle(
                 fontSize: 13,
@@ -77,7 +78,7 @@ class ActivityHeatmap extends StatelessWidget {
               child: Text(
                 'Son 12 ay · $totalContrib aktivite',
                 textAlign: TextAlign.end,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   color: _kSubtitle,
                   fontWeight: FontWeight.w500,
@@ -106,7 +107,7 @@ class ActivityHeatmap extends StatelessWidget {
                           ? const SizedBox.shrink()
                           : Text(
                               label,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 9,
                                 color: _kSubtitle,
                                 fontWeight: FontWeight.w600,
@@ -142,7 +143,7 @@ class ActivityHeatmap extends StatelessWidget {
                                 '${_friendlyDate(cellDate)} • $count aktivite',
                             outline: isFuture
                                 ? null
-                                : Colors.black.withOpacity(0.04),
+                                : kod.ink.withValues(alpha: 0.04),
                           ),
                         );
                       }),
@@ -155,7 +156,7 @@ class ActivityHeatmap extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  const Text(
+                  Text(
                     'Az',
                     style: TextStyle(fontSize: 10, color: _kSubtitle),
                   ),
@@ -166,11 +167,11 @@ class ActivityHeatmap extends StatelessWidget {
                       child: _Cell(
                         size: cellSize,
                         color: _intensityColor(v, 10),
-                        outline: Colors.black.withOpacity(0.06),
+                        outline: kod.ink.withValues(alpha: 0.06),
                       ),
                     ),
                   const SizedBox(width: 2),
-                  const Text(
+                  Text(
                     'Çok',
                     style: TextStyle(fontSize: 10, color: _kSubtitle),
                   ),
@@ -218,7 +219,7 @@ class ActivityHeatmap extends StatelessWidget {
   }
 
   Color _intensityColor(int count, int max) {
-    if (count <= 0) return const Color(0xFFEEEEEE);
+    if (count <= 0) return kod.heatEmpty;
     // Five-step ramp with the brand accent as the high end.
     if (count <= 1) return _kAccent.withOpacity(0.20);
     if (count <= 3) return _kAccent.withOpacity(0.40);

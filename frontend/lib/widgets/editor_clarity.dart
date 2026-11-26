@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../logic/output_diff.dart';
 import '../state/preferences.dart';
 import 'read_aloud.dart';
+import '../theme/kod_palette.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Phase 3 (clarity) pieces of the editor, docs/accessibility-plan.md:
@@ -15,13 +16,13 @@ import 'read_aloud.dart';
 //   PanelTab        the TERMINAL / KARŞILAŞTIRMA tab buttons
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kAccent = Color(0xFFAF4C00);
-const _kText = Color(0xFF111111);
-const _kSubtitle = Color(0xAA000000);
-const _kSuccess = Color(0xFF10B981);
+Color get _kAccent => kod.accent;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
+Color get _kSuccess => kod.success;
 // Warm amber for normal setbacks (compile errors, wrong output, a failed
 // check): noticeable, but not an alarm (accessibility Phase 6).
-const _kGentle = Color(0xFFB45309);
+Color get _kGentle => kod.gentle;
 
 enum RunPhase { idle, running, grading, graded, gradeFailed }
 
@@ -119,7 +120,7 @@ class TaskCard extends StatelessWidget {
     }
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.85),
+        color: kod.surface.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: _kAccent.withValues(alpha: 0.18), width: 1.5),
       ),
@@ -149,10 +150,10 @@ class TaskCard extends StatelessWidget {
                         color: _kAccent.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.assignment_rounded, size: 16, color: _kAccent),
+                      child: Icon(Icons.assignment_rounded, size: 16, color: _kAccent),
                     ),
                     const SizedBox(width: 10),
-                    const Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
+                    Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
                     if (steps != null) ...[
                       const SizedBox(width: 8),
                       Container(
@@ -162,7 +163,7 @@ class TaskCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text('${stepsDone.length}/${steps!.length}',
-                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent)),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent)),
                       ),
                     ],
                     const SizedBox(width: 10),
@@ -172,13 +173,13 @@ class TaskCard extends StatelessWidget {
                           text,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12, color: _kSubtitle),
+                          style: TextStyle(fontSize: 12, color: _kSubtitle),
                         ),
                       )
                     else
                       const Spacer(),
                     Text(expanded ? 'Gizle' : 'Göster',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kAccent)),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kAccent)),
                     Icon(expanded ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: _kAccent, size: 20),
                   ],
                 ),
@@ -213,7 +214,7 @@ class TaskCard extends StatelessWidget {
                     ),
                     if (expectedOutput != null) ...[
                       const SizedBox(height: 10),
-                      const Text(
+                      Text(
                         'Beklenen çıktı',
                         style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3),
                       ),
@@ -298,7 +299,7 @@ class _SideTab extends StatelessWidget {
       label: progress == null ? 'Görevi göster' : 'Görevi göster, $progress adım',
       excludeSemantics: true,
       child: Material(
-        color: Colors.white.withValues(alpha: 0.85),
+        color: kod.surface.withValues(alpha: 0.85),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
           side: BorderSide(color: _kAccent.withValues(alpha: 0.18), width: 1.5),
@@ -310,7 +311,7 @@ class _SideTab extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Column(
               children: [
-                const Icon(Icons.chevron_left_rounded, color: _kAccent),
+                Icon(Icons.chevron_left_rounded, color: _kAccent),
                 const SizedBox(height: 8),
                 Container(
                   width: 28,
@@ -319,14 +320,14 @@ class _SideTab extends StatelessWidget {
                     color: _kAccent.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.assignment_rounded, size: 16, color: _kAccent),
+                  child: Icon(Icons.assignment_rounded, size: 16, color: _kAccent),
                 ),
                 if (progress != null) ...[
                   const SizedBox(height: 8),
-                  Text(progress!, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent)),
+                  Text(progress!, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent)),
                 ],
                 const SizedBox(height: 12),
-                const RotatedBox(
+                RotatedBox(
                   quarterTurns: 1,
                   child: Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
                 ),
@@ -358,7 +359,7 @@ class _StepChecklist extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Text('Adımlar',
+            Text('Adımlar',
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3)),
             const Spacer(),
             Text(
@@ -429,7 +430,7 @@ class _StepText extends StatelessWidget {
                     fontFamily: 'monospace',
                     fontSize: 12.5,
                     backgroundColor: _kAccent.withValues(alpha: 0.08),
-                    color: done ? _kSubtitle : const Color(0xFF8A3B00),
+                    color: done ? _kSubtitle : (kod.isDark ? kod.accentLight : const Color(0xFF8A3B00)),
                   )
                 : null,
           ),
@@ -474,7 +475,7 @@ class RunStatusBar extends StatelessWidget {
         height: height,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
-          color: color == _kSubtitle ? Colors.white.withValues(alpha: 0.55) : color.withValues(alpha: 0.10),
+          color: color == _kSubtitle ? kod.surface.withValues(alpha: 0.55) : color.withValues(alpha: 0.10),
           border: Border(bottom: BorderSide(color: color.withValues(alpha: 0.25))),
         ),
         child: Row(

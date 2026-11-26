@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/course_content.dart';
 import '../data/problems.dart';
 import '../state/preferences.dart';
+import '../theme/kod_palette.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Odak Modu pieces for the dashboard (docs/accessibility-plan.md, Phase 2):
@@ -10,10 +11,10 @@ import '../state/preferences.dart';
 //   ResumeCard    "Kaldığın yerden devam et" — the latest unfinished draft
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kAccent = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kText = Color(0xFF111111);
-const _kSubtitle = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 Color _difficultyColor(String d) => switch (d) {
       'Kolay' => const Color(0xFF10B981),
@@ -70,7 +71,7 @@ class NextStepCard extends StatelessWidget {
         const SizedBox(height: 10),
         Semantics(
           header: true,
-          child: const Text('Açık olan tüm problemleri çözdün!',
+          child: Text('Açık olan tüm problemleri çözdün!',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText)),
         ),
         const SizedBox(height: 6),
@@ -88,12 +89,12 @@ class NextStepCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('SIRADAKİ ADIM',
+        Text('SIRADAKİ ADIM',
             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent, letterSpacing: 1)),
         const SizedBox(height: 8),
         Semantics(
           header: true,
-          child: Text(p.title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: _kText)),
+          child: Text(p.title, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: _kText)),
         ),
         const SizedBox(height: 8),
         Wrap(
@@ -115,7 +116,7 @@ class NextStepCard extends StatelessWidget {
           height: 52,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [_kAccent, _kAccentLight]),
+              gradient: LinearGradient(colors: [_kAccent, _kAccentLight]),
               borderRadius: BorderRadius.circular(14),
             ),
             child: FilledButton.icon(
@@ -140,11 +141,11 @@ class NextStepCard extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              const Text('Bölüm ilerlemesi',
+              Text('Bölüm ilerlemesi',
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kSubtitle)),
               const Spacer(),
               Text('$chapterDone/$chapterTotal',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _kAccent)),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _kAccent)),
             ],
           ),
           const SizedBox(height: 6),
@@ -154,7 +155,7 @@ class NextStepCard extends StatelessWidget {
               value: chapterDone / chapterTotal,
               minHeight: 6,
               backgroundColor: _kAccent.withValues(alpha: 0.12),
-              valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
+              valueColor: AlwaysStoppedAnimation<Color>(_kAccent),
               semanticsLabel: 'Bölüm ilerlemesi: $chapterDone / $chapterTotal',
             ),
           ),
@@ -203,23 +204,23 @@ class ResumeCard extends StatelessWidget {
                   color: _kAccent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.history_rounded, color: _kAccent, size: 20),
+                child: Icon(Icons.history_rounded, color: _kAccent, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Kaldığın yerden devam et',
+                    Text('Kaldığın yerden devam et',
                         style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: _kText)),
                     const SizedBox(height: 2),
-                    Text('${problem.title}$when', style: const TextStyle(fontSize: 12, color: _kSubtitle)),
+                    Text('${problem.title}$when', style: TextStyle(fontSize: 12, color: _kSubtitle)),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
-              const Text('Devam et', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _kAccent)),
-              const Icon(Icons.chevron_right_rounded, color: _kAccent),
+              Text('Devam et', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _kAccent)),
+              Icon(Icons.chevron_right_rounded, color: _kAccent),
             ],
           ),
         ),
@@ -274,7 +275,7 @@ class FocusTimerChip extends StatelessWidget {
           children: [
             Icon(icon, color: _kAccent, size: 16),
             const SizedBox(width: 6),
-            Text(label, style: const TextStyle(color: _kAccent, fontWeight: FontWeight.w700, fontSize: 13)),
+            Text(label, style: TextStyle(color: _kAccent, fontWeight: FontWeight.w700, fontSize: 13)),
           ],
         ),
       ),
@@ -326,9 +327,9 @@ class KodaToggleButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.chat_bubble_outline_rounded, color: _kAccent, size: 16),
+                Icon(Icons.chat_bubble_outline_rounded, color: _kAccent, size: 16),
                 const SizedBox(width: 6),
-                const Text('Koda', style: TextStyle(color: _kAccent, fontWeight: FontWeight.w700, fontSize: 13)),
+                Text('Koda', style: TextStyle(color: _kAccent, fontWeight: FontWeight.w700, fontSize: 13)),
                 const SizedBox(width: 6),
                 Container(
                   width: 8,

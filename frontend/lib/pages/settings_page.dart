@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../state/preferences.dart';
 import '../widgets/kodlearn_page.dart';
+import '../theme/kod_palette.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Palette — matches dashboard_page.dart.
 // ─────────────────────────────────────────────────────────────────────────────
-const _kText = Color(0xFF111111);
-const _kSubtitle = Color(0xAA000000);
-const _kAccent = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kSuccess = Color(0xFF10B981);
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kSuccess => kod.success;
 
 /// One row on the settings page. [available] is false for settings whose
 /// feature isn't built yet (see docs/accessibility-plan.md): they show a
@@ -42,6 +43,13 @@ class _Group {
 
 const _groups = <_Group>[
   _Group('Görünüm ve hareket', Icons.visibility_rounded, [
+    _Item(
+      'theme',
+      'Tema',
+      'Koyu tema ışığa duyarlı gözleri dinlendirir. "Sistem" cihazının açık/koyu ayarını izler.',
+      available: true,
+      choiceLabels: [('system', 'Sistem'), ('light', 'Açık'), ('dark', 'Koyu')],
+    ),
     _Item(
       'textScale',
       'Yazı boyutu',
@@ -245,17 +253,17 @@ class SettingsPage extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: kod.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text(
+        title: Text(
           'Varsayılanlara dön',
           style: TextStyle(fontWeight: FontWeight.bold, color: _kText),
         ),
-        content: const Text('Tüm erişilebilirlik ayarların ilk hâline döner.', style: TextStyle(color: _kSubtitle)),
+        content: Text('Tüm erişilebilirlik ayarların ilk hâline döner.', style: TextStyle(color: _kSubtitle)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
+            child: Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -362,7 +370,7 @@ class _PresetChip extends StatelessWidget {
                         height: 46,
                         decoration: BoxDecoration(
                           gradient: active
-                              ? const LinearGradient(
+                              ? LinearGradient(
                                   colors: [_kAccent, _kAccentLight],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
@@ -394,10 +402,10 @@ class _PresetChip extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     preset.title,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _kText),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _kText),
                   ),
                   const SizedBox(height: 6),
-                  Text(preset.description, style: const TextStyle(fontSize: 12, color: _kSubtitle, height: 1.45)),
+                  Text(preset.description, style: TextStyle(fontSize: 12, color: _kSubtitle, height: 1.45)),
                 ],
               ),
             ),
@@ -435,7 +443,7 @@ class _GroupCard extends StatelessWidget {
                     ),
                     child: Text(
                       '$changed değişti',
-                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kAccent),
+                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kAccent),
                     ),
                   ),
               ],
@@ -485,7 +493,7 @@ class _ItemRow extends StatelessWidget {
                   color: _kText.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: const Text(
+                child: Text(
                   'Yakında',
                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: _kSubtitle),
                 ),
@@ -580,7 +588,7 @@ class _ChangedCard extends StatelessWidget {
             const SectionHeader(Icons.tune_rounded, 'Değişen Ayarlar'),
             const SizedBox(height: 14),
             if (changed.isEmpty)
-              const Text('Tüm ayarlar varsayılan.', style: TextStyle(fontSize: 12, color: _kSubtitle))
+              Text('Tüm ayarlar varsayılan.', style: TextStyle(fontSize: 12, color: _kSubtitle))
             else
               for (final item in changed)
                 Padding(
@@ -608,11 +616,11 @@ class _ChangedCard extends StatelessWidget {
                             children: [
                               TextSpan(
                                 text: '${item.title}: ',
-                                style: const TextStyle(color: _kSubtitle),
+                                style: TextStyle(color: _kSubtitle),
                               ),
                               TextSpan(
                                 text: item.labelFor(prefs.get(item.key)),
-                                style: const TextStyle(fontWeight: FontWeight.w700, color: _kText),
+                                style: TextStyle(fontWeight: FontWeight.w700, color: _kText),
                               ),
                             ],
                           ),
@@ -647,11 +655,11 @@ class _ComingSoonCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Hazır',
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
                 ),
-                Text('$ready/${_allItems.length}', style: const TextStyle(fontSize: 11, color: _kSubtitle)),
+                Text('$ready/${_allItems.length}', style: TextStyle(fontSize: 11, color: _kSubtitle)),
               ],
             ),
             const SizedBox(height: 6),
@@ -661,7 +669,7 @@ class _ComingSoonCard extends StatelessWidget {
                 value: ready / _allItems.length,
                 minHeight: 6,
                 backgroundColor: _kAccent.withValues(alpha: 0.12),
-                valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
+                valueColor: AlwaysStoppedAnimation<Color>(_kAccent),
               ),
             ),
             const SizedBox(height: 12),
@@ -704,7 +712,7 @@ class _ShortcutCard extends StatelessWidget {
                     ),
                     child: Text(
                       k,
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kText),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kText),
                     ),
                   ),
               ],

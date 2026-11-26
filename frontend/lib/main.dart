@@ -11,6 +11,7 @@ import 'pages/context_page.dart';
 import 'pages/settings_page.dart';
 import 'state/preferences.dart';
 import 'state/reading_font.dart';
+import 'theme/kod_palette.dart';
 import 'widgets/command_palette.dart';
 
 void main() async {
@@ -81,15 +82,16 @@ final _router = GoRouter(
 class KodLearnApp extends StatelessWidget {
   const KodLearnApp({super.key});
 
-  // Theme reflects the reading settings: Lexend once it has loaded, and
-  // taller lines for body text with relaxed line spacing. Text with its own
-  // explicit height keeps it; reading surfaces use PreferencesScope.readingHeight.
-  ThemeData _theme(AppPreferences prefs) {
+  // Theme reflects the reading settings (Lexend once loaded, taller body
+  // lines with relaxed spacing) and the light/dark palette. Text with its
+  // own explicit height keeps it; reading surfaces use readingHeight.
+  ThemeData _theme(AppPreferences prefs, KodPalette palette) {
     if (prefs.readingFont) ReadingFont.ensureLoaded();
     final base = ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color.fromARGB(255, 175, 76, 0)),
+      colorScheme: ColorScheme.fromSeed(seedColor: palette.accent, brightness: palette.brightness),
       useMaterial3: true,
+      scaffoldBackgroundColor: palette.bg,
+      dialogTheme: DialogThemeData(backgroundColor: palette.surface),
       fontFamily: prefs.readingFont && ReadingFont.loaded.value ? ReadingFont.family : null,
     );
     if (!prefs.relaxedLineSpacing) return base;
@@ -103,6 +105,12 @@ class KodLearnApp extends StatelessWidget {
     );
   }
 
+  ThemeMode _themeMode(AppPreferences prefs) => switch (prefs.theme) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      };
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -115,7 +123,9 @@ class KodLearnApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'KodLearn',
       debugShowCheckedModeBanner: false,
-      theme: _theme(prefs),
+      theme: _theme(prefs, KodPalette.light),
+      darkTheme: _theme(prefs, KodPalette.dark),
+      themeMode: _themeMode(prefs),
       routerConfig: _router,
       // Wraps every routed page:
       //  - PreferencesScope: accessibility settings for the whole tree.
@@ -126,7 +136,7 @@ class KodLearnApp extends StatelessWidget {
       //  - GlobalShortcuts: Cmd/Ctrl+K opens the command palette anywhere.
       builder: (context, child) => PreferencesScope(
         controller: appPreferences,
-        child: Builder(builder: (context) {
+        child: _PaletteSwitch(builder: (context) {
           final mq = MediaQuery.of(context);
           final p = PreferencesScope.of(context);
           Widget app = MediaQuery(
@@ -157,3 +167,21 @@ const ColorFilter _kCalmColorFilter = ColorFilter.matrix(<double>[
   0.2126 - 0.2126 * _kCalmSaturation, 0.7152 - 0.7152 * _kCalmSaturation, 0.0722 + 0.9278 * _kCalmSaturation, 0, 0,
   0, 0, 0, 1, 0,
 ]);
+
+/// Keeps the global [kod] palette in step with the theme Flutter resolved
+/// (the learner's choice, or the device's light/dark mode). When it flips,
+/// every widget below rebuilds with the new colours, state intact.
+class _PaletteSwitch extends StatelessWidget {
+  final WidgetBuilder builder;
+  const _PaletteSwitch({required this.builder});
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = Theme.of(context).brightness == Brightness.dark ? KodPalette.dark : KodPalette.light;
+    if (!identical(palette, kod)) {
+      kod = palette;
+      rebuildAllChildren(context);
+    }
+    return builder(context);
+  }
+}

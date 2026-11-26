@@ -8,19 +8,20 @@ import '../state/preferences.dart';
 import '../widgets/activity_heatmap.dart';
 import '../widgets/kodlearn_page.dart';
 import '../widgets/notify.dart';
+import '../theme/kod_palette.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Profile — same layout as the accessibility page and the dashboard
 // (widgets/kodlearn_page.dart): back button | banner with name, level and
 // stats + "İlerleme" panel (heatmap, chapters) | progress summary cards.
 // ─────────────────────────────────────────────────────────────────────────────
-const _kText = Color(0xFF111111);
-const _kSubtitle = Color(0xAA000000);
-const _kAccent = Color(0xFFAF4C00);
-const _kSuccess = Color(0xFF10B981);
-const _kWarning = Color(0xFFF59E0B);
-const _kDanger = Color(0xFFEF4444);
-const _kSurface = Color(0xFFFFFFFF);
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
+Color get _kAccent => kod.accent;
+Color get _kSuccess => kod.success;
+Color get _kWarning => kod.warning;
+Color get _kDanger => kod.danger;
+Color get _kSurface => kod.surface;
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key, this.testUserData});
@@ -99,11 +100,11 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline_rounded, size: 40, color: _kDanger),
+          Icon(Icons.error_outline_rounded, size: 40, color: _kDanger),
           const SizedBox(height: 12),
           Text(
             _loadError!,
-            style: const TextStyle(fontSize: 14, color: _kText),
+            style: TextStyle(fontSize: 14, color: _kText),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
@@ -112,7 +113,7 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               TextButton(
                 onPressed: () => context.go('/dashboard'),
-                child: const Text("Dashboard'a Dön", style: TextStyle(color: _kSubtitle)),
+                child: Text("Dashboard'a Dön", style: TextStyle(color: _kSubtitle)),
               ),
               const SizedBox(width: 8),
               ElevatedButton(
@@ -168,7 +169,7 @@ class _ProfilePageState extends State<ProfilePage> {
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: _kSurface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: const Text(
+          title: Text(
             'Profili Düzenle',
             style: TextStyle(fontWeight: FontWeight.bold, color: _kText),
           ),
@@ -188,10 +189,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     Navigator.pop(context);
                     await _confirmDeleteAccount();
                   },
-                  icon: const Icon(Icons.delete_forever, color: _kDanger),
-                  label: const Text('Hesabımı Sil', style: TextStyle(color: _kDanger)),
+                  icon: Icon(Icons.delete_forever, color: _kDanger),
+                  label: Text('Hesabımı Sil', style: TextStyle(color: _kDanger)),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: _kDanger),
+                    side: BorderSide(color: _kDanger),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                 ),
@@ -201,7 +202,7 @@ class _ProfilePageState extends State<ProfilePage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('İptal', style: TextStyle(color: _kSubtitle)),
+              child: Text('İptal', style: TextStyle(color: _kSubtitle)),
             ),
             ElevatedButton(
               onPressed: isSaving
@@ -246,21 +247,21 @@ class _ProfilePageState extends State<ProfilePage> {
       builder: (context) => AlertDialog(
         backgroundColor: _kSurface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.warning_rounded, color: _kDanger),
             SizedBox(width: 8),
             Text('Hesabı Sil', style: TextStyle(color: _kDanger)),
           ],
         ),
-        content: const Text(
+        content: Text(
           'Hesabını silmek istediğine emin misin? Bu işlem geri alınamaz.',
           style: TextStyle(color: _kSubtitle),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
+            child: Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -331,13 +332,13 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _buildInput(TextEditingController controller, String label, IconData icon) {
     return TextField(
       controller: controller,
-      style: const TextStyle(color: _kText, fontSize: 14),
+      style: TextStyle(color: _kText, fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: _kSubtitle, fontSize: 14),
-        prefixIcon: const Icon(Icons.person_outline, size: 18, color: _kSubtitle),
+        labelStyle: TextStyle(color: _kSubtitle, fontSize: 14),
+        prefixIcon: Icon(Icons.person_outline, size: 18, color: _kSubtitle),
         filled: true,
-        fillColor: Colors.white.withOpacity(0.6),
+        fillColor: kod.surface.withValues(alpha: 0.6),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _kAccent.withOpacity(0.15)),
@@ -348,7 +349,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: _kAccent, width: 1.5),
+          borderSide: BorderSide(color: _kAccent, width: 1.5),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
@@ -401,10 +402,10 @@ class _ProfilePageState extends State<ProfilePage> {
                   children: [
                     Text(
                       chapter['name'],
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText),
                     ),
                     const SizedBox(height: 2),
-                    Text('$done / $total problem', style: const TextStyle(fontSize: 11, color: _kSubtitle)),
+                    Text('$done / $total problem', style: TextStyle(fontSize: 11, color: _kSubtitle)),
                   ],
                 ),
               ),
@@ -412,7 +413,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(color: _kSuccess.withOpacity(0.15), borderRadius: BorderRadius.circular(6)),
-                  child: const Text(
+                  child: Text(
                     '✓ Tamam',
                     style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kSuccess),
                   ),
@@ -492,7 +493,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           value: pct,
                           strokeWidth: 10,
                           backgroundColor: _kText.withValues(alpha: 0.08),
-                          valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
+                          valueColor: AlwaysStoppedAnimation<Color>(_kAccent),
                           strokeCap: StrokeCap.round,
                         ),
                       ),
@@ -501,9 +502,9 @@ class _ProfilePageState extends State<ProfilePage> {
                         children: [
                           Text(
                             '${(pct * 100).round()}%',
-                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
+                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
                           ),
-                          const Text('tamam', style: TextStyle(fontSize: 10, color: _kSubtitle)),
+                          Text('tamam', style: TextStyle(fontSize: 10, color: _kSubtitle)),
                         ],
                       ),
                     ],
@@ -515,7 +516,7 @@ class _ProfilePageState extends State<ProfilePage> {
             Center(
               child: Text(
                 '$completedCount / $totalCount problem',
-                style: const TextStyle(fontSize: 12, color: _kSubtitle, fontWeight: FontWeight.w500),
+                style: TextStyle(fontSize: 12, color: _kSubtitle, fontWeight: FontWeight.w500),
               ),
             ),
           ],
@@ -533,7 +534,7 @@ class _ProfilePageState extends State<ProfilePage> {
           children: [
             const SectionHeader(Icons.bar_chart_rounded, 'Zorluk Dağılımı'),
             const SizedBox(height: 16),
-            for (final (diff, color) in const [('Kolay', _kSuccess), ('Orta', _kWarning), ('Zor', _kDanger)])
+            for (final (diff, color) in [('Kolay', _kSuccess), ('Orta', _kWarning), ('Zor', _kDanger)])
               Builder(
                 builder: (context) {
                   final total = problems.where((p) => p['difficulty'] == diff).length;
@@ -554,10 +555,10 @@ class _ProfilePageState extends State<ProfilePage> {
                             Expanded(
                               child: Text(
                                 diff,
-                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
                               ),
                             ),
-                            Text('$done/$total', style: const TextStyle(fontSize: 11, color: _kSubtitle)),
+                            Text('$done/$total', style: TextStyle(fontSize: 11, color: _kSubtitle)),
                           ],
                         ),
                         const SizedBox(height: 6),
@@ -594,7 +595,7 @@ class _ProfilePageState extends State<ProfilePage> {
             const SectionHeader(Icons.history_rounded, 'Son Tamamlananlar'),
             const SizedBox(height: 12),
             if (recent.isEmpty)
-              const Text('Henüz tamamlanan problem yok.', style: TextStyle(fontSize: 12, color: _kSubtitle))
+              Text('Henüz tamamlanan problem yok.', style: TextStyle(fontSize: 12, color: _kSubtitle))
             else
               for (final id in recent)
                 Builder(
@@ -616,13 +617,13 @@ class _ProfilePageState extends State<ProfilePage> {
                               color: _kSuccess.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(Icons.check_rounded, size: 14, color: _kSuccess),
+                            child: Icon(Icons.check_rounded, size: 14, color: _kSuccess),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               prob['title'] as String,
-                              style: const TextStyle(fontSize: 12, color: _kText, fontWeight: FontWeight.w500),
+                              style: TextStyle(fontSize: 12, color: _kText, fontWeight: FontWeight.w500),
                             ),
                           ),
                           if (diff.isNotEmpty)
@@ -651,7 +652,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: kPageBg,
         body: Center(child: CircularProgressIndicator(color: _kAccent)),
       );

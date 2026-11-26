@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
 import 'still_ink_background.dart';
+import '../theme/kod_palette.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared page building blocks, taken from the dashboard's design and used by
@@ -22,10 +23,10 @@ import 'still_ink_background.dart';
 //   SectionHeader         small icon tile + bold label
 // ─────────────────────────────────────────────────────────────────────────────
 
-const kPageBg = Color(0xFFE3E2E2); // dashboard background
-const _kText = Color(0xFF111111);
-const _kSubtitle = Color(0xAA000000);
-const _kAccent = Color(0xFFAF4C00);
+Color get kPageBg => kod.bg;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
+Color get _kAccent => kod.accent;
 
 /// Dashboard skeleton. Wide: back button | banner + panel | [right] cards.
 /// Narrow (below 1200 px × text scale): one column in the same order, so
@@ -164,7 +165,7 @@ class GlassCard extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.85),
+              color: kod.surface.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: borderColor ?? const Color.fromARGB(30, 175, 76, 0), width: borderWidth),
             ),
@@ -198,7 +199,7 @@ class SectionHeader extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText),
             ),
           ),
         ],
@@ -249,7 +250,7 @@ class _BackToDashboardButtonState extends State<BackToDashboardButton> {
                   children: [
                     const BannerIconTile(icon: Icons.arrow_back_rounded, size: 40, radius: 12, iconSize: 20),
                     const SizedBox(width: 14),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -288,7 +289,7 @@ class BannerIconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [Colors.black, _kAccent, Colors.white],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -472,7 +473,7 @@ class BannerSummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.94),
+        color: kod.surface.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: const Color.fromARGB(55, 175, 76, 0), width: 1.5),
       ),
@@ -524,10 +525,10 @@ class _StatTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(stat.label, style: const TextStyle(fontSize: 12, color: _kSubtitle)),
+                Text(stat.label, style: TextStyle(fontSize: 12, color: _kSubtitle)),
                 Text(
                   stat.value,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: _kText),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: _kText),
                 ),
               ],
             ),
@@ -563,13 +564,13 @@ class ContentPanel extends StatelessWidget {
           header: true,
           child: Text(
             title,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
           ),
         ),
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: const TextStyle(fontSize: 13, color: _kAccent, fontWeight: FontWeight.w600),
+          style: TextStyle(fontSize: 13, color: _kAccent, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 20),
         child,
@@ -577,7 +578,7 @@ class ContentPanel extends StatelessWidget {
     );
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.94),
+        color: kod.surface.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: _kAccent.withValues(alpha: 0.22), width: 1.5),
         boxShadow: [

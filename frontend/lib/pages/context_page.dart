@@ -5,13 +5,14 @@ import '../data/course_content.dart';
 import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
+import '../theme/kod_palette.dart';
 
 // Design tokens — kept in sync with the rest of the app.
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kBg          = Color(0xFFE3E2E2);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kBg => kod.bg;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// Per-topic theory / tutorial page reachable at `/context/:topicId`.
 ///
@@ -170,7 +171,7 @@ class _BackTileState extends State<_BackTile> {
           transform: Matrix4.translationValues(_hovered ? -2 : 0, 0, 0),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.92),
+            color: kod.surface.withValues(alpha: 0.92),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: _kAccent.withOpacity(0.25), width: 1.5),
             boxShadow: [
@@ -191,10 +192,10 @@ class _BackTileState extends State<_BackTile> {
                   color: _kAccent.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.arrow_back_rounded, color: _kAccent, size: 15),
+                child: Icon(Icons.arrow_back_rounded, color: _kAccent, size: 15),
               ),
               const SizedBox(width: 10),
-              const Text(
+              Text(
                 "Dashboard'a Dön",
                 style: TextStyle(
                   fontSize: 13,
@@ -220,7 +221,7 @@ class _HeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 28),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_kAccent, _kAccentLight],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -334,7 +335,7 @@ class _Section extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.94),
+        color: kod.surface.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: _kAccent.withOpacity(0.18), width: 1.5),
         boxShadow: [
@@ -368,7 +369,7 @@ class _Section extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: _kText,
@@ -405,7 +406,7 @@ class _PlaceholderText extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.construction_rounded, size: 16, color: _kAccent),
+          Icon(Icons.construction_rounded, size: 16, color: _kAccent),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -473,7 +474,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
           transform: Matrix4.translationValues(0, _hovered ? -2 : 0, 0),
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.94),
+            color: kod.surface.withValues(alpha: 0.94),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: _kAccent.withOpacity(0.4), width: 1.5),
             boxShadow: [
@@ -490,7 +491,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [_kAccent, _kAccentLight],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -504,7 +505,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -524,7 +525,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_rounded, color: _kAccent, size: 20),
+              Icon(Icons.arrow_forward_rounded, color: _kAccent, size: 20),
             ],
           ),
         ),
@@ -554,10 +555,10 @@ class _NotFound extends StatelessWidget {
                   color: _kAccent.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(Icons.search_off_rounded, color: _kAccent, size: 28),
+                child: Icon(Icons.search_off_rounded, color: _kAccent, size: 28),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Konu bulunamadı',
                 style: TextStyle(
                   fontSize: 22,
@@ -568,7 +569,7 @@ class _NotFound extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 "Bu kimlikte bir konu yok: \"$topicId\".",
-                style: const TextStyle(color: _kSubtitle, fontSize: 13),
+                style: TextStyle(color: _kSubtitle, fontSize: 13),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 22),

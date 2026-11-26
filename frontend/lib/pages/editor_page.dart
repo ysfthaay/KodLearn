@@ -23,6 +23,7 @@ import '../widgets/notify.dart';
 import '../widgets/read_aloud.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
+import '../theme/kod_palette.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -129,10 +130,10 @@ int main() {
   Timer? _autoSaveTimer;
   bool _sessionInitialised = false;
 
-  static const bg = Color.fromARGB(255, 227, 226, 226);
-  static const accentColor = Color.fromARGB(255, 175, 76, 0);
-  static const textColor = Colors.black;
-  static const subtitleColor = Color.fromARGB(128, 0, 0, 0);
+  static Color get bg => kod.bg;
+  static Color get accentColor => kod.accent;
+  static Color get textColor => kod.ink;
+  static Color get subtitleColor => kod.inkMuted;
 
   @override
   void didChangeDependencies() {
@@ -400,9 +401,9 @@ int main() {
     final takeBreak = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: kod.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        icon: const Icon(Icons.self_improvement_rounded, color: accentColor, size: 36),
+        icon: Icon(Icons.self_improvement_rounded, color: accentColor, size: 36),
         title: const Text('Mola zamanı'),
         content: Text(
           '${_focusTimer.workMinutes} dakika odaklandın. ${_focusTimer.restMinutes} dakika kalk, '
@@ -835,7 +836,7 @@ int main() {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.7),
+              color: kod.surface.withValues(alpha: 0.7),
               border: Border(bottom: BorderSide(color: accentColor.withOpacity(0.12), width: 1.5)),
               boxShadow: [BoxShadow(color: accentColor.withOpacity(0.06), blurRadius: 20, offset: const Offset(0, 4))],
             ),
@@ -862,7 +863,7 @@ int main() {
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: accentColor.withOpacity(0.2)),
                     ),
-                    child: const Icon(Icons.arrow_back_rounded, color: accentColor, size: 18),
+                    child: Icon(Icons.arrow_back_rounded, color: accentColor, size: 18),
                   ),
                 ),
                 ),
@@ -891,10 +892,10 @@ int main() {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(_problem?['title'] ?? 'Kod Editörü',
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: textColor)),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: textColor)),
                       if (_problemDescription().isNotEmpty)
                         Text(_problemDescription(),
-                            style: const TextStyle(fontSize: 11, color: subtitleColor),
+                            style: TextStyle(fontSize: 11, color: subtitleColor),
                             overflow: TextOverflow.ellipsis),
                     ],
                   ),
@@ -965,13 +966,13 @@ int main() {
                     child: Row(
                       children: [
                         _isHintLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 14,
                                 height: 14,
                                 child: CircularProgressIndicator(
                                     color: accentColor, strokeWidth: 2),
                               )
-                            : const Icon(Icons.lightbulb_rounded,
+                            : Icon(Icons.lightbulb_rounded,
                                 color: accentColor, size: 16),
                         const SizedBox(width: 6),
                         Text(
@@ -979,7 +980,7 @@ int main() {
                           _hintButtonContinues
                               ? 'Sonraki İpucu (${_hints.level + 1}/${HintSequence.maxLevel})'
                               : 'İpucu Al',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: accentColor,
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
@@ -1369,7 +1370,7 @@ int main() {
                   width: 320,
                   margin: const EdgeInsets.only(top: 12, right: 12, bottom: 12),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.65),
+                    color: kod.surface.withValues(alpha: 0.65),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: accentColor.withOpacity(0.15), width: 1.5),
                     boxShadow: [BoxShadow(color: accentColor.withOpacity(0.08), blurRadius: 24, offset: const Offset(0, 8))],
@@ -1381,7 +1382,7 @@ int main() {
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.8),
+                            color: kod.surface.withValues(alpha: 0.8),
                             border: Border(bottom: BorderSide(color: accentColor.withOpacity(0.12))),
                           ),
                           child: Row(
@@ -1402,7 +1403,7 @@ int main() {
                                 ),
                               ),
                               const SizedBox(width: 10),
-                              const Column(
+                              Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('Koda', style: TextStyle(fontWeight: FontWeight.bold, color: textColor, fontSize: 14)),
@@ -1439,10 +1440,10 @@ int main() {
                                         width: 48,
                                         height: 48,
                                         decoration: BoxDecoration(color: accentColor.withOpacity(0.1), borderRadius: BorderRadius.circular(14)),
-                                        child: const Icon(Icons.chat_bubble_outline_rounded, color: accentColor, size: 22),
+                                        child: Icon(Icons.chat_bubble_outline_rounded, color: accentColor, size: 22),
                                       ),
                                       const SizedBox(height: 12),
-                                      const Text('Kodu çalıştır veya\nbana bir şey sor!',
+                                      Text('Kodu çalıştır veya\nbana bir şey sor!',
                                           textAlign: TextAlign.center,
                                           style: TextStyle(color: subtitleColor, fontSize: 13)),
                                     ],
@@ -1458,9 +1459,9 @@ int main() {
                                         padding: const EdgeInsets.all(8),
                                         child: Row(
                                           children: [
-                                            Container(width: 6, height: 6, decoration: const BoxDecoration(color: accentColor, shape: BoxShape.circle)),
+                                            Container(width: 6, height: 6, decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle)),
                                             const SizedBox(width: 6),
-                                            const Text('Koda düşünüyor...', style: TextStyle(color: subtitleColor, fontSize: 12)),
+                                            Text('Koda düşünüyor...', style: TextStyle(color: subtitleColor, fontSize: 12)),
                                           ],
                                         ),
                                       );
@@ -1488,8 +1489,8 @@ int main() {
                                           color: isUser
                                               ? accentColor
                                               : (isHint
-                                                  ? const Color(0xFFFFF4E5) // warm hint cream
-                                                  : Colors.white),
+                                                  ? kod.surfaceTint // warm hint cream
+                                                  : kod.surface),
                                           borderRadius: BorderRadius.circular(14).copyWith(
                                             bottomRight: isUser ? const Radius.circular(4) : null,
                                             bottomLeft: !isUser ? const Radius.circular(4) : null,
@@ -1503,7 +1504,7 @@ int main() {
                                                 ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(0.05),
+                                              color: kod.ink.withValues(alpha: 0.05),
                                               blurRadius: 8,
                                               offset: const Offset(0, 2),
                                             ),
@@ -1514,7 +1515,7 @@ int main() {
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  const Icon(
+                                                  Icon(
                                                     Icons.lightbulb_rounded,
                                                     color: accentColor,
                                                     size: 15,
@@ -1530,7 +1531,7 @@ int main() {
                                                             padding: const EdgeInsets.only(bottom: 4),
                                                             child: Text(
                                                               'İpucu $hintLevel/${HintSequence.maxLevel}',
-                                                              style: const TextStyle(
+                                                              style: TextStyle(
                                                                 color: accentColor,
                                                                 fontSize: 11,
                                                                 fontWeight: FontWeight.w700,
@@ -1590,7 +1591,7 @@ int main() {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.8),
+                            color: kod.surface.withValues(alpha: 0.8),
                             border: Border(top: BorderSide(color: accentColor.withOpacity(0.12))),
                           ),
                           child: Row(
@@ -1598,10 +1599,10 @@ int main() {
                               Expanded(
                                 child: TextField(
                                   controller: _chatController,
-                                  style: const TextStyle(fontSize: 13, color: textColor),
+                                  style: TextStyle(fontSize: 13, color: textColor),
                                   decoration: InputDecoration(
                                     hintText: 'Koda\'ya bir şey sor...',
-                                    hintStyle: const TextStyle(color: subtitleColor, fontSize: 13),
+                                    hintStyle: TextStyle(color: subtitleColor, fontSize: 13),
                                     filled: true,
                                     fillColor: bg,
                                     border: OutlineInputBorder(
@@ -1614,7 +1615,7 @@ int main() {
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: accentColor, width: 1.5),
+                                      borderSide: BorderSide(color: accentColor, width: 1.5),
                                     ),
                                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                                   ),
