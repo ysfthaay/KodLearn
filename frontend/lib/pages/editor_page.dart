@@ -725,7 +725,8 @@ int main() {
   Color _accuracyColor() {
     if (_accuracy >= 90) return const Color(0xFF10B981);
     if (_accuracy >= 50) return accentColor;
-    return const Color(0xFFEF4444);
+    // A low score is a normal step, not an alarm: neutral grey, not red.
+    return const Color(0xFF6B7280);
   }
 
   @override

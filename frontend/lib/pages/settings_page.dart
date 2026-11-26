@@ -153,10 +153,20 @@ const _groups = <_Group>[
     ),
   ]),
   _Group('Baskıyı azalt', Icons.spa_rounded, [
-    _Item('showStreak', 'Günlük seriyi göster', 'Kapalıyken seri sayacı ve gün noktaları görünmez.'),
-    _Item('restDays', 'Dinlenme günü', 'Haftada bir gün ara vermek seriyi bozmaz.'),
-    _Item('showLeaderboard', 'Liderlik tablosunu göster', 'Kapalıyken sıralama kartı görünmez.'),
-    _Item('hideMeFromLeaderboard', 'Beni sıralamada gösterme', 'Adın liderlik tablosunda yer almaz.'),
+    _Item('showStreak', 'Günlük seriyi göster', 'Kapalıyken seri sayacı ve gün noktaları görünmez.', available: true),
+    _Item(
+      'restDays',
+      'Dinlenme günü',
+      'Haftada bir gün ara vermek seriyi bozmaz. O gün haftalık satırda ay simgesiyle görünür.',
+      available: true,
+    ),
+    _Item('showLeaderboard', 'Liderlik tablosunu göster', 'Kapalıyken sıralama kartı görünmez.', available: true),
+    _Item(
+      'hideMeFromLeaderboard',
+      'Beni sıralamada gösterme',
+      'Adın liderlik tablosunda kimseye görünmez; sıralama senden sonrakilerle devam eder.',
+      available: true,
+    ),
   ]),
   _Group('Okuma', Icons.record_voice_over_rounded, [
     _Item('readAloud', 'Sesli okuma', 'Problem metnini ve Koda\'nın cevaplarını Türkçe sesle okur.'),

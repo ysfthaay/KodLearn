@@ -37,9 +37,12 @@ void main() {
     expect(find.text('Farkı göster'), findsOneWidget);
   });
 
-  testWidgets('compile errors point at the line', (tester) async {
+  testWidgets('compile errors point at the line, gently', (tester) async {
     await tester.pumpWidget(_host(_bar(RunPhase.graded, const RunOutcome(status: 'COMPILE_ERROR', accuracy: 0), 4)));
-    expect(find.text('Kod derlenemedi. 4. satıra bak. Hata mesajı terminalde.'), findsOneWidget);
+    expect(find.text('Kod henüz derlenmiyor. 4. satıra bak. Derleyicinin mesajı terminalde.'), findsOneWidget);
+    // No red for a normal setback.
+    final text = tester.widget<Text>(find.textContaining('Kod henüz derlenmiyor'));
+    expect(text.style!.color, isNot(const Color(0xFFEF4444)));
   });
 
   testWidgets('empty output is named', (tester) async {

@@ -52,6 +52,9 @@ class _DashboardPageState extends State<DashboardPage> {
   // has logged in. Populated from /api/code/streak; falls back to the
   // inference-from-streak path if the field is missing.
   List<int> _weekActiveDays = const [];
+  // Rest day this week (0 = Mon), and whether it was used on this login.
+  int? _restDayIndex;
+  bool _restDayUsed = false;
 
   List<Map<String, dynamic>> _leaders = [];
   bool _leadersLoading = true;
@@ -213,6 +216,8 @@ class _DashboardPageState extends State<DashboardPage> {
           _weekActiveDays = (waw is List)
               ? waw.map((e) => (e as num).toInt()).toList()
               : const [];
+          _restDayIndex = (streakData['restDayIndex'] as num?)?.toInt();
+          _restDayUsed = streakData['restDayUsed'] == true;
               
           // ── YÜKLEME TAMAMLANDI ──
           _isLoading = false;
@@ -937,6 +942,8 @@ class _DashboardPageState extends State<DashboardPage> {
                         interval: const Duration(milliseconds: 90),
                         child: Column(
                         children: [
+                          // "Günlük seriyi göster" off: no streak card.
+                          if (prefs.showStreak)
                           StaggeredChild(
                             index: 0,
                             child: Builder(builder: (_) {
@@ -960,12 +967,15 @@ class _DashboardPageState extends State<DashboardPage> {
                                           ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'].asMap().entries.map((e) {
                                         final bool active = activeDays[e.key];
                                         final bool isToday = e.key == todayIdx;
-                                        return Column(children: [
-                                          Container(
+                                        // Rest day: a moon, neither active nor missed.
+                                        final bool isRest = e.key == _restDayIndex;
+                                        final dot = Container(
                                             width: 22,
                                             height: 22,
                                             decoration: BoxDecoration(
-                                              color: active ? accentColor : textColor.withOpacity(0.05),
+                                              color: active
+                                                  ? accentColor
+                                                  : (isRest ? accentColor.withOpacity(0.15) : textColor.withOpacity(0.05)),
                                               shape: BoxShape.circle,
                                               border: isToday && !active
                                                   ? Border.all(color: accentColor.withOpacity(0.6), width: 1.5)
@@ -973,8 +983,12 @@ class _DashboardPageState extends State<DashboardPage> {
                                             ),
                                             child: active
                                                 ? const Icon(Icons.check, size: 12, color: Colors.white)
-                                                : null,
-                                          ),
+                                                : (isRest
+                                                    ? const Icon(Icons.bedtime_rounded, size: 12, color: accentColor)
+                                                    : null),
+                                          );
+                                        return Column(children: [
+                                          isRest ? Tooltip(message: 'Dinlenme günü', child: dot) : dot,
                                           const SizedBox(height: 4),
                                           Text(e.value,
                                               style: TextStyle(
@@ -985,13 +999,18 @@ class _DashboardPageState extends State<DashboardPage> {
                                         ]);
                                       }).toList(),
                                     ),
+                                    if (_restDayUsed) ...[
+                                      const SizedBox(height: 10),
+                                      Text('Dün dinlenme günündü; serin korundu.',
+                                          style: TextStyle(fontSize: 11.5, color: subtitleColor)),
+                                    ],
                                   ],
                                 ),
                               ),
                             );
                           }),
                           ),
-                          const SizedBox(height: 20),
+                          if (prefs.showStreak) const SizedBox(height: 20),
                           StaggeredChild(
                             index: 1,
                             child: _buildGlassCard(
@@ -1065,7 +1084,9 @@ class _DashboardPageState extends State<DashboardPage> {
                             ),
                           ),
                           ),
-                          const SizedBox(height: 20),
+                          // "Liderlik tablosunu göster" off: no leaderboard.
+                          if (prefs.showLeaderboard) const SizedBox(height: 20),
+                          if (prefs.showLeaderboard)
                           StaggeredChild(
                             index: 3,
                             child: _buildGlassCard(
@@ -1123,6 +1144,12 @@ class _DashboardPageState extends State<DashboardPage> {
                                         subtitleColor,
                                       );
                                     }),
+                                  if (prefs.hideMeFromLeaderboard)
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 4),
+                                      child: Text('Sen sıralamada görünmüyorsun.',
+                                          style: TextStyle(fontSize: 11.5, color: subtitleColor)),
+                                    ),
                                 ],
                               ),
                             ),

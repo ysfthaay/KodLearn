@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/problems.dart';
+import '../state/preferences.dart';
 import '../widgets/activity_heatmap.dart';
 import '../widgets/kodlearn_page.dart';
 import '../widgets/notify.dart';
@@ -694,6 +695,8 @@ class _ProfilePageState extends State<ProfilePage> {
               label: 'Tamamlanan',
               value: '${completed.length}/${problems.length}',
             ),
+            // Hidden with "Günlük seriyi göster" off.
+          if (PreferencesScope.of(context).showStreak)
             BannerStat(icon: Icons.local_fire_department_rounded, label: 'Günlük Seri', value: '$streak gün'),
           ],
         ),

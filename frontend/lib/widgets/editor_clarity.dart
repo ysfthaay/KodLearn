@@ -18,7 +18,9 @@ const _kAccent = Color(0xFFAF4C00);
 const _kText = Color(0xFF111111);
 const _kSubtitle = Color(0xAA000000);
 const _kSuccess = Color(0xFF10B981);
-const _kDanger = Color(0xFFEF4444);
+// Warm amber for normal setbacks (compile errors, wrong output, a failed
+// check): noticeable, but not an alarm (accessibility Phase 6).
+const _kGentle = Color(0xFFB45309);
 
 enum RunPhase { idle, running, grading, graded, gradeFailed }
 
@@ -273,7 +275,7 @@ class RunStatusBar extends StatelessWidget {
       case RunPhase.grading:
         return (Icons.hourglass_top_rounded, _kSubtitle, 'Çıktın kontrol ediliyor…', null, null);
       case RunPhase.gradeFailed:
-        return (Icons.cloud_off_rounded, _kDanger, 'Kodun değerlendirilemedi. Tekrar çalıştırmayı dene.', null, null);
+        return (Icons.cloud_off_rounded, _kGentle, 'Kodun değerlendirilemedi. Tekrar çalıştırmayı dene.', null, null);
       case RunPhase.graded:
         break;
     }
@@ -281,13 +283,19 @@ class RunStatusBar extends StatelessWidget {
     final o = outcome!;
     if (o.status == 'COMPILE_ERROR') {
       final where = errorLine > 0 ? ' $errorLine. satıra bak.' : '';
-      return (Icons.error_outline_rounded, _kDanger, 'Kod derlenemedi.$where Hata mesajı terminalde.', 'Terminal', onShowTerminal);
+      return (
+        Icons.build_circle_outlined,
+        _kGentle,
+        'Kod henüz derlenmiyor.$where Derleyicinin mesajı terminalde.',
+        'Terminal',
+        onShowTerminal,
+      );
     }
     if (o.status == 'RUNTIME_ERROR') {
       return (
-        Icons.error_outline_rounded,
-        _kDanger,
-        'Program hata verdi ya da 10 saniyede bitmedi. Ayrıntı terminalde.',
+        Icons.build_circle_outlined,
+        _kGentle,
+        'Program bir hatayla durdu ya da 10 saniyede bitmedi. Ayrıntı terminalde.',
         'Terminal',
         onShowTerminal,
       );
@@ -387,7 +395,7 @@ class ComparisonView extends StatelessWidget {
 
   TableRow _row(DiffLine line) {
     final same = line.status == LineStatus.same;
-    final bg = same ? Colors.transparent : _kDanger.withValues(alpha: 0.14);
+    final bg = same ? Colors.transparent : const Color(0xFFF59E0B).withValues(alpha: 0.14);
     return TableRow(
       decoration: BoxDecoration(color: bg),
       children: [
@@ -396,14 +404,14 @@ class ComparisonView extends StatelessWidget {
           child: Row(
             children: [
               Icon(same ? Icons.check_rounded : Icons.close_rounded,
-                  size: 12, color: same ? const Color(0xFF6EE7B7) : const Color(0xFFFCA5A5)),
+                  size: 12, color: same ? const Color(0xFF6EE7B7) : const Color(0xFFFDBA74)),
               const SizedBox(width: 2),
               Text('${line.number}', style: _mono.copyWith(fontSize: 11, color: Colors.white38)),
             ],
           ),
         ),
         _cell(line.expected, missingText: '(fazla satır)', color: same ? Colors.white70 : const Color(0xFF86EFAC)),
-        _cell(line.actual, missingText: '(eksik satır)', color: same ? Colors.white70 : const Color(0xFFFCA5A5)),
+        _cell(line.actual, missingText: '(eksik satır)', color: same ? Colors.white70 : const Color(0xFFFDBA74)),
       ],
     );
   }

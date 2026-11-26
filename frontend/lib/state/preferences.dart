@@ -188,6 +188,9 @@ class AppPreferences {
   String get focusTimer => get('focusTimer') as String;
   bool get movementReminder => get('movementReminder') as bool;
   bool get progressiveHints => get('progressiveHints') as bool;
+  bool get showStreak => get('showStreak') as bool;
+  bool get showLeaderboard => get('showLeaderboard') as bool;
+  bool get hideMeFromLeaderboard => get('hideMeFromLeaderboard') as bool;
 
   /// Koda's style, sent with every Koda request: {tone, length}.
   Map<String, String> get kodaStyle => {

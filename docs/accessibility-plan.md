@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0–4 done (2026-11-26), Phase 6 next · **Last updated:** 2026-11-26
+**Status:** Phases 0–4 and 6 done (2026-11-26), Phase 5 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -145,13 +145,15 @@ Checked with real Gemini replies on problem 5: warm/normal stays encouraging (ex
 
 **Content:** Claude drafts all steps in Turkish; Yusuf reviews them before they ship (decision 3).
 
-### Phase 6 — Lower the pressure · M
+### Phase 6 — Lower the pressure · M · ✅ done
 - `showStreak` / `showLeaderboard`: hide the cards (dashboard and profile).
 - **Rest days:** `/streak` keeps the streak if exactly one day was missed and no rest day was used this week (`restDayWeekStart` on the user doc).
 - **Hide me from the leaderboard:** the backend skips those users (over-fetch and filter).
 - Kinder wording for wrong answers everywhere; no red "failure" styling for a normal wrong try.
 
 **Done when:** a learner can use KodLearn with no streaks, rankings or countdowns visible.
+
+Built: streak logic moved to `backend/src/services/streak.js` (tested); a rest day shows as a moon in the week row and is read from the saved setting on the server. Leaderboard opt-out in `services/leaderboard.js` (over-fetch, then filter). Compile/runtime setbacks, the comparison rows and low accuracy badges use amber/grey instead of red, with gentler wording ("Kod henüz derlenmiyor").
 
 ### Phase 7 — Input and reading · L
 - **Screen readers:** wrap the 20 custom `GestureDetector` buttons in `Semantics` (or move to `FocusableActionDetector`) with Turkish labels; check heading order.

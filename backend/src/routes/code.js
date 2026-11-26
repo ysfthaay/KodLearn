@@ -7,6 +7,8 @@ const { runCode } = require('../services/codeRunner');
 const { getFeedback, chat, getHint } = require('../services/aiTutor');
 const { gradeDetails, PASS_THRESHOLD } = require('../services/grader');
 const { CHAPTERS, getProblem } = require('../data/problems');
+const { computeStreak } = require('../services/streak');
+const { buildLeaders } = require('../services/leaderboard');
 
 const POINTS_PER_PROBLEM = 10;
 
@@ -245,76 +247,41 @@ router.post('/streak', requireAuth, async (req, res) => {
     const userData = userDoc.data() || {};
 
     const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const lastLogin = userData.lastLoginDate ? userData.lastLoginDate.toDate() : null;
+    const toDate = (v) => (v && typeof v.toDate === 'function' ? v.toDate() : null);
+    // Rest days come from the learner's saved setting, read here on the
+    // server, so a request can't grant itself one.
+    const restDaysEnabled = !!(userData.preferences && userData.preferences.restDays === true);
 
-    // ── Total streak (multi-week, only resets if a calendar day is missed) ──
-    let streak = userData.streak || 0;
-    if (lastLogin) {
-      const lastLoginDay = new Date(lastLogin.getFullYear(), lastLogin.getMonth(), lastLogin.getDate());
-      const diffDays = Math.round((today - lastLoginDay) / (1000 * 60 * 60 * 24));
-      if (diffDays === 0) {
-        // Same day, no change.
-      } else if (diffDays === 1) {
-        streak += 1;
-      } else {
-        streak = 1;
-      }
-    } else {
-      streak = 1;
-    }
-
-    // ── Weekly active-days tracking ──
-    // JS Date.getDay() is 0=Sun…6=Sat. Convert to ISO-style 0=Mon…6=Sun so
-    // the array indices line up with the UI's "P S Ç P C C P" row, which
-    // reads left-to-right starting with Monday.
-    const jsDow = today.getDay();
-    const todayMondayIdx = jsDow === 0 ? 6 : jsDow - 1;
-    const thisMonday = new Date(today);
-    thisMonday.setDate(today.getDate() - todayMondayIdx);
-
-    // weekActiveDays is rebuilt each call from two sources:
-    //   1) Backfill from streak: `streak === N` means today plus the
-    //      previous N-1 days were active. Mark those on or after Monday.
-    //   2) The stored array, only if it belongs to the current week. This
-    //      keeps days that aren't part of the current streak.
-    // Crossing into a new Monday resets naturally: storedWeekStart won't
-    // match thisMonday, so nothing from last week gets merged in.
-    const activeDaysSet = new Set();
-
-    const daysToBackfill = Math.min(streak, todayMondayIdx + 1);
-    for (let i = 0; i < daysToBackfill; i++) {
-      activeDaysSet.add(todayMondayIdx - i);
-    }
-
-    const storedWeekStart = userData.weekStart ? userData.weekStart.toDate() : null;
-    if (storedWeekStart &&
-        storedWeekStart.getTime() === thisMonday.getTime() &&
-        Array.isArray(userData.weekActiveDays)) {
-      for (const d of userData.weekActiveDays) {
-        if (typeof d === 'number' && d >= 0 && d <= 6) {
-          activeDaysSet.add(d);
-        }
-      }
-    }
-
-    const weekActiveDays = [...activeDaysSet].sort((a, b) => a - b);
+    const r = computeStreak({
+      now,
+      streak: userData.streak || 0,
+      lastLogin: toDate(userData.lastLoginDate),
+      restDaysEnabled,
+      lastRestDay: toDate(userData.lastRestDay),
+      weekStart: toDate(userData.weekStart),
+      weekActiveDays: userData.weekActiveDays,
+    });
 
     await userRef.set({
-      streak,
+      streak: r.streak,
       lastLoginDate: now,
-      weekStart: thisMonday,
-      weekActiveDays,
+      weekStart: r.weekStart,
+      weekActiveDays: r.weekActiveDays,
+      ...(r.restDayUsedNow ? { lastRestDay: r.lastRestDay } : {}),
     }, { merge: true });
 
     // Logging in counts as activity for the heatmap.
     await _recordActivity(userRef, userData, 1);
 
     res.json({
-      streak,
+      streak: r.streak,
       lastLoginDate: now.getTime(),
-      weekActiveDays,
-      weekStart: thisMonday.getTime(),
+      weekActiveDays: r.weekActiveDays,
+      weekStart: r.weekStart.getTime(),
+      // Weekday index (0 = Mon) of this week's rest day, if any, and whether
+      // one was used just now (the dashboard mentions it once).
+      restDayIndex: r.restDayIndex,
+      restDayUsed: r.restDayUsedNow,
     });
 
   } catch (error) {
@@ -327,22 +294,14 @@ router.get('/leaderboard', async (req, res) => {
   try {
     const limit = Math.min(parseInt(req.query.limit, 10) || 10, 50);
 
+    // Over-fetch so the list stays full after leaving out learners who
+    // chose "Beni sıralamada gösterme".
     const snapshot = await db.collection('users')
       .orderBy('totalScore', 'desc')
-      .limit(limit)
+      .limit(Math.min(limit * 3 + 10, 200))
       .get();
 
-    const leaders = snapshot.docs.map((doc, idx) => {
-      const data = doc.data() || {};
-      const fullName = `${data.name || ''} ${data.surname || ''}`.trim();
-      const fallback = (data.email || 'Anon').split('@')[0];
-      return {
-        uid: doc.id,
-        rank: idx + 1,
-        name: fullName.length > 0 ? fullName : fallback,
-        score: data.totalScore || 0,
-      };
-    });
+    const leaders = buildLeaders(snapshot.docs.map((doc) => ({ id: doc.id, data: doc.data() })), limit);
 
     res.json({ leaders });
   } catch (error) {
