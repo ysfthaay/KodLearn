@@ -12,7 +12,9 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import '../data/problems.dart';
 import '../services/api.dart';
 import '../state/preferences.dart';
+import '../logic/focus_timer.dart';
 import '../widgets/confetti_burst.dart';
+import '../widgets/focus_widgets.dart';
 import '../widgets/editor_clarity.dart';
 import '../widgets/notify.dart';
 import '../widgets/staggered_fade_in.dart';
@@ -67,6 +69,21 @@ int main() {
   RunOutcome? _outcome;
   int _bottomTab = 0; // 0 = terminal, 1 = comparison
 
+  // ── Odak Modu (Phase 2) ──
+  // Koda's panel can be hidden; the editor opens with it hidden when
+  // "Sade editör" is on. A dot on the navbar button marks new messages.
+  bool _kodaHidden = false;
+  bool _kodaHiddenInitialised = false;
+  bool _kodaUnread = false;
+  // Focus timer (starts only when the learner presses start) and the
+  // movement reminder (counts minutes in which the code changed).
+  final _focusTimer = FocusTimer();
+  Timer? _focusTick;
+  final _activity = ActivityTracker();
+  Timer? _activityTimer;
+  bool _codeChangedThisMinute = false;
+  String _lastCodeText = '';
+
   // Bumped each time the user completes a problem in this session. Used as
   // the trigger key for the ConfettiBurst — incrementing replays the burst.
   int _confettiTrigger = 0;
@@ -115,6 +132,12 @@ int main() {
     if (!_sessionInitialised && _problem != null) {
       _sessionInitialised = true;
       _initSession();
+    }
+    // "Sade editör": open with Koda's panel hidden (once; then it's the
+    // learner's toggle).
+    if (!_kodaHiddenInitialised) {
+      _kodaHiddenInitialised = true;
+      _kodaHidden = PreferencesScope.of(context).editorFocus;
     }
     if (!_taskRequested && _problem != null) {
       _taskRequested = true;
@@ -205,10 +228,120 @@ int main() {
     super.initState();
     _codeController.addListener(_scheduleBandUpdate);
     _codeScrollController.addListener(_scheduleBandUpdate);
+
+    _lastCodeText = _codeController.text;
+    _codeController.addListener(_noteCodeChange);
+    _focusTimer.addListener(_onFocusTimerChanged);
+    _focusTick = Timer.periodic(const Duration(seconds: 15), (_) => _tickFocusTimer());
+    _activityTimer = Timer.periodic(const Duration(minutes: 1), (_) => _tickActivity());
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // Odak Modu: Koda panel, focus timer, movement reminder
+  // ───────────────────────────────────────────────────────────────────────────
+
+  void _setKodaHidden(bool hidden) {
+    setState(() {
+      _kodaHidden = hidden;
+      if (!hidden) _kodaUnread = false;
+    });
+  }
+
+  void _noteCodeChange() {
+    if (_codeController.text != _lastCodeText) {
+      _lastCodeText = _codeController.text;
+      _codeChangedThisMinute = true;
+    }
+  }
+
+  void _onFocusTimerChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _tickFocusTimer() {
+    final phase = _focusTimer.phase;
+    if (phase == FocusPhase.idle || phase == FocusPhase.workDone) return;
+    final finished = _focusTimer.tick();
+    if (!mounted) return;
+    if (finished == FocusPhase.work) {
+      _showBreakDialog();
+    } else if (finished == FocusPhase.rest) {
+      showMessage(context, 'Mola bitti. Hazır olduğunda devam edebilirsin.', kind: MessageKind.success);
+    }
+  }
+
+  void _tickActivity() {
+    final changed = _codeChangedThisMinute;
+    _codeChangedThisMinute = false;
+    // Off, or the focus timer is already pacing breaks: nothing to do.
+    if (!appPreferences.prefs.movementReminder || _focusTimer.phase != FocusPhase.idle) {
+      _activity.reset();
+      return;
+    }
+    if (_activity.minute(wasActive: changed) && mounted) {
+      // The learner turned this reminder on, so it shows even when info
+      // messages are muted.
+      showMessage(
+        context,
+        '${_activity.remindAfterMinutes} dakikadır çalışıyorsun. Kısa bir mola? Kalk, biraz hareket et.',
+        kind: MessageKind.success,
+      );
+    }
+  }
+
+  void _onFocusTimerAction(String action) {
+    switch (action) {
+      case 'start':
+        _focusTimer.configure(appPreferences.prefs.focusTimer);
+        _focusTimer.startWork();
+      case 'pause':
+        _focusTimer.pause();
+      case 'resume':
+        _focusTimer.resume();
+      case 'rest':
+        _focusTimer.startRest();
+      case 'stop':
+        _focusTimer.stop();
+    }
+  }
+
+  Future<void> _showBreakDialog() async {
+    final takeBreak = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        icon: const Icon(Icons.self_improvement_rounded, color: accentColor, size: 36),
+        title: const Text('Mola zamanı'),
+        content: Text(
+          '${_focusTimer.workMinutes} dakika odaklandın. ${_focusTimer.restMinutes} dakika kalk, '
+          'biraz hareket et, su iç. Kodun burada seni bekliyor.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Şimdi değil')),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: FilledButton.styleFrom(backgroundColor: accentColor),
+            child: const Text('Molaya başla'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (takeBreak == true) {
+      _focusTimer.startRest();
+    } else if (takeBreak == false) {
+      _focusTimer.stop();
+    }
+    // Dismissed without choosing: stays at "Mola zamanı" in the chip.
   }
 
   @override
   void dispose() {
+    _focusTick?.cancel();
+    _activityTimer?.cancel();
+    _focusTimer.dispose();
+    _codeController.removeListener(_noteCodeChange);
     _codeController.removeListener(_scheduleBandUpdate);
     _codeScrollController.dispose();
     _autoSaveTimer?.cancel();
@@ -430,6 +563,7 @@ int main() {
         }
         if (feedback.isNotEmpty) {
           _chatHistory.add({'role': 'assistant', 'content': feedback});
+          if (_kodaHidden) _kodaUnread = true;
         }
       });
       _scrollChatToBottom();
@@ -453,6 +587,8 @@ int main() {
   // and `errorLine` is parked in state so the editor paints the band.
   Future<void> _fetchHint() async {
     if (_isHintLoading) return;
+    // The hint appears in Koda's panel, so asking for one opens it.
+    if (_kodaHidden) _setKodaHidden(false);
     setState(() {
       _isHintLoading = true;
     });
@@ -664,6 +800,27 @@ int main() {
                     ),
                   ),
                   ),
+                  const SizedBox(width: 10),
+                ],
+                // Odak Modu: focus timer (when chosen in settings) and the
+                // way back to Koda while its panel is hidden.
+                if (PreferencesScope.of(context).focusTimer != 'off') ...[
+                  FocusTimerChip(
+                    timer: FocusTimerView(
+                      phase: _focusTimer.phase.name,
+                      paused: _focusTimer.paused,
+                      minutesLeft: _focusTimer.minutesLeft,
+                      workMinutes: _focusTimer.phase == FocusPhase.idle
+                          ? int.parse(PreferencesScope.of(context).focusTimer.split('-').first)
+                          : _focusTimer.workMinutes,
+                      restMinutes: _focusTimer.restMinutes,
+                    ),
+                    onAction: _onFocusTimerAction,
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                if (_kodaHidden) ...[
+                  KodaToggleButton(unread: _kodaUnread, onTap: () => _setKodaHidden(false)),
                   const SizedBox(width: 10),
                 ],
                 // Secondary action — Get Hint. Distinct from "Çalıştır"
@@ -1060,7 +1217,8 @@ int main() {
                   ),
                 ),
 
-                // Chat panel (Aynı kaldı)
+                // Chat panel — hidden in "Sade editör" until asked for.
+                if (!_kodaHidden)
                 StaggeredChild(
                   index: 1,
                   child: Container(
@@ -1116,6 +1274,13 @@ int main() {
                                 ),
                                 child: const Text('Çevrimiçi',
                                     style: TextStyle(color: Color(0xFF10B981), fontSize: 10, fontWeight: FontWeight.w600)),
+                              ),
+                              IconButton(
+                                tooltip: 'Koda panelini gizle',
+                                onPressed: () => _setKodaHidden(true),
+                                icon: const Icon(Icons.keyboard_double_arrow_right_rounded, size: 20),
+                                color: subtitleColor,
+                                visualDensity: VisualDensity.compact,
                               ),
                             ],
                           ),

@@ -13,6 +13,8 @@ import '../data/course_content.dart';
 import '../data/problems.dart';
 import '../services/api.dart';
 import '../state/preferences.dart';
+import '../logic/next_step.dart';
+import '../widgets/focus_widgets.dart';
 import '../widgets/onboarding_tour.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/still_ink_background.dart';
@@ -70,6 +72,14 @@ class _DashboardPageState extends State<DashboardPage> {
   ];
 
   int _currentTopicIndex = 0;
+
+  // ── Odak Modu (Phase 2) ──
+  // With "Tek kartlık ana ekran" on, the centre panel shows only the next
+  // step until the learner asks for the full list.
+  bool _showFullList = false;
+  // Latest unfinished editor draft, for "Kaldığın yerden devam et".
+  CourseProblem? _resumeProblem;
+  DateTime? _resumeUpdatedAt;
 
   // Shared with the profile page and the command palette via
   // lib/data/problems.dart. Returns Map<String, dynamic> for backward-compat
@@ -213,10 +223,39 @@ class _DashboardPageState extends State<DashboardPage> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) OnboardingTour.maybeShow(context);
         });
+        _loadResume();
       }
     } catch (e) {
       debugPrint('Level yüklenemedi: $e');
       if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  /// Finds the most recently edited draft of a problem that isn't solved
+  /// yet (users/{uid}/editorSessions, written by the editor's autosave).
+  Future<void> _loadResume() async {
+    final user = _user;
+    if (user == null) return;
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .collection('editorSessions')
+          .orderBy('updatedAt', descending: true)
+          .limit(5)
+          .get();
+      for (final doc in snap.docs) {
+        final problem = findProblemById(doc.id);
+        if (problem == null || _completedProblems.contains(problem.id)) continue;
+        if (!mounted) return;
+        setState(() {
+          _resumeProblem = problem;
+          _resumeUpdatedAt = (doc.data()['updatedAt'] as Timestamp?)?.toDate();
+        });
+        return;
+      }
+    } catch (e) {
+      debugPrint('Son oturum bulunamadı: $e');
     }
   }
 
@@ -451,7 +490,17 @@ class _DashboardPageState extends State<DashboardPage> {
     final subtitleColor = const Color.fromARGB(170, 0, 0, 0);
     const accentColor = Color.fromARGB(255, 175, 76, 0);
     
-    final filteredList = _filteredProblems; 
+    final filteredList = _filteredProblems;
+    final prefs = PreferencesScope.of(context);
+    // Single-card dashboard (opt-in): the next step instead of the list.
+    final simple = prefs.simpleDashboard && !_showFullList;
+    final next = nextProblem(
+      isUnlocked: (p) => _isProblemUnlocked(p.toMap()),
+      completed: _completedProblems.toSet(),
+    );
+    // In single-card mode the next step already offers "Devam et" for its
+    // own draft, so the resume row only shows for a different problem.
+    final showResume = _resumeProblem != null && !(simple && _resumeProblem!.id == next?.id);
 
     return Scaffold(
       backgroundColor: bg,
@@ -507,7 +556,8 @@ class _DashboardPageState extends State<DashboardPage> {
                             ),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          if (!simple) const SizedBox(height: 20),
+                          if (!simple)
                           StaggeredChild(
                             index: 1,
                             child: _buildGlassCard(
@@ -753,6 +803,38 @@ class _DashboardPageState extends State<DashboardPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    if (showResume) ...[
+                                      ResumeCard(
+                                        problem: _resumeProblem!,
+                                        updatedAt: _resumeUpdatedAt,
+                                        onTap: () => context.go('/editor?id=${_resumeProblem!.id}'),
+                                      ),
+                                      const SizedBox(height: 16),
+                                    ],
+                                    if (simple) ...[
+                                      NextStepCard(
+                                        problem: next,
+                                        hasDraft: next != null && _resumeProblem?.id == next.id,
+                                        onStart: next == null ? null : () => context.go('/editor?id=${next.id}'),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      TextButton.icon(
+                                        onPressed: () => setState(() => _showFullList = true),
+                                        icon: const Icon(Icons.list_rounded, size: 18),
+                                        label: const Text('Tüm problemleri göster'),
+                                        style: TextButton.styleFrom(foregroundColor: const Color(0xFFAF4C00)),
+                                      ),
+                                    ] else ...[
+                                    if (prefs.simpleDashboard)
+                                      Padding(
+                                        padding: const EdgeInsets.only(bottom: 8),
+                                        child: TextButton.icon(
+                                          onPressed: () => setState(() => _showFullList = false),
+                                          icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                                          label: const Text('Sıradaki adıma dön'),
+                                          style: TextButton.styleFrom(foregroundColor: const Color(0xFFAF4C00)),
+                                        ),
+                                      ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
@@ -835,6 +917,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                         );
                                       },
                                     ),
+                                    ],
                                   ],
                                 ),
                               ),

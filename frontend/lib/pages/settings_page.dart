@@ -79,8 +79,18 @@ const _groups = <_Group>[
     ),
   ]),
   _Group('Odak', Icons.center_focus_strong_rounded, [
-    _Item('editorFocus', 'Sade editör', 'Editörde yalnızca kod ve terminal görünür; Koda bir tık uzakta.'),
-    _Item('simpleDashboard', 'Tek kartlık ana ekran', 'Ana ekranda yalnızca sıradaki problem gösterilir.'),
+    _Item(
+      'editorFocus',
+      'Sade editör',
+      "Editör, Koda paneli kapalı açılır; yalnızca görev, kod ve terminal görünür. Koda üst çubukta bir tık uzakta.",
+      available: true,
+    ),
+    _Item(
+      'simpleDashboard',
+      'Tek kartlık ana ekran',
+      'Ana ekranda yalnızca sıradaki problem büyük bir kartta gösterilir. Tüm liste bir tık uzakta.',
+      available: true,
+    ),
     _Item(
       'currentLineHighlight',
       'Bulunduğun satırı vurgula',
@@ -96,10 +106,16 @@ const _groups = <_Group>[
     _Item(
       'focusTimer',
       'Odak zamanlayıcısı',
-      'Çalışma ve mola sürelerini hatırlatır. Durdurmanın cezası yok.',
+      'Editörde üst çubuğa sakin bir sayaç ekler. Sen başlatırsın; dakika dakika ilerler, molada kalkmanı önerir. Durdurmanın cezası yok.',
+      available: true,
       choiceLabels: [('off', 'Kapalı'), ('15-5', '15 / 5 dk'), ('25-5', '25 / 5 dk')],
     ),
-    _Item('movementReminder', 'Hareket molası hatırlatıcısı', 'Uzun süre çalışınca kısa bir mola önerir.'),
+    _Item(
+      'movementReminder',
+      'Hareket molası hatırlatıcısı',
+      '40 dakika kesintisiz kod yazınca kısa bir mola önerir. 5 dakikalık ara molayı sıfırlar.',
+      available: true,
+    ),
   ]),
   _Group('Koda ve ipuçları', Icons.chat_bubble_outline_rounded, [
     _Item(

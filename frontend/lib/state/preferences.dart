@@ -183,6 +183,10 @@ class AppPreferences {
   bool get readingFont => get('readingFont') as bool;
   bool get currentLineHighlight => get('currentLineHighlight') as bool;
   bool get taskCardOpen => get('taskCardOpen') as bool;
+  bool get editorFocus => get('editorFocus') as bool;
+  bool get simpleDashboard => get('simpleDashboard') as bool;
+  String get focusTimer => get('focusTimer') as String;
+  bool get movementReminder => get('movementReminder') as bool;
 
   @override
   bool operator ==(Object other) =>

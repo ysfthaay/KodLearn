@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0, 1 and 3 done, Phase 2 partly (2026-11-26) · **Last updated:** 2026-11-26
+**Status:** Phases 0–3 done (2026-11-26), Phase 4 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -104,10 +104,11 @@ Biggest effect for the least work. Most of the motion goes through one widget.
 
 **Done when:** with Sakin Mod on, nothing on any page moves unless the user causes it.
 
-### Phase 2 — Odak Modu (Focus) · L · 🟡 partly done
+### Phase 2 — Odak Modu (Focus) · L · ✅ done
 - **Editor focus toggle:** hides the chat panel (slides away), accuracy badge and description. Koda stays one click away.
 - ✅ **Current-line highlight:** on by default. Its band and the error-line band are both placed from the text engine's caret position, so they stay on the right line when scrolling (the old error band ignored padding and scrolling).
 - ✅ **Task card open by default** (`taskCardOpen`), remembered when hidden; part of the Odak Modu preset.
+- ✅ Built as planned (opt-in, decision 6): hideable Koda panel with an unread dot (asking for a hint reopens it), the "Sıradaki Adım" card with "Tüm problemleri göster", "Kaldığın yerden devam et" (shown for everyone), the focus timer (starts only on request, counts whole minutes, asks before a break) and the movement reminder (40 active minutes; 5 quiet minutes reset it).
 - **"Sıradaki Adım" dashboard:** one large card showing the next unlocked, unsolved problem with a start button, plus a small link to the full list.
 - **"Kaldığın yerden devam et"** (pick up where you left off): the most recent `editorSessions` doc (by `updatedAt`) shown on the dashboard. The data already exists.
 - **Optional focus timer** (15/5 or 25/5): a small, calm countdown in the editor; the break screen suggests standing up; stopping it has no penalty.
