@@ -38,19 +38,26 @@ class NextStepCard extends StatelessWidget {
   final bool hasDraft;
   final VoidCallback? onStart;
 
-  const NextStepCard({super.key, required this.problem, required this.hasDraft, required this.onStart});
+  /// Solved / total problems in the next problem's chapter.
+  final int chapterDone;
+  final int chapterTotal;
 
+  const NextStepCard({
+    super.key,
+    required this.problem,
+    required this.hasDraft,
+    required this.onStart,
+    this.chapterDone = 0,
+    this.chapterTotal = 0,
+  });
+
+  // Sits directly in the dashboard's white panel: no border or shadow of
+  // its own (a card inside a card looked boxed in), full width.
   @override
   Widget build(BuildContext context) {
     final p = problem;
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: _kAccent.withValues(alpha: 0.35), width: 2),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 20, offset: const Offset(0, 8))],
-      ),
+    return SizedBox(
+      width: double.infinity,
       child: p == null ? _allDone(context) : _next(context, p),
     );
   }
@@ -102,7 +109,9 @@ class NextStepCard extends StatelessWidget {
         Text(p.summary,
             style: TextStyle(fontSize: 15, color: _kText, height: PreferencesScope.readingHeight(context, 1.5))),
         const SizedBox(height: 22),
-        SizedBox(
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SizedBox(
           height: 52,
           child: DecoratedBox(
             decoration: BoxDecoration(
@@ -124,6 +133,32 @@ class NextStepCard extends StatelessWidget {
             ),
           ),
         ),
+        ),
+        if (chapterTotal > 0) ...[
+          const SizedBox(height: 24),
+          Divider(height: 1, color: _kText.withValues(alpha: 0.08)),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              const Text('Bölüm ilerlemesi',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kSubtitle)),
+              const Spacer(),
+              Text('$chapterDone/$chapterTotal',
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _kAccent)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: chapterDone / chapterTotal,
+              minHeight: 6,
+              backgroundColor: _kAccent.withValues(alpha: 0.12),
+              valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
+              semanticsLabel: 'Bölüm ilerlemesi: $chapterDone / $chapterTotal',
+            ),
+          ),
+        ],
       ],
     );
   }

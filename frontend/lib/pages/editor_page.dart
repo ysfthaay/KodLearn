@@ -9,6 +9,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import '../data/problem_steps.dart';
 import '../data/problems.dart';
 import '../services/api.dart';
 import '../state/preferences.dart';
@@ -59,6 +60,9 @@ int main() {
   bool _completed = false;
   bool _isChatLoading = false;
   Map<String, dynamic>? _problem;
+  // "Adım adım problemler": ticked step indices, saved with the draft
+  // (users/{uid}/editorSessions/{problemId}.stepsDone).
+  Set<int> _stepsDone = {};
   List<Map<String, String>> _chatHistory = [];
 
   // ── Clarity (Phase 3): task text, run status, comparison ──
@@ -208,6 +212,55 @@ int main() {
     RenderEditable? found;
     node.visitChildren((child) => found ??= _findEditable(child));
     return found;
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // Step checklist
+  // ───────────────────────────────────────────────────────────────────────────
+
+  List<String>? get _steps {
+    final id = _problem?['id'] as String?;
+    return id == null ? null : kProblemSteps[id];
+  }
+
+  /// The first unticked step — sent to Koda so it helps with that step.
+  String? _currentStep() {
+    final steps = _steps;
+    if (steps == null || !appPreferences.prefs.stepChecklists) return null;
+    for (var i = 0; i < steps.length; i++) {
+      if (!_stepsDone.contains(i)) return steps[i].replaceAll('`', '');
+    }
+    return null;
+  }
+
+  void _toggleStep(int index) {
+    setState(() {
+      if (!_stepsDone.remove(index)) _stepsDone.add(index);
+    });
+    final ref = _sessionRef;
+    if (ref == null) return;
+    ref.set({'stepsDone': (_stepsDone.toList()..sort())}, SetOptions(merge: true)).catchError(
+      (Object e) => debugPrint('Adımlar kaydedilemedi: $e'),
+    );
+  }
+
+  /// The Görev card, above the code ([side] false) or as its own column.
+  Widget _taskCard({required bool side}) {
+    return TaskCard(
+      side: side,
+      description: _taskDescription,
+      expectedOutput: _expectedOutput,
+      fallbackSummary: _problemDescription(),
+      loading: _taskLoading,
+      // Remembered as a setting (Odak Modu default: open).
+      expanded: PreferencesScope.of(context).taskCardOpen,
+      onToggle: () => appPreferences.set('taskCardOpen', !appPreferences.prefs.taskCardOpen),
+      steps: PreferencesScope.of(context).stepChecklists ? _steps : null,
+      stepsDone: _stepsDone,
+      onToggleStep: _toggleStep,
+      // On top: about a quarter of the window at most; the rest scrolls.
+      maxBodyHeight: (MediaQuery.sizeOf(context).height * 0.26).clamp(96.0, 260.0),
+    );
   }
 
   // Full task text + exact expected output from the backend catalog.
@@ -388,6 +441,10 @@ int main() {
       if (snap.exists && mounted) {
         final data = snap.data();
         final savedCode = data?['code'] as String?;
+        final savedSteps = data?['stepsDone'];
+        if (savedSteps is List) {
+          setState(() => _stepsDone = savedSteps.whereType<num>().map((n) => n.toInt()).toSet());
+        }
         final ts = data?['updatedAt'] as Timestamp?;
 
         // Restore code only if there is meaningful saved content.
@@ -554,6 +611,7 @@ int main() {
           'code': _codeController.text,
           'problemId': _problem?['id'],
           'stdin': _stdinLog.join(),
+          'step': _currentStep(),
           'style': appPreferences.prefs.kodaStyle,
         }),
       );
@@ -620,6 +678,7 @@ int main() {
           'style': appPreferences.prefs.kodaStyle,
           if (level != null) 'level': level,
           if (level != null) 'previousHints': _hints.previousFor(level),
+          'step': _currentStep(),
         }),
       );
       if (response.statusCode != 200) {
@@ -676,6 +735,7 @@ int main() {
           'message': message,
           'problemId': _problem?['id'],
           'chatHistory': history,
+          'step': _currentStep(),
           'style': appPreferences.prefs.kodaStyle,
         }),
       );
@@ -734,6 +794,9 @@ int main() {
     // Error line, highlight setting or layout may have changed: re-place
     // the line bands after this frame (no-op if nothing moved).
     _scheduleBandUpdate();
+    // Wide screens: the task gets its own column between the code and Koda,
+    // so the code and terminal keep the full height.
+    final sideTask = _problem != null && MediaQuery.sizeOf(context).width >= 1100;
     return Scaffold(
       backgroundColor: bg,
       body: Stack(
@@ -962,19 +1025,11 @@ int main() {
                     index: 0,
                     child: Column(
                     children: [
-                    if (_problem != null)
+                    // Narrower screens: the task card sits above the code.
+                    if (_problem != null && !sideTask)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                        child: TaskCard(
-                          description: _taskDescription,
-                          expectedOutput: _expectedOutput,
-                          fallbackSummary: _problemDescription(),
-                          loading: _taskLoading,
-                          // Remembered as a setting (Odak Modu default: open).
-                          expanded: PreferencesScope.of(context).taskCardOpen,
-                          onToggle: () => appPreferences.set(
-                              'taskCardOpen', !appPreferences.prefs.taskCardOpen),
-                        ),
+                        child: _taskCard(side: false),
                       ),
                     Expanded(
                     child: Container(
@@ -987,7 +1042,13 @@ int main() {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
-                      child: Column(
+                      // The terminal takes ~30% of the editor box (120–300 px):
+                      // enough for typical output, and the code always keeps
+                      // the rest — instead of a fixed 200 px that could leave
+                      // the code no room at all.
+                      child: LayoutBuilder(builder: (context, editorBox) {
+                        final terminalHeight = (editorBox.maxHeight * 0.30).clamp(120.0, 300.0);
+                        return Column(
                         children: [
                           // macOS header
                           Container(
@@ -1091,7 +1152,7 @@ int main() {
 
                           // Terminal
                           Container(
-                            height: 200,
+                            height: terminalHeight,
                             decoration: BoxDecoration(
                               color: Colors.black.withOpacity(0.6),
                               border: const Border(top: BorderSide(color: Color(0xFF2A2A2A))),
@@ -1239,7 +1300,8 @@ int main() {
                             ),
                           ),
                         ],
-                      ),
+                      );
+                      }),
                     ),
                   ),
                     ),
@@ -1247,6 +1309,16 @@ int main() {
                     ),
                   ),
                 ),
+
+                // Task column (wide screens). Hidden, it's a slim tab.
+                if (sideTask)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12, bottom: 12, right: 12),
+                    child: SizedBox(
+                      width: PreferencesScope.of(context).taskCardOpen ? 340 : 56,
+                      child: _taskCard(side: true),
+                    ),
+                  ),
 
                 // Chat panel — hidden in "Sade editör" until asked for.
                 if (!_kodaHidden)

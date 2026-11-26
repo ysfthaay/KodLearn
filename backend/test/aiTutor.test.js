@@ -6,6 +6,7 @@ const {
   buildHintSystemPrompt,
   normalizeHintLevel,
   normalizePreviousHints,
+  normalizeStep,
 } = require('../src/services/aiTutor');
 const { getProblem } = require('../src/data/problems');
 
@@ -62,4 +63,17 @@ test('hint level and previous hints are validated', () => {
   assert.deepEqual(normalizePreviousHints('x'), []);
   assert.deepEqual(normalizePreviousHints(['a', '', 5, 'b', 'c', 'd']), ['b', 'c', 'd']);
   assert.equal(normalizePreviousHints(['x'.repeat(900)])[0].length, 500);
+});
+
+test('current step focuses Koda and is validated', () => {
+  const step = 'Dikdörtgenin çevre formülünü hatırla ve çevreyi hesapla.';
+  const tutor = buildTutorSystemPrompt(problem, '', null, step);
+  assert.match(tutor, /şu adım üzerinde çalışıyor: «Dikdörtgenin çevre formülünü/);
+  assert.match(tutor, /sonraki adımları önceden anlatma/);
+  assert.match(buildHintSystemPrompt(problem, { level: 1, step }), /«Dikdörtgenin çevre/);
+  assert.doesNotMatch(buildTutorSystemPrompt(problem), /adım üzerinde çalışıyor/);
+  assert.equal(normalizeStep(42), null);
+  assert.equal(normalizeStep('   '), null);
+  assert.equal(normalizeStep('a\n  b'), 'a b');
+  assert.equal(normalizeStep('x'.repeat(400)).length, 300);
 });

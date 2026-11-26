@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0–4 and 6 done (2026-11-26), Phase 5 next · **Last updated:** 2026-11-26
+**Status:** Phases 0–6 done (2026-11-26), Phase 7 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -137,13 +137,15 @@ Benefits every learner, not just neurodivergent ones.
 
 Checked with real Gemini replies on problem 5: warm/normal stays encouraging (exclamations, emoji); plain/short gives two literal sentences; hints go 1 (no line, a question about the formula) → 2 (points at line 4) → 3 (says what's wrong on line 4, no code). Editing the code restarts a hint sequence at level 1.
 
-### Phase 5 — Adım Adım problems · L (mostly content)
+### Phase 5 — Adım Adım problems · L (mostly content) · ✅ done
 - Add `steps` (3–5 short steps) to each of the 30 problems in `problems.dart`, e.g. ① değişkenleri tanımla (declare the variables) → ② hesapla (calculate) → ③ "Cevre: 22" formatında yazdır (print in the "Cevre: 22" format).
 - Checklist panel in the editor; the learner ticks steps (saved in `editorSessions/{problemId}.stepsDone`, already allowed by the rules).
 - Progress bar inside the problem.
 - Koda knows the current step and focuses hints on it.
 
 **Content:** Claude drafts all steps in Turkish; Yusuf reviews them before they ship (decision 3).
+
+Built: 110 reviewed steps in `docs/problem-steps.md` (the source; `frontend/tool/generate_problem_steps.dart` turns it into `lib/data/problem_steps.dart`). The checklist sits in the Görev card (CheckboxListTile, code in monospace, current step bold, "n/m adım" progress, badge in the collapsed header). Ticks are saved in the editor draft. The first unticked step goes to Koda with run feedback, chat and hints.
 
 ### Phase 6 — Lower the pressure · M · ✅ done
 - `showStreak` / `showLeaderboard`: hide the cards (dashboard and profile).

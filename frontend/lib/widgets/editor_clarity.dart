@@ -77,6 +77,19 @@ class TaskCard extends StatelessWidget {
   final bool expanded;
   final VoidCallback onToggle;
 
+  /// Step-by-step checklist ("Adım adım problemler"); null when off.
+  final List<String>? steps;
+  final Set<int> stepsDone;
+  final void Function(int index)? onToggleStep;
+
+  /// Tallest the open card's body may get; longer content scrolls inside
+  /// the card so it never squeezes the code editor below.
+  final double maxBodyHeight;
+
+  /// Side-panel variant (wide editor): fills the column's height and
+  /// scrolls inside; when hidden it becomes a slim vertical tab.
+  final bool side;
+
   const TaskCard({
     super.key,
     required this.description,
@@ -85,11 +98,24 @@ class TaskCard extends StatelessWidget {
     required this.loading,
     required this.expanded,
     required this.onToggle,
+    this.steps,
+    this.stepsDone = const {},
+    this.onToggleStep,
+    this.maxBodyHeight = 240,
+    this.side = false,
   });
+
+  Widget _fill(Widget body) => side ? Expanded(child: body) : body;
 
   @override
   Widget build(BuildContext context) {
     final text = description ?? (loading ? 'Görev yükleniyor…' : fallbackSummary);
+    if (side && !expanded) {
+      return _SideTab(
+        progress: steps == null ? null : '${stepsDone.length}/${steps!.length}',
+        onTap: onToggle,
+      );
+    }
     return Container(
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.85),
@@ -97,6 +123,9 @@ class TaskCard extends StatelessWidget {
         border: Border.all(color: _kAccent.withValues(alpha: 0.18), width: 1.5),
       ),
       child: Column(
+        // On top of the editor: size to the content. As a side panel: fill
+        // the column, with the body scrolling inside.
+        mainAxisSize: side ? MainAxisSize.max : MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Header doubles as the show/hide toggle.
@@ -123,6 +152,18 @@ class TaskCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 10),
                     const Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
+                    if (steps != null) ...[
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: _kAccent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text('${stepsDone.length}/${steps!.length}',
+                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent)),
+                      ),
+                    ],
                     const SizedBox(width: 10),
                     if (!expanded)
                       Expanded(
@@ -144,30 +185,29 @@ class TaskCard extends StatelessWidget {
             ),
           ),
           if (expanded)
-            Padding(
+            _fill(Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    text,
-                    style: TextStyle(fontSize: 13, color: _kText, height: PreferencesScope.readingHeight(context, 1.5)),
-                  ),
-                  if (expectedOutput != null) ...[
-                    const SizedBox(height: 10),
-                    const Text(
-                      'Beklenen çıktı',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3),
+              child: LayoutBuilder(builder: (context, c) {
+                final task = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      text,
+                      style: TextStyle(fontSize: 13, color: _kText, height: PreferencesScope.readingHeight(context, 1.5)),
                     ),
-                    const SizedBox(height: 4),
-                    Container(
-                      constraints: const BoxConstraints(maxHeight: 132),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF1A1A1A),
-                        borderRadius: BorderRadius.circular(10),
+                    if (expectedOutput != null) ...[
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Beklenen çıktı',
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3),
                       ),
-                      child: SingleChildScrollView(
+                      const SizedBox(height: 4),
+                      Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1A1A1A),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                         child: SelectableText(
                           expectedOutput!.replaceAll(RegExp(r'\n+$'), ''),
                           style: const TextStyle(
@@ -178,14 +218,207 @@ class TaskCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ],
-                ],
-              ),
-            ),
+                );
+                final checklist = steps == null
+                    ? null
+                    : _StepChecklist(steps: steps!, done: stepsDone, onToggle: onToggleStep);
+
+                // Wide: task | steps side by side, each scrolling on its own.
+                // Narrow: one column. Either way the body is capped at
+                // [maxBodyHeight].
+                final Widget body;
+                if (checklist != null && c.maxWidth >= 680 && !side) {
+                  body = Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 3, child: SingleChildScrollView(child: task)),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        flex: 2,
+                        child: SingleChildScrollView(
+                          child: Container(
+                            padding: const EdgeInsets.only(left: 16),
+                            decoration: BoxDecoration(
+                              border: Border(left: BorderSide(color: _kAccent.withValues(alpha: 0.15))),
+                            ),
+                            child: checklist,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                } else {
+                  body = SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [task, if (checklist != null) ...[const SizedBox(height: 12), checklist]],
+                    ),
+                  );
+                }
+                // The side panel has its own height; on top, cap it.
+                if (side) return body;
+                return ConstrainedBox(constraints: BoxConstraints(maxHeight: maxBodyHeight), child: body);
+              }),
+            )),
         ],
       ),
     );
+  }
+}
+
+/// The hidden side panel: a slim vertical tab that brings it back.
+class _SideTab extends StatelessWidget {
+  final String? progress;
+  final VoidCallback onTap;
+  const _SideTab({required this.progress, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      expanded: false,
+      label: progress == null ? 'Görevi göster' : 'Görevi göster, $progress adım',
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.85),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: _kAccent.withValues(alpha: 0.18), width: 1.5),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Column(
+              children: [
+                const Icon(Icons.chevron_left_rounded, color: _kAccent),
+                const SizedBox(height: 8),
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: _kAccent.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(Icons.assignment_rounded, size: 16, color: _kAccent),
+                ),
+                if (progress != null) ...[
+                  const SizedBox(height: 8),
+                  Text(progress!, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent)),
+                ],
+                const SizedBox(height: 12),
+                const RotatedBox(
+                  quarterTurns: 1,
+                  child: Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Adım adım" checklist: tickable steps, a progress bar, and the current
+/// (first unticked) step emphasised. Code in `backticks` is monospaced.
+class _StepChecklist extends StatelessWidget {
+  final List<String> steps;
+  final Set<int> done;
+  final void Function(int index)? onToggle;
+
+  const _StepChecklist({required this.steps, required this.done, required this.onToggle});
+
+  @override
+  Widget build(BuildContext context) {
+    final count = done.length;
+    final allDone = count >= steps.length;
+    final current = List.generate(steps.length, (i) => i).where((i) => !done.contains(i)).firstOrNull;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const Text('Adımlar',
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3)),
+            const Spacer(),
+            Text(
+              allDone ? 'Tüm adımlar tamam' : '$count/${steps.length} adım',
+              style: TextStyle(
+                  fontSize: 11, fontWeight: FontWeight.w700, color: allDone ? _kSuccess : _kAccent),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LinearProgressIndicator(
+            value: steps.isEmpty ? 0 : count / steps.length,
+            minHeight: 5,
+            backgroundColor: _kAccent.withValues(alpha: 0.12),
+            valueColor: AlwaysStoppedAnimation<Color>(allDone ? _kSuccess : _kAccent),
+            // The value must be numeric, so the count goes in the label.
+            semanticsLabel: 'Adım ilerlemesi: $count / ${steps.length}',
+          ),
+        ),
+        const SizedBox(height: 4),
+        for (var i = 0; i < steps.length; i++)
+          CheckboxListTile(
+            value: done.contains(i),
+            onChanged: onToggle == null ? null : (_) => onToggle!(i),
+            controlAffinity: ListTileControlAffinity.leading,
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            visualDensity: VisualDensity.compact,
+            activeColor: _kAccent,
+            title: _StepText(
+              '${i + 1}. ${steps[i]}',
+              done: done.contains(i),
+              current: i == current,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _StepText extends StatelessWidget {
+  final String text;
+  final bool done;
+  final bool current;
+  const _StepText(this.text, {required this.done, required this.current});
+
+  @override
+  Widget build(BuildContext context) {
+    final base = TextStyle(
+      fontSize: 13,
+      height: PreferencesScope.readingHeight(context, 1.45),
+      color: done ? _kSubtitle : _kText,
+      fontWeight: current ? FontWeight.w700 : FontWeight.w400,
+      decoration: done ? TextDecoration.lineThrough : null,
+      decorationColor: _kSubtitle,
+    );
+    final parts = text.split('`');
+    return Text.rich(TextSpan(
+      style: base,
+      children: [
+        for (var i = 0; i < parts.length; i++)
+          TextSpan(
+            text: parts[i],
+            style: i.isOdd
+                ? TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 12.5,
+                    backgroundColor: _kAccent.withValues(alpha: 0.08),
+                    color: done ? _kSubtitle : const Color(0xFF8A3B00),
+                  )
+                : null,
+          ),
+      ],
+    ));
   }
 }
 

@@ -138,7 +138,12 @@ const _groups = <_Group>[
       'Önce yönlendirme, sonra satır, sonra neyin yanlış olduğu. Kodu hiç vermez; sonrakini sen istersin.',
       available: true,
     ),
-    _Item('stepChecklists', 'Adım adım problemler', 'Her problem küçük, işaretlenebilir adımlara bölünür.'),
+    _Item(
+      'stepChecklists',
+      'Adım adım problemler',
+      'Görev kartında problem 3-5 küçük adıma bölünür; işaretledikçe ilerleme çubuğu dolar. Koda sıradaki adıma odaklanır.',
+      available: true,
+    ),
     _Item(
       'showToasts',
       'Bilgi mesajları',

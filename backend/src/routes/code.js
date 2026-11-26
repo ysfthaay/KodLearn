@@ -68,7 +68,7 @@ async function _awardCompletion(userRef, problemId) {
 
 router.post('/run', requireAuth, async (req, res) => {
   try {
-    const { code, problemId, stdin, style } = req.body;
+    const { code, problemId, stdin, style, step } = req.body;
     const uid = req.user.uid;
     const problem = getProblem(problemId);
 
@@ -77,7 +77,7 @@ router.post('/run', requireAuth, async (req, res) => {
     }
 
     const result = await runCode(code, typeof stdin === 'string' ? stdin : '');
-    const feedback = await getFeedback(code, result, problem ? problem.id : null, { style });
+    const feedback = await getFeedback(code, result, problem ? problem.id : null, { style, step });
 
     let accuracy = 0;
     let gradeCheck = null;
@@ -198,7 +198,7 @@ router.get('/level/:uid', requireAuth, async (req, res) => {
 
 router.post('/hint', requireAuth, async (req, res) => {
   try {
-    const { code, problemId, style, level, previousHints } = req.body;
+    const { code, problemId, style, level, previousHints, step } = req.body;
     if (typeof code !== 'string' || code.trim() === '') {
       return res.status(400).json({ error: 'Kod boş olamaz' });
     }
@@ -206,7 +206,7 @@ router.post('/hint', requireAuth, async (req, res) => {
     const problem = getProblem(problemId);
     // `level` (1–3) asks for a progressive hint; without it, the classic
     // single hint. `previousHints` keeps a sequence from repeating itself.
-    const result = await getHint(code, problem ? problem.id : null, { style, level, previousHints });
+    const result = await getHint(code, problem ? problem.id : null, { style, level, previousHints, step });
     // Always returns { success, errorLine, hint, level, hasMore }, even on
     // internal errors.
     res.json(result);
@@ -218,7 +218,7 @@ router.post('/hint', requireAuth, async (req, res) => {
 
 router.post('/chat', requireAuth, async (req, res) => {
   try {
-    const { message, problemId, chatHistory, style } = req.body;
+    const { message, problemId, chatHistory, style, step } = req.body;
 
     if (typeof message !== 'string' || message.trim() === '') {
       return res.status(400).json({ error: 'Mesaj boş olamaz' });
@@ -230,6 +230,7 @@ router.post('/chat', requireAuth, async (req, res) => {
       problem ? problem.id : null,
       Array.isArray(chatHistory) ? chatHistory : [],
       style,
+      step,
     );
     res.json({ response });
 

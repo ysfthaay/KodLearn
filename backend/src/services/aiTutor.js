@@ -103,7 +103,24 @@ function styleRules(style) {
   return lines.join('\n');
 }
 
-const buildTutorSystemPrompt = (problem, extraLines = '', style = null) => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
+// Step-by-step problems (accessibility Phase 5): the learner's first
+// unticked checklist step, so Koda helps with that step and doesn't run
+// ahead. Plain text, at most 300 characters; anything else is ignored.
+function normalizeStep(step) {
+  if (typeof step !== 'string') return null;
+  const t = step.replace(/\s+/g, ' ').trim();
+  return t ? t.slice(0, 300) : null;
+}
+
+function stepRule(step) {
+  const s = normalizeStep(step);
+  return s
+    ? `\nÖğrenci şu an kontrol listesindeki şu adım üzerinde çalışıyor: «${s}»
+Yardımını bu adıma odakla; sonraki adımları önceden anlatma.`
+    : '';
+}
+
+const buildTutorSystemPrompt = (problem, extraLines = '', style = null, step = null) => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
 Türkçe konuşuyorsun.
 Öğrenciye asla direkt cevabı söylemiyorsun.
 Onları düşündürecek sorular soruyorsun.
@@ -115,9 +132,9 @@ Problem açıklaması: ${problem.description}
 Beklenen çıktı: ${_expectedForPrompt(problem)}
 Bu problemde öğrencinin öğrenmesi gereken kavramlar: ${problem.concepts.join(', ')}
 Yönlendirmelerini bu kavramlara göre yap.
-` : ''}${extraLines}`;
+` : ''}${extraLines}${stepRule(step)}`;
 
-const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null } = {}) => {
+const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null, step = null } = {}) => {
   try {
     const statusMessages = {
       SUCCESS: 'Kod başarıyla çalıştı.',
@@ -126,7 +143,7 @@ const getFeedback = async (code, result, problemId = null, { chatHistory = [], s
     };
 
     const problem = getProblem(problemId);
-    const systemPrompt = buildTutorSystemPrompt(problem, '', style);
+    const systemPrompt = buildTutorSystemPrompt(problem, '', style, step);
 
     const prompt = `Öğrencinin yazdığı C kodu:
 \`\`\`c
@@ -153,13 +170,14 @@ Lütfen öğrenciye bu problemi çözmesi için yardımcı ol.`;
   }
 };
 
-const chat = async (userMessage, problemId = null, chatHistory = [], style = null) => {
+const chat = async (userMessage, problemId = null, chatHistory = [], style = null, step = null) => {
   try {
     const problem = getProblem(problemId);
     const systemPrompt = buildTutorSystemPrompt(
       problem,
       '\nCevapların çok uzun olmamalı, kısa ve öz olmalı.',
       style,
+      step,
     );
 
     const model = genAI().getGenerativeModel({
@@ -242,7 +260,7 @@ function normalizePreviousHints(previousHints) {
     .map((h) => h.slice(0, 500));
 }
 
-function buildHintSystemPrompt(problem, { style = null, level = null, previousHints = [] } = {}) {
+function buildHintSystemPrompt(problem, { style = null, level = null, previousHints = [], step = null } = {}) {
   const lvl = normalizeHintLevel(level);
   const earlier = normalizePreviousHints(previousHints);
   return `Sen "Koda" adında bir C programlama eğitmenisin.
@@ -256,12 +274,12 @@ Kural: "hint" alanı Türkçe olmalı, kısa olmalı, doğrudan cevabı vermemel
 "errorLine" 1'den başlar. Belirgin bir tek satır işaret edilemiyorsa 0 ver.
 ${lvl ? HINT_LEVELS[lvl] : ''}
 ${earlier.length ? `Bu kod için daha önce verilen ipuçları (tekrarlama, bir adım ileri git):
-${earlier.map((h, i) => `${i + 1}. ${h}`).join('\n')}` : ''}
+${earlier.map((h, i) => `${i + 1}. ${h}`).join('\n')}` : ''}${stepRule(step)}
 "hint" alanının üslubu için:
 ${styleRules(style)}`;
 }
 
-const getHint = async (code, problemId = null, { style = null, level = null, previousHints = [] } = {}) => {
+const getHint = async (code, problemId = null, { style = null, level = null, previousHints = [], step = null } = {}) => {
   const lvl = normalizeHintLevel(level);
   const fallback = {
     success: false,
@@ -272,7 +290,7 @@ const getHint = async (code, problemId = null, { style = null, level = null, pre
   };
   try {
     const problem = getProblem(problemId);
-    const systemPrompt = buildHintSystemPrompt(problem, { style, level: lvl, previousHints });
+    const systemPrompt = buildHintSystemPrompt(problem, { style, level: lvl, previousHints, step });
 
     const userPrompt = `Öğrencinin kodu:
 \`\`\`c
@@ -329,4 +347,5 @@ module.exports = {
   buildHintSystemPrompt,
   normalizeHintLevel,
   normalizePreviousHints,
+  normalizeStep,
 };

@@ -61,4 +61,33 @@ void main() {
     await tester.pumpWidget(_host(KodaToggleButton(unread: true, onTap: () {})));
     expect(find.bySemanticsLabel('Koda panelini göster, yeni mesaj var'), findsOneWidget);
   });
+
+  testWidgets('next step fills its panel (no floating card) and shows chapter progress', (tester) async {
+    final controller = PreferencesController()..setForTest(AppPreferences.defaults);
+    await tester.pumpWidget(MaterialApp(
+      home: PreferencesScope(
+        controller: controller,
+        child: Scaffold(
+          body: Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: 700,
+              child: Column(children: [
+                NextStepCard(
+                  problem: findProblemById('8'),
+                  hasDraft: true,
+                  onStart: () {},
+                  chapterDone: 2,
+                  chapterTotal: 5,
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    ));
+    expect(tester.getSize(find.byType(NextStepCard)).width, 700);
+    expect(find.text('Bölüm ilerlemesi'), findsOneWidget);
+    expect(find.text('2/5'), findsOneWidget);
+  });
 }

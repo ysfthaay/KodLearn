@@ -779,6 +779,9 @@ class _DashboardPageState extends State<DashboardPage> {
                             child: StaggeredChild(
                               index: 0,
                               child: Container(
+                            // Full width even when the content is narrow
+                            // (the single next-step view).
+                            width: double.infinity,
                             margin: const EdgeInsets.fromLTRB(24, 16, 24, 24),
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(0.94),
@@ -821,6 +824,16 @@ class _DashboardPageState extends State<DashboardPage> {
                                         problem: next,
                                         hasDraft: next != null && _resumeProblem?.id == next.id,
                                         onStart: next == null ? null : () => context.go('/editor?id=${next.id}'),
+                                        chapterDone: next == null
+                                            ? 0
+                                            : problems
+                                                .where((p) =>
+                                                    p['chapterIndex'] == next.chapterIndex &&
+                                                    _completedProblems.contains(p['id']))
+                                                .length,
+                                        chapterTotal: next == null
+                                            ? 0
+                                            : problems.where((p) => p['chapterIndex'] == next.chapterIndex).length,
                                       ),
                                       const SizedBox(height: 12),
                                       TextButton.icon(
