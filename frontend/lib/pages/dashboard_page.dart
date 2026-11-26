@@ -12,6 +12,7 @@ import 'package:video_player/video_player.dart';
 import '../data/course_content.dart';
 import '../data/problems.dart';
 import '../services/api.dart';
+import '../state/preferences.dart';
 import '../widgets/onboarding_tour.dart';
 import '../widgets/staggered_fade_in.dart';
 
@@ -120,11 +121,18 @@ class _DashboardPageState extends State<DashboardPage> {
     _loadUserLevel();
     _loadLeaderboard();
 
+    // Rotates only if the learner allows it (off by default: text that
+    // changes on its own is a known distraction). Checked on every tick so
+    // a settings change applies without a reload.
     _quickTipTimer = Timer.periodic(const Duration(minutes: 1), (_) {
-      if (!mounted) return;
-      setState(() {
-        _quickTipIndex = (_quickTipIndex + 1) % _quickTips.length;
-      });
+      if (!mounted || !appPreferences.prefs.rotateTips) return;
+      _nextTip();
+    });
+  }
+
+  void _nextTip() {
+    setState(() {
+      _quickTipIndex = (_quickTipIndex + 1) % _quickTips.length;
     });
   }
 
@@ -670,7 +678,13 @@ class _DashboardPageState extends State<DashboardPage> {
                                               )
                                             ),
                                           ),
-                                          const SizedBox(width: 10),
+                                          const SizedBox(width: 6),
+                                          IconButton(
+                                            onPressed: () => context.go('/settings'),
+                                            tooltip: 'Erişilebilirlik',
+                                            icon: const Icon(Icons.accessibility_new_rounded, color: Colors.white70, size: 22),
+                                          ),
+                                          const SizedBox(width: 4),
                                           _HoverNavButton(
                                             onTap: _logout,
                                             child: const Padding(
@@ -918,6 +932,18 @@ class _DashboardPageState extends State<DashboardPage> {
                                       style: TextStyle(fontSize: 12, color: subtitleColor, height: 1.4),
                                     ),
                                   ),
+                                  if (!PreferencesScope.of(context).rotateTips)
+                                    Align(
+                                      alignment: Alignment.centerRight,
+                                      child: TextButton(
+                                        onPressed: _nextTip,
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: accentColor,
+                                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                                        ),
+                                        child: const Text('Sonraki ipucu', style: TextStyle(fontSize: 12)),
+                                      ),
+                                    ),
                                 ],
                               ),
                             ),

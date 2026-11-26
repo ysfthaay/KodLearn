@@ -8,6 +8,8 @@ import 'pages/dashboard_page.dart';
 import 'pages/editor_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
+import 'pages/settings_page.dart';
+import 'state/preferences.dart';
 import 'widgets/command_palette.dart';
 
 void main() async {
@@ -15,6 +17,9 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  // Load the learner's accessibility settings before the first frame so
+  // nothing animates or renders at the wrong size first.
+  await appPreferences.init();
   runApp(const KodLearnApp());
 }
 
@@ -59,6 +64,7 @@ final _router = GoRouter(
     GoRoute(path: '/dashboard', pageBuilder: (c, s) => _fadePage(s, const DashboardPage())),
     GoRoute(path: '/editor',    pageBuilder: (c, s) => _fadePage(s, const EditorPage())),
     GoRoute(path: '/profile',   pageBuilder: (c, s) => _fadePage(s, const ProfilePage())),
+    GoRoute(path: '/settings',  pageBuilder: (c, s) => _fadePage(s, const SettingsPage())),
     GoRoute(
       path: '/context/:topicId',
       pageBuilder: (c, s) => _fadePage(
@@ -83,9 +89,23 @@ class KodLearnApp extends StatelessWidget {
         useMaterial3: true,
       ),
       routerConfig: _router,
-      // Wrap every routed page so Cmd/Ctrl+K opens the command palette from
-      // anywhere. Lives above the Navigator, below MaterialApp's overlays.
-      builder: (context, child) => GlobalShortcuts(child: child ?? const SizedBox.shrink()),
+      // Wraps every routed page:
+      //  - PreferencesScope: accessibility settings for the whole tree.
+      //  - Text size: the learner's scale on top of the browser's own.
+      //  - GlobalShortcuts: Cmd/Ctrl+K opens the command palette anywhere.
+      builder: (context, child) => PreferencesScope(
+        controller: appPreferences,
+        child: Builder(builder: (context) {
+          final mq = MediaQuery.of(context);
+          final scale = PreferencesScope.of(context).textScale;
+          return MediaQuery(
+            data: mq.copyWith(
+              textScaler: TextScaler.linear(mq.textScaler.scale(1) * scale),
+            ),
+            child: GlobalShortcuts(child: child ?? const SizedBox.shrink()),
+          );
+        }),
+      ),
     );
   }
 }

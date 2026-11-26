@@ -10,6 +10,7 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../data/problems.dart';
 import '../services/api.dart';
+import '../state/preferences.dart';
 import '../widgets/confetti_burst.dart';
 import '../widgets/staggered_fade_in.dart';
 
@@ -137,7 +138,9 @@ int main() {
           _codeController.text = savedCode;
         }
 
-        if (ts != null) {
+        // "Son oturum" toast: only if the learner wants info messages
+        // (off by default — a surprise pop-up on every open).
+        if (ts != null && appPreferences.prefs.showToasts) {
           // Schedule the snackbar for after the first frame so the Scaffold
           // is mounted and ScaffoldMessenger can find it.
           WidgetsBinding.instance.addPostFrameCallback((_) {

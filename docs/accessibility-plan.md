@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** plan agreed, nothing built yet · **Last updated:** 2026-11-26
+**Status:** Phase 0 done (2026-11-26), Phase 1 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -74,7 +74,7 @@ Stored on the user doc as `users/{uid}.preferences`, and cached in the browser s
 
 Sizes: **S** = an afternoon, **M** = 1–2 days, **L** = 3+ days.
 
-### Phase 0 — Foundation · M
+### Phase 0 — Foundation · M · ✅ done
 Everything else plugs into this.
 
 - `lib/state/preferences.dart`: `AppPreferences` (the model above, with defaults and `fromMap`/`toMap`) and a `ChangeNotifier` that listens to the user doc.
@@ -82,7 +82,8 @@ Everything else plugs into this.
 - Browser cache with `shared_preferences`, used before sign-in and to avoid a flash of animation on load.
 - Read `MediaQuery.disableAnimations` and `highContrast` for the "system" defaults.
 - Apply `textScale` globally through `MediaQuery.textScaler` in the same builder.
-- **New `/settings` page "Erişilebilirlik"**: preset cards at the top, grouped switches below, with a live preview of each switch. Also reachable from the profile page and from the Cmd+K palette.
+- **New `/settings` page "Erişilebilirlik"**: preset cards at the top, grouped switches below. Changes apply immediately (no separate preview). Settings whose feature isn't built yet show "Yakında" and are disabled; presets still store them. Reachable from the dashboard header, the profile page and the Cmd+K palette.
+- Also done early: `rotateTips` ("Sonraki ipucu" button) and `showToasts` ("Son oturum" toast), the two decision-1 defaults.
 - **Firestore rules:** allow `preferences` on create and update and validate that it's a map. Extend the emulator test with preferences cases.
 - **Backend:** none.
 

@@ -726,6 +726,22 @@ class _ProfilePageState extends State<ProfilePage> {
                                                     fontSize: 12)),
                                           ),
                                           const SizedBox(height: 20),
+                                          // Accessibility settings
+                                          SizedBox(
+                                            width: double.infinity,
+                                            child: OutlinedButton.icon(
+                                              onPressed: () => context.go('/settings'),
+                                              icon: const Icon(Icons.accessibility_new_rounded, size: 16),
+                                              label: const Text('Erişilebilirlik'),
+                                              style: OutlinedButton.styleFrom(
+                                                foregroundColor: Colors.white,
+                                                side: BorderSide(color: Colors.white.withOpacity(0.4)),
+                                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 10),
                                           // Edit button
                                           _HoverNavButton(
                                             onTap: _showEditDialog,

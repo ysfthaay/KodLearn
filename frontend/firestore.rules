@@ -15,7 +15,14 @@ service cloud.firestore {
     // Fields the client may write on its own user doc.
     function clientFields() {
       return ['email', 'name', 'surname', 'joinDate', 'level', 'totalScore',
-              'completedProblems', 'onboardingCompleted'];
+              'completedProblems', 'onboardingCompleted', 'preferences'];
+    }
+
+    // Accessibility settings (docs/accessibility-plan.md): a small map.
+    // The app validates individual values; the rules only bound the size.
+    function validPreferences(d) {
+      return !('preferences' in d)
+        || (d.preferences is map && d.preferences.size() <= 40);
     }
 
     // A new doc may only carry starting values for progress fields.
@@ -23,7 +30,8 @@ service cloud.firestore {
       return d.keys().hasOnly(clientFields())
         && (!('totalScore' in d) || d.totalScore == 0)
         && (!('completedProblems' in d) || d.completedProblems.size() == 0)
-        && (!('level' in d) || d.level == 'beginner');
+        && (!('level' in d) || d.level == 'beginner')
+        && validPreferences(d);
     }
 
     match /users/{uid} {
@@ -31,7 +39,8 @@ service cloud.firestore {
       allow create: if isOwner(uid) && isFreshProfile(request.resource.data);
       allow update: if isOwner(uid)
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['name', 'surname', 'onboardingCompleted']);
+             .hasOnly(['name', 'surname', 'onboardingCompleted', 'preferences'])
+        && validPreferences(request.resource.data);
 
       // Editor autosave drafts.
       match /editorSessions/{problemId} {

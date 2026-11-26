@@ -122,6 +122,13 @@ List<_PaletteItem> _allItems() {
       icon: Icons.person_outline_rounded,
       path: '/profile',
     ),
+    const _PaletteItem(
+      kind: _ItemKind.page,
+      title: 'Erişilebilirlik',
+      subtitle: 'Sakin Mod, Odak Modu, yazı boyutu ve diğer ayarlar',
+      icon: Icons.accessibility_new_rounded,
+      path: '/settings',
+    ),
   ];
   for (final ch in kCourseContent) {
     for (final t in ch.topics) {
