@@ -69,6 +69,11 @@ flutter:
   assets:
     - assets/1030.OrangeInk-375w-812h.mp4
     - assets/1035.BlueInk-375w-812h.mp4
+    # Reading font, loaded on demand by lib/state/reading_font.dart (not a
+    # `fonts:` entry, so it doesn't download at startup).
+    - assets/fonts/
+    # Still frame of the background video for Sakin Mod (and video poster).
+    - assets/images/orange-ink-still.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

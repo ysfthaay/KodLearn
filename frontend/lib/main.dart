@@ -10,6 +10,7 @@ import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
 import 'pages/settings_page.dart';
 import 'state/preferences.dart';
+import 'state/reading_font.dart';
 import 'widgets/command_palette.dart';
 
 void main() async {
@@ -33,6 +34,8 @@ CustomTransitionPage<T> _fadePage<T>(GoRouterState state, Widget child) {
     transitionDuration: const Duration(milliseconds: 180),
     reverseTransitionDuration: const Duration(milliseconds: 140),
     transitionsBuilder: (context, animation, _, c) {
+      // Reduced motion: the new page simply replaces the old one.
+      if (MediaQuery.disableAnimationsOf(context)) return c;
       final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
       return FadeTransition(opacity: curved, child: c);
     },
@@ -78,34 +81,79 @@ final _router = GoRouter(
 class KodLearnApp extends StatelessWidget {
   const KodLearnApp({super.key});
 
+  // Theme reflects the reading settings: Lexend once it has loaded, and
+  // taller lines for body text with relaxed line spacing. Text with its own
+  // explicit height keeps it; reading surfaces use PreferencesScope.readingHeight.
+  ThemeData _theme(AppPreferences prefs) {
+    if (prefs.readingFont) ReadingFont.ensureLoaded();
+    final base = ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 175, 76, 0)),
+      useMaterial3: true,
+      fontFamily: prefs.readingFont && ReadingFont.loaded.value ? ReadingFont.family : null,
+    );
+    if (!prefs.relaxedLineSpacing) return base;
+    final t = base.textTheme;
+    return base.copyWith(
+      textTheme: t.copyWith(
+        bodyLarge: t.bodyLarge?.copyWith(height: 1.75),
+        bodyMedium: t.bodyMedium?.copyWith(height: 1.75),
+        bodySmall: t.bodySmall?.copyWith(height: 1.75),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([appPreferences, ReadingFont.loaded]),
+      builder: (context, _) => _buildApp(appPreferences.prefs),
+    );
+  }
+
+  Widget _buildApp(AppPreferences prefs) {
     return MaterialApp.router(
       title: 'KodLearn',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color.fromARGB(255, 175, 76, 0)),
-        useMaterial3: true,
-      ),
+      theme: _theme(prefs),
       routerConfig: _router,
       // Wraps every routed page:
       //  - PreferencesScope: accessibility settings for the whole tree.
       //  - Text size: the learner's scale on top of the browser's own.
+      //  - Reduced motion: written into MediaQuery.disableAnimations, so
+      //    any widget can check MediaQuery.disableAnimationsOf(context).
+      //  - Calm visuals: softer, less saturated colors app-wide.
       //  - GlobalShortcuts: Cmd/Ctrl+K opens the command palette anywhere.
       builder: (context, child) => PreferencesScope(
         controller: appPreferences,
         child: Builder(builder: (context) {
           final mq = MediaQuery.of(context);
-          final scale = PreferencesScope.of(context).textScale;
-          return MediaQuery(
+          final p = PreferencesScope.of(context);
+          Widget app = MediaQuery(
             data: mq.copyWith(
-              textScaler: TextScaler.linear(mq.textScaler.scale(1) * scale),
+              textScaler: TextScaler.linear(mq.textScaler.scale(1) * p.textScale),
+              disableAnimations:
+                  PreferencesScope.effectiveReduceMotion(p, mq.disableAnimations),
             ),
             child: GlobalShortcuts(child: child ?? const SizedBox.shrink()),
           );
+          if (p.calmVisuals) {
+            app = ColorFiltered(colorFilter: _kCalmColorFilter, child: app);
+          }
+          return app;
         }),
       ),
     );
   }
 }
+
+// Keeps 60% of the original saturation. Colors stay recognisable (green
+// still means correct, red still means error) but the bright orange glow
+// and syntax colors calm down. Standard luminance weights (Rec. 709).
+const double _kCalmSaturation = 0.6;
+const ColorFilter _kCalmColorFilter = ColorFilter.matrix(<double>[
+  0.2126 + 0.7874 * _kCalmSaturation, 0.7152 - 0.7152 * _kCalmSaturation, 0.0722 - 0.0722 * _kCalmSaturation, 0, 0,
+  0.2126 - 0.2126 * _kCalmSaturation, 0.7152 + 0.2848 * _kCalmSaturation, 0.0722 - 0.0722 * _kCalmSaturation, 0, 0,
+  0.2126 - 0.2126 * _kCalmSaturation, 0.7152 - 0.7152 * _kCalmSaturation, 0.0722 + 0.9278 * _kCalmSaturation, 0, 0,
+  0, 0, 0, 1, 0,
+]);

@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
+import '../widgets/still_ink_background.dart';
 import '../widgets/verify_email_modal.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1049,18 +1051,33 @@ class _LoginVideoBackground extends StatefulWidget {
 class _LoginVideoBackgroundState extends State<_LoginVideoBackground> {
   VideoPlayerController? _controller;
   bool _ready = false;
+  bool _still = false;
 
+  // Calm visuals / reduced motion: a still frame, and the video isn't
+  // even downloaded. Turning the setting off starts (or resumes) it.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = PreferencesScope.stillBackgroundsOf(context);
+    final c = _controller;
+    if (_still) {
+      c?.pause();
+    } else if (c == null) {
+      _startVideo();
+    } else if (_ready) {
+      c.play();
+    }
+  }
+
+  void _startVideo() {
     final c = VideoPlayerController.asset('assets/1030.OrangeInk-375w-812h.mp4');
     _controller = c;
     c.initialize().then((_) {
       if (!mounted) return;
       c
         ..setVolume(0.0)
-        ..setLooping(true)
-        ..play();
+        ..setLooping(true);
+      if (!_still) c.play();
       setState(() => _ready = true);
     });
   }
@@ -1075,9 +1092,12 @@ class _LoginVideoBackgroundState extends State<_LoginVideoBackground> {
   @override
   Widget build(BuildContext context) {
     final c = _controller;
-    if (!_ready || c == null) {
-      return Container(color: const Color(0xFF1A0F08));
-    }
+    // Sakin Mod / reduced motion: the same ink, frozen, softened and much
+    // darker so it rests the eyes. The page's own dark overlay sits on top.
+    if (_still) return const StillInkBackground(darken: 0.35, blur: 3);
+    // Normal mode while the video loads: the same frame as a poster, so
+    // there's no black flash before the first video frame.
+    if (!_ready || c == null) return const StillInkBackground();
     return FittedBox(
       fit: BoxFit.cover,
       child: SizedBox(

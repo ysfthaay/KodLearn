@@ -656,26 +656,12 @@ int main() {
             ),
           ),
 
-          if (_completed)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withOpacity(0.1),
-                border: Border(bottom: BorderSide(color: const Color(0xFF10B981).withOpacity(0.2))),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.celebration_rounded, color: Color(0xFF10B981), size: 18),
-                  const SizedBox(width: 8),
-                  Text(
-                      _awardedPoints
-                          ? 'Tebrikler! Problemi tamamladın! +10 puan 🎉'
-                          : 'Tebrikler! Problemi yine doğru çözdün! 🎉',
-                      style: TextStyle(color: Color(0xFF10B981), fontWeight: FontWeight.w600, fontSize: 13)),
-                ],
-              ),
+          // Success banner. "full": festive; "quiet": a calm ✓ line with
+          // no emoji; "off": nothing here (the accuracy badge still shows).
+          if (_completed && PreferencesScope.celebrationOf(context) != 'off')
+            _SuccessBanner(
+              quiet: PreferencesScope.celebrationOf(context) == 'quiet',
+              awardedPoints: _awardedPoints,
             ),
 
           Expanded(
@@ -1068,10 +1054,10 @@ int main() {
                                                   Flexible(
                                                     child: Text(
                                                       msg['content'] ?? '',
-                                                      style: const TextStyle(
+                                                      style: TextStyle(
                                                         color: textColor,
                                                         fontSize: 13,
-                                                        height: 1.5,
+                                                        height: PreferencesScope.readingHeight(context, 1.5),
                                                       ),
                                                     ),
                                                   ),
@@ -1082,7 +1068,7 @@ int main() {
                                                 style: TextStyle(
                                                   color: isUser ? Colors.white : textColor,
                                                   fontSize: 13,
-                                                  height: 1.5,
+                                                  height: PreferencesScope.readingHeight(context, 1.5),
                                                 ),
                                               ),
                                       ),
@@ -1158,7 +1144,7 @@ int main() {
           // Confetti overlay — fires on every transition into _completed.
           // Lives in its own Positioned.fill above the column so the burst
           // can spray across the entire viewport, including the chat panel.
-          if (_confettiTrigger > 0)
+          if (_confettiTrigger > 0 && PreferencesScope.celebrationOf(context) == 'full')
             Positioned.fill(
               child: ConfettiBurst(
                 key: const ValueKey('confetti-overlay'),
@@ -1166,6 +1152,51 @@ int main() {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Banner shown under the navbar when the problem is solved.
+// ─────────────────────────────────────────────────────────────────────────────
+class _SuccessBanner extends StatelessWidget {
+  final bool quiet;
+  final bool awardedPoints;
+  const _SuccessBanner({required this.quiet, required this.awardedPoints});
+
+  @override
+  Widget build(BuildContext context) {
+    const green = Color(0xFF10B981);
+    final String text;
+    if (quiet) {
+      text = awardedPoints ? 'Doğru! Problemi tamamladın. +10 puan' : 'Doğru! Problemi yine doğru çözdün.';
+    } else {
+      text = awardedPoints
+          ? 'Tebrikler! Problemi tamamladın! +10 puan 🎉'
+          : 'Tebrikler! Problemi yine doğru çözdün! 🎉';
+    }
+    return Semantics(
+      liveRegion: true, // screen readers announce it when it appears
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: quiet ? Colors.white.withOpacity(0.7) : green.withOpacity(0.1),
+          border: Border(bottom: BorderSide(color: green.withOpacity(quiet ? 0.25 : 0.2))),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(quiet ? Icons.check_rounded : Icons.celebration_rounded, color: green, size: 18),
+            const SizedBox(width: 8),
+            Text(text,
+                style: TextStyle(
+                    color: quiet ? const Color(0xFF111111) : green,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13)),
+          ],
+        ),
       ),
     );
   }

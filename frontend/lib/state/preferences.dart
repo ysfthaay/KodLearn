@@ -175,6 +175,10 @@ class AppPreferences {
   double get textScale => get('textScale') as double;
   bool get rotateTips => get('rotateTips') as bool;
   bool get showToasts => get('showToasts') as bool;
+  bool get calmVisuals => get('calmVisuals') as bool;
+  String get celebration => get('celebration') as String;
+  bool get relaxedLineSpacing => get('lineSpacing') == 'relaxed';
+  bool get readingFont => get('readingFont') as bool;
 
   @override
   bool operator ==(Object other) =>
@@ -253,6 +257,10 @@ class PreferencesController extends ChangeNotifier {
 
   Future<void> set(String key, Object value) => update({key: value});
 
+  /// Tests only: replace the settings without touching Firebase.
+  @visibleForTesting
+  void setForTest(AppPreferences prefs) => _setLocal(prefs);
+
   Future<void> togglePreset(PreferencePreset preset) {
     if (_prefs.presetActive(preset)) {
       return update({
@@ -289,14 +297,38 @@ class PreferencesScope extends InheritedNotifier<PreferencesController> {
 
   /// Whether to skip animations: the learner's choice, or the system
   /// setting when the choice is "system".
-  static bool reduceMotionOf(BuildContext context) {
-    switch (of(context).reduceMotion) {
+  ///
+  /// The app builder also writes this into `MediaQuery.disableAnimations`,
+  /// so below it, `MediaQuery.disableAnimationsOf(context)` gives the same
+  /// answer (and Flutter's own widgets that check it follow along).
+  static bool reduceMotionOf(BuildContext context) =>
+      effectiveReduceMotion(of(context), MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+
+  static bool effectiveReduceMotion(AppPreferences prefs, bool systemSetting) {
+    switch (prefs.reduceMotion) {
       case 'on':
         return true;
       case 'off':
         return false;
       default:
-        return MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+        return systemSetting;
     }
+  }
+
+  /// Line height for longer reading text (Koda's replies, tips, problem
+  /// text): [base] normally, at least 1.75 with relaxed line spacing.
+  static double readingHeight(BuildContext context, double base) =>
+      of(context).relaxedLineSpacing && base < 1.75 ? 1.75 : base;
+
+  /// Videos and the aurora stand still with calm visuals or reduced motion:
+  /// a moving background is motion the learner didn't ask for.
+  static bool stillBackgroundsOf(BuildContext context) =>
+      of(context).calmVisuals || reduceMotionOf(context);
+
+  /// "full", "quiet" or "off". Confetti is motion, so with reduced motion
+  /// a "full" celebration becomes "quiet".
+  static String celebrationOf(BuildContext context) {
+    final c = of(context).celebration;
+    return c == 'full' && reduceMotionOf(context) ? 'quiet' : c;
   }
 }

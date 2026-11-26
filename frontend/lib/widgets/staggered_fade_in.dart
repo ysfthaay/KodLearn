@@ -110,10 +110,15 @@ class _StaggeredFadeInState extends State<StaggeredFadeIn>
     _controller = AnimationController(vsync: this, duration: _totalDuration());
     _buildAnimations();
     // Schedule the forward on the next frame so the parent's layout has
-    // already happened — guarantees no layout shift.
+    // already happened — guarantees no layout shift. With reduced motion,
+    // jump straight to the end state instead.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _controller.forward();
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _controller.value = 1.0;
+      } else {
+        _controller.forward();
+      }
     });
   }
 
@@ -131,9 +136,13 @@ class _StaggeredFadeInState extends State<StaggeredFadeIn>
     }
 
     if (old.animationKey != widget.animationKey && widget.animationKey != null) {
-      _controller
-        ..reset()
-        ..forward();
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _controller.value = 1.0;
+      } else {
+        _controller
+          ..reset()
+          ..forward();
+      }
     }
   }
 
@@ -339,9 +348,13 @@ class _StaggeredChildState extends State<StaggeredChild>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final scope = _StaggeredScope.maybeOf(context);
-    if (scope == null) {
-      // No group around us — fall back to "already visible".
+    // No group around us, or reduced motion: just be visible. This one
+    // check calms the entrance animation on every page.
+    if (scope == null || MediaQuery.disableAnimationsOf(context)) {
+      _startTimer?.cancel();
       _controller.value = 1.0;
+      _hasScheduled = true;
+      _lastReplayKey = scope?.replayKey;
       return;
     }
     _controller.duration = scope.itemDuration;

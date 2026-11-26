@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/course_content.dart';
+import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
 
 // Design tokens — kept in sync with the rest of the app.
@@ -408,10 +409,10 @@ class _PlaceholderText extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 color: _kSubtitle,
-                height: 1.55,
+                height: PreferencesScope.readingHeight(context, 1.55),
               ),
             ),
           ),

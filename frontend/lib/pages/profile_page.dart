@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/problems.dart';
+import '../state/preferences.dart';
 import '../widgets/activity_heatmap.dart';
 
 import '../widgets/staggered_fade_in.dart';
@@ -650,10 +651,14 @@ class _ProfilePageState extends State<ProfilePage> {
                             child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(24),
-                              boxShadow: [
-                                BoxShadow(color: _kAccent.withOpacity(0.35), blurRadius: 30, offset: const Offset(0, 12)),
-                                BoxShadow(color: _kAccent.withOpacity(0.15), blurRadius: 60, spreadRadius: 6),
-                              ],
+                              // Orange glow, or a plain soft shadow with
+                              // calm visuals.
+                              boxShadow: PreferencesScope.of(context).calmVisuals
+                                  ? [BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 20, offset: const Offset(0, 8))]
+                                  : [
+                                      BoxShadow(color: _kAccent.withOpacity(0.35), blurRadius: 30, offset: const Offset(0, 12)),
+                                      BoxShadow(color: _kAccent.withOpacity(0.15), blurRadius: 60, spreadRadius: 6),
+                                    ],
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(24),
@@ -1186,7 +1191,21 @@ class _AuroraBackgroundState extends State<_AuroraBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 14),
-    )..repeat();
+    );
+  }
+
+  // Calm visuals / reduced motion: hold one pleasant frame instead of
+  // drifting. Turning the setting off resumes the drift.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (PreferencesScope.stillBackgroundsOf(context)) {
+      _controller
+        ..stop()
+        ..value = 0.15;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
   }
 
   @override

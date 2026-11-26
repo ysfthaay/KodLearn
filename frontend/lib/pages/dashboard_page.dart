@@ -15,6 +15,7 @@ import '../services/api.dart';
 import '../state/preferences.dart';
 import '../widgets/onboarding_tour.dart';
 import '../widgets/staggered_fade_in.dart';
+import '../widgets/still_ink_background.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -592,19 +593,29 @@ class _DashboardPageState extends State<DashboardPage> {
                           margin: const EdgeInsets.fromLTRB(24, 40, 24, 0),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(24),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFFAF4C00).withOpacity(0.55),
-                                blurRadius: 28,
-                                offset: Offset.zero,
-                              ),
-                              BoxShadow(
-                                color: const Color(0xFFAF4C00).withOpacity(0.25),
-                                blurRadius: 60,
-                                spreadRadius: 4,
-                                offset: Offset.zero,
-                              ),
-                            ],
+                            // Strong orange glow, or a plain soft shadow
+                            // with calm visuals.
+                            boxShadow: PreferencesScope.of(context).calmVisuals
+                                ? [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.12),
+                                      blurRadius: 20,
+                                      offset: const Offset(0, 8),
+                                    ),
+                                  ]
+                                : [
+                                    BoxShadow(
+                                      color: const Color(0xFFAF4C00).withOpacity(0.55),
+                                      blurRadius: 28,
+                                      offset: Offset.zero,
+                                    ),
+                                    BoxShadow(
+                                      color: const Color(0xFFAF4C00).withOpacity(0.25),
+                                      blurRadius: 60,
+                                      spreadRadius: 4,
+                                      offset: Offset.zero,
+                                    ),
+                                  ],
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(24),
@@ -929,7 +940,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                     child: Text(
                                       _quickTips[_quickTipIndex],
                                       key: ValueKey<int>(_quickTipIndex),
-                                      style: TextStyle(fontSize: 12, color: subtitleColor, height: 1.4),
+                                      style: TextStyle(fontSize: 12, color: subtitleColor, height: PreferencesScope.readingHeight(context, 1.4)),
                                     ),
                                   ),
                                   if (!PreferencesScope.of(context).rotateTips)
@@ -1318,10 +1329,25 @@ class _HeaderVideoBackground extends StatefulWidget {
 class _HeaderVideoBackgroundState extends State<_HeaderVideoBackground> {
   VideoPlayerController? _controller;
   bool _ready = false;
+  bool _still = false;
 
+  // Calm visuals / reduced motion: a still frame instead, and the video
+  // isn't even downloaded. Turning the setting off starts the video.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = PreferencesScope.stillBackgroundsOf(context);
+    final c = _controller;
+    if (_still) {
+      c?.pause();
+    } else if (c == null) {
+      _startVideo();
+    } else if (_ready) {
+      c.play();
+    }
+  }
+
+  void _startVideo() {
     final c = VideoPlayerController.asset('assets/1030.OrangeInk-375w-812h.mp4');
     _controller = c;
     c.initialize().then((_) {
@@ -1329,8 +1355,8 @@ class _HeaderVideoBackgroundState extends State<_HeaderVideoBackground> {
       c
         ..setVolume(0.0)
         ..setLooping(true)
-        ..setPlaybackSpeed(1.0)
-        ..play();
+        ..setPlaybackSpeed(1.0);
+      if (!_still) c.play();
       setState(() => _ready = true);
     });
   }
@@ -1345,7 +1371,11 @@ class _HeaderVideoBackgroundState extends State<_HeaderVideoBackground> {
   @override
   Widget build(BuildContext context) {
     final c = _controller;
-    if (!_ready || c == null) return const SizedBox.shrink();
+    // Sakin Mod / reduced motion: frozen, softened, darker frame (darker
+    // than the login page because white text sits directly on it).
+    if (_still) return const StillInkBackground(darken: 0.45, blur: 3);
+    // Normal mode while the video loads: same frame as a poster.
+    if (!_ready || c == null) return const StillInkBackground();
     return FittedBox(
       fit: BoxFit.cover,
       child: SizedBox(

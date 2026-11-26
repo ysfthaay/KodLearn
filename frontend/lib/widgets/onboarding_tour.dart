@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
 
 // Design tokens.
@@ -288,10 +289,10 @@ class _TourSheetState extends State<_TourSheet> {
                                 index: 3,
                                 child: Text(
                                   step.body,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     color: _kSubtitle,
-                                    height: 1.55,
+                                    height: PreferencesScope.readingHeight(context, 1.55),
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
