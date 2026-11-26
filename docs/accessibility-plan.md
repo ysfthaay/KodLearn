@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0–7 done (2026-11-26), Phase 8 next · **Last updated:** 2026-11-26
+**Status:** Phases 0–7 done; Phase 8 built, user testing pending (2026-11-26) · **Last updated:** 2026-11-26
 
 ---
 
@@ -167,10 +167,12 @@ Built: streak logic moved to `backend/src/services/streak.js` (tested); a rest d
 
 Built: `widgets/tap_target.dart` (KodTapTarget) replaces the 17 custom GestureDetector buttons — Tab-reachable, Enter/Space, a blue keyboard-only focus ring, button semantics with labels for icon-only buttons. In the code editor Esc moves focus on (Tab indents, so this removes the keyboard trap); Ctrl/⌘+Enter runs, Ctrl/⌘+Shift+Enter asks for a hint, shown in tooltips. Read aloud uses the browser's speech API through `services/speech*.dart` (JS interop, no package, a stub for tests); the speaker button sits on the task text and under Koda's messages and is hidden without a Turkish voice (macOS: Yelda). Not done: a full screen-reader walkthrough with VoiceOver — part of Phase 8 testing.
 
-### Phase 8 — Onboarding question + user testing · S + ongoing
+### Phase 8 — Onboarding question + user testing · S + ongoing · 🟡 built, testing pending
 - Add a last onboarding step, "Nasıl çalışmayı seversin?" (How do you like to work?), with the three presets as optional chips and "Şimdilik geç" (skip for now). It must never feel like a diagnosis question.
 - **User testing:** 3–5 learners from Yusuf's own contacts (decision 4). Short tasks, observe, ask what felt calm or stressful. Adjust defaults from what we learn.
 
+
+Built: the welcome tour's fifth step, "Nasıl çalışmayı seversin?", offers the three presets as optional checkboxes that apply immediately (and undo on a second tap); it says plainly that these are not a diagnosis or label, and the skip button reads "Şimdilik geç". The tour's buttons wrap instead of overflowing at large text sizes. The session guide is `docs/user-testing-guide.md` (Turkish): ethics and privacy (never ask about a diagnosis, consent for recording, anonymous notes, test accounts), setup checklist, six tasks, the keyboard and VoiceOver walkthrough left from Phase 7, closing questions, a note template, and how to bring findings back.
 ---
 
 ## Order and dependencies

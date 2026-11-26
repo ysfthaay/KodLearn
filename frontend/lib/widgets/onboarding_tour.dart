@@ -23,6 +23,10 @@ const _kSubtitle    = Color(0xAA000000);
 class OnboardingTour {
   OnboardingTour._();
 
+  /// Tests only: the tour sheet without Firebase or a dialog.
+  @visibleForTesting
+  static Widget sheetForTest({required Future<void> Function() onFinish}) => _TourSheet(onFinish: onFinish);
+
   /// Shows the tour once per account: only if `onboardingCompleted` isn't
   /// set on the user doc AND this browser hasn't shown it to this account
   /// before. The local flag is set the moment the tour opens, so it can
@@ -92,11 +96,15 @@ class _TourStep {
   final String title;
   final String body;
   final String highlight; // a Turkish keyword to bold
+
+  /// The last step: offers the accessibility presets (Phase 8).
+  final bool showsPresets;
   const _TourStep({
     required this.icon,
     required this.title,
     required this.body,
     required this.highlight,
+    this.showsPresets = false,
   });
 }
 
@@ -133,7 +141,49 @@ const _kSteps = <_TourStep>[
         "kaç gün üst üste çalıştığını gösterir.",
     highlight: 'Kazandıkça seri büyür',
   ),
+  // Phase 8: an optional, judgement-free way in to the accessibility
+  // presets. Never asks about a diagnosis.
+  _TourStep(
+    icon: Icons.tune_rounded,
+    title: 'Nasıl çalışmayı seversin?',
+    body:
+        "İstersen bir ya da birkaç mod seç; hemen uygulanır. Bunlar bir tanı ya da etiket değil, "
+        "yalnızca KodLearn'ün görünüşünü ve davranışını değiştirir. Erişilebilirlik sayfasından "
+        "istediğin zaman değiştirebilirsin.",
+    highlight: 'Seçmek tamamen isteğe bağlı',
+    showsPresets: true,
+  ),
 ];
+
+/// The three presets as optional choices. Each applies immediately (the
+/// app changes behind the dialog), and a second tap undoes it.
+class _PresetChoices extends StatelessWidget {
+  const _PresetChoices();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: appPreferences,
+      builder: (context, _) => Column(
+        children: [
+          for (final preset in kPreferencePresets)
+            CheckboxListTile(
+              value: appPreferences.prefs.presetActive(preset),
+              onChanged: (_) => appPreferences.togglePreset(preset),
+              controlAffinity: ListTileControlAffinity.leading,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              activeColor: _kAccent,
+              secondary: Icon(preset.icon, color: _kAccent),
+              title: Text(preset.title,
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: _kText)),
+              subtitle: Text(preset.description, style: const TextStyle(fontSize: 12, color: _kSubtitle)),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 class _TourSheet extends StatefulWidget {
   final Future<void> Function() onFinish;
@@ -311,6 +361,10 @@ class _TourSheetState extends State<_TourSheet> {
                                   ),
                                 ),
                               ),
+                              if (step.showsPresets) ...[
+                                const SizedBox(height: 12),
+                                const StaggeredChild(index: 4, child: _PresetChoices()),
+                              ],
                             ],
                           ),
                         ),
@@ -335,7 +389,14 @@ class _TourSheetState extends State<_TourSheet> {
                           }),
                         ),
                         const SizedBox(height: 20),
-                        Row(
+                        // Wraps onto two lines when the buttons don't fit
+                        // (large text sizes), instead of overflowing.
+                        SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          runSpacing: 8,
                           children: [
                             TextButton(
                               onPressed: _finishing ? null : _close,
@@ -344,21 +405,23 @@ class _TourSheetState extends State<_TourSheet> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 12, vertical: 10),
                               ),
-                              child: const Text(
-                                'Atla',
+                              child: Text(
+                                // On the optional last step, skipping is a
+                                // normal answer, so it says so.
+                                _isLast ? 'Şimdilik geç' : 'Atla',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                 ),
                               ),
                             ),
-                            const Spacer(),
                             _NextButton(
                               isLast: _isLast,
                               isLoading: _finishing,
                               onTap: _next,
                             ),
                           ],
+                        ),
                         ),
                       ],
                     ),

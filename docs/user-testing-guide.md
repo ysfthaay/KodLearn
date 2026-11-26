@@ -1,0 +1,96 @@
+# KodLearn Kullanıcı Testi Rehberi (Phase 8)
+
+**Kimin için:** testi yürüten kişi (Yusuf) · **Katılımcı:** 3–5 öğrenci · **Süre:** oturum başına 40–45 dakika
+**Plan:** `docs/accessibility-plan.md`, Phase 8 (karar 4)
+
+## Amaç
+
+KodLearn'ün erişilebilirlik özelliklerinin gerçek öğrenciler için işe yarayıp yaramadığını görmek: neyin sakin ve anlaşılır geldiğini, neyin yorduğunu ya da kafa karıştırdığını. Sonuçlara göre varsayılan ayarları değiştireceğiz.
+
+Test edilen **uygulama**, öğrenci değil. Yanlış cevap ya da "başarısız" bir katılımcı yoktur.
+
+---
+
+## 1. Etik ve gizlilik — oturumdan önce
+
+- **Tanı sorma.** Hiçbir katılımcıya otizm, DEHB ya da başka bir tanısı olup olmadığını sorma; kendisi anlatırsa not alma, sadece dinle. Bu test bir tanı testi değil.
+- **Gönüllülük.** Katılımcı istediği an, neden söylemeden bırakabilir. Bunu başta açıkça söyle.
+- **Kayıt.** Ekran ya da ses kaydı yalnızca açık izinle. İzin yoksa sadece elle not al.
+- **Anonim notlar.** Notlarda isim yerine "Katılımcı A, B, C…" kullan. Gerçek isimleri notlarla aynı yerde tutma.
+- **18 yaş altı** katılımcılar için ebeveyn/veli izni al.
+- **Test hesabı kullan.** Her katılımcıya yeni bir test hesabı aç (gerçek e-postası gerekmez); oturumdan sonra sil. Böylece onboarding turu ve "Nasıl çalışmayı seversin?" sorusu baştan görünür.
+
+## 2. Hazırlık — oturumdan önce (10 dk)
+
+- [ ] Backend güncel kodla çalışıyor (`cd backend && npm start`); `curl -s -o /dev/null -w "%{http_code}" localhost:3000/api/code/problem/5` → **401**.
+- [ ] Frontend açık (Chrome, tam ekran; tarayıcı yakınlaştırması %100).
+- [ ] Katılımcı için yeni test hesabı; e-posta doğrulaması yapılmış.
+- [ ] Bildirimler kapalı (Rahatsız Etmeyin), sessiz ve sakin bir oda.
+- [ ] Sesli okuma için: Mac'te Türkçe ses var mı? (`say -v '?' | grep tr_TR` → Yelda)
+- [ ] Not şablonu (bölüm 6) her katılımcı için ayrı kopya.
+
+## 3. Açılış — katılımcıya okunacak (2 dk)
+
+> "Merhaba, katıldığın için teşekkürler. Bugün C öğrenmek için yaptığımız KodLearn uygulamasını deneyeceğiz. Test edilen sen değilsin, uygulama; yanlış yapacağın bir şey yok. Takıldığın ya da hoşuna gitmeyen her yer bizim için çok değerli. Lütfen aklından geçenleri sesli söylemeye çalış. İstediğin an ara verebilir ya da bırakabilirsin. Notlarımda adın geçmeyecek."
+
+## 4. Görevler (25–30 dk)
+
+Görevi oku, sonra **sessiz kal ve izle**. Hemen yardım etme; katılımcı 2 dakikadan uzun takılırsa ya da açıkça yardım isterse, önce "Ne bekliyordun?" diye sor, sonra küçük bir ipucu ver.
+
+| # | Görev (katılımcıya okunur) | Neye bakıyoruz |
+|:-:|---|---|
+| 1 | "Hesabına giriş yap ve sana gösterilen tanıtımı tamamla." | Tur anlaşılıyor mu? Son adımdaki "Nasıl çalışmayı seversin?" sorusu nasıl karşılanıyor — rahatsız edici mi, yararlı mı? Bir mod seçiyor mu? |
+| 2 | "Erişilebilirlik sayfasını bul ve sana en rahat gelecek şekilde ayarla." | Sayfayı buluyor mu (ana ekran simgesi, profil, Ctrl/⌘+K)? Hangi ayarları açıyor, neden? Açıklamalar anlaşılıyor mu? |
+| 3 | "Ana ekrandan sıradaki problemi aç ve çözmeye çalış." | Görev kartı ve adımlar yardımcı oluyor mu? Kod alanı yeterince büyük mü? Odak sayacı / hareket molası fark ediliyor mu? |
+| 4 | "Kodunu çalıştır. Yanlışsa, nerede yanlış olduğunu bulmaya çalış." | Durum satırı ("Neredeyse! 1. satırda fark var…") ve Karşılaştırma sekmesi anlaşılıyor mu? Hata rengi/ifadesi stres yaratıyor mu? |
+| 5 | "Koda'dan yardım iste: önce bir ipucu, sonra bir soru sor." | İpuçları 1→2→3 doğru tempoda mı? Koda'nın üslubu (Sıcak / Sade) ve uzunluğu nasıl geliyor? |
+| 6 | (İsteğe bağlı) "Sesli okumayı açıp görevi dinle." | Türkçe ses anlaşılır mı? Düğme bulunuyor mu? |
+
+### Klavye ve ekran okuyucu turu (Phase 7'den kalan, 10 dk)
+
+Bu bölümü klavye ya da ekran okuyucu kullanan bir katılımcıyla, yoksa kendin yap:
+
+1. **Yalnızca klavye:** fareye dokunmadan giriş yap → ana ekran → bir problemi aç → kod yaz → **Esc** ile editörden çık → **Ctrl/⌘ + Enter** ile çalıştır → Koda'ya soru sor. Her adımda odak halkası (mavi çerçeve) görünüyor mu? Takılınan bir yer var mı?
+2. **VoiceOver (Mac):** **⌘ + F5** ile aç. Aynı akışı dene. Düğmeler ad ve "düğme" olarak okunuyor mu? Kilitli problemler "devre dışı" mı okunuyor? Durum satırı değişince okunuyor mu? Kod editörü "Kod editörü — Girinti için Tab, editörden çıkmak için Esc" diye okunuyor mu?
+
+## 5. Kapanış soruları (8–10 dk)
+
+Açık uçlu sor; "evet/hayır" sorularından kaçın.
+
+1. "En çok neyi sevdin? En çok ne yordu ya da sinirini bozdu?"
+2. "Ekranda dikkatini dağıtan bir şey oldu mu? (hareket, renkler, sesler, açılan kutular)"
+3. "Bir hata yaptığında uygulama sana nasıl hissettirdi?"
+4. "Koda'nın konuşma şekli sana uygun muydu? Neyi değiştirirdin?"
+5. "Seri, puan ya da sıralama gibi şeyler seni motive mi ediyor, baskı mı yapıyor?"
+6. "Sıfırdan bir arkadaşına önerseydin, ilk hangi ayarı açmasını söylerdin?"
+7. "Eklememizi istediğin bir şey var mı?"
+
+Sonra teşekkür et ve test hesabını sil (ya da sileceğini söyle).
+
+## 6. Not şablonu (her katılımcı için bir kopya)
+
+```
+Katılımcı: __   Tarih: ____   Cihaz/tarayıcı: ________   Kayıt izni: E / H
+
+Tanıtımda seçtiği modlar:          [ ] Sakin  [ ] Odak  [ ] Adım Adım  [ ] Hiçbiri
+Erişilebilirlik'te açtığı ayarlar: ______________________________________
+
+Görev | Tamamladı mı (E/K/Yardımla) | Süre | Takıldığı yer / söyledikleri
+  1   |                            |      |
+  2   |                            |      |
+  3   |                            |      |
+  4   |                            |      |
+  5   |                            |      |
+  6   |                            |      |
+
+Stres / rahatsızlık işaretleri (ne zaman, neyle):
+Olumlu tepkiler (ne zaman, neyle):
+Kapanış cevapları (1–7):
+En önemli 3 bulgu:
+```
+
+## 7. Oturumlardan sonra
+
+- Tüm notları yan yana koy; **en az iki katılımcıda** görülen sorunları işaretle.
+- Her bulguyu üç gruba ayır: **hemen düzelt** (hata, kafa karışıklığı), **varsayılanı değiştir** (ör. bir ayar herkes için açık olmalı), **sonra düşün**.
+- Bulguları Claude'a getir: varsayılanları ve gerekli düzeltmeleri birlikte planlarız. `docs/accessibility-plan.md` içindeki kararları buna göre güncelleriz.

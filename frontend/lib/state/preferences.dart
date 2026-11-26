@@ -262,7 +262,12 @@ class PreferencesController extends ChangeNotifier {
   /// Applies a change immediately, then saves it to the user doc.
   Future<void> update(Map<String, Object> values) async {
     _setLocal(_prefs.withValues(values));
-    final user = FirebaseAuth.instance.currentUser;
+    User? user;
+    try {
+      user = FirebaseAuth.instance.currentUser;
+    } catch (_) {
+      return; // Firebase not initialised (tests): keep the local change only.
+    }
     if (user == null) return;
     try {
       // Replace the whole map so values reset to default are removed too.
