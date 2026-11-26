@@ -1,8 +1,14 @@
 const express = require('express');
-const admin = require('firebase-admin');
+const { FieldValue } = require('firebase-admin/firestore');
 const router = express.Router();
+const { db } = require('../config/firebase');
+const { requireAuth } = require('../middleware/auth');
 const { runCode } = require('../services/codeRunner');
-const { getFeedback, chat, getHint } = require('../services/aiTutor'); // ← moved to top
+const { getFeedback, chat, getHint } = require('../services/aiTutor');
+const { gradeOutput, PASS_THRESHOLD } = require('../services/grader');
+const { CHAPTERS, getProblem } = require('../data/problems');
+
+const POINTS_PER_PROBLEM = 10;
 
 // ── Daily activity helpers ──
 // Records per-day engagement on the user doc as a map `dailyActivity.{YYYY-MM-DD} = count`.
@@ -33,7 +39,9 @@ async function _recordActivity(userRef, userData, weight = 1) {
       if (k >= cutoffKey) pruned[k] = v;
     }
     pruned[todayKey] = (pruned[todayKey] || 0) + weight;
-    await userRef.update({ dailyActivity: pruned });
+    // mergeFields replaces dailyActivity wholesale (so pruning sticks) and
+    // still works if the user doc doesn't exist yet.
+    await userRef.set({ dailyActivity: pruned }, { mergeFields: ['dailyActivity'] });
   } catch (e) {
     // Never let activity-tracking failures bubble up and break the user's
     // run/login.
@@ -41,184 +49,61 @@ async function _recordActivity(userRef, userData, weight = 1) {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Lenient output grading.
-//
-// The old grader compared expected vs actual character-by-character, which
-// punished cosmetic decoration: e.g. expected "12" vs actual "Sonuç: 12"
-// would score ~10% because the strings don't line up positionally. That's
-// not how a human teacher would grade.
-//
-// The new grader runs a series of cheap checks in priority order. The first
-// one that matches wins; the score reflects how close the match is.
-//
-//   1. Exact byte-for-byte:                                   100
-//   2. Whitespace-normalised:                                 100
-//   3. Case-insensitive (Turkish locale):                      98
-//   4. Expected appears as a word-bounded substring of actual: 95
-//   5. Otherwise, character-similarity ratio (capped at 80):  variable
-//
-// A defensive negation check blocks (4) when one side contains a Turkish
-// negator ("değil", "yok", "kaldı") and the other doesn't — that's how we
-// avoid "Asal" matching "Asal Değil".
-// ─────────────────────────────────────────────────────────────────────────────
-
-const _NEGATION_WORDS_TR = [
-  'değil', 'degil', 'yok', 'hayır', 'hayir', 'kaldı', 'kaldi',
-];
-
-function _hasNegation(s, word) {
-  return new RegExp(`(?:^|\\W)${word}(?:\\W|$)`, 'u').test(s);
+// Marks the problem completed and awards points exactly once, even if two
+// runs finish at the same moment. Returns true if this call awarded points.
+async function _awardCompletion(userRef, problemId) {
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(userRef);
+    const completed = (snap.data() || {}).completedProblems || [];
+    if (completed.includes(problemId)) return false;
+    tx.set(userRef, {
+      completedProblems: FieldValue.arrayUnion(problemId),
+      totalScore: FieldValue.increment(POINTS_PER_PROBLEM),
+    }, { merge: true });
+    return true;
+  });
 }
 
-function _negationMismatch(eLower, aLower) {
-  for (const w of _NEGATION_WORDS_TR) {
-    if (_hasNegation(eLower, w) !== _hasNegation(aLower, w)) return true;
-  }
-  return false;
-}
-
-function _escRe(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function gradeOutput(expectedRaw, actualRaw) {
-  const e0 = expectedRaw || '';
-  const a0 = actualRaw || '';
-
-  // 1) Exact match.
-  if (e0 === a0) return 100;
-
-  // 2) Whitespace-normalised match (handles trailing newlines, double spaces,
-  //    Windows CRLF, etc.).
-  const eN = e0.replace(/\s+/g, ' ').trim();
-  const aN = a0.replace(/\s+/g, ' ').trim();
-  if (eN === aN) return 100;
-
-  // 3) Case-insensitive (Turkish-aware) match.
-  const eL = eN.toLocaleLowerCase('tr-TR');
-  const aL = aN.toLocaleLowerCase('tr-TR');
-  if (eL === aL) return 98;
-
-  // 4) Expected output appears verbatim inside the actual output, with word
-  //    boundaries on both sides. This is what catches "Sonuç: 12" matching
-  //    "12" without ever matching "120".
-  if (eL.length >= 2 && !_negationMismatch(eL, aL)) {
-    const re = new RegExp(`(?:^|\\W)${_escRe(eL)}(?:\\W|$)`, 'u');
-    if (re.test(aL)) return 95;
-  }
-
-  // 5) Fallback: character-similarity ratio. Capped at 80 so that a near-
-  //    miss never crosses the 90% completion threshold by accident.
-  const maxLen = Math.max(e0.length, a0.length) || 1;
-  let matches = 0;
-  for (let i = 0; i < Math.min(e0.length, a0.length); i++) {
-    if (e0[i] === a0[i]) matches++;
-  }
-  return Math.min(80, Math.round((matches / maxLen) * 100));
-}
-
-const problems = {
-  // ── Bölüm 1: C Diline Giriş ──
-  '1':  { expectedOutput: 'Merhaba Dunya!\n',                   topic: 'Temel Giriş/Çıkış' },  // Kolay
-  '2':  { expectedOutput: '12\n',                               topic: 'Değişkenler' },          // Kolay
-  '3':  { expectedOutput: '78.50\n',                            topic: 'Matematiksel İşlem' },   // Orta
-  '4':  { expectedOutput: '68\n',                               topic: 'Tip Dönüşümü' },         // Orta
-  '5':  { expectedOutput: 'Cevre: 22\n',                        topic: 'Çıktı Formatlama' },     // Zor
-
-  // ── Bölüm 2: Akış Kontrolü ──
-  '6':  { expectedOutput: '1 2 3 4 5 6 7 8 9 10 \n',           topic: 'Döngüler' },             // Kolay
-  '7':  { expectedOutput: 'Cift\n',                             topic: 'Koşullar' },             // Kolay
-  '8':  { expectedOutput: '5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50\n', topic: 'Döngüler' }, // Orta
-  '9':  { expectedOutput: 'Gecti\n',                            topic: 'Koşullar' },             // Orta
-  '10': { expectedOutput: '1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz \n', topic: 'Döngüler' }, // Zor
-
-  // ── Bölüm 3: Fonksiyonlar ──
-  '11': { expectedOutput: '120\n',                              topic: 'Fonksiyonlar' },         // Kolay
-  '12': { expectedOutput: '25\n',                               topic: 'Fonksiyonlar' },         // Kolay
-  '13': { expectedOutput: 'Asal\n',                             topic: 'Fonksiyonlar' },         // Orta
-  '14': { expectedOutput: '8\n',                                topic: 'Fonksiyonlar' },         // Orta
-  '15': { expectedOutput: '140\n',                              topic: 'Fonksiyonlar' },         // Zor
-
-  // ── Bölüm 4: Diziler ──
-  '16': { expectedOutput: '89\n',                               topic: 'Diziler' },              // Kolay
-  '17': { expectedOutput: 'Bulundu: 2\n',                       topic: 'Diziler' },              // Kolay
-  '18': { expectedOutput: '1 2 3 5 8 \n',                       topic: 'Diziler' },              // Orta
-  '19': { expectedOutput: 'nraeLdoK\n',                         topic: 'Diziler' },              // Orta
-  '20': { expectedOutput: 'Terfi\n',                            topic: 'Diziler' },              // Zor
-
-  // ── Bölüm 5: İşaretçiler ──
-  '21': { expectedOutput: '100\n',                              topic: 'İşaretçiler' },          // Kolay
-  '22': { expectedOutput: 'C Programlama\n',                    topic: 'İşaretçiler' },          // Kolay
-  '23': { expectedOutput: '15\n',                               topic: 'İşaretçiler' },          // Orta
-  '24': { expectedOutput: '8\n',                                topic: 'İşaretçiler' },          // Orta
-  '25': { expectedOutput: '20 10\n',                            topic: 'İşaretçiler' },          // Zor
-
-  // ── Bölüm 6: Yapı ve Dosya ──
-  '26': { expectedOutput: 'Ad: Ali, Not: 85.50\n',              topic: 'Yapı ve Dosya' },        // Kolay
-  '27': { expectedOutput: 'Hareket: Bench Press, Set: 4, Tekrar: 10\n', topic: 'Yapı ve Dosya' }, // Kolay
-  '28': { expectedOutput: '5.00\n',                             topic: 'Yapı ve Dosya' },        // Orta
-  '29': { expectedOutput: 'Dosya yazildi\n',                    topic: 'Yapı ve Dosya' },        // Orta
-  '30': { expectedOutput: 'KodLearn\n',                         topic: 'Yapı ve Dosya' },        // Zor
-};
-
-router.post('/run', async (req, res) => {
+router.post('/run', requireAuth, async (req, res) => {
   try {
-    const { code, problemId, uid, stdin } = req.body;
+    const { code, problemId, stdin } = req.body;
+    const uid = req.user.uid;
+    const problem = getProblem(problemId);
 
-    console.log('📥 Gelen problemId:', problemId);
-    console.log('📚 Problem bulundu mu:', !!problems[problemId]);
-
-    if (!code) {
+    if (typeof code !== 'string' || code.trim() === '') {
       return res.status(400).json({ error: 'Kod boş olamaz' });
     }
 
-    const result = await runCode(code, stdin || '');
-    const feedback = await getFeedback(code, result, problemId);
+    const result = await runCode(code, typeof stdin === 'string' ? stdin : '');
+    const feedback = await getFeedback(code, result, problem ? problem.id : null);
 
     let accuracy = 0;
-    if (result.status === 'SUCCESS' && problemId && problems[problemId]) {
-      accuracy = gradeOutput(
-        problems[problemId].expectedOutput,
-        result.output || '',
-      );
+    if (result.status === 'SUCCESS' && problem) {
+      accuracy = gradeOutput(problem.expectedOutput, result.output || '');
     }
 
-    if (uid) {
-      const { db } = require('../config/firebase');
-      const userRef = db.collection('users').doc(uid);
-      await userRef.collection('sessions').add({
-        code,
-        problemId,
-        status: result.status,
-        output: result.output,
-        error: result.error,
-        feedback,
-        accuracy,
-        timestamp: new Date(),
-      });
+    const userRef = db.collection('users').doc(uid);
+    await userRef.collection('sessions').add({
+      code,
+      problemId: problem ? problem.id : null,
+      status: result.status,
+      output: result.output,
+      error: result.error,
+      feedback,
+      accuracy,
+      timestamp: new Date(),
+    });
 
-      const userDoc = await userRef.get();
-      const userData = userDoc.data() || {};
+    const passed = accuracy >= PASS_THRESHOLD;
+    const newlyCompleted = passed ? await _awardCompletion(userRef, problem.id) : false;
 
-      if (accuracy >= 90) {
-        const completed = userData.completedProblems || [];
-        if (!completed.includes(problemId)) {
-          await userRef.update({
-            completedProblems: [...completed, problemId],
-            totalScore: (userData.totalScore || 0) + 10,
-          });
-        }
-      }
+    // Heatmap input: running code counts as engagement. A completing run
+    // weighs more than a failing one so the heatmap reflects effort, not
+    // just time on the page.
+    const userData = (await userRef.get()).data() || {};
+    await _recordActivity(userRef, userData, passed ? 3 : 1);
 
-      // Heatmap input: running code counts as engagement. A completing run
-      // weighs more than a failing one so the heatmap reflects effort, not
-      // just time on the page.
-      const weight = accuracy >= 90 ? 3 : 1;
-      await _recordActivity(userRef, userData, weight);
-    }
-
-    res.json({ result, feedback, accuracy });
+    res.json({ result, feedback, accuracy, newlyCompleted });
 
   } catch (error) {
     console.error('Run hatası:', error);
@@ -226,25 +111,15 @@ router.post('/run', async (req, res) => {
   }
 });
 
-// Per-chapter, per-difficulty problem map. Order inside each tier is the
-// natural problem order; it doesn't affect unlock logic (we just check
-// "all of this tier" for the chapter).
-const CHAPTERS = [
-  { Kolay: ['1',  '2'],  Orta: ['3',  '4'],  Zor: ['5']  }, // Bölüm 1
-  { Kolay: ['6',  '7'],  Orta: ['8',  '9'],  Zor: ['10'] }, // Bölüm 2
-  { Kolay: ['11', '12'], Orta: ['13', '14'], Zor: ['15'] }, // Bölüm 3
-  { Kolay: ['16', '17'], Orta: ['18', '19'], Zor: ['20'] }, // Bölüm 4
-  { Kolay: ['21', '22'], Orta: ['23', '24'], Zor: ['25'] }, // Bölüm 5
-  { Kolay: ['26', '27'], Orta: ['28', '29'], Zor: ['30'] }, // Bölüm 6
-];
-
-router.get('/level/:uid', async (req, res) => {
+router.get('/level/:uid', requireAuth, async (req, res) => {
   try {
     const { uid } = req.params;
-    const { db } = require('../config/firebase');
+    if (uid !== req.user.uid) {
+      return res.status(403).json({ error: 'Yetkisiz' });
+    }
 
-    const userDoc = await db.collection('users').doc(uid).get();
-    const userData = userDoc.data() || {};
+    const userRef = db.collection('users').doc(uid);
+    const userData = (await userRef.get()).data() || {};
     const completedProblems = userData.completedProblems || [];
     const done = (id) => completedProblems.includes(id);
     const allDone = (ids) => ids.every(done);
@@ -254,8 +129,7 @@ router.get('/level/:uid', async (req, res) => {
     //   Kolay   → always unlocked
     //   Orta    → unlocked once all of THIS chapter's Kolay are done
     //   Zor     → unlocked once all of THIS chapter's Orta are done
-    // Chapters are independent of each other — finishing Chapter 1 fully
-    // doesn't gate Chapter 2's Kolay (those are always reachable).
+    // Chapters are independent of each other.
     const unlockedProblems = [];
     for (const ch of CHAPTERS) {
       unlockedProblems.push(...ch.Kolay);
@@ -268,18 +142,12 @@ router.get('/level/:uid', async (req, res) => {
     }
 
     // ── Global level label (display only) ──
-    // Kept around so the "Mevcut Seviye" badge on the dashboard still
-    // tells the user where they are overall.
     const allEasy   = CHAPTERS.flatMap((c) => c.Kolay);
     const allMedium = CHAPTERS.flatMap((c) => c.Orta);
-    const allHard   = CHAPTERS.flatMap((c) => c.Zor);
 
     let level;
     let unlockedDifficulties;
-    if (allDone(allHard)) {
-      level = 'advanced';
-      unlockedDifficulties = ['Kolay', 'Orta', 'Zor'];
-    } else if (allDone(allMedium)) {
+    if (allDone(allMedium)) {
       level = 'advanced';
       unlockedDifficulties = ['Kolay', 'Orta', 'Zor'];
     } else if (allDone(allEasy)) {
@@ -290,10 +158,9 @@ router.get('/level/:uid', async (req, res) => {
       unlockedDifficulties = ['Kolay'];
     }
 
-    await db.collection('users').doc(uid).update({ level });
-    // `unlockedProblems` is the new authoritative gate; the legacy
-    // `unlockedDifficulties` is kept for backward-compat with any client
-    // still using it.
+    await userRef.set({ level }, { merge: true });
+    // `unlockedProblems` is the authoritative gate; the legacy
+    // `unlockedDifficulties` is kept for backward-compat.
     res.json({
       level,
       unlockedDifficulties,
@@ -307,12 +174,15 @@ router.get('/level/:uid', async (req, res) => {
   }
 });
 
-router.post('/hint', async (req, res) => {
+router.post('/hint', requireAuth, async (req, res) => {
   try {
     const { code, problemId } = req.body;
-    if (!code) return res.status(400).json({ error: 'Kod boş olamaz' });
+    if (typeof code !== 'string' || code.trim() === '') {
+      return res.status(400).json({ error: 'Kod boş olamaz' });
+    }
 
-    const result = await getHint(code, problemId);
+    const problem = getProblem(problemId);
+    const result = await getHint(code, problem ? problem.id : null);
     // Always returns { success, errorLine, hint } even on internal errors.
     res.json(result);
   } catch (error) {
@@ -321,17 +191,20 @@ router.post('/hint', async (req, res) => {
   }
 });
 
-router.post('/chat', async (req, res) => {
+router.post('/chat', requireAuth, async (req, res) => {
   try {
-    const { message, problemId, chatHistory = [] } = req.body;
+    const { message, problemId, chatHistory } = req.body;
 
-    console.log('💬 Chat isteği:', { message, problemId });
-
-    if (!message) {
+    if (typeof message !== 'string' || message.trim() === '') {
       return res.status(400).json({ error: 'Mesaj boş olamaz' });
     }
 
-    const response = await chat(message, problemId, chatHistory);
+    const problem = getProblem(problemId);
+    const response = await chat(
+      message,
+      problem ? problem.id : null,
+      Array.isArray(chatHistory) ? chatHistory : [],
+    );
     res.json({ response });
 
   } catch (error) {
@@ -340,12 +213,9 @@ router.post('/chat', async (req, res) => {
   }
 });
 
-router.post('/streak', async (req, res) => {
+router.post('/streak', requireAuth, async (req, res) => {
   try {
-    const { uid } = req.body;
-    if (!uid) return res.status(400).json({ error: 'uid gerekli' });
-
-    const { db } = require('../config/firebase');
+    const uid = req.user.uid;
     const userRef = db.collection('users').doc(uid);
     const userDoc = await userRef.get();
     const userData = userDoc.data() || {};
@@ -379,20 +249,11 @@ router.post('/streak', async (req, res) => {
     const thisMonday = new Date(today);
     thisMonday.setDate(today.getDate() - todayMondayIdx);
 
-    // We rebuild weekActiveDays from scratch each call. Two sources:
-    //
-    //   1) Backfill from streak. `streak === N` means today plus the
-    //      previous N-1 days were consecutively active. Mark the ones
-    //      that fall on or after this Monday. This is what fixes the
-    //      "streak says 2 but only one dot is lit" migration bug — old
-    //      users had streak data but no weekActiveDays array yet.
-    //
-    //   2) Merge with the previously stored array IF and only if it
-    //      belongs to the current week. This preserves days that aren't
-    //      part of the consecutive streak — e.g. user logged in Mon,
-    //      Tue, skipped Wed, logged in Thu (streak=1 but the Mon/Tue
-    //      dots should still be lit).
-    //
+    // weekActiveDays is rebuilt each call from two sources:
+    //   1) Backfill from streak: `streak === N` means today plus the
+    //      previous N-1 days were active. Mark those on or after Monday.
+    //   2) The stored array, only if it belongs to the current week. This
+    //      keeps days that aren't part of the current streak.
     // Crossing into a new Monday resets naturally: storedWeekStart won't
     // match thisMonday, so nothing from last week gets merged in.
     const activeDaysSet = new Set();
@@ -415,18 +276,16 @@ router.post('/streak', async (req, res) => {
 
     const weekActiveDays = [...activeDaysSet].sort((a, b) => a - b);
 
-    await userRef.update({
+    await userRef.set({
       streak,
       lastLoginDate: now,
       weekStart: thisMonday,
       weekActiveDays,
-    });
+    }, { merge: true });
 
     // Logging in counts as activity for the heatmap.
     await _recordActivity(userRef, userData, 1);
 
-    // weekActiveDays is the new source of truth; lastLoginDate stays for
-    // backward-compat with older clients that still infer dots from streak.
     res.json({
       streak,
       lastLoginDate: now.getTime(),
@@ -442,7 +301,6 @@ router.post('/streak', async (req, res) => {
 
 router.get('/leaderboard', async (req, res) => {
   try {
-    const { db } = require('../config/firebase');
     const limit = Math.min(parseInt(req.query.limit, 10) || 10, 50);
 
     const snapshot = await db.collection('users')

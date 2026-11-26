@@ -195,26 +195,46 @@ flutter run -d chrome
 
 > 💡 To use your own Firebase project, regenerate `lib/firebase_options.dart` with `flutterfire configure`.
 
+The frontend talks to `http://localhost:3000` by default. To point it at another backend:
+
+```bash
+flutter run -d chrome --dart-define=API_BASE=https://your-backend.example.com
+```
+
+Deploy the Firestore security rules (they stop clients from writing their own score):
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+### 4️⃣ Run the tests
+
+```bash
+cd backend && npm test
+```
+
 ---
 
 ## 📡 API Reference
 
 Base URL: `http://localhost:3000/api/code`
 
+Endpoints marked 🔒 need a Firebase ID token from a verified account in `Authorization: Bearer <token>`. The backend takes the user from the token, never from the request body.
+
 | Method | Endpoint | Description |
 |:---:|---|---|
-| `POST` | `/run` | Compile and run code, grade it against the problem and return AI feedback. Body: `{ code, problemId, uid, stdin }` |
-| `POST` | `/hint` | Get a structured hint: `{ success, errorLine, hint }` |
-| `POST` | `/chat` | Chat with Koda. Body: `{ message, problemId, chatHistory }` |
-| `GET` | `/level/:uid` | The user's level, unlocked problems and completed problems |
-| `POST` | `/streak` | Update and return the daily streak and weekly active days |
+| `POST` | `/run` 🔒 | Compile and run code, grade it against the problem and return AI feedback. Body: `{ code, problemId, stdin }`. Returns `{ result, feedback, accuracy, newlyCompleted }` |
+| `POST` | `/hint` 🔒 | Get a structured hint: `{ success, errorLine, hint }` |
+| `POST` | `/chat` 🔒 | Chat with Koda. Body: `{ message, problemId, chatHistory }` |
+| `GET` | `/level/:uid` 🔒 | The user's level, unlocked problems and completed problems (own uid only) |
+| `POST` | `/streak` 🔒 | Update and return the daily streak and weekly active days |
 | `GET` | `/leaderboard?limit=10` | Top users by score (max 50) |
 
 **WebSocket** at `ws://localhost:3000` for interactive runs:
 
 ```jsonc
 // Client → Server
-{ "type": "run",   "code": "..." }
+{ "type": "run",   "code": "...", "token": "<Firebase ID token>" }
 { "type": "input", "data": "42" }
 { "type": "kill" }
 
@@ -235,10 +255,13 @@ KodLearn/
 │   └── src/
 │       ├── server.js            # Express + WebSocket server (interactive runs)
 │       ├── config/firebase.js   # Firebase Admin initialization
-│       ├── routes/code.js       # REST endpoints, grading, unlocks, streaks
+│       ├── data/problems.js     # Problem catalog (expected outputs, prompts, unlocks)
+│       ├── middleware/auth.js   # Firebase ID token verification
+│       ├── routes/code.js       # REST endpoints, unlocks, streaks
 │       └── services/
 │           ├── aiTutor.js       # Koda: Gemini feedback, chat and hints
-│           └── codeRunner.js    # gcc compile and run with timeout
+│           ├── codeRunner.js    # gcc compile and run in a temp dir, with timeout
+│           └── grader.js        # Lenient output grading
 │
 └── frontend/
     ├── assets/                  # Animated background videos
@@ -255,7 +278,6 @@ KodLearn/
 
 - [ ] Fill in the theory content for every topic page
 - [ ] Run user code in a sandbox (Docker / nsjail) for production use
-- [ ] Make the backend URL configurable for deployment
 - [ ] More chapters: dynamic memory, linked lists, recursion
 - [ ] Mobile (iOS / Android) builds
 

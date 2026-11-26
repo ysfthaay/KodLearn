@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/problems.dart';
 import '../widgets/activity_heatmap.dart';
 
 import '../widgets/staggered_fade_in.dart';
@@ -45,38 +46,8 @@ class _ProfilePageState extends State<ProfilePage> {
     'Yapı ve Dosya',
   ];
 
-  final List<Map<String, dynamic>> problems = const [
-    {'id': '1',  'title': 'Merhaba Dünya',               'difficulty': 'Kolay', 'topic': 'Temel Giriş/Çıkış',  'chapterIndex': 0},
-    {'id': '2',  'title': 'Toplama İşlemi',              'difficulty': 'Kolay', 'topic': 'Değişkenler',         'chapterIndex': 0},
-    {'id': '3',  'title': 'Dairenin Alanı',              'difficulty': 'Orta',  'topic': 'Matematiksel İşlem',  'chapterIndex': 0},
-    {'id': '4',  'title': "Celsius'tan Fahrenheit'a",    'difficulty': 'Orta',  'topic': 'Tip Dönüşümü',        'chapterIndex': 0},
-    {'id': '5',  'title': 'Dikdörtgen Çevresi',          'difficulty': 'Zor',   'topic': 'Çıktı Formatlama',    'chapterIndex': 0},
-    {'id': '6',  'title': "1'den 10'a Sayma",            'difficulty': 'Kolay', 'topic': 'Döngüler',            'chapterIndex': 1},
-    {'id': '7',  'title': 'Tek mi Çift mi?',             'difficulty': 'Kolay', 'topic': 'Koşullar',            'chapterIndex': 1},
-    {'id': '8',  'title': 'Çarpım Tablosu (5ler)',       'difficulty': 'Orta',  'topic': 'Döngüler',            'chapterIndex': 1},
-    {'id': '9',  'title': 'Geçme Notu',                  'difficulty': 'Orta',  'topic': 'Koşullar',            'chapterIndex': 1},
-    {'id': '10', 'title': 'FizzBuzz',                    'difficulty': 'Zor',   'topic': 'Döngüler',            'chapterIndex': 1},
-    {'id': '11', 'title': 'Faktöriyel Hesaplama',        'difficulty': 'Kolay', 'topic': 'Fonksiyonlar',        'chapterIndex': 2},
-    {'id': '12', 'title': 'Maksimum Bulma',              'difficulty': 'Kolay', 'topic': 'Fonksiyonlar',        'chapterIndex': 2},
-    {'id': '13', 'title': 'Asal Sayı Kontrolü',          'difficulty': 'Orta',  'topic': 'Fonksiyonlar',        'chapterIndex': 2},
-    {'id': '14', 'title': 'Üs Alma',                     'difficulty': 'Orta',  'topic': 'Fonksiyonlar',        'chapterIndex': 2},
-    {'id': '15', 'title': 'Protein Hedefi',              'difficulty': 'Zor',   'topic': 'Fonksiyonlar',        'chapterIndex': 2},
-    {'id': '16', 'title': 'En Büyük Elemanı Bulma',      'difficulty': 'Kolay', 'topic': 'Diziler',             'chapterIndex': 3},
-    {'id': '17', 'title': 'Dizide Eleman Arama',         'difficulty': 'Kolay', 'topic': 'Diziler',             'chapterIndex': 3},
-    {'id': '18', 'title': 'Dizi Sıralama',               'difficulty': 'Orta',  'topic': 'Diziler',             'chapterIndex': 3},
-    {'id': '19', 'title': 'String Ters Çevirme',         'difficulty': 'Orta',  'topic': 'Diziler',             'chapterIndex': 3},
-    {'id': '20', 'title': 'Satranç Piyon Terfisi',       'difficulty': 'Zor',   'topic': 'Diziler',             'chapterIndex': 3},
-    {'id': '21', 'title': 'Pointer Değerini Güncelleme', 'difficulty': 'Kolay', 'topic': 'İşaretçiler',         'chapterIndex': 4},
-    {'id': '22', 'title': 'Karakter Karakter Yazdırma',  'difficulty': 'Kolay', 'topic': 'İşaretçiler',         'chapterIndex': 4},
-    {'id': '23', 'title': 'Pointer ile Dizi Toplamı',    'difficulty': 'Orta',  'topic': 'İşaretçiler',         'chapterIndex': 4},
-    {'id': '24', 'title': 'Pointer ile String Uzunluğu', 'difficulty': 'Orta',  'topic': 'İşaretçiler',         'chapterIndex': 4},
-    {'id': '25', 'title': 'Pointer ile Yer Değiştirme',  'difficulty': 'Zor',   'topic': 'İşaretçiler',         'chapterIndex': 4},
-    {'id': '26', 'title': 'Öğrenci Not Kaydı',           'difficulty': 'Kolay', 'topic': 'Yapı ve Dosya',       'chapterIndex': 5},
-    {'id': '27', 'title': 'Antrenman Kaydı',             'difficulty': 'Kolay', 'topic': 'Yapı ve Dosya',       'chapterIndex': 5},
-    {'id': '28', 'title': 'İki Nokta Arası Mesafe',      'difficulty': 'Orta',  'topic': 'Yapı ve Dosya',       'chapterIndex': 5},
-    {'id': '29', 'title': 'Dosyaya Metin Yazma',         'difficulty': 'Orta',  'topic': 'Yapı ve Dosya',       'chapterIndex': 5},
-    {'id': '30', 'title': 'Dosyadan Veri Okuma',         'difficulty': 'Zor',   'topic': 'Yapı ve Dosya',       'chapterIndex': 5},
-  ];
+  // Shared catalog — same list as the dashboard and command palette.
+  final List<Map<String, dynamic>> problems = kProblemsAsLegacyMap();
 
   @override
   void initState() {

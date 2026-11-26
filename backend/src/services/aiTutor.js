@@ -40,209 +40,30 @@ console.log(`📡 aiTutor: Gemini  |  key ${resolveGeminiKey() ? 'present' : 'MI
 // and supports `responseSchema` for structured JSON output.
 const TEXT_MODEL = 'gemini-2.5-flash';
 
-const problems = {
-  // ── Bölüm 1: C Diline Giriş ──
-  '1': {
-    title: 'Merhaba Dünya',
-    description: 'printf fonksiyonu ile ekrana "Merhaba Dunya!" yazdır.',
-    expectedOutput: 'Merhaba Dunya!',
-    concepts: ['printf', 'stdio.h', 'main fonksiyonu'],
-  },
-  '2': {
-    title: 'Toplama İşlemi',
-    description: '5 ve 7 sayılarını topla, sonucu ekrana yazdır.',
-    expectedOutput: '12',
-    concepts: ['değişkenler', 'aritmetik operatörler', 'int'],
-  },
-  '3': {
-    title: 'Dairenin Alanı',
-    description: 'Yarıçapı 5 olan dairenin alanını hesapla (pi=3.14), ondalıklı yazdır.',
-    expectedOutput: '78.50',
-    concepts: ['float', 'sabitler (#define veya const)', 'matematiksel işlemler'],
-  },
-  '4': {
-    title: "Celsius'tan Fahrenheit'a",
-    description: "20°C'yi Fahrenheit'a çevir (F = C * 1.8 + 32), tam sayı olarak yazdır.",
-    expectedOutput: '68',
-    concepts: ['tip dönüşümü', 'temel matematik', 'printf format'],
-  },
-  '5': {
-    title: 'Dikdörtgen Çevresi',
-    description: 'Kısa kenarı 4, uzun kenarı 7 olan dikdörtgenin çevresini "Cevre: 22" şeklinde yazdır.',
-    expectedOutput: 'Cevre: 22',
-    concepts: ['değişkenler', 'temel matematik', 'çıktı formatlama'],
-  },
+const { getProblem } = require('../data/problems');
 
-  // ── Bölüm 2: Akış Kontrolü ──
-  '6': {
-    title: "1'den 10'a Sayma",
-    description: "1'den 10'a kadar sayıları aralarında boşluk bırakarak yazdır.",
-    expectedOutput: '1 2 3 4 5 6 7 8 9 10 ',
-    concepts: ['for döngüsü', 'sayaç değişkenleri'],
-  },
-  '7': {
-    title: 'Tek mi Çift mi?',
-    description: '14 sayısının tek mi çift mi olduğunu kontrol et; "Tek" veya "Cift" yazdır.',
-    expectedOutput: 'Cift',
-    concepts: ['if-else', 'mod alma operatörü (%)'],
-  },
-  '8': {
-    title: 'Çarpım Tablosu (5ler)',
-    description: "5'in çarpım tablosunu 1'den 10'a kadar \"5 x 1 = 5\" formatında yazdır.",
-    expectedOutput: '5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50',
-    concepts: ['for döngüsü', 'formatlı string (%d)'],
-  },
-  '9': {
-    title: 'Geçme Notu',
-    description: 'Vize 45 (%40), final 70 (%60); ortalama ≥60 → "Gecti", değilse "Kaldi".',
-    expectedOutput: 'Gecti',
-    concepts: ['if-else', 'ağırlıklı ortalama', 'koşullu ifadeler'],
-  },
-  '10': {
-    title: 'FizzBuzz',
-    description: "1'den 15'e: 3'ün katı→Fizz, 5'in katı→Buzz, ikisinin katı→FizzBuzz, diğerleri→sayı. Boşluklu yaz.",
-    expectedOutput: '1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz ',
-    concepts: ['if-else if-else', 'mantıksal operatörler (&&)', 'döngüler'],
-  },
-
-  // ── Bölüm 3: Fonksiyonlar ──
-  '11': {
-    title: 'Faktöriyel Hesaplama',
-    description: '"faktoriyel" fonksiyonu yaz, 5 ile çağır, sonucu yazdır.',
-    expectedOutput: '120',
-    concepts: ['fonksiyon tanımlama', 'parametreler', 'return ifadesi'],
-  },
-  '12': {
-    title: 'Maksimum Bulma',
-    description: '"maxBul" fonksiyonu yaz; 15 ve 25 gönder, büyüğünü yazdır.',
-    expectedOutput: '25',
-    concepts: ['fonksiyonlar', 'if-else', 'return mekanizması'],
-  },
-  '13': {
-    title: 'Asal Sayı Kontrolü',
-    description: '17 için asal kontrolü yapan fonksiyon yaz; "Asal" veya "Asal Degil" yazdır.',
-    expectedOutput: 'Asal',
-    concepts: ['yardımcı fonksiyonlar', 'döngü ile bölünebilme kontrolü', 'boolean mantığı'],
-  },
-  '14': {
-    title: 'Üs Alma',
-    description: 'Taban=2, üs=3 için sonucu döndüren fonksiyon yaz.',
-    expectedOutput: '8',
-    concepts: ['fonksiyon argümanları', 'döngü ile hesaplama'],
-  },
-  '15': {
-    title: 'Protein Hedefi',
-    description: '70 kg × 2.0 g/kg → günlük protein ihtiyacını hesapla ve yazdır.',
-    expectedOutput: '140',
-    concepts: ['fonksiyon parametreleri', 'float', 'return'],
-  },
-
-  // ── Bölüm 4: Diziler ──
-  '16': {
-    title: 'En Büyük Elemanı Bulma',
-    description: '{12,45,7,89,23} dizisindeki en büyük sayıyı bul ve yazdır.',
-    expectedOutput: '89',
-    concepts: ['dizilerde gezinme', 'maksimum değer bulma algoritması'],
-  },
-  '17': {
-    title: 'Dizide Eleman Arama',
-    description: '{10,25,30,45,50} dizisinde 30\'un indeksini bul; "Bulundu: 2" yazdır.',
-    expectedOutput: 'Bulundu: 2',
-    concepts: ['diziler', 'lineer arama (linear search)', 'break deyimi'],
-  },
-  '18': {
-    title: 'Dizi Sıralama',
-    description: '{5,2,8,1,3} dizisini küçükten büyüğe sırala, boşluk bırakarak yazdır.',
-    expectedOutput: '1 2 3 5 8 ',
-    concepts: ['diziler', 'iç içe döngüler', 'Bubble Sort mantığı'],
-  },
-  '19': {
-    title: 'String Ters Çevirme',
-    description: '"KodLearn" stringini tersine çevir ve yazdır.',
-    expectedOutput: 'nraeLdoK',
-    concepts: ['char array', 'string.h', 'indeks manipülasyonu'],
-  },
-  '20': {
-    title: 'Satranç Piyon Terfisi',
-    description: '{0,0,0,0,0,0,0,1} dizisinde piyon indeks 7\'deyse "Terfi", değilse "Devam" yazdır.',
-    expectedOutput: 'Terfi',
-    concepts: ['diziler', 'indeks kontrolü', 'koşullu ifadeler'],
-  },
-
-  // ── Bölüm 5: İşaretçiler ──
-  '21': {
-    title: 'Pointer Değerini Güncelleme',
-    description: 'int değişkene 50 ata, pointer aracılığıyla 100 yap ve yazdır.',
-    expectedOutput: '100',
-    concepts: ['pointer ile atama (*ptr = x)', 'bellek manipülasyonu'],
-  },
-  '22': {
-    title: 'Karakter Karakter Yazdırma',
-    description: '"C Programlama" stringini char pointer + döngü ile \\0\'a kadar yazdır.',
-    expectedOutput: 'C Programlama',
-    concepts: ['char pointer', 'null terminator (\\0)'],
-  },
-  '23': {
-    title: 'Pointer ile Dizi Toplamı',
-    description: '{1,2,3,4,5} toplamını sadece pointer aritmetiğiyle (ptr++) hesapla.',
-    expectedOutput: '15',
-    concepts: ['pointer aritmetiği', 'diziler ve pointer ilişkisi'],
-  },
-  '24': {
-    title: 'Pointer ile String Uzunluğu',
-    description: '"KodLearn" uzunluğunu strlen kullanmadan pointer ile hesapla.',
-    expectedOutput: '8',
-    concepts: ['pointer aritmetiği', 'string döngüleri'],
-  },
-  '25': {
-    title: 'Pointer ile Yer Değiştirme',
-    description: 'a=10, b=20 değişkenlerini pointer kullanan swap fonksiyonuyla değiştir; önce a sonra boşluk b yazdır.',
-    expectedOutput: '20 10',
-    concepts: ['pointer (*)', 'adres operatörü (&)', 'pass by reference'],
-  },
-
-  // ── Bölüm 6: Yapı ve Dosya ──
-  '26': {
-    title: 'Öğrenci Not Kaydı',
-    description: '"Ogrenci" struct: ad, yaş, not. Ali/20/85.5 ile "Ad: Ali, Not: 85.50" yazdır.',
-    expectedOutput: 'Ad: Ali, Not: 85.50',
-    concepts: ['struct', 'typedef', 'nokta operatörü (.)'],
-  },
-  '27': {
-    title: 'Antrenman Kaydı',
-    description: '"Antrenman" struct: hareket, set, tekrar. "Bench Press"/4/10 ile "Hareket: Bench Press, Set: 4, Tekrar: 10" yazdır.',
-    expectedOutput: 'Hareket: Bench Press, Set: 4, Tekrar: 10',
-    concepts: ['struct', 'strcpy'],
-  },
-  '28': {
-    title: 'İki Nokta Arası Mesafe',
-    description: '"Nokta" struct ile (0,0)-(3,4) mesafesini hesapla; "5.00" yazdır.',
-    expectedOutput: '5.00',
-    concepts: ['math.h (sqrt, pow)', 'struct', 'fonksiyon argümanı'],
-  },
-  '29': {
-    title: 'Dosyaya Metin Yazma',
-    description: '"sonuc.txt" aç, "Test basarili" yaz, kapat. Ekrana "Dosya yazildi" yazdır.',
-    expectedOutput: 'Dosya yazildi',
-    concepts: ['fopen', 'fprintf', 'fclose', 'w modu'],
-  },
-  '30': {
-    title: 'Dosyadan Veri Okuma',
-    description: '"veri.txt" dosyasını oku (içinde "KodLearn" var), ekrana yazdır.',
-    expectedOutput: 'KodLearn',
-    concepts: ['fopen', 'fscanf', 'fclose', 'r modu'],
-  },
-};
-
-// Gemini's `Content` shape uses `parts` and `role` (with `model` instead of
-// `assistant`). Convert the OpenAI/Groq-style {role, content} chat history
-// that the rest of the codebase already uses.
+// Gemini's `Content` shape uses `parts` and `role` (`model` instead of
+// `assistant`). Converts the {role, content} history the editor keeps.
+//
+// Gemini rejects a history whose first turn isn't from the user, but the
+// editor's history usually starts with Koda's post-run feedback. In that case
+// a short user turn is prepended so the chat call doesn't fail.
 function toGeminiHistory(chatHistory) {
-  return (chatHistory || []).map((m) => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: m.content || '' }],
-  }));
+  const turns = (chatHistory || [])
+    .filter((m) => m && typeof m.content === 'string' && m.content.trim() !== '')
+    .map((m) => ({
+      // 'hint' messages come from Koda too.
+      role: m.role === 'user' ? 'user' : 'model',
+      parts: [{ text: m.content }],
+    }));
+  if (turns.length > 0 && turns[0].role !== 'user') {
+    turns.unshift({ role: 'user', parts: [{ text: 'Kodumu çalıştırdım.' }] });
+  }
+  return turns;
 }
+
+// The expected output without its final newline, for prompts.
+const _expectedForPrompt = (problem) => problem.expectedOutput.replace(/\n$/, '');
 
 const buildTutorSystemPrompt = (problem, extraLines = '') => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
 Türkçe konuşuyorsun.
@@ -253,7 +74,7 @@ Her zaman cesaretlendirici ve pozitif bir ton kullanıyorsun.
 ${problem ? `
 Şu an öğrenci "${problem.title}" problemini çözmeye çalışıyor.
 Problem açıklaması: ${problem.description}
-Beklenen çıktı: ${problem.expectedOutput}
+Beklenen çıktı: ${_expectedForPrompt(problem)}
 Bu problemde öğrencinin öğrenmesi gereken kavramlar: ${problem.concepts.join(', ')}
 Yönlendirmelerini bu kavramlara göre yap.
 ` : ''}${extraLines}`;
@@ -266,7 +87,7 @@ const getFeedback = async (code, result, problemId = null, chatHistory = []) => 
       RUNTIME_ERROR: 'Kod çalışma sırasında hata verdi.',
     };
 
-    const problem = problemId ? problems[problemId] : null;
+    const problem = getProblem(problemId);
     const systemPrompt = buildTutorSystemPrompt(problem);
 
     const prompt = `Öğrencinin yazdığı C kodu:
@@ -296,7 +117,7 @@ Lütfen öğrenciye bu problemi çözmesi için yardımcı ol.`;
 
 const chat = async (userMessage, problemId = null, chatHistory = []) => {
   try {
-    const problem = problemId ? problems[problemId] : null;
+    const problem = getProblem(problemId);
     const systemPrompt = buildTutorSystemPrompt(
       problem,
       '\nCevapların çok uzun olmamalı, kısa ve öz olmalı.',
@@ -307,7 +128,13 @@ const chat = async (userMessage, problemId = null, chatHistory = []) => {
       systemInstruction: systemPrompt,
     });
 
-    const session = model.startChat({ history: toGeminiHistory(chatHistory) });
+    // The editor sends its history including the message being asked now;
+    // drop that copy so Gemini doesn't see the question twice.
+    const history = [...(chatHistory || [])];
+    const last = history[history.length - 1];
+    if (last && last.role === 'user' && last.content === userMessage) history.pop();
+
+    const session = model.startChat({ history: toGeminiHistory(history) });
     const resp = await session.sendMessage(userMessage);
     return resp.response.text();
 
@@ -352,13 +179,13 @@ const getHint = async (code, problemId = null) => {
     hint: 'Şu an ipucu üretilemiyor, lütfen birazdan tekrar dene.',
   };
   try {
-    const problem = problemId ? problems[problemId] : null;
+    const problem = getProblem(problemId);
 
     const systemPrompt = `Sen "Koda" adında bir C programlama eğitmenisin.
 Aşağıdaki C kodunu analiz et ve yalnızca şema ile uyumlu bir JSON nesnesi döndür.
 ${problem ? `Şu an çözülmesi gereken problem: "${problem.title}"
 Açıklama: ${problem.description}
-Beklenen çıktı: ${problem.expectedOutput}
+Beklenen çıktı: ${_expectedForPrompt(problem)}
 Kavramlar: ${problem.concepts.join(', ')}
 ` : ''}
 Kural: "hint" alanı Türkçe olmalı, kısa olmalı, doğrudan cevabı vermemeli.

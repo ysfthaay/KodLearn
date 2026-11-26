@@ -1,15 +1,47 @@
 rules_version = '2';
 
-// The Flutter client only touches its own user doc (profile, onboarding flag)
-// and its subcollections (editorSessions). Everything else goes through the
-// backend, which uses the Admin SDK and bypasses these rules.
+// The Flutter client reads its own user doc and subcollections, edits its
+// profile fields and saves editor drafts. Progress fields (score, completed
+// problems, streak, activity, level) are written only by the backend, which
+// uses the Admin SDK and bypasses these rules, so a client can't award
+// itself points.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
 
-      match /{document=**} {
-        allow read, write: if request.auth != null && request.auth.uid == uid;
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Fields the client may write on its own user doc.
+    function clientFields() {
+      return ['email', 'name', 'surname', 'joinDate', 'level', 'totalScore',
+              'completedProblems', 'onboardingCompleted'];
+    }
+
+    // A new doc may only carry starting values for progress fields.
+    function isFreshProfile(d) {
+      return d.keys().hasOnly(clientFields())
+        && (!('totalScore' in d) || d.totalScore == 0)
+        && (!('completedProblems' in d) || d.completedProblems.size() == 0)
+        && (!('level' in d) || d.level == 'beginner');
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && isFreshProfile(request.resource.data);
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['name', 'surname', 'onboardingCompleted']);
+
+      // Editor autosave drafts.
+      match /editorSessions/{problemId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      // Run history written by the backend; the client may read and delete
+      // it (account deletion) but not forge it.
+      match /sessions/{sessionId} {
+        allow read, delete: if isOwner(uid);
       }
     }
   }

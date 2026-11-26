@@ -11,6 +11,7 @@ import 'package:video_player/video_player.dart';
 
 import '../data/course_content.dart';
 import '../data/problems.dart';
+import '../services/api.dart';
 import '../widgets/onboarding_tour.dart';
 import '../widgets/staggered_fade_in.dart';
 
@@ -156,19 +157,19 @@ class _DashboardPageState extends State<DashboardPage> {
       return;
     }
     try {
+      final headers = await authHeaders();
       final results = await Future.wait([
-        http.get(Uri.parse('http://localhost:3000/api/code/level/${user.uid}')),
+        http.get(apiUri('/level/${user.uid}'), headers: headers),
         FirebaseFirestore.instance.collection('users').doc(user.uid).get(),
-        http.post(
-          Uri.parse('http://localhost:3000/api/code/streak'),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({'uid': user.uid}),
-        ),
+        http.post(apiUri('/streak'), headers: headers),
       ]);
 
       final response = results[0] as http.Response;
       final doc = results[1] as DocumentSnapshot;
       final streakResponse = results[2] as http.Response;
+      if (response.statusCode != 200 || streakResponse.statusCode != 200) {
+        throw 'HTTP ${response.statusCode}/${streakResponse.statusCode}';
+      }
 
       final data = jsonDecode(response.body);
       final userData = doc.data() as Map<String, dynamic>?;
@@ -213,7 +214,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<void> _loadLeaderboard() async {
     try {
       final response = await http.get(
-        Uri.parse('http://localhost:3000/api/code/leaderboard?limit=10'),
+        apiUri('/leaderboard?limit=10'),
       );
       if (response.statusCode != 200) {
         if (mounted) setState(() => _leadersLoading = false);
@@ -958,7 +959,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       const Icon(Icons.emoji_events_rounded,
                                           color: Color(0xFFF59E0B), size: 18),
                                       const SizedBox(width: 8),
-                                      Text('Haftanın Liderleri',
+                                      Text('Liderlik Tablosu',
                                           style: TextStyle(
                                               fontSize: 14, fontWeight: FontWeight.bold, color: textColor)),
                                     ],
@@ -1067,7 +1068,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
       onEnter: (_) { if (isInteractable) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
-        onTap: isInteractable ? () => context.go('/editor', extra: widget.problem) : null,
+        onTap: isInteractable ? () => context.go('/editor?id=${widget.problem['id']}') : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,

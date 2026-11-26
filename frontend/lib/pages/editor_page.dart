@@ -8,6 +8,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import '../data/problems.dart';
+import '../services/api.dart';
 import '../widgets/confetti_burst.dart';
 import '../widgets/staggered_fade_in.dart';
 
@@ -38,6 +40,9 @@ int main() {
   bool _isRunning = false;
   int _accuracy = 0;
   bool _completed = false;
+  // True only on the run that first solved this problem, so the banner
+  // doesn't promise "+10 puan" again on re-solves.
+  bool _awardedPoints = false;
   bool _isChatLoading = false;
   Map<String, dynamic>? _problem;
   List<Map<String, String>> _chatHistory = [];
@@ -58,6 +63,11 @@ int main() {
   static const double _kCodeLineHeight = _kCodeFontSize * _kCodeLineHeightFactor;
   static const double _kCodePadding = 16.0;
 
+  // Every line the user typed into the terminal during the current run.
+  // Replayed as stdin when the run is graded, so programs that use scanf are
+  // graded on the same input the user actually gave them.
+  final List<String> _stdinLog = [];
+
   WebSocketChannel? _channel;
   StreamSubscription? _subscription;
 
@@ -77,10 +87,10 @@ int main() {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final state = GoRouterState.of(context);
-    if (state.extra != null && state.extra is Map<String, dynamic>) {
-      _problem = state.extra as Map<String, dynamic>;
-    }
+    // The problem id lives in the URL (/editor?id=5) so a page refresh or a
+    // shared link still opens the right problem.
+    final id = GoRouterState.of(context).uri.queryParameters['id'];
+    _problem = findProblemById(id)?.toMap();
     // Kick off the session restore exactly once, after _problem is known.
     if (!_sessionInitialised && _problem != null) {
       _sessionInitialised = true;
@@ -190,43 +200,9 @@ int main() {
     });
   }
 
- String _problemDescription() {
-  final descriptions = {
-    '1':  'printf ile "Merhaba Dunya!" yazdır.',
-    '2':  '5 ve 7\'yi topla, sonucu yazdır.',
-    '3':  'Yarıçapı 5 olan dairenin alanını hesapla (pi=3.14).',
-    '4':  '20°C\'yi Fahrenheit\'a çevir.',
-    '5':  'Kenarları 4 ve 7 olan dikdörtgenin çevresini yazdır.',
-    '6':  '1\'den 10\'a kadar boşluklu yazdır.',
-    '7':  '14 sayısı tek mi çift mi?',
-    '8':  '5\'in çarpım tablosunu yazdır.',
-    '9':  'Vize 45, final 70 → geçti mi?',
-    '10': '1-15 arası FizzBuzz.',
-    '11': 'faktoriyel(5) fonksiyonu yaz.',
-    '12': 'maxBul(15, 25) fonksiyonu yaz.',
-    '13': '17 asal mı?',
-    '14': '2 üzeri 3\'ü hesapla.',
-    '15': '70 kg için günlük protein hesapla.',
-    '16': '{12,45,7,89,23} içinde en büyüğü bul.',
-    '17': '{10,25,30,45,50} içinde 30\'u ara.',
-    '18': '{5,2,8,1,3} dizisini sırala.',
-    '19': '"KodLearn" stringini tersine çevir.',
-    '20': 'Piyon indeks 7\'de mi? Terfi!',
-    '21': 'Pointer ile değişkeni 100 yap.',
-    '22': '"C Programlama"yı char pointer ile yazdır.',
-    '23': '{1,2,3,4,5} toplamını pointer ile hesapla.',
-    '24': '"KodLearn" uzunluğunu pointer ile bul.',
-    '25': 'a=10, b=20\'yi pointer ile swap et.',
-    '26': 'Ogrenci struct: Ali, 20, 85.5 yazdır.',
-    '27': 'Antrenman struct: Bench Press, 4, 10 yazdır.',
-    '28': '(0,0) ile (3,4) arası mesafeyi hesapla.',
-    '29': '"sonuc.txt"e yaz, "Dosya yazildi" yazdır.',
-    '30': '"veri.txt" dosyasından oku ve yazdır.',
-  };
-  return descriptions[_problem?['id']] ?? '';
-}
+  String _problemDescription() => (_problem?['summary'] as String?) ?? '';
 
-  void _connectAndRun() {
+  Future<void> _connectAndRun() async {
     _subscription?.cancel();
     _channel?.sink.close();
 
@@ -239,10 +215,12 @@ int main() {
       _isRunning = true;
       _accuracy = 0;
       _completed = false;
+      _awardedPoints = false;
       _errorLine = 0; // stale highlight from previous hint no longer relevant
     });
+    _stdinLog.clear();
 
-    _channel = WebSocketChannel.connect(Uri.parse('ws://localhost:3000'));
+    _channel = WebSocketChannel.connect(kRunSocketUri);
 
     _subscription = _channel!.stream.listen(
       (message) {
@@ -294,9 +272,11 @@ int main() {
       },
     );
 
-    _channel!.sink.add(jsonEncode({
+    final token = await FirebaseAuth.instance.currentUser?.getIdToken();
+    _channel?.sink.add(jsonEncode({
       'type': 'run',
       'code': _codeController.text,
+      'token': token,
     }));
   }
 
@@ -306,6 +286,7 @@ int main() {
         // Kullanıcının yazdığını terminale kendimiz ekliyoruz ki ekranda kalsın
         _terminalOutput += '$input\n';
       });
+      _stdinLog.add('$input\n');
       _channel!.sink.add(jsonEncode({
         'type': 'input',
         'data': '$input\n', // Backend genelde enter (\n) karakterini bekler
@@ -320,25 +301,28 @@ int main() {
 
   Future<void> _getAiFeedback() async {
     try {
-      final user = FirebaseAuth.instance.currentUser;
       final response = await http.post(
-        Uri.parse('http://localhost:3000/api/code/run'),
-        headers: {'Content-Type': 'application/json'},
+        apiUri('/run'),
+        headers: await authHeaders(),
         body: jsonEncode({
           'code': _codeController.text,
           'problemId': _problem?['id'],
-          'uid': user?.uid,
-          'stdin': '',
+          'stdin': _stdinLog.join(),
         }),
       );
+      if (response.statusCode != 200) {
+        throw 'HTTP ${response.statusCode}';
+      }
       final data = jsonDecode(response.body);
-      final feedback = data['feedback'] ?? '';
-      final accuracy = data['accuracy'] ?? 0;
+      final feedback = (data['feedback'] as String?) ?? '';
+      final accuracy = (data['accuracy'] as num?)?.toInt() ?? 0;
+      if (!mounted) return;
 
       final wasCompleted = _completed;
       setState(() {
         _accuracy = accuracy;
         _completed = accuracy >= 90;
+        _awardedPoints = data['newlyCompleted'] == true;
         if (!wasCompleted && _completed) {
           // Flipped to "completed" — fire the celebration.
           _confettiTrigger++;
@@ -350,6 +334,14 @@ int main() {
       _scrollChatToBottom();
     } catch (e) {
       debugPrint('AI feedback hatası: $e');
+      if (!mounted) return;
+      setState(() {
+        _chatHistory.add({
+          'role': 'assistant',
+          'content': 'Kodun değerlendirilemedi, lütfen tekrar çalıştır.',
+        });
+      });
+      _scrollChatToBottom();
     }
   }
 
@@ -364,8 +356,8 @@ int main() {
     });
     try {
       final response = await http.post(
-        Uri.parse('http://localhost:3000/api/code/hint'),
-        headers: {'Content-Type': 'application/json'},
+        apiUri('/hint'),
+        headers: await authHeaders(),
         body: jsonEncode({
           'code': _codeController.text,
           'problemId': _problem?['id'],
@@ -412,8 +404,10 @@ int main() {
 
   Future<void> _sendMessage() async {
     final message = _chatController.text.trim();
-    if (message.isEmpty) return;
+    if (message.isEmpty || _isChatLoading) return;
 
+    // History sent to Koda is everything *before* this message.
+    final history = List<Map<String, String>>.of(_chatHistory);
     setState(() {
       _chatHistory.add({'role': 'user', 'content': message});
       _chatController.clear();
@@ -423,25 +417,30 @@ int main() {
 
     try {
       final response = await http.post(
-        Uri.parse('http://localhost:3000/api/code/chat'),
-        headers: {'Content-Type': 'application/json'},
+        apiUri('/chat'),
+        headers: await authHeaders(),
         body: jsonEncode({
           'message': message,
           'problemId': _problem?['id'],
-          'chatHistory': _chatHistory,
+          'chatHistory': history,
         }),
       );
+      if (response.statusCode != 200) {
+        throw 'HTTP ${response.statusCode}';
+      }
       final data = jsonDecode(response.body);
+      if (!mounted) return;
       setState(() {
         _chatHistory.add({'role': 'assistant', 'content': data['response'] ?? ''});
       });
       _scrollChatToBottom();
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _chatHistory.add({'role': 'assistant', 'content': 'Bağlantı hatası: $e'});
       });
     } finally {
-      setState(() => _isChatLoading = false);
+      if (mounted) setState(() => _isChatLoading = false);
     }
   }
 
@@ -662,12 +661,15 @@ int main() {
                 color: const Color(0xFF10B981).withOpacity(0.1),
                 border: Border(bottom: BorderSide(color: const Color(0xFF10B981).withOpacity(0.2))),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.celebration_rounded, color: Color(0xFF10B981), size: 18),
-                  SizedBox(width: 8),
-                  Text('Tebrikler! Problemi tamamladın! +10 puan 🎉',
+                  const Icon(Icons.celebration_rounded, color: Color(0xFF10B981), size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                      _awardedPoints
+                          ? 'Tebrikler! Problemi tamamladın! +10 puan 🎉'
+                          : 'Tebrikler! Problemi yine doğru çözdün! 🎉',
                       style: TextStyle(color: Color(0xFF10B981), fontWeight: FontWeight.w600, fontSize: 13)),
                 ],
               ),

@@ -2,10 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const http = require('http');
 const WebSocket = require('ws');
-const { spawn, exec } = require('child_process');
-const fs = require('fs');
+const { spawn } = require('child_process');
 const path = require('path');
-const os = require('os');
 // Pin .env to backend/.env regardless of process.cwd() so the API key loads
 // even if the server is started from a parent directory.
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
@@ -19,6 +17,8 @@ const _hasGemini = !!(
 console.log(`🤖 AI provider: Gemini  |  key loaded: ${_hasGemini ? 'yes' : 'NO (check .env)'}`);
 
 const codeRoutes = require('./routes/code');
+const { createWorkspace, compile, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const { verifyToken } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,110 +35,130 @@ app.use('/api/code', codeRoutes);
 // HTTP server oluştur
 const server = http.createServer(app);
 
-// WebSocket server
+// ─────────────────────────────────────────────────────────────────────────────
+// WebSocket server — interactive runs (live stdout, stdin typed by the user).
+//
+// Protocol: client sends {type:'run', code, token}, {type:'input', data},
+// {type:'kill'}. `token` is the user's Firebase ID token; runs without a
+// valid one are refused.
+// Server sends 'started', 'output', 'error', and exactly one 'done' per run.
+// ─────────────────────────────────────────────────────────────────────────────
 const wss = new WebSocket.Server({ server });
 
 wss.on('connection', (ws) => {
-  let childProcess = null;
-  let srcFile = null;
-  let outFile = null;
+  let child = null;     // the running program, if any
+  let workspace = null; // temp dir of the current run
+  let timer = null;     // run timeout
+
+  const send = (msg) => {
+    if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
+  };
+
+  // Stops the current run. `superseded` marks it so its 'close' event doesn't
+  // send a 'done' that the client would mistake for the new run's.
+  const stopRun = ({ superseded = false } = {}) => {
+    clearTimeout(timer);
+    timer = null;
+    if (child) {
+      if (superseded) child.kodlearnSuperseded = true;
+      child.kill();
+      child = null;
+    }
+  };
+
+  const dropWorkspace = () => {
+    if (workspace) workspace.cleanup();
+    workspace = null;
+  };
+
+  const startRun = async (code) => {
+    stopRun({ superseded: true });
+    dropWorkspace();
+
+    const wsp = createWorkspace(code);
+    workspace = wsp;
+    const compiled = await compile(wsp);
+    // Another run started or the socket closed while we were compiling.
+    if (workspace !== wsp) return;
+
+    if (!compiled.ok) {
+      send({ type: 'error', data: compiled.output });
+      send({ type: 'done' });
+      dropWorkspace();
+      return;
+    }
+
+    const proc = spawn(wsp.bin, [], { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'] });
+    child = proc;
+    send({ type: 'started' });
+
+    proc.stdout.on('data', (chunk) => send({ type: 'output', data: chunk.toString() }));
+    proc.stderr.on('data', (chunk) => send({ type: 'error', data: chunk.toString() }));
+    proc.stdin.on('error', () => {}); // program exited before reading input
+    proc.on('error', (e) => send({ type: 'error', data: `Çalıştırma hatası: ${e.message}` }));
+
+    proc.on('close', (code) => {
+      if (child === proc) {
+        child = null;
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (!proc.kodlearnSuperseded) send({ type: 'done', exitCode: code });
+      wsp.cleanup();
+      if (workspace === wsp) workspace = null;
+    });
+
+    // On timeout we only kill; the 'close' handler above sends the single
+    // 'done'. (Sending 'done' here too made the client grade the run twice.)
+    timer = setTimeout(() => {
+      if (child === proc) {
+        send({ type: 'error', data: '\nZaman aşımı (10s)' });
+        proc.kill();
+      }
+    }, RUN_TIMEOUT_MS);
+  };
 
   ws.on('message', async (message) => {
-    const data = JSON.parse(message);
+    let data;
+    try {
+      data = JSON.parse(message);
+    } catch (_) {
+      send({ type: 'error', data: 'Geçersiz mesaj.' });
+      return;
+    }
 
-    if (data.type === 'run') {
-      // Önceki process varsa kapat
-      if (childProcess) {
-        childProcess.kill();
-        childProcess = null;
-      }
-
-      const tmpDir = os.tmpdir();
-      const fileName = `kodlearn_${Date.now()}`;
-      srcFile = path.join(tmpDir, `${fileName}.c`);
-      outFile = path.join(tmpDir, fileName);
-
-      // --- KODLEARN HİLESİ BAŞLANGICI ---
-      // Kullanıcının koduna gizlice buffer sıfırlama kodunu enjekte ediyoruz
-      // Böylece printf("Lütfen sayı giriniz: ") anında terminale düşecek.
-      //
-      // NOTE: the shim is appended to the SAME line as `int main() {` (no
-      // surrounding newlines) so the compiler's line numbers stay in lock-
-      // step with what the user sees in the editor. Previously this added
-      // two lines, shifting every error report by +2.
-      const modifiedCode = data.code.replace(
-        /(int\s+main\s*\([^)]*\)\s*\{)/,
-        '$1 setvbuf(stdout, NULL, _IONBF, 0);'
-      );
-      // --- KODLEARN HİLESİ BİTİŞİ ---
-
-      // Modifiye edilmiş kodu dosyaya yaz
-      fs.writeFileSync(srcFile, modifiedCode);
-
-      // Önce derle
-      exec(`gcc ${srcFile} -o ${outFile} 2>&1`, (compileErr, compileOut) => {
-        if (compileErr) {
-          ws.send(JSON.stringify({ type: 'error', data: compileOut }));
-          ws.send(JSON.stringify({ type: 'done' }));
-          try { fs.unlinkSync(srcFile); } catch (_) {}
+    try {
+      if (data.type === 'run') {
+        if (!(await verifyToken(data.token))) {
+          send({ type: 'error', data: 'Oturum doğrulanamadı. Sayfayı yenileyip tekrar giriş yap.' });
+          send({ type: 'done' });
           return;
         }
-
-        // Çalıştır (Spawn ile)
-        childProcess = spawn(outFile, [], {
-          stdio: ['pipe', 'pipe', 'pipe'],
-        });
-
-        ws.send(JSON.stringify({ type: 'started' }));
-
-        childProcess.stdout.on('data', (chunk) => {
-          ws.send(JSON.stringify({ type: 'output', data: chunk.toString() }));
-        });
-
-        childProcess.stderr.on('data', (chunk) => {
-          ws.send(JSON.stringify({ type: 'error', data: chunk.toString() }));
-        });
-
-        childProcess.on('close', (code) => {
-          ws.send(JSON.stringify({ type: 'done', exitCode: code }));
-          try { fs.unlinkSync(srcFile); } catch (_) {}
-          try { fs.unlinkSync(outFile); } catch (_) {}
-          childProcess = null;
-        });
-
-        // Timeout 10 saniye
-        setTimeout(() => {
-          if (childProcess) {
-            childProcess.kill();
-            ws.send(JSON.stringify({ type: 'error', data: 'Zaman aşımı (10s)' }));
-            ws.send(JSON.stringify({ type: 'done' }));
-          }
-        }, 10000);
-      });
-
-    } else if (data.type === 'input') {
-      // Kullanıcı girişini process'e gönder
-      if (childProcess && childProcess.stdin.writable) {
-        // Flutter tarafından `data.data` zaten '\n' eklenerek gönderiliyorsa (önceki kodunda öyleydi)
-        // Burada tekrar '\n' eklememize gerek yok. Ya da işi sağlama alalım:
-        const inputStr = data.data.endsWith('\n') ? data.data : data.data + '\n';
-        childProcess.stdin.write(inputStr);
+        if (typeof data.code !== 'string' || data.code.trim() === '') {
+          send({ type: 'error', data: 'Kod boş olamaz.' });
+          send({ type: 'done' });
+          return;
+        }
+        await startRun(data.code);
+      } else if (data.type === 'input') {
+        // Kullanıcı girişini process'e gönder
+        if (child && child.stdin.writable && typeof data.data === 'string') {
+          child.stdin.write(data.data.endsWith('\n') ? data.data : `${data.data}\n`);
+        }
+      } else if (data.type === 'kill') {
+        // A killed run still ends with one 'done' from the close handler.
+        if (child) child.kill();
       }
-    } else if (data.type === 'kill') {
-      if (childProcess) {
-        childProcess.kill();
-        childProcess = null;
-      }
+    } catch (e) {
+      console.error('WebSocket hatası:', e);
+      send({ type: 'error', data: 'Sunucu hatası.' });
+      send({ type: 'done' });
     }
   });
 
   ws.on('close', () => {
-    if (childProcess) {
-      childProcess.kill();
-      childProcess = null;
-    }
-    try { if (srcFile) fs.unlinkSync(srcFile); } catch (_) {}
-    try { if (outFile) fs.unlinkSync(outFile); } catch (_) {}
+    stopRun({ superseded: true });
+    dropWorkspace();
   });
 });
 

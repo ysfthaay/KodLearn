@@ -140,8 +140,7 @@ List<_PaletteItem> _allItems() {
       title: p.title,
       subtitle: '${p.topic} · ${p.difficulty}',
       icon: Icons.code_rounded,
-      path: '/editor',
-      // problem-objects-as-extra are passed at navigation time; see _open
+      path: '/editor?id=${p.id}',
     ));
   }
   return out;
@@ -216,19 +215,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
 
   void _select(_PaletteItem it) {
     Navigator.of(context).pop();
-    if (it.kind == _ItemKind.problem) {
-      // Find the raw problem map so the editor can read .extra as before.
-      final p = kProblems.firstWhere((p) => p.title == it.title);
-      context.go('/editor', extra: {
-        'id': p.id,
-        'title': p.title,
-        'difficulty': p.difficulty,
-        'topic': p.topic,
-        'chapterIndex': p.chapterIndex,
-      });
-    } else {
-      context.go(it.path);
-    }
+    context.go(it.path);
   }
 
   KeyEventResult _handleKey(FocusNode _, KeyEvent event) {
