@@ -189,6 +189,7 @@ class AppPreferences {
   bool get movementReminder => get('movementReminder') as bool;
   bool get progressiveHints => get('progressiveHints') as bool;
   bool get stepChecklists => get('stepChecklists') as bool;
+  bool get readAloud => get('readAloud') as bool;
   bool get showStreak => get('showStreak') as bool;
   bool get showLeaderboard => get('showLeaderboard') as bool;
   bool get hideMeFromLeaderboard => get('hideMeFromLeaderboard') as bool;

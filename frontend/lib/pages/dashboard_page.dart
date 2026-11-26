@@ -18,6 +18,7 @@ import '../widgets/focus_widgets.dart';
 import '../widgets/onboarding_tour.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/still_ink_background.dart';
+import '../widgets/tap_target.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -752,6 +753,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                           ),
                                           const SizedBox(width: 4),
                                           _HoverNavButton(
+                                            label: 'Çıkış yap',
                                             onTap: _logout,
                                             child: const Padding(
                                               padding: EdgeInsets.all(10), 
@@ -1227,7 +1229,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
       cursor: isInteractable ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) { if (isInteractable) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: isInteractable ? () => context.go('/editor?id=${widget.problem['id']}') : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
@@ -1341,7 +1343,10 @@ class _HoverNavButton extends StatefulWidget {
   final Widget child;
   final VoidCallback onTap;
 
-  const _HoverNavButton({required this.child, required this.onTap});
+  /// Spoken label for icon-only buttons.
+  final String? label;
+
+  const _HoverNavButton({required this.child, required this.onTap, this.label});
 
   @override
   State<_HoverNavButton> createState() => _HoverNavButtonState();
@@ -1356,7 +1361,8 @@ class _HoverNavButtonState extends State<_HoverNavButton> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
+        label: widget.label,
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -1402,7 +1408,7 @@ class _HoverFilterChipState extends State<_HoverFilterChip> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
@@ -1544,7 +1550,7 @@ class _TopicRowState extends State<_TopicRow> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),

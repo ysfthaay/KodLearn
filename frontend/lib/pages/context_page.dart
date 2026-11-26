@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../data/course_content.dart';
 import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
+import '../widgets/tap_target.dart';
 
 // Design tokens — kept in sync with the rest of the app.
 const _kAccent      = Color(0xFFAF4C00);
@@ -162,7 +163,7 @@ class _BackTileState extends State<_BackTile> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -465,7 +466,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'notify.dart';
 import 'staggered_fade_in.dart';
+import 'tap_target.dart';
 
 // Design tokens — matched to the rest of the app.
 const _kAccent      = Color(0xFFAF4C00);
@@ -359,7 +360,7 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
       cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) { if (enabled) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),

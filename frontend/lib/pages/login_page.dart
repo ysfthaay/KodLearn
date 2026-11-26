@@ -10,6 +10,7 @@ import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/still_ink_background.dart';
 import '../widgets/verify_email_modal.dart';
+import '../widgets/tap_target.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Design tokens — kept in sync with profile_page.dart / dashboard_page.dart
@@ -415,7 +416,7 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 6,
         child: Center(
-          child: GestureDetector(
+          child: KodTapTarget(
             onTap: () => _switchMode(
               isRegister ? _LoginPanelMode.login : _LoginPanelMode.register,
             ),
@@ -503,7 +504,7 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 5,
         child: Center(
-          child: GestureDetector(
+          child: KodTapTarget(
             onTap: () => _switchMode(_LoginPanelMode.login),
             child: RichText(
               text: const TextSpan(
@@ -834,7 +835,7 @@ class _BackChipState extends State<_BackChip> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
@@ -925,7 +926,7 @@ class _SubmitButtonState extends State<_SubmitButton> {
       cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) { if (enabled) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),

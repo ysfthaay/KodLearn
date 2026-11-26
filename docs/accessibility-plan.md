@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0–6 done (2026-11-26), Phase 7 next · **Last updated:** 2026-11-26
+**Status:** Phases 0–7 done (2026-11-26), Phase 8 next · **Last updated:** 2026-11-26
 
 ---
 
@@ -157,13 +157,15 @@ Built: 110 reviewed steps in `docs/problem-steps.md` (the source; `frontend/tool
 
 Built: streak logic moved to `backend/src/services/streak.js` (tested); a rest day shows as a moon in the week row and is read from the saved setting on the server. Leaderboard opt-out in `services/leaderboard.js` (over-fetch, then filter). Compile/runtime setbacks, the comparison rows and low accuracy badges use amber/grey instead of red, with gentler wording ("Kod henüz derlenmiyor").
 
-### Phase 7 — Input and reading · L
+### Phase 7 — Input and reading · L · ✅ done
 - **Screen readers:** wrap the 20 custom `GestureDetector` buttons in `Semantics` (or move to `FocusableActionDetector`) with Turkish labels; check heading order.
 - **Keyboard:** every action reachable with Tab/Enter; visible focus ring; shortcuts for run (Cmd+Enter) and hint.
 - **Bigger targets** (min 44×44) when `textScale` > 1.
 - **Read aloud:** problem text and Koda replies through the browser's built-in speech synthesis with a `tr-TR` voice. Free and private. If the device has no Turkish voice, the button is hidden (decision 5).
 
 **Done when:** the full loop (log in → pick problem → write code → run → read feedback) works with keyboard only and with a screen reader.
+
+Built: `widgets/tap_target.dart` (KodTapTarget) replaces the 17 custom GestureDetector buttons — Tab-reachable, Enter/Space, a blue keyboard-only focus ring, button semantics with labels for icon-only buttons. In the code editor Esc moves focus on (Tab indents, so this removes the keyboard trap); Ctrl/⌘+Enter runs, Ctrl/⌘+Shift+Enter asks for a hint, shown in tooltips. Read aloud uses the browser's speech API through `services/speech*.dart` (JS interop, no package, a stub for tests); the speaker button sits on the task text and under Koda's messages and is hidden without a Turkish voice (macOS: Yelda). Not done: a full screen-reader walkthrough with VoiceOver — part of Phase 8 testing.
 
 ### Phase 8 — Onboarding question + user testing · S + ongoing
 - Add a last onboarding step, "Nasıl çalışmayı seversin?" (How do you like to work?), with the three presets as optional chips and "Şimdilik geç" (skip for now). It must never feel like a diagnosis question.

@@ -174,7 +174,12 @@ const _groups = <_Group>[
     ),
   ]),
   _Group('Okuma', Icons.record_voice_over_rounded, [
-    _Item('readAloud', 'Sesli okuma', 'Problem metnini ve Koda\'nın cevaplarını Türkçe sesle okur.'),
+    _Item(
+      'readAloud',
+      'Sesli okuma',
+      "Görev metninin ve Koda'nın cevaplarının yanına bir hoparlör düğmesi ekler; tarayıcının Türkçe sesiyle okur. Metin cihazından çıkmaz. Cihazında Türkçe ses yoksa düğme görünmez.",
+      available: true,
+    ),
   ]),
 ];
 

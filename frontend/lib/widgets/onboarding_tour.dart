@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
+import 'tap_target.dart';
 
 // Design tokens.
 const _kAccent      = Color(0xFFAF4C00);
@@ -396,7 +397,7 @@ class _NextButtonState extends State<_NextButton> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.isLoading ? null : widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),

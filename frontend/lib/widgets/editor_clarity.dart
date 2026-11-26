@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../logic/output_diff.dart';
 import '../state/preferences.dart';
+import 'read_aloud.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Phase 3 (clarity) pieces of the editor, docs/accessibility-plan.md:
@@ -191,9 +192,24 @@ class TaskCard extends StatelessWidget {
                 final task = Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      text,
-                      style: TextStyle(fontSize: 13, color: _kText, height: PreferencesScope.readingHeight(context, 1.5)),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            text,
+                            style: TextStyle(
+                                fontSize: 13, color: _kText, height: PreferencesScope.readingHeight(context, 1.5)),
+                          ),
+                        ),
+                        // "Sesli okuma": the task and the expected output.
+                        ReadAloudButton(
+                          id: 'task',
+                          text: expectedOutput == null
+                              ? text
+                              : '$text Beklenen çıktı: ${expectedOutput!.trim().split('\n').join(', ')}.',
+                        ),
+                      ],
                     ),
                     if (expectedOutput != null) ...[
                       const SizedBox(height: 10),

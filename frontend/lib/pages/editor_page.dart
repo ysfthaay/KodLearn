@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -19,7 +20,9 @@ import '../widgets/confetti_burst.dart';
 import '../widgets/focus_widgets.dart';
 import '../widgets/editor_clarity.dart';
 import '../widgets/notify.dart';
+import '../widgets/read_aloud.dart';
 import '../widgets/staggered_fade_in.dart';
+import '../widgets/tap_target.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -243,6 +246,27 @@ int main() {
       (Object e) => debugPrint('Adımlar kaydedilemedi: $e'),
     );
   }
+
+  // ── Keyboard (accessibility Phase 7) ──
+  // Ctrl/⌘ + Enter runs; Ctrl/⌘ + Shift + Enter asks Koda for a hint.
+  Map<ShortcutActivator, VoidCallback> get _pageShortcuts => {
+        const SingleActivator(LogicalKeyboardKey.enter, control: true): _runShortcut,
+        const SingleActivator(LogicalKeyboardKey.enter, meta: true): _runShortcut,
+        const SingleActivator(LogicalKeyboardKey.enter, control: true, shift: true): _hintShortcut,
+        const SingleActivator(LogicalKeyboardKey.enter, meta: true, shift: true): _hintShortcut,
+      };
+
+  void _runShortcut() {
+    if (!_isRunning) _connectAndRun();
+  }
+
+  void _hintShortcut() {
+    if (!_isHintLoading) _fetchHint();
+  }
+
+  /// "⌘" on Apple devices, "Ctrl" elsewhere — for tooltips and hints.
+  String get _shortcutModifier =>
+      defaultTargetPlatform == TargetPlatform.macOS || defaultTargetPlatform == TargetPlatform.iOS ? '⌘' : 'Ctrl';
 
   /// The Görev card, above the code ([side] false) or as its own column.
   Widget _taskCard({required bool side}) {
@@ -797,7 +821,11 @@ int main() {
     // Wide screens: the task gets its own column between the code and Koda,
     // so the code and terminal keep the full height.
     final sideTask = _problem != null && MediaQuery.sizeOf(context).width >= 1100;
-    return Scaffold(
+    return CallbackShortcuts(
+      bindings: _pageShortcuts,
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
       backgroundColor: bg,
       body: Stack(
         children: [
@@ -821,7 +849,8 @@ int main() {
               children: [
                 StaggeredChild(
                   index: 0,
-                  child: GestureDetector(
+                  child: KodTapTarget(
+                  label: "Dashboard'a dön",
                   onTap: () {
                     _channel?.sink.add(jsonEncode({'type': 'kill'}));
                     context.go('/dashboard');
@@ -918,7 +947,9 @@ int main() {
                 // visually (outlined accent, lightbulb icon).
                 StaggeredChild(
                   index: 4,
-                  child: GestureDetector(
+                  child: Tooltip(
+                  message: 'İpucu al ($_shortcutModifier + Shift + Enter)',
+                  child: KodTapTarget(
                   onTap: _isHintLoading ? null : _fetchHint,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 160),
@@ -957,12 +988,14 @@ int main() {
                       ],
                     ),
                   ),
-                ),
+                )),
                 ),
                 const SizedBox(width: 10),
                 StaggeredChild(
                   index: 5,
-                  child: GestureDetector(
+                  child: Tooltip(
+                  message: 'Çalıştır ($_shortcutModifier + Enter)',
+                  child: KodTapTarget(
                   onTap: _isRunning ? null : _connectAndRun,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -991,7 +1024,7 @@ int main() {
                       ],
                     ),
                   ),
-                ),
+                )),
                 ),
               ],
             ),
@@ -1114,8 +1147,16 @@ int main() {
                                         ),
                                       ),
                                     ),
-                                  CallbackShortcuts(
+                                  Semantics(
+                                    label: 'Kod editörü',
+                                    hint: 'Girinti için Tab, editörden çıkmak için Esc. Çalıştırmak için $_shortcutModifier + Enter.',
+                                    child: CallbackShortcuts(
                                     bindings: {
+                                      ..._pageShortcuts,
+                                      // Tab indents, so Esc is the way out of the
+                                      // editor (no keyboard trap): focus moves on.
+                                      const SingleActivator(LogicalKeyboardKey.escape): () =>
+                                          FocusScope.of(context).nextFocus(),
                                       const SingleActivator(LogicalKeyboardKey.tab): () {
                                         final text = _codeController.text;
                                         final selection = _codeController.selection;
@@ -1144,7 +1185,7 @@ int main() {
                                         hintStyle: TextStyle(color: Color(0xFF555555)),
                                       ),
                                     ),
-                                  ),
+                                  )),
                                 ],
                               ),
                             ),
@@ -1435,7 +1476,11 @@ int main() {
                                         _hints.canContinue(_codeController.text);
                                     return Align(
                                       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-                                      child: Container(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
                                         margin: const EdgeInsets.only(bottom: 10),
                                         padding: const EdgeInsets.all(12),
                                         constraints: const BoxConstraints(maxWidth: 240),
@@ -1528,6 +1573,16 @@ int main() {
                                                 ),
                                               ),
                                       ),
+                                          if (!isUser)
+                                            Padding(
+                                              padding: const EdgeInsets.only(bottom: 6),
+                                              child: ReadAloudButton(
+                                                id: 'chat-$index',
+                                                text: msg['content'] ?? '',
+                                              ),
+                                            ),
+                                        ],
+                                      ),
                                     );
                                   },
                                 ),
@@ -1567,7 +1622,8 @@ int main() {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              GestureDetector(
+                              KodTapTarget(
+                                label: 'Gönder',
                                 onTap: _isChatLoading ? null : _sendMessage,
                                 child: Container(
                                   width: 40,
@@ -1609,6 +1665,8 @@ int main() {
             ),
         ],
       ),
+    ),
+      ),
     );
   }
 }
@@ -1639,7 +1697,7 @@ class _TerminalRunButtonState extends State<_TerminalRunButton> {
       cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) { if (enabled) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
