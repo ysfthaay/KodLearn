@@ -40,28 +40,34 @@ function _escRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function gradeOutput(expectedRaw, actualRaw) {
+/**
+ * Grades `actualRaw` against `expectedRaw` and says which check decided:
+ *   { score, check } with check one of
+ *   'exact' | 'whitespace' | 'case' | 'contains' | 'similarity'.
+ * The editor uses `check` to explain the score in plain words.
+ */
+function gradeDetails(expectedRaw, actualRaw) {
   const e0 = expectedRaw || '';
   const a0 = actualRaw || '';
 
   // 1) Exact match.
-  if (e0 === a0) return 100;
+  if (e0 === a0) return { score: 100, check: 'exact' };
 
   // 2) Whitespace-normalised match (trailing newlines, double spaces, CRLF).
   const eN = e0.replace(/\s+/g, ' ').trim();
   const aN = a0.replace(/\s+/g, ' ').trim();
-  if (eN === aN) return 100;
+  if (eN === aN) return { score: 100, check: 'whitespace' };
 
   // 3) Case-insensitive (Turkish-aware) match.
   const eL = eN.toLocaleLowerCase('tr-TR');
   const aL = aN.toLocaleLowerCase('tr-TR');
-  if (eL === aL) return 98;
+  if (eL === aL) return { score: 98, check: 'case' };
 
   // 4) Expected output appears verbatim inside the actual output, with word
   //    boundaries on both sides: "Sonuç: 12" matches "12", "120" doesn't.
   if (eL.length >= 2 && !_negationMismatch(eL, aL)) {
     const re = new RegExp(`(?:^|\\W)${_escRe(eL)}(?:\\W|$)`, 'u');
-    if (re.test(aL)) return 95;
+    if (re.test(aL)) return { score: 95, check: 'contains' };
   }
 
   // 5) Fallback: character-similarity ratio, capped at 80 so a near-miss
@@ -71,7 +77,11 @@ function gradeOutput(expectedRaw, actualRaw) {
   for (let i = 0; i < Math.min(e0.length, a0.length); i++) {
     if (e0[i] === a0[i]) matches++;
   }
-  return Math.min(80, Math.round((matches / maxLen) * 100));
+  return { score: Math.min(80, Math.round((matches / maxLen) * 100)), check: 'similarity' };
 }
 
-module.exports = { gradeOutput, PASS_THRESHOLD };
+function gradeOutput(expectedRaw, actualRaw) {
+  return gradeDetails(expectedRaw, actualRaw).score;
+}
+
+module.exports = { gradeOutput, gradeDetails, PASS_THRESHOLD };

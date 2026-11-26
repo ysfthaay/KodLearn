@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import 'notify.dart';
 import 'staggered_fade_in.dart';
 
 // Design tokens — matched to the rest of the app.
@@ -11,7 +12,6 @@ const _kAccentLight = Color(0xFFD65C00);
 const _kText        = Color(0xFF111111);
 const _kSubtitle    = Color(0xAA000000);
 const _kDanger      = Color(0xFFEF4444);
-const _kSuccess     = Color(0xFF10B981);
 
 /// Card-only verify-email surface. Lives inside an overlay on top of the
 /// login page (no Scaffold — that's the parent's job).
@@ -85,17 +85,10 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
       _pollTimer?.cancel();
       widget.onVerified();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-            'Henüz doğrulanmamış görünüyor — mailindeki linke tıkladığından emin ol.',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: _kDanger,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
+      showMessage(
+        context,
+        'Henüz doğrulanmamış görünüyor — mailindeki linke tıkladığından emin ol.',
+        kind: MessageKind.error,
       );
     }
   }
@@ -108,18 +101,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
     try {
       await FirebaseAuth.instance.currentUser?.sendEmailVerification();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-            'Doğrulama maili tekrar gönderildi.',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: _kSuccess,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
+      showMessage(context, 'Doğrulama maili tekrar gönderildi.', kind: MessageKind.success);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = e.code == 'too-many-requests'

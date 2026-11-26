@@ -5,7 +5,7 @@ const { db } = require('../config/firebase');
 const { requireAuth } = require('../middleware/auth');
 const { runCode } = require('../services/codeRunner');
 const { getFeedback, chat, getHint } = require('../services/aiTutor');
-const { gradeOutput, PASS_THRESHOLD } = require('../services/grader');
+const { gradeDetails, PASS_THRESHOLD } = require('../services/grader');
 const { CHAPTERS, getProblem } = require('../data/problems');
 
 const POINTS_PER_PROBLEM = 10;
@@ -78,8 +78,9 @@ router.post('/run', requireAuth, async (req, res) => {
     const feedback = await getFeedback(code, result, problem ? problem.id : null);
 
     let accuracy = 0;
+    let gradeCheck = null;
     if (result.status === 'SUCCESS' && problem) {
-      accuracy = gradeOutput(problem.expectedOutput, result.output || '');
+      ({ score: accuracy, check: gradeCheck } = gradeDetails(problem.expectedOutput, result.output || ''));
     }
 
     const userRef = db.collection('users').doc(uid);
@@ -103,12 +104,31 @@ router.post('/run', requireAuth, async (req, res) => {
     const userData = (await userRef.get()).data() || {};
     await _recordActivity(userRef, userData, passed ? 3 : 1);
 
-    res.json({ result, feedback, accuracy, newlyCompleted });
+    // expectedOutput + gradeCheck let the editor show where the output
+    // differs and explain the score (Phase 3, docs/accessibility-plan.md).
+    res.json({
+      result,
+      feedback,
+      accuracy,
+      gradeCheck,
+      expectedOutput: problem ? problem.expectedOutput : null,
+      newlyCompleted,
+    });
 
   } catch (error) {
     console.error('Run hatası:', error);
     res.status(500).json({ error: 'Sunucu hatası' });
   }
+});
+
+// The task text and exact expected output, so the editor can show them
+// before the learner runs anything. The backend catalog stays the single
+// source for expected outputs.
+router.get('/problem/:id', requireAuth, (req, res) => {
+  const problem = getProblem(req.params.id);
+  if (!problem) return res.status(404).json({ error: 'Problem bulunamadı' });
+  const { id, title, description, expectedOutput, difficulty, topic } = problem;
+  res.json({ id, title, description, expectedOutput, difficulty, topic });
 });
 
 router.get('/level/:uid', requireAuth, async (req, res) => {

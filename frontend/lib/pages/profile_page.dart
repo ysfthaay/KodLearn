@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../data/problems.dart';
 import '../widgets/activity_heatmap.dart';
 import '../widgets/kodlearn_page.dart';
+import '../widgets/notify.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Profile — same layout as the accessibility page and the dashboard
@@ -282,9 +283,7 @@ class _ProfilePageState extends State<ProfilePage> {
       if (mounted) context.go('/');
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Hata oluştu. Tekrar giriş yapıp deneyin.'), backgroundColor: _kDanger),
-        );
+        showMessage(context, 'Hesap silinemedi. Çıkış yapıp tekrar giriş yaptıktan sonra dene.', kind: MessageKind.error);
       }
     }
   }

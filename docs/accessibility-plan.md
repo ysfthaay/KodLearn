@@ -2,7 +2,7 @@
 
 **Goal:** make KodLearn comfortable for autistic learners, learners with ADHD and learners with hyperactivity, without making it worse for anyone else.
 
-**Status:** Phases 0–1 done (2026-11-26), Phase 3 next · **Last updated:** 2026-11-26
+**Status:** Phases 0, 1 and 3 done (2026-11-26) · **Last updated:** 2026-11-26
 
 ---
 
@@ -114,7 +114,7 @@ Biggest effect for the least work. Most of the motion goes through one widget.
 
 **Done when:** a learner can open the app and start the right problem with one click, and the editor can show nothing but code and terminal.
 
-### Phase 3 — Clarity · M
+### Phase 3 — Clarity · M · ✅ done
 Benefits every learner, not just neurodivergent ones.
 
 - **Exact expected output** shown in the editor (code block plus one example), not just the one-line summary. Needs the full description in `problems.dart`.

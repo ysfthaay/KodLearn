@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
@@ -21,16 +22,28 @@ const _kSubtitle    = Color(0xAA000000);
 class OnboardingTour {
   OnboardingTour._();
 
-  /// Reads the user doc and pops the tour if and only if
-  /// `onboardingCompleted` is not already true.
+  /// Shows the tour once per account: only if `onboardingCompleted` isn't
+  /// set on the user doc AND this browser hasn't shown it to this account
+  /// before. The local flag is set the moment the tour opens, so it can
+  /// never pop up again unexpectedly — not even if saving the Firestore
+  /// flag failed or the tab was closed mid-tour.
   static Future<void> maybeShow(BuildContext context) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
     try {
+      final localKey = 'kodlearn.onboardingSeen.${user.uid}';
+      final local = await SharedPreferences.getInstance();
+      if (local.getBool(localKey) == true) return;
+
       final ref = FirebaseFirestore.instance.collection('users').doc(user.uid);
       final snap = await ref.get();
       final done = snap.data()?['onboardingCompleted'] == true;
-      if (done) return;
+      if (done) {
+        await local.setBool(localKey, true);
+        return;
+      }
+      if (!context.mounted) return;
+      await local.setBool(localKey, true);
       if (!context.mounted) return;
       await _runTour(context, ref);
     } catch (e) {

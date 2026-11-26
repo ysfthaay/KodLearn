@@ -12,6 +12,8 @@ import '../data/problems.dart';
 import '../services/api.dart';
 import '../state/preferences.dart';
 import '../widgets/confetti_burst.dart';
+import '../widgets/editor_clarity.dart';
+import '../widgets/notify.dart';
 import '../widgets/staggered_fade_in.dart';
 
 class EditorPage extends StatefulWidget {
@@ -41,12 +43,19 @@ int main() {
   bool _isRunning = false;
   int _accuracy = 0;
   bool _completed = false;
-  // True only on the run that first solved this problem, so the banner
-  // doesn't promise "+10 puan" again on re-solves.
-  bool _awardedPoints = false;
   bool _isChatLoading = false;
   Map<String, dynamic>? _problem;
   List<Map<String, String>> _chatHistory = [];
+
+  // ── Clarity (Phase 3): task text, run status, comparison ──
+  String? _taskDescription;
+  String? _expectedOutput;
+  bool _taskLoading = false;
+  bool _taskRequested = false;
+  bool _taskExpanded = true;
+  RunPhase _phase = RunPhase.idle;
+  RunOutcome? _outcome;
+  int _bottomTab = 0; // 0 = terminal, 1 = comparison
 
   // Bumped each time the user completes a problem in this session. Used as
   // the trigger key for the ConfettiBurst — incrementing replays the burst.
@@ -96,6 +105,29 @@ int main() {
     if (!_sessionInitialised && _problem != null) {
       _sessionInitialised = true;
       _initSession();
+    }
+    if (!_taskRequested && _problem != null) {
+      _taskRequested = true;
+      _loadTask();
+    }
+  }
+
+  // Full task text + exact expected output from the backend catalog.
+  Future<void> _loadTask() async {
+    setState(() => _taskLoading = true);
+    try {
+      final response = await http.get(apiUri('/problem/${_problem!['id']}'), headers: await authHeaders());
+      if (response.statusCode != 200) throw 'HTTP ${response.statusCode}';
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      if (!mounted) return;
+      setState(() {
+        _taskDescription = data['description'] as String?;
+        _expectedOutput = data['expectedOutput'] as String?;
+      });
+    } catch (e) {
+      debugPrint('Görev yüklenemedi: $e');
+    } finally {
+      if (mounted) setState(() => _taskLoading = false);
     }
   }
 
@@ -184,23 +216,7 @@ int main() {
   }
 
   void _showWelcomeBack(DateTime when) {
-    final overlay = Overlay.maybeOf(context);
-    if (overlay == null) return;
-    final formatted = _formatTr(when);
-    // Compact, top-floating toast. Slides in from above, hangs for 4s,
-    // slides back out. No ScaffoldMessenger involved — that gave us a
-    // tall bottom banner that ate into the editor's vertical space.
-    final entry = OverlayEntry(
-      builder: (_) => _SessionToast(
-        message: 'Son oturum',
-        timestamp: formatted,
-      ),
-    );
-    overlay.insert(entry);
-    // Auto-remove after the toast's full in-hang-out cycle finishes.
-    Future.delayed(const Duration(milliseconds: 4400), () {
-      if (entry.mounted) entry.remove();
-    });
+    showMessage(context, 'Son oturumundaki kod geri yüklendi (${_formatTr(when)}).');
   }
 
   String _problemDescription() => (_problem?['summary'] as String?) ?? '';
@@ -218,8 +234,9 @@ int main() {
       _isRunning = true;
       _accuracy = 0;
       _completed = false;
-      _awardedPoints = false;
       _errorLine = 0; // stale highlight from previous hint no longer relevant
+      _phase = RunPhase.running;
+      _outcome = null;
     });
     _stdinLog.clear();
 
@@ -257,17 +274,18 @@ int main() {
         } else if (type == 'done') {
           setState(() {
             _isRunning = false;
+            _phase = RunPhase.grading;
           });
           _scrollTerminalToBottom();
-          if (_terminalOutput.isNotEmpty) {
-            _getAiFeedback();
-          }
+          // Always grade — "your program printed nothing" is an answer too.
+          _getAiFeedback();
         }
       },
       onError: (e) {
         setState(() {
           _terminalOutput += '\nBağlantı hatası: $e';
           _isRunning = false;
+          _phase = RunPhase.gradeFailed;
         });
       },
       onDone: () {
@@ -325,7 +343,9 @@ int main() {
       setState(() {
         _accuracy = accuracy;
         _completed = accuracy >= 90;
-        _awardedPoints = data['newlyCompleted'] == true;
+        _outcome = RunOutcome.fromResponse(data as Map<String, dynamic>);
+        _expectedOutput ??= _outcome!.expectedOutput;
+        _phase = RunPhase.graded;
         if (!wasCompleted && _completed) {
           // Flipped to "completed" — fire the celebration.
           _confettiTrigger++;
@@ -339,6 +359,7 @@ int main() {
       debugPrint('AI feedback hatası: $e');
       if (!mounted) return;
       setState(() {
+        _phase = RunPhase.gradeFailed;
         _chatHistory.add({
           'role': 'assistant',
           'content': 'Kodun değerlendirilemedi, lütfen tekrar çalıştır.',
@@ -388,18 +409,7 @@ int main() {
     } catch (e) {
       debugPrint('Hint hatası: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-            'İpucu alınamadı. Tekrar dene.',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: const Color(0xFFEF4444),
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
+      showMessage(context, 'İpucu alınamadı. Tekrar dene.', kind: MessageKind.error);
     } finally {
       if (mounted) setState(() => _isHintLoading = false);
     }
@@ -656,13 +666,16 @@ int main() {
             ),
           ),
 
-          // Success banner. "full": festive; "quiet": a calm ✓ line with
-          // no emoji; "off": nothing here (the accuracy badge still shows).
-          if (_completed && PreferencesScope.celebrationOf(context) != 'off')
-            _SuccessBanner(
-              quiet: PreferencesScope.celebrationOf(context) == 'quiet',
-              awardedPoints: _awardedPoints,
-            ),
+          // Always present (never appears/disappears, so nothing below it
+          // moves): what just happened, in one sentence.
+          RunStatusBar(
+            phase: _phase,
+            outcome: _outcome,
+            hasProblem: _problem != null,
+            errorLine: _errorLine,
+            onShowComparison: () => setState(() => _bottomTab = 1),
+            onShowTerminal: () => setState(() => _bottomTab = 0),
+          ),
 
           Expanded(
             // Main row staggers in slightly behind the navbar — first the
@@ -678,6 +691,21 @@ int main() {
                   flex: 2,
                   child: StaggeredChild(
                     index: 0,
+                    child: Column(
+                    children: [
+                    if (_problem != null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                        child: TaskCard(
+                          description: _taskDescription,
+                          expectedOutput: _expectedOutput,
+                          fallbackSummary: _problemDescription(),
+                          loading: _taskLoading,
+                          expanded: _taskExpanded,
+                          onToggle: () => setState(() => _taskExpanded = !_taskExpanded),
+                        ),
+                      ),
+                    Expanded(
                     child: Container(
                     margin: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
@@ -792,14 +820,23 @@ int main() {
                                   ),
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.terminal_rounded, color: Color(0xFF10B981), size: 13),
-                                      const SizedBox(width: 6),
-                                      const Text('TERMINAL',
-                                          style: TextStyle(
-                                              color: Color(0xFF10B981),
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 11,
-                                              letterSpacing: 1)),
+                                      PanelTab(
+                                        icon: Icons.terminal_rounded,
+                                        label: 'TERMINAL',
+                                        selected: _bottomTab == 0,
+                                        onTap: () => setState(() => _bottomTab = 0),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      PanelTab(
+                                        icon: Icons.compare_arrows_rounded,
+                                        label: 'KARŞILAŞTIRMA',
+                                        selected: _bottomTab == 1,
+                                        attention: _bottomTab != 1 &&
+                                            _outcome != null &&
+                                            !_outcome!.passed &&
+                                            (_outcome!.diff?.hasDifferences ?? false),
+                                        onTap: () => setState(() => _bottomTab = 1),
+                                      ),
                                       const Spacer(),
                                       // Secondary "Çalıştır" — same action as
                                       // the navbar button, placed here so the
@@ -809,23 +846,35 @@ int main() {
                                         isRunning: _isRunning,
                                         onTap: _isRunning ? null : _connectAndRun,
                                       ),
-                                      if (!_isRunning && _terminalOutput.isNotEmpty) ...[
-                                        const SizedBox(width: 10),
-                                        GestureDetector(
-                                          onTap: () => setState(() => _terminalOutput = ''),
-                                          child: const Text(
-                                            'Temizle',
-                                            style: TextStyle(color: Color(0xFF888888), fontSize: 10),
+                                      const SizedBox(width: 10),
+                                      // Always keeps its space so the run
+                                      // button beside it never jumps.
+                                      Visibility(
+                                        visible: _bottomTab == 0 && !_isRunning && _terminalOutput.isNotEmpty,
+                                        maintainSize: true,
+                                        maintainAnimation: true,
+                                        maintainState: true,
+                                        child: TextButton(
+                                          onPressed: () => setState(() => _terminalOutput = ''),
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: const Color(0xFF888888),
+                                            visualDensity: VisualDensity.compact,
+                                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                                            minimumSize: Size.zero,
                                           ),
+                                          child: const Text('Temizle', style: TextStyle(fontSize: 11)),
                                         ),
-                                      ],
+                                      ),
                                     ],
                                   ),
                                 ),
 
-                                // Terminal Output & Inline Input Area
+                                // Terminal Output & Inline Input Area, or
+                                // the comparison tab.
                                 Expanded(
-                                  child: GestureDetector(
+                                  child: _bottomTab == 1
+                                      ? ComparisonView(expectedOutput: _expectedOutput, outcome: _outcome)
+                                      : GestureDetector(
                                     // Terminal alanina tiklanirsa TextField'a odaklan
                                     onTap: () {
                                       if (_isRunning) _terminalFocusNode.requestFocus();
@@ -906,6 +955,9 @@ int main() {
                       ),
                     ),
                   ),
+                    ),
+                    ],
+                    ),
                   ),
                 ),
 
@@ -1158,51 +1210,6 @@ int main() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Banner shown under the navbar when the problem is solved.
-// ─────────────────────────────────────────────────────────────────────────────
-class _SuccessBanner extends StatelessWidget {
-  final bool quiet;
-  final bool awardedPoints;
-  const _SuccessBanner({required this.quiet, required this.awardedPoints});
-
-  @override
-  Widget build(BuildContext context) {
-    const green = Color(0xFF10B981);
-    final String text;
-    if (quiet) {
-      text = awardedPoints ? 'Doğru! Problemi tamamladın. +10 puan' : 'Doğru! Problemi yine doğru çözdün.';
-    } else {
-      text = awardedPoints
-          ? 'Tebrikler! Problemi tamamladın! +10 puan 🎉'
-          : 'Tebrikler! Problemi yine doğru çözdün! 🎉';
-    }
-    return Semantics(
-      liveRegion: true, // screen readers announce it when it appears
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          color: quiet ? Colors.white.withOpacity(0.7) : green.withOpacity(0.1),
-          border: Border(bottom: BorderSide(color: green.withOpacity(quiet ? 0.25 : 0.2))),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(quiet ? Icons.check_rounded : Icons.celebration_rounded, color: green, size: 18),
-            const SizedBox(width: 8),
-            Text(text,
-                style: TextStyle(
-                    color: quiet ? const Color(0xFF111111) : green,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
 // Secondary "Çalıştır" pill that lives in the terminal header so the user
 // can re-run after editing without scrolling back to the navbar. Same action
 // as the primary run button; renders compact and shows running state.
@@ -1356,161 +1363,5 @@ class _CSyntaxController extends TextEditingController {
       children.add(TextSpan(text: src.substring(cursor), style: base));
     }
     return TextSpan(style: base, children: children);
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Compact top-floating session toast.
-//
-// Slides in from the top, hangs for ~3 seconds, slides out. Single-row layout
-// with a small history icon, a label and a bold timestamp. Sits high enough
-// not to cover the navbar's action buttons.
-// ─────────────────────────────────────────────────────────────────────────────
-class _SessionToast extends StatefulWidget {
-  final String message;
-  final String timestamp;
-
-  const _SessionToast({required this.message, required this.timestamp});
-
-  @override
-  State<_SessionToast> createState() => _SessionToastState();
-}
-
-class _SessionToastState extends State<_SessionToast>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _opacity;
-  late final Animation<Offset> _offset;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 4200),
-    );
-    // 0.00–0.07: slide+fade in. 0.07–0.93: hold. 0.93–1.00: slide+fade out.
-    _opacity = TweenSequence<double>([
-      TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: 1.0).chain(CurveTween(curve: Curves.easeOut)),
-        weight: 7,
-      ),
-      TweenSequenceItem(tween: ConstantTween(1.0), weight: 86),
-      TweenSequenceItem(
-        tween: Tween(begin: 1.0, end: 0.0).chain(CurveTween(curve: Curves.easeIn)),
-        weight: 7,
-      ),
-    ]).animate(_controller);
-    _offset = TweenSequence<Offset>([
-      TweenSequenceItem(
-        tween: Tween(begin: const Offset(0, -0.6), end: Offset.zero)
-            .chain(CurveTween(curve: Curves.easeOutCubic)),
-        weight: 7,
-      ),
-      TweenSequenceItem(tween: ConstantTween(Offset.zero), weight: 86),
-      TweenSequenceItem(
-        tween: Tween(begin: Offset.zero, end: const Offset(0, -0.6))
-            .chain(CurveTween(curve: Curves.easeIn)),
-        weight: 7,
-      ),
-    ]).animate(_controller);
-    _controller.forward();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    return Positioned(
-      // Sits just below the navbar's bottom edge.
-      top: mq.padding.top + 80,
-      left: 0,
-      right: 0,
-      child: IgnorePointer(
-        child: SafeArea(
-          bottom: false,
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: FadeTransition(
-              opacity: _opacity,
-              child: SlideTransition(
-                position: _offset,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Container(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    margin: const EdgeInsets.symmetric(horizontal: 16),
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                    decoration: BoxDecoration(
-                      // Slightly translucent dark glass, accent border, soft
-                      // shadow. Sits at attention without dominating.
-                      color: const Color(0xFF1A1A1A).withOpacity(0.94),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: const Color(0xFFAF4C00).withOpacity(0.55),
-                        width: 1.2,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.25),
-                          blurRadius: 16,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 22,
-                          height: 22,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFAF4C00).withOpacity(0.18),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: const Icon(
-                            Icons.history_rounded,
-                            size: 13,
-                            color: Color(0xFFFFB680),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Flexible(
-                          child: RichText(
-                            text: TextSpan(
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w500,
-                                height: 1.3,
-                              ),
-                              children: [
-                                TextSpan(text: '${widget.message} '),
-                                TextSpan(
-                                  text: widget.timestamp,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFFFFB680),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }

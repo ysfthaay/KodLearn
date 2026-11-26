@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { gradeOutput, PASS_THRESHOLD } = require('../src/services/grader');
+const { gradeOutput, gradeDetails, PASS_THRESHOLD } = require('../src/services/grader');
 const { PROBLEMS, CHAPTERS, getProblem } = require('../src/data/problems');
 
 test('exact and whitespace-normalised matches score 100', () => {
@@ -37,6 +37,14 @@ test('catalog: 30 problems, unique ids, 2/2/1 per chapter', () => {
   for (const ch of CHAPTERS) {
     assert.deepEqual([ch.Kolay.length, ch.Orta.length, ch.Zor.length], [2, 2, 1]);
   }
+});
+
+test('gradeDetails names the check that decided the score', () => {
+  assert.deepEqual(gradeDetails('12\n', '12\n'), { score: 100, check: 'exact' });
+  assert.deepEqual(gradeDetails('12\n', '12'), { score: 100, check: 'whitespace' });
+  assert.deepEqual(gradeDetails('Cift\n', 'cift'), { score: 98, check: 'case' });
+  assert.deepEqual(gradeDetails('12\n', 'Sonuç: 12'), { score: 95, check: 'contains' });
+  assert.equal(gradeDetails('Asal\n', 'Asal Degil\n').check, 'similarity');
 });
 
 test('getProblem ignores prototype keys and non-strings', () => {
