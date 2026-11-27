@@ -60,12 +60,12 @@ void main() {
     await pumpProfile(tester, const Size(1600, 900), 1.0);
     Rect rectOf(Finder f, Type type) => tester.getRect(find.ancestor(of: f, matching: find.byType(type)).first);
     final back = rectOf(find.text("Dashboard'a Dön"), InkWell);
-    final banner = rectOf(find.text('Ayşe Yılmaz'), Stack);
+    final banner = rectOf(find.text('Ayşe Yılmaz'), ClipRRect); // the banner's outer edge
     final panelTitle = tester.getRect(find.text('İlerleme'));
     final overall = tester.getRect(find.text('Genel İlerleme'));
 
     expect(back.right, lessThan(banner.left));
-    expect(back.top, moreOrLessEquals(banner.top, epsilon: 1));
+    expect(back.top, moreOrLessEquals(banner.top, epsilon: 2)); // back's InkWell sits inside its 1.5 px border
     expect(panelTitle.left, greaterThanOrEqualTo(banner.left));
     expect(panelTitle.top, greaterThan(banner.bottom));
     expect(overall.left, greaterThan(banner.right));

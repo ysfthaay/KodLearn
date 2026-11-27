@@ -61,7 +61,7 @@ void main() {
       Rect rectOf(Finder f, Type type) => tester.getRect(find.ancestor(of: f, matching: find.byType(type)).first);
 
       final back = rectOf(find.text("Dashboard'a Dön"), InkWell);
-      final banner = rectOf(find.text('Erişilebilirlik'), Stack);
+      final banner = rectOf(find.text('Erişilebilirlik'), ClipRRect); // the banner's outer edge
       final panelTitle = tester.getRect(find.text('Ayarlar'));
       final firstPreset = tester.getRect(find.text('Sakin Mod').first);
       final changedCard = tester.getRect(find.text('Değişen Ayarlar'));
@@ -69,7 +69,7 @@ void main() {
       // Left column (1/4 of the width): only the back button, full column width.
       expect(back.right, lessThan(banner.left));
       expect(back.width, greaterThan(width / 4 - 60));
-      expect(back.top, moreOrLessEquals(banner.top, epsilon: 1));
+      expect(back.top, moreOrLessEquals(banner.top, epsilon: 2)); // back's InkWell sits inside its 1.5 px border
       // Centre column: the settings panel and presets sit under the banner.
       for (final r in [panelTitle, firstPreset]) {
         expect(r.left, greaterThanOrEqualTo(banner.left));

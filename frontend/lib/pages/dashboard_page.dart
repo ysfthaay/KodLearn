@@ -676,6 +676,11 @@ class _DashboardPageState extends State<DashboardPage> {
                               decoration: BoxDecoration(
                                 color: const Color(0xFF111111),
                                 borderRadius: BorderRadius.circular(24),
+                              ),
+                              // Border on top, so the background can't cover
+                              // its rounded corners (same as PageBanner).
+                              foregroundDecoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24),
                                 border: Border.all(
                                   color: const Color(0xFFAF4C00).withOpacity(0.7),
                                   width: 1.5,

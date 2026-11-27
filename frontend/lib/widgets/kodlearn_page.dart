@@ -424,6 +424,12 @@ class PageBanner extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFF111111),
             borderRadius: BorderRadius.circular(24),
+          ),
+          // The border is painted on top: the ink background fills right up
+          // to the edge, and its square corners can't cover the rounded
+          // orange line.
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: _kAccent.withValues(alpha: 0.7), width: 1.5),
           ),
           child: Stack(
