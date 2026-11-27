@@ -240,6 +240,16 @@ class StructLayoutBlock extends LessonBlock {
   const StructLayoutBlock({required this.name, required this.fields});
 }
 
+/// Put the lines in order (Phase 9): the program's lines, in order, with
+/// 4-space indentation; [distractors] don't belong. With [indent] the lines
+/// start flat and the indentation counts too.
+class ParsonsBlock extends LessonBlock {
+  final List<String> lines;
+  final List<String> distractors;
+  final bool indent;
+  const ParsonsBlock({required this.lines, this.distractors = const [], this.indent = false});
+}
+
 class LessonCard {
   final String title;
   final List<LessonBlock> blocks;

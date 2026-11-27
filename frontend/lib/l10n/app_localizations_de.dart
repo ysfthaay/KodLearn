@@ -1951,4 +1951,89 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get traceFileEmpty => '(leer)';
+
+  @override
+  String get parsonsTitle => 'Zeilen ordnen';
+
+  @override
+  String get parsonsIntro =>
+      'Bring die Zeilen per Ziehen oder mit den Pfeilen in die richtige Reihenfolge.';
+
+  @override
+  String get parsonsIntroAside =>
+      'Leg Zeilen, die nicht dazugehören, beiseite.';
+
+  @override
+  String get parsonsIntroIndent =>
+      'Stell auch die Einrückung für verschachtelte Blöcke ein.';
+
+  @override
+  String get parsonsKeys =>
+      'Tastatur: Leertaste nimmt eine Zeile auf, ↑ ↓ verschieben sie, Leertaste legt sie ab.';
+
+  @override
+  String get parsonsAside => 'Beiseitegelegt';
+
+  @override
+  String get parsonsCheck => 'Reihenfolge prüfen';
+
+  @override
+  String get parsonsRight =>
+      'Richtige Reihenfolge! Führ es aus, wenn du die Ausgabe sehen willst.';
+
+  @override
+  String get parsonsMissing =>
+      'Eine Zeile fehlt: Schau bei den beiseitegelegten nach.';
+
+  @override
+  String parsonsExtra(String line) {
+    return '$line gehört nicht in dieses Programm.';
+  }
+
+  @override
+  String parsonsBefore(String a, String b) {
+    return 'Die Zeile $a sollte vor $b kommen.';
+  }
+
+  @override
+  String parsonsIndentWrong(String line) {
+    return 'Die Einrückung von $line stimmt nicht.';
+  }
+
+  @override
+  String get parsonsUp => 'Nach oben';
+
+  @override
+  String get parsonsDown => 'Nach unten';
+
+  @override
+  String get parsonsIndentIn => 'Einrücken';
+
+  @override
+  String get parsonsIndentOut => 'Ausrücken';
+
+  @override
+  String get parsonsSetAside => 'Beiseitelegen';
+
+  @override
+  String get parsonsPutBack => 'Zurück ins Programm';
+
+  @override
+  String parsonsRow(int n, String line) {
+    return 'Zeile $n: $line';
+  }
+
+  @override
+  String parsonsRowIndent(int n) {
+    return 'Einrückung $n';
+  }
+
+  @override
+  String get parsonsPicked => 'aufgenommen, mit den Pfeilen verschieben';
+
+  @override
+  String get lessonTaskParsons => 'Zeilen ordnen';
+
+  @override
+  String get parsonsKeysIndent => '← → ändern die Einrückung.';
 }

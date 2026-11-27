@@ -1938,4 +1938,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get traceFileEmpty => '(empty)';
+
+  @override
+  String get parsonsTitle => 'Put the lines in order';
+
+  @override
+  String get parsonsIntro =>
+      'Drag the lines, or use the arrows, to put them in the right order.';
+
+  @override
+  String get parsonsIntroAside => 'Set aside the lines that don\'t belong.';
+
+  @override
+  String get parsonsIntroIndent => 'Set the indentation for nested blocks too.';
+
+  @override
+  String get parsonsKeys =>
+      'Keyboard: Space picks a line up, ↑ ↓ move it, Space puts it down.';
+
+  @override
+  String get parsonsAside => 'Set aside';
+
+  @override
+  String get parsonsCheck => 'Check the order';
+
+  @override
+  String get parsonsRight =>
+      'Right order! Run it to see the output if you like.';
+
+  @override
+  String get parsonsMissing =>
+      'A line is missing: look at the ones you set aside.';
+
+  @override
+  String parsonsExtra(String line) {
+    return '$line doesn\'t belong in this program.';
+  }
+
+  @override
+  String parsonsBefore(String a, String b) {
+    return 'The line $a should come before $b.';
+  }
+
+  @override
+  String parsonsIndentWrong(String line) {
+    return 'The indentation of $line is wrong.';
+  }
+
+  @override
+  String get parsonsUp => 'Move up';
+
+  @override
+  String get parsonsDown => 'Move down';
+
+  @override
+  String get parsonsIndentIn => 'Indent';
+
+  @override
+  String get parsonsIndentOut => 'Outdent';
+
+  @override
+  String get parsonsSetAside => 'Set aside';
+
+  @override
+  String get parsonsPutBack => 'Put back in the program';
+
+  @override
+  String parsonsRow(int n, String line) {
+    return 'Line $n: $line';
+  }
+
+  @override
+  String parsonsRowIndent(int n) {
+    return 'indent $n';
+  }
+
+  @override
+  String get parsonsPicked => 'picked up, move with the arrows';
+
+  @override
+  String get lessonTaskParsons => 'Put the lines in order';
+
+  @override
+  String get parsonsKeysIndent => '← → change the indentation.';
 }

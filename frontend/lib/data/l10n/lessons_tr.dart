@@ -256,6 +256,11 @@ const Map<String, Lesson> kLessonsTr = {
     LessonCard(title: 'Hatırla', blocks: [
       QuizBlock(question: '`int` tipindeki `toplam = 15` ve `adet = 2` için `7.5` sonucunu hangi ifade verir?', options: [QuizOption(text: '`(float)toplam / adet`', correct: true, why: 'Bölmeden önce `toplam` ondalıklıya çevrilir, böylece küsurat kaybolmaz.'), QuizOption(text: '`(float)(toplam / adet)`', correct: false, why: 'Parantez içindeki tam sayı bölmesi önce yapılır: sonuç `7.0` olur.'), QuizOption(text: '`toplam / adet`', correct: false, why: 'İki tam sayının bölmesi `7` verir.')]),
     ]),
+    LessonCard(title: 'Satır satır kur', blocks: [
+      TextBlock('Bir program, satırlarının sırası doğru olduğunda çalışır: bir değişkeni kullanmadan önce tanımlaman gerekir. Aşağıdaki satırlar karışmış. Onları sıraya koy; bir satır bu programa ait değil.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    int en = 4;', '    int boy = en + 2;', '    int alan = en * boy;', '    printf("Alan: %d\\n", alan);', '    return 0;', '}'], distractors: ['    int alan = en + boy;']),
+      SimplerBlock('Önce kutuyu aç (tanımla), sonra içine bak (kullan). Ters sırada olursa derleyici "bu ne?" der.'),
+    ]),
     LessonCard(title: 'Özet', blocks: [
       TextBlock('- Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.\n- `/` ve `%` birlikte birim çevirmede çok işe yarar.\n- [[integer-division|Tam sayı bölmesine]] dikkat: gerekiyorsa `(float)` ile çevir.\n\nŞimdi Bölüm 1\'in problemlerini çözerek öğrendiklerini dene.'),
     ]),

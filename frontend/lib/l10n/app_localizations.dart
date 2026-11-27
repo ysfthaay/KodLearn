@@ -3345,6 +3345,144 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'(boş)'**
   String get traceFileEmpty;
+
+  /// No description provided for @parsonsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satırları sırala'**
+  String get parsonsTitle;
+
+  /// No description provided for @parsonsIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satırları sürükleyerek ya da oklarla doğru sıraya koy.'**
+  String get parsonsIntro;
+
+  /// No description provided for @parsonsIntroAside.
+  ///
+  /// In tr, this message translates to:
+  /// **'Programa ait olmayan satırları kenara koy.'**
+  String get parsonsIntroAside;
+
+  /// No description provided for @parsonsIntroIndent.
+  ///
+  /// In tr, this message translates to:
+  /// **'İç içe bloklar için girintiyi de ayarla.'**
+  String get parsonsIntroIndent;
+
+  /// No description provided for @parsonsKeys.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klavye: Boşluk ile bir satırı al, ↑ ↓ ile taşı, tekrar Boşluk ile bırak.'**
+  String get parsonsKeys;
+
+  /// No description provided for @parsonsAside.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kenara konanlar'**
+  String get parsonsAside;
+
+  /// No description provided for @parsonsCheck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırayı kontrol et'**
+  String get parsonsCheck;
+
+  /// No description provided for @parsonsRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru sıra! İstersen çalıştırıp çıktısına bak.'**
+  String get parsonsRight;
+
+  /// No description provided for @parsonsMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir satır eksik: kenara koyduklarına bak.'**
+  String get parsonsMissing;
+
+  /// No description provided for @parsonsExtra.
+  ///
+  /// In tr, this message translates to:
+  /// **'{line} bu programa ait değil.'**
+  String parsonsExtra(String line);
+
+  /// No description provided for @parsonsBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{a} satırı, {b} satırından önce gelmeli.'**
+  String parsonsBefore(String a, String b);
+
+  /// No description provided for @parsonsIndentWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'{line} satırının girintisi yanlış.'**
+  String parsonsIndentWrong(String line);
+
+  /// No description provided for @parsonsUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yukarı taşı'**
+  String get parsonsUp;
+
+  /// No description provided for @parsonsDown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aşağı taşı'**
+  String get parsonsDown;
+
+  /// No description provided for @parsonsIndentIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçeri al'**
+  String get parsonsIndentIn;
+
+  /// No description provided for @parsonsIndentOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışarı al'**
+  String get parsonsIndentOut;
+
+  /// No description provided for @parsonsSetAside.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kenara koy'**
+  String get parsonsSetAside;
+
+  /// No description provided for @parsonsPutBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Programa geri ekle'**
+  String get parsonsPutBack;
+
+  /// No description provided for @parsonsRow.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n}. satır: {line}'**
+  String parsonsRow(int n, String line);
+
+  /// No description provided for @parsonsRowIndent.
+  ///
+  /// In tr, this message translates to:
+  /// **'girinti {n}'**
+  String parsonsRowIndent(int n);
+
+  /// No description provided for @parsonsPicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'alındı, oklarla taşı'**
+  String get parsonsPicked;
+
+  /// No description provided for @lessonTaskParsons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satırları sırala'**
+  String get lessonTaskParsons;
+
+  /// No description provided for @parsonsKeysIndent.
+  ///
+  /// In tr, this message translates to:
+  /// **'← → girintiyi değiştirir.'**
+  String get parsonsKeysIndent;
 }
 
 class _AppLocalizationsDelegate

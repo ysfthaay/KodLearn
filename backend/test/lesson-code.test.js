@@ -18,6 +18,8 @@ for (const lang of fs.existsSync(root) ? fs.readdirSync(root) : []) {
     for (const [id, lesson] of Object.entries(topics)) {
       lesson.cards.forEach((card, c) => card.blocks.forEach((b, i) => {
         if (['code', 'runnable', 'challenge', 'predict', 'fillGap', 'trace'].includes(b.type)) blocks.push({ where: `${lang} ${id} card ${c + 1} block ${i + 1}`, lang, ...b });
+        // A Parsons problem's lines, in order, must be a working program (Phase 9).
+        if (b.type === 'parsons') blocks.push({ where: `${lang} ${id} card ${c + 1} block ${i + 1}`, lang, ...b, code: b.lines.join('\n') });
       }));
     }
   }

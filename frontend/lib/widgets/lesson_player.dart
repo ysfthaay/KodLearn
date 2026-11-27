@@ -9,6 +9,7 @@ import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
 import 'lesson_checks.dart';
 import 'lesson_koda.dart';
+import 'lesson_parsons.dart';
 import 'lesson_playgrounds.dart';
 import 'lesson_runnable.dart';
 import 'lesson_simpler.dart';
@@ -88,7 +89,8 @@ class _LessonPlayerState extends State<LessonPlayer> {
       b is QuizBlock ||
       b is FillGapBlock ||
       b is SpotBugBlock ||
-      b is TraceBlock;
+      b is TraceBlock ||
+      b is ParsonsBlock;
 
   /// Exercises not tried yet: (card, block).
   List<(int, LessonBlock)> get _left => [
@@ -239,6 +241,8 @@ class _LessonPlayerState extends State<LessonPlayer> {
             TraceBlock(:final code) => '```c\n$code\n```',
             PrintfBenchBlock() || LoopSliderBlock() || IfFlowBlock() || PrecedenceBlock() || StructLayoutBlock() =>
               playgroundSummary(context.l10n, b),
+            // Sorted, so the order (the answer) isn't given away.
+            ParsonsBlock(:final lines) => '${context.l10n.parsonsTitle}:\n```c\n${(lines.map((x) => x.trim()).toList()..sort()).join('\n')}\n```',
           },
       ].join('\n\n');
 
@@ -259,6 +263,8 @@ class _LessonPlayerState extends State<LessonPlayer> {
             TraceBlock(:final code) => '```c\n$code\n```',
             PrintfBenchBlock() || LoopSliderBlock() || IfFlowBlock() || PrecedenceBlock() || StructLayoutBlock() =>
               playgroundSummary(context.l10n, b),
+            // Sorted, so the order (the answer) isn't given away.
+            ParsonsBlock(:final lines) => '${context.l10n.parsonsTitle}:\n```c\n${(lines.map((x) => x.trim()).toList()..sort()).join('\n')}\n```',
           },
       ].join('\n\n');
 
@@ -323,6 +329,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
               final IfFlowBlock b => LessonIfFlow(b),
               final PrecedenceBlock b => LessonPrecedence(b),
               final StructLayoutBlock b => LessonStructLayout(b),
+              final ParsonsBlock b => LessonParsons(b, onTried: () => _markTried('$c:$i')),
               ReflectBlock(:final prompt) => LessonReflect(
                   topicId: widget.topicId,
                   cardTitle: card.title,
@@ -358,6 +365,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
           FillGapBlock() => l.lessonTaskFillGap,
           SpotBugBlock() => l.lessonTaskSpotBug,
           TraceBlock() => l.lessonTaskTrace,
+          ParsonsBlock() => l.lessonTaskParsons,
           _ => l.lessonTaskRun,
         };
     return Semantics(

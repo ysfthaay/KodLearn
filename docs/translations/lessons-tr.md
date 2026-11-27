@@ -1050,7 +1050,26 @@ int main() {
 - ◻️ `(float)(toplam / adet)` — Parantez içindeki tam sayı bölmesi önce yapılır: sonuç `7.0` olur.
 - ◻️ `toplam / adet` — İki tam sayının bölmesi `7` verir.
 
-### Kart 8: Özet
+### Kart 8: Satır satır kur
+
+Bir program, satırlarının sırası doğru olduğunda çalışır: bir değişkeni kullanmadan önce tanımlaman gerekir. Aşağıdaki satırlar karışmış. Onları sıraya koy; bir satır bu programa ait değil.
+
+*Put the lines in order:* distractors `int alan = en + boy;`
+
+```c
+#include <stdio.h>
+int main() {
+    int en = 4;
+    int boy = en + 2;
+    int alan = en * boy;
+    printf("Alan: %d\n", alan);
+    return 0;
+}
+```
+
+*Simpler explanation:* Önce kutuyu aç (tanımla), sonra içine bak (kullan). Ters sırada olursa derleyici "bu ne?" der.
+
+### Kart 9: Özet
 
 - Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.
 - `/` ve `%` birlikte birim çevirmede çok işe yarar.
@@ -1060,4 +1079,4 @@ int main() {
 
 ---
 
-**Total:** 7 lessons, 61 cards.
+**Total:** 7 lessons, 62 cards.

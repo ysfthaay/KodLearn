@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–8 done (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–9 done (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -199,9 +199,16 @@ All of them work by keyboard, and none of them move on their own.
   - In Chapter 1, "Biçimle oyna" (ch1-t5) has the printf bench, and "İşlem önceliği" (ch1-t6) has the precedence playground. Loops, if/else, structs and files get theirs with Chapters 2 and 6 (Phase 11).
   - *Not checked automatically:* a trace's file contents. The runner's folder is deleted after each run.
 
-### Phase 9: Put the lines in order (Parsons problems)
+### Phase 9: Put the lines in order (Parsons problems) (done)
 - A `parsons` block: shuffled lines, sometimes with one distractor line. Lines can be dragged, or moved with the keyboard (select with Space, move with the arrow keys).
 - Indentation counts for nested blocks. A check runs the assembled program, with hints such as "line 3 should come before line 5".
+- *Built:*
+  - The `parsons` block (`lib/widgets/lesson_parsons.dart`): `lines` in the right order with 4-space indentation, optional `distractors`, and `indent: true` to make the indentation count. Lines start flat when it counts.
+  - The lines start shuffled the same way every time, and never in the answer's order.
+  - Lines move by dragging, with up/down buttons, or by keyboard: Space (or a tap) picks a line up, ↑ ↓ move it, Space puts it down, ← → indent. Distractors can be set aside and put back.
+  - "Check the order" gives one hint at a time: a missing line, a line that doesn't belong, "`a` should come before `b`", or a wrong indentation. "Run" runs the program as it stands. Koda gets the lines sorted, so the order isn't given away.
+  - Parsons problems count toward finishing a lesson. The backend test runs each solution.
+  - In Chapter 1, "Satır satır kur" (ch1-t7) has one, with a distractor. More come with Chapters 2–6 (Phase 11).
 
 ### Phase 10: Review deck
 - An optional "Review" card on the dashboard ("3 cards to review"), made from quiz, predict and fillGap blocks of finished lessons.

@@ -1244,5 +1244,69 @@
     }
   },
   "traceFiles": "Dosyalar",
-  "traceFileEmpty": "(boş)"
+  "traceFileEmpty": "(boş)",
+  "parsonsTitle": "Satırları sırala",
+  "parsonsIntro": "Satırları sürükleyerek ya da oklarla doğru sıraya koy.",
+  "parsonsIntroAside": "Programa ait olmayan satırları kenara koy.",
+  "parsonsIntroIndent": "İç içe bloklar için girintiyi de ayarla.",
+  "parsonsKeys": "Klavye: Boşluk ile bir satırı al, ↑ ↓ ile taşı, tekrar Boşluk ile bırak.",
+  "parsonsAside": "Kenara konanlar",
+  "parsonsCheck": "Sırayı kontrol et",
+  "parsonsRight": "Doğru sıra! İstersen çalıştırıp çıktısına bak.",
+  "parsonsMissing": "Bir satır eksik: kenara koyduklarına bak.",
+  "parsonsExtra": "{line} bu programa ait değil.",
+  "@parsonsExtra": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "parsonsBefore": "{a} satırı, {b} satırından önce gelmeli.",
+  "@parsonsBefore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "parsonsIndentWrong": "{line} satırının girintisi yanlış.",
+  "@parsonsIndentWrong": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "parsonsUp": "Yukarı taşı",
+  "parsonsDown": "Aşağı taşı",
+  "parsonsIndentIn": "İçeri al",
+  "parsonsIndentOut": "Dışarı al",
+  "parsonsSetAside": "Kenara koy",
+  "parsonsPutBack": "Programa geri ekle",
+  "parsonsRow": "{n}. satır: {line}",
+  "@parsonsRow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "parsonsRowIndent": "girinti {n}",
+  "@parsonsRowIndent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parsonsPicked": "alındı, oklarla taşı",
+  "lessonTaskParsons": "Satırları sırala",
+  "parsonsKeysIndent": "← → girintiyi değiştirir."
 }

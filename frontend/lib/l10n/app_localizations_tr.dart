@@ -1881,4 +1881,85 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get traceFileEmpty => '(boş)';
+
+  @override
+  String get parsonsTitle => 'Satırları sırala';
+
+  @override
+  String get parsonsIntro =>
+      'Satırları sürükleyerek ya da oklarla doğru sıraya koy.';
+
+  @override
+  String get parsonsIntroAside => 'Programa ait olmayan satırları kenara koy.';
+
+  @override
+  String get parsonsIntroIndent => 'İç içe bloklar için girintiyi de ayarla.';
+
+  @override
+  String get parsonsKeys =>
+      'Klavye: Boşluk ile bir satırı al, ↑ ↓ ile taşı, tekrar Boşluk ile bırak.';
+
+  @override
+  String get parsonsAside => 'Kenara konanlar';
+
+  @override
+  String get parsonsCheck => 'Sırayı kontrol et';
+
+  @override
+  String get parsonsRight => 'Doğru sıra! İstersen çalıştırıp çıktısına bak.';
+
+  @override
+  String get parsonsMissing => 'Bir satır eksik: kenara koyduklarına bak.';
+
+  @override
+  String parsonsExtra(String line) {
+    return '$line bu programa ait değil.';
+  }
+
+  @override
+  String parsonsBefore(String a, String b) {
+    return '$a satırı, $b satırından önce gelmeli.';
+  }
+
+  @override
+  String parsonsIndentWrong(String line) {
+    return '$line satırının girintisi yanlış.';
+  }
+
+  @override
+  String get parsonsUp => 'Yukarı taşı';
+
+  @override
+  String get parsonsDown => 'Aşağı taşı';
+
+  @override
+  String get parsonsIndentIn => 'İçeri al';
+
+  @override
+  String get parsonsIndentOut => 'Dışarı al';
+
+  @override
+  String get parsonsSetAside => 'Kenara koy';
+
+  @override
+  String get parsonsPutBack => 'Programa geri ekle';
+
+  @override
+  String parsonsRow(int n, String line) {
+    return '$n. satır: $line';
+  }
+
+  @override
+  String parsonsRowIndent(int n) {
+    return 'girinti $n';
+  }
+
+  @override
+  String get parsonsPicked => 'alındı, oklarla taşı';
+
+  @override
+  String get lessonTaskParsons => 'Satırları sırala';
+
+  @override
+  String get parsonsKeysIndent => '← → girintiyi değiştirir.';
 }

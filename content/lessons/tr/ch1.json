@@ -1367,6 +1367,35 @@
           ]
         },
         {
+          "title": "Satır satır kur",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir program, satırlarının sırası doğru olduğunda çalışır: bir değişkeni kullanmadan önce tanımlaman gerekir. Aşağıdaki satırlar karışmış. Onları sıraya koy; bir satır bu programa ait değil."
+            },
+            {
+              "type": "parsons",
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    int en = 4;",
+                "    int boy = en + 2;",
+                "    int alan = en * boy;",
+                "    printf(\"Alan: %d\\n\", alan);",
+                "    return 0;",
+                "}"
+              ],
+              "distractors": [
+                "    int alan = en + boy;"
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "Önce kutuyu aç (tanımla), sonra içine bak (kullan). Ters sırada olursa derleyici \"bu ne?\" der."
+            }
+          ]
+        },
+        {
           "title": "Özet",
           "blocks": [
             {

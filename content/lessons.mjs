@@ -24,6 +24,7 @@ const BLOCK_FIELDS = {
   reflect: ['prompt'],
   simpler: ['text'],
   trace: ['code', 'steps'],
+  parsons: ['lines'],
   ...PLAYGROUND_FIELDS,
 };
 
@@ -76,6 +77,16 @@ function checkBlockDetails(where, b, errors) {
           errors.push(`${where}: trace step ${k + 1} files must map file names to their text`);
         }
       });
+      break;
+    }
+    case 'parsons': {
+      const ok = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string' && x.trim());
+      if (!ok(b.lines) || b.lines.length < 3) errors.push(`${where}: parsons needs 3+ non-empty lines`);
+      if (b.distractors !== undefined && !ok(b.distractors)) errors.push(`${where}: parsons distractors must be non-empty lines`);
+      const trimmed = new Set((b.lines || []).map((x) => String(x).trim()));
+      for (const d of b.distractors || []) if (trimmed.has(String(d).trim())) errors.push(`${where}: distractor "${d}" is also a real line`);
+      for (const x of b.lines || []) if (/^ */.exec(x)[0].length % 4) errors.push(`${where}: parsons indents by 4 spaces ("${x}")`);
+      if (b.indent !== undefined && typeof b.indent !== 'boolean') errors.push(`${where}: parsons indent must be true or false`);
       break;
     }
     case 'printfBench': case 'loopSlider': case 'ifFlow': case 'precedence': case 'structLayout':
@@ -211,6 +222,9 @@ function dartBlock(b) {
           st.files ? `, files: {${Object.entries(st.files).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')}}` : ''}${st.out ? `, out: ${q(st.out)}` : ''}${
           st.note ? `, note: ${q(st.note)}` : ''})`).join(', ')}])`;
     case 'simpler': return `SimplerBlock(${q(b.text)})`;
+    case 'parsons':
+      return `ParsonsBlock(lines: [${b.lines.map(q).join(', ')}]${b.distractors ? `, distractors: [${b.distractors.map(q).join(', ')}]` : ''}${
+        b.indent ? ', indent: true' : ''})`;
     case 'spotBug':
       return `SpotBugBlock(code: ${q(b.code)}, bugLine: ${b.bugLine}, explanation: ${q(b.explanation)}${
         b.lineHints ? `, lineHints: {${Object.entries(b.lineHints).map(([k, v]) => `${Number(k)}: ${q(v)}`).join(', ')}}` : ''})`;
@@ -267,6 +281,7 @@ function blockText(b) {
     case 'predict': return `*Predict:* output \`${b.output.trimEnd().replaceAll('\n', '↵')}\`${b.options ? `\n\nOptions: ${b.options.map((o) => '`' + o.replaceAll('\n', '↵') + '`').join(' · ')}` : ' (typed)'}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'reflect': return `*In your own words (Koda gives feedback):* ${b.prompt}`;
     case 'simpler': return `*Simpler explanation:* ${b.text}`;
+    case 'parsons': return `*Put the lines in order${b.indent ? ' (indentation counts)' : ''}:*${b.distractors ? ` distractors ${b.distractors.map((d) => '`' + d.trim() + '`').join(', ')}` : ''}\n\n\`\`\`c\n${b.lines.join('\n')}\n\`\`\``;
     case 'trace': return `*Step through (${b.steps.length} steps):*\n\n${b.steps.map((st, k) => `${k + 1}. line ${st.line} — ${framesOf(st).map((f) => `${f.fn}(${[...Object.entries(f.vars || {}).map(([n, v]) => `${n}=${v}`), ...(f.boxes || []).map(boxText)].join(', ')})`).join(' › ')}${st.heap ? ` · heap: ${st.heap.map(boxText).join(', ')}` : ''}${st.files ? ` · files: ${Object.entries(st.files).map(([n, t]) => `${n}=\`${t.replaceAll('\n', '↵')}\``).join(', ')}` : ''}${st.out ? ` · prints \`${st.out.replaceAll('\n', '↵')}\`` : ''}${st.note ? ` · ${st.note}` : ''}`).join('\n')}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'quiz': return `*Quiz:* ${b.question}\n\n${b.options.map((o) => `- ${o.correct ? '✅' : '◻️'} ${o.text} — ${o.why}`).join('\n')}`;
     case 'fillGap': return `*Fill the gap:* answers ${b.answers.map((a) => '`' + a.join(' / ') + '`').join(', ')}${b.hints ? `\n\nHints: ${b.hints.join(' · ')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
@@ -282,6 +297,7 @@ function blockCell(b) {
     case 'predict': return `*Predict:* \`${cell(b.output.trimEnd())}\`${b.options ? `<br>Options: ${b.options.map((o) => cell(o)).join(' · ')}` : ''}` + pre(b.code);
     case 'reflect': return `*In your own words:* ${cell(b.prompt)}`;
     case 'simpler': return `*Simpler:* ${cell(b.text)}`;
+    case 'parsons': return `*Put the lines in order:*${b.distractors ? ` distractors ${b.distractors.map((d) => '`' + cell(d.trim()) + '`').join(', ')}` : ''}` + pre(b.lines.join('\n'));
     case 'trace': return `*Step through:* ${b.steps.map((st, k) => `${k + 1}) ${cell(st.note || `line ${st.line}`)}`).join('<br>')}` + pre(b.code);
     case 'quiz': return `*Quiz:* ${cell(b.question)}<br>${b.options.map((o) => `${o.correct ? '✅' : '◻️'} ${cell(o.text)} — ${cell(o.why)}`).join('<br>')}`;
     case 'fillGap': return `*Fill the gap:* ${b.answers.map((a) => '`' + cell(a.join(' / ')) + '`').join(', ')}${b.hints ? `<br>Hints: ${b.hints.map(cell).join(' · ')}` : ''}` + pre(b.code);
