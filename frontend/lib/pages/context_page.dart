@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,6 +11,7 @@ import '../theme/kod_palette.dart';
 import '../l10n/languages.dart';
 import '../data/lessons.dart';
 import '../services/lesson_progress.dart';
+import '../services/review_store.dart';
 import '../widgets/lesson_player.dart';
 
 // Design tokens — kept in sync with the rest of the app.
@@ -192,7 +195,13 @@ class _LessonSectionState extends State<_LessonSection> {
       lesson: widget.lesson,
       initialCard: _startCard,
       onCardChanged: (card) => saveLessonCard(widget.topicId, card),
-      onFinished: () => completeLesson(widget.topicId),
+      onFinished: () async {
+        final result = await completeLesson(widget.topicId);
+        if (result != null && context.mounted && PreferencesScope.of(context).reviewDeck) {
+          unawaited(addLessonToReviewDeck(ReviewStoreScope.of(context), widget.topicId));
+        }
+        return result;
+      },
       onPractice: () => context.go('/dashboard'),
       onPracticeProblem: (id) => context.go('/editor?id=$id'),
     );

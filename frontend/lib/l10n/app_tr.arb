@@ -1308,5 +1308,32 @@
   },
   "parsonsPicked": "alındı, oklarla taşı",
   "lessonTaskParsons": "Satırları sırala",
-  "parsonsKeysIndent": "← → girintiyi değiştirir."
+  "parsonsKeysIndent": "← → girintiyi değiştirir.",
+  "reviewTitle": "Tekrar",
+  "reviewSubtitle": "Bitirdiğin derslerden birkaç kısa soru. Atlamak her zaman serbest.",
+  "reviewReady": "{n} kart tekrar için hazır",
+  "@reviewReady": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewStart": "Tekrar et",
+  "reviewFrom": "{topic} · {card}",
+  "@reviewFrom": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      },
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSkip": "Atla",
+  "reviewDone": "Bugünlük bu kadar. Bu kartlar birkaç gün sonra yeniden gelecek.",
+  "reviewNothing": "Şu an tekrar edilecek kart yok. Bir dersi bitirdiğinde soruları burada yeniden görürsün.",
+  "setReviewDeck": "Tekrar kartları",
+  "setReviewDeckDesc": "Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster."
 }

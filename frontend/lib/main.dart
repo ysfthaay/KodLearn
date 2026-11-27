@@ -9,6 +9,7 @@ import 'pages/dashboard_page.dart';
 import 'pages/editor_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
+import 'pages/review_page.dart';
 import 'pages/settings_page.dart';
 import 'pages/glossary_page.dart';
 import 'data/content_translation.dart';
@@ -73,6 +74,7 @@ final _router = GoRouter(
     GoRoute(path: '/editor',    pageBuilder: (c, s) => _fadePage(s, const EditorPage())),
     GoRoute(path: '/profile',   pageBuilder: (c, s) => _fadePage(s, const ProfilePage())),
     GoRoute(path: '/settings',  pageBuilder: (c, s) => _fadePage(s, const SettingsPage())),
+    GoRoute(path: '/review',    pageBuilder: (c, s) => _fadePage(s, const ReviewPage())),
     GoRoute(
       path: '/glossary',
       pageBuilder: (c, s) => _fadePage(s, GlossaryPage(term: s.uri.queryParameters['term'])),

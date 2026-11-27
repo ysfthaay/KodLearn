@@ -190,6 +190,7 @@ List<_Group> _groupsFor(AppLocalizations l) => [
       l.setHideMeDesc,
       available: true,
     ),
+    _Item('reviewDeck', l.setReviewDeck, l.setReviewDeckDesc, available: true),
   ]),
   _Group(l.setGroupReading, Icons.record_voice_over_rounded, [
     _Item(

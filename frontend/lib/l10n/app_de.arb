@@ -563,5 +563,15 @@
   "parsonsRowIndent": "Einrückung {n}",
   "parsonsPicked": "aufgenommen, mit den Pfeilen verschieben",
   "lessonTaskParsons": "Zeilen ordnen",
-  "parsonsKeysIndent": "← → ändern die Einrückung."
+  "parsonsKeysIndent": "← → ändern die Einrückung.",
+  "reviewTitle": "Wiederholung",
+  "reviewSubtitle": "Ein paar kurze Fragen aus abgeschlossenen Lektionen. Überspringen ist immer in Ordnung.",
+  "reviewReady": "{n, plural, =1{1 Karte ist bereit zur Wiederholung} other{{n} Karten sind bereit zur Wiederholung}}",
+  "reviewStart": "Wiederholen",
+  "reviewFrom": "{topic} · {card}",
+  "reviewSkip": "Überspringen",
+  "reviewDone": "Das war's für heute. Diese Karten kommen in ein paar Tagen wieder.",
+  "reviewNothing": "Gerade gibt es nichts zu wiederholen. Wenn du eine Lektion abschließt, kommen ihre Fragen hierher zurück.",
+  "setReviewDeck": "Wiederholungskarten",
+  "setReviewDeckDesc": "Fragen aus abgeschlossenen Lektionen ein paar Tage später auf dem Dashboard wieder zeigen."
 }

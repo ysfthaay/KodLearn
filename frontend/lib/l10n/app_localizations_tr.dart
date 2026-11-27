@@ -1962,4 +1962,42 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get parsonsKeysIndent => '← → girintiyi değiştirir.';
+
+  @override
+  String get reviewTitle => 'Tekrar';
+
+  @override
+  String get reviewSubtitle =>
+      'Bitirdiğin derslerden birkaç kısa soru. Atlamak her zaman serbest.';
+
+  @override
+  String reviewReady(int n) {
+    return '$n kart tekrar için hazır';
+  }
+
+  @override
+  String get reviewStart => 'Tekrar et';
+
+  @override
+  String reviewFrom(String topic, String card) {
+    return '$topic · $card';
+  }
+
+  @override
+  String get reviewSkip => 'Atla';
+
+  @override
+  String get reviewDone =>
+      'Bugünlük bu kadar. Bu kartlar birkaç gün sonra yeniden gelecek.';
+
+  @override
+  String get reviewNothing =>
+      'Şu an tekrar edilecek kart yok. Bir dersi bitirdiğinde soruları burada yeniden görürsün.';
+
+  @override
+  String get setReviewDeck => 'Tekrar kartları';
+
+  @override
+  String get setReviewDeckDesc =>
+      'Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster.';
 }

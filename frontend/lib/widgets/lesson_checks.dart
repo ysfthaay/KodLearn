@@ -205,7 +205,9 @@ class LessonPredict extends StatefulWidget {
   final PredictBlock block;
   /// Called once the learner has tried it (lesson completion, see LessonPlayer).
   final VoidCallback? onTried;
-  const LessonPredict(this.block, {super.key, this.onTried});
+  /// Whether the answer was right, each time one is given (the review deck).
+  final ValueChanged<bool>? onResult;
+  const LessonPredict(this.block, {super.key, this.onTried, this.onResult});
 
   @override
   State<LessonPredict> createState() => _LessonPredictState();
@@ -252,6 +254,7 @@ class _LessonPredictState extends State<LessonPredict> {
             _actual = started ? out : widget.block.output;
           });
           widget.onTried?.call();
+          widget.onResult?.call(!OutputDiff.compare(_actual!, _guess).hasDifferences);
       }
     });
   }
@@ -336,7 +339,9 @@ class LessonQuiz extends StatefulWidget {
   final QuizBlock block;
   /// Called once the learner has tried it (lesson completion, see LessonPlayer).
   final VoidCallback? onTried;
-  const LessonQuiz(this.block, {super.key, this.onTried});
+  /// Whether the answer was right, each time one is given (the review deck).
+  final ValueChanged<bool>? onResult;
+  const LessonQuiz(this.block, {super.key, this.onTried, this.onResult});
 
   @override
   State<LessonQuiz> createState() => _LessonQuizState();
@@ -372,6 +377,7 @@ class _LessonQuizState extends State<LessonQuiz> {
             onTap: () {
               setState(() => _picked = i);
               widget.onTried?.call();
+              widget.onResult?.call(o.correct);
             },
           ),
         if (picked != null)
@@ -440,7 +446,9 @@ class LessonFillGap extends StatefulWidget {
   final FillGapBlock block;
   /// Called once the learner has tried it (lesson completion, see LessonPlayer).
   final VoidCallback? onTried;
-  const LessonFillGap(this.block, {super.key, this.onTried});
+  /// Whether the answer was right, each time one is given (the review deck).
+  final ValueChanged<bool>? onResult;
+  const LessonFillGap(this.block, {super.key, this.onTried, this.onResult});
 
   @override
   State<LessonFillGap> createState() => _LessonFillGapState();
@@ -465,6 +473,7 @@ class _LessonFillGapState extends State<LessonFillGap> {
       _results = [for (var i = 0; i < _fields.length; i++) widget.block.answers[i].any((a) => _norm(a) == _norm(_fields[i].text))];
     });
     widget.onTried?.call();
+    widget.onResult?.call(_results!.every((r) => r));
   }
 
   void _showAnswer() {
@@ -475,6 +484,7 @@ class _LessonFillGapState extends State<LessonFillGap> {
       _results = List.filled(_fields.length, true);
     });
     widget.onTried?.call();
+    widget.onResult?.call(false); // shown, not found
   }
 
   @override

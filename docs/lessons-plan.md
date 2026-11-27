@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–9 done (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -210,10 +210,16 @@ All of them work by keyboard, and none of them move on their own.
   - Parsons problems count toward finishing a lesson. The backend test runs each solution.
   - In Chapter 1, "Satır satır kur" (ch1-t7) has one, with a distractor. More come with Chapters 2–6 (Phase 11).
 
-### Phase 10: Review deck
+### Phase 10: Review deck (done)
 - An optional "Review" card on the dashboard ("3 cards to review"), made from quiz, predict and fillGap blocks of finished lessons.
 - Simple spaced repetition: a card comes back after 1, 3, 7 and then 14 days; getting it right moves it along.
 - On by default (decision 5), with a switch under "Lower the pressure" to turn it off. There are no counters, overdue warnings or red; skipping is always fine.
+- *Built:*
+  - `lib/logic/review_deck.dart`: quiz, predict and fill-the-gap blocks of finished lessons (in the content language). A right answer moves a card to 1, 3, 7 and then 14 days; a wrong one brings it back tomorrow. At most 5 cards per sitting: seen cards that are due (earliest first), then new ones.
+  - When a lesson is finished, its cards join the deck, due tomorrow. Lessons finished before this feature have their cards due straight away.
+  - Stored as `reviewDeck` on the learner's own user doc: `{"<topic>_<card>_<block>": {"s": streak, "d": "YYYY-MM-DD"}}` (decision 3). The Firestore rules allow this map, up to 400 entries. **Deploy the rules** (`cd frontend && firebase deploy --only firestore:rules`), or saving reviews fails quietly.
+  - `/review` (`lib/pages/review_page.dart`) shows one card at a time, using the lesson's own check widgets, which now report right or wrong. The first answer counts; Skip saves nothing. It ends with "Bugünlük bu kadar", with no score. Each card links to its lesson.
+  - The dashboard shows a "Tekrar · N kart tekrar için hazır" row only when something is due and the switch is on. The switch is "Tekrar kartları" under Pressure, on by default.
 
 ### Phase 11: Content for Chapters 2–6
 - Drafted chapter by chapter, in parallel with Phases 6–10, using the new blocks as they arrive. Traces and memory boxes go to Arrays and Pointers, and playgrounds to their topics.

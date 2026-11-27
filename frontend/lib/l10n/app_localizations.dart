@@ -3483,6 +3483,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'← → girintiyi değiştirir.'**
   String get parsonsKeysIndent;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitirdiğin derslerden birkaç kısa soru. Atlamak her zaman serbest.'**
+  String get reviewSubtitle;
+
+  /// No description provided for @reviewReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} kart tekrar için hazır'**
+  String reviewReady(int n);
+
+  /// No description provided for @reviewStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar et'**
+  String get reviewStart;
+
+  /// No description provided for @reviewFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} · {card}'**
+  String reviewFrom(String topic, String card);
+
+  /// No description provided for @reviewSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get reviewSkip;
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünlük bu kadar. Bu kartlar birkaç gün sonra yeniden gelecek.'**
+  String get reviewDone;
+
+  /// No description provided for @reviewNothing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an tekrar edilecek kart yok. Bir dersi bitirdiğinde soruları burada yeniden görürsün.'**
+  String get reviewNothing;
+
+  /// No description provided for @setReviewDeck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar kartları'**
+  String get setReviewDeck;
+
+  /// No description provided for @setReviewDeckDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster.'**
+  String get setReviewDeckDesc;
 }
 
 class _AppLocalizationsDelegate

@@ -2036,4 +2036,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get parsonsKeysIndent => '← → ändern die Einrückung.';
+
+  @override
+  String get reviewTitle => 'Wiederholung';
+
+  @override
+  String get reviewSubtitle =>
+      'Ein paar kurze Fragen aus abgeschlossenen Lektionen. Überspringen ist immer in Ordnung.';
+
+  @override
+  String reviewReady(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten sind bereit zur Wiederholung',
+      one: '1 Karte ist bereit zur Wiederholung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewStart => 'Wiederholen';
+
+  @override
+  String reviewFrom(String topic, String card) {
+    return '$topic · $card';
+  }
+
+  @override
+  String get reviewSkip => 'Überspringen';
+
+  @override
+  String get reviewDone =>
+      'Das war\'s für heute. Diese Karten kommen in ein paar Tagen wieder.';
+
+  @override
+  String get reviewNothing =>
+      'Gerade gibt es nichts zu wiederholen. Wenn du eine Lektion abschließt, kommen ihre Fragen hierher zurück.';
+
+  @override
+  String get setReviewDeck => 'Wiederholungskarten';
+
+  @override
+  String get setReviewDeckDesc =>
+      'Fragen aus abgeschlossenen Lektionen ein paar Tage später auf dem Dashboard wieder zeigen.';
 }

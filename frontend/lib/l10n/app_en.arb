@@ -563,5 +563,15 @@
   "parsonsRowIndent": "indent {n}",
   "parsonsPicked": "picked up, move with the arrows",
   "lessonTaskParsons": "Put the lines in order",
-  "parsonsKeysIndent": "← → change the indentation."
+  "parsonsKeysIndent": "← → change the indentation.",
+  "reviewTitle": "Review",
+  "reviewSubtitle": "A few short questions from lessons you've finished. Skipping is always fine.",
+  "reviewReady": "{n, plural, =1{1 card is ready to review} other{{n} cards are ready to review}}",
+  "reviewStart": "Review",
+  "reviewFrom": "{topic} · {card}",
+  "reviewSkip": "Skip",
+  "reviewDone": "That's all for today. These cards will come back in a few days.",
+  "reviewNothing": "Nothing to review right now. When you finish a lesson, its questions come back here.",
+  "setReviewDeck": "Review cards",
+  "setReviewDeckDesc": "Bring questions from finished lessons back on the dashboard a few days later."
 }

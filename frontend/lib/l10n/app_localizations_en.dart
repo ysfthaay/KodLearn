@@ -2021,4 +2021,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parsonsKeysIndent => '← → change the indentation.';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String get reviewSubtitle =>
+      'A few short questions from lessons you\'ve finished. Skipping is always fine.';
+
+  @override
+  String reviewReady(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cards are ready to review',
+      one: '1 card is ready to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewStart => 'Review';
+
+  @override
+  String reviewFrom(String topic, String card) {
+    return '$topic · $card';
+  }
+
+  @override
+  String get reviewSkip => 'Skip';
+
+  @override
+  String get reviewDone =>
+      'That\'s all for today. These cards will come back in a few days.';
+
+  @override
+  String get reviewNothing =>
+      'Nothing to review right now. When you finish a lesson, its questions come back here.';
+
+  @override
+  String get setReviewDeck => 'Review cards';
+
+  @override
+  String get setReviewDeckDesc =>
+      'Bring questions from finished lessons back on the dashboard a few days later.';
 }
