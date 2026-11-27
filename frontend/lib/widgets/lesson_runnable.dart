@@ -35,12 +35,16 @@ class LessonRunnable extends StatefulWidget {
   final LessonEdits edits;
   final LessonGoal? goal;
 
+  /// Called after a run finishes: the learner tried it (lesson completion).
+  final VoidCallback? onTried;
+
   const LessonRunnable({
     super.key,
     required this.code,
     required this.editKey,
     required this.edits,
     this.goal,
+    this.onTried,
   });
 
   @override
@@ -110,6 +114,7 @@ class _LessonRunnableState extends State<LessonRunnable> {
             _status = _sawOutput ? _Status.done : (_errors.isEmpty ? _Status.unavailable : _Status.compileError);
         }
       });
+      if (event is RunDone) widget.onTried?.call();
     });
   }
 

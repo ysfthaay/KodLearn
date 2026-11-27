@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–6 done (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–6 done; Phase 7 built, check pending (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -147,7 +147,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - Loops, if/else and functions come with the Chapter 2–3 lessons (Phase 11); a call-stack example is covered by the app tests.
   - *Not checked automatically:* variable values in traces. Only the output is compared with a real run.
 
-### Phase 7: Memory boxes
+### Phase 7: Memory boxes (built)
 - A `memory` view inside a trace:
   - **Variables:** labelled boxes with short addresses (`0x10`, `0x14` …).
   - **Arrays:** rows of numbered cells.
@@ -155,6 +155,26 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - **Structs:** grouped boxes.
   - **Pointers:** arrows to the box they point at, with a text alternative ("p points to x") for screen readers and Sakin Mod.
 - It covers the Arrays, Pointers and Structs chapters: `&`, `*`, `ptr++`, swap, and `malloc`/`free` shown as a separate heap area.
+- *Built:*
+  - A trace step can show memory boxes instead of plain variables (`lib/widgets/lesson_memory.dart`). They're written as `boxes` per frame (or per step for `main` alone), plus a step-level `heap`.
+  - Each box has a name, a short address, and an optional type and size. It holds exactly one of these:
+    - `value`: a variable.
+    - `points`: a pointer, written `x`, `a[2]`, `o.yas`, `main:x` or `NULL`.
+    - `cells`: an array, with every cell's own address shown.
+    - `chars`: a string, drawn with its `\0`.
+    - `fields`: a struct.
+  - Heap blocks can be `freed`. They fade, and a pointer still pointing at one turns amber ("serbest bırakılmış bir bloğu gösteriyor").
+  - Pointers show the target's address and "→ x". Arrows arc to the target, except in Sakin Mod, where the words alone stay. Screen readers hear "p şunu gösteriyor: x".
+  - Changed boxes, and changed array cells, are marked "değişti". With memory boxes, the variables panel steps aside, and the memory panel sits full width under the code.
+  - `content/memory.mjs` checks the boxes:
+    - one kind per box
+    - addresses that look like `0x10` and aren't shared
+    - names that don't repeat within an area
+    - only heap blocks freed
+    - every pointer resolves: its own frame first, then the others, then the heap
+  - Chapter 1 drafts: "Değişken nedir?" (a box with an address) and "Kaç bayt?" (`char`/`int`/`double` side by side with their sizes).
+  - Pointers, arrays, structs and the heap are covered by the app tests. Their lessons come with Chapters 4–6 (Phase 11).
+  - *Not checked automatically:* box values and addresses. As with Phase 6, only the output is compared with a real run.
 
 ### Phase 8: Topic playgrounds
 Small widgets placed inside lessons:
@@ -189,7 +209,7 @@ All of them work by keyboard, and none of them move on their own.
 
 ## Decisions (agreed 2026-11-27)
 
-1. **Small points for lessons.** Finishing a lesson awards **2 points**, once per topic; a problem gives 10. Lessons don't unlock anything, so problems stay the gate. The server awards the points (`POST /lesson/complete`, in a transaction like problem completion), so a client can't give itself points; the Firestore rules for the score stay closed. "Finished" means reaching the last card, and checks never block it (principle 3).
+1. **Small points for lessons.** Finishing a lesson awards **2 points**, once per topic; a problem gives 10. Lessons don't unlock anything, so problems stay the gate. The server awards the points (`POST /lesson/complete`, in a transaction like problem completion), so a client can't give itself points; the Firestore rules for the score stay closed. "Finished" means every exercise was tried at least once: a run, a revealed prediction, an answer, a checked gap, a tapped line, a trace stepped to its end. Answers don't have to be right, and moving between cards stays free (principle 3). Until then, the end of the lesson lists what's left, with a way back to each (changed 2026-11-28; before that, clicking through to the last card was enough). The check runs in the app; the server can't verify it.
 2. **Visualizer traces are written in the content** and verified by a test that compiles and runs the code, so a trace's final output always matches the real program.
 3. **Stored answers:** only what the review deck needs (which cards, when they're next due), on the learner's own document, never shown to others.
 4. **Claude drafts, Yusuf reviews:** Chapter 1 first, the same way as the steps, then English and German.

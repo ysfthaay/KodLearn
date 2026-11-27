@@ -1637,4 +1637,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get traceIntro =>
       'Press Next: each step runs one line and updates the variables and output.';
+
+  @override
+  String get memTitle => 'Memory';
+
+  @override
+  String get memStack => 'Stack (local variables)';
+
+  @override
+  String get memHeap => 'Heap (from malloc)';
+
+  @override
+  String get memFreed => 'freed';
+
+  @override
+  String memBytes(int n) {
+    return '$n bytes';
+  }
+
+  @override
+  String memPointsTo(String name, String target) {
+    return '$name points to $target';
+  }
+
+  @override
+  String memPointsNull(String name) {
+    return '$name points nowhere (NULL)';
+  }
+
+  @override
+  String get memDangling => 'points to a freed block';
+
+  @override
+  String memAddress(String addr) {
+    return 'address $addr';
+  }
+
+  @override
+  String get memEmpty => 'Nothing in memory yet.';
+
+  @override
+  String get memShortAddresses =>
+      'Addresses are shortened; real ones are longer.';
+
+  @override
+  String get lessonLeftTitle => 'Almost there!';
+
+  @override
+  String get lessonLeftBody =>
+      'To finish the lesson, try each of these once. They don\'t have to be right.';
+
+  @override
+  String lessonLeftItem(int card, String title, String task) {
+    return '$card. $title: $task';
+  }
+
+  @override
+  String get lessonTaskRun => 'Run the example';
+
+  @override
+  String get lessonTaskChallenge => 'Try the challenge';
+
+  @override
+  String get lessonTaskPredict => 'Check your prediction';
+
+  @override
+  String get lessonTaskQuiz => 'Answer the question';
+
+  @override
+  String get lessonTaskFillGap => 'Fill the gaps';
+
+  @override
+  String get lessonTaskSpotBug => 'Find the bug';
+
+  @override
+  String get lessonTaskTrace => 'Step through to the end';
 }

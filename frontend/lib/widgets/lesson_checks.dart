@@ -203,7 +203,9 @@ class _OutputBox extends StatelessWidget {
 
 class LessonPredict extends StatefulWidget {
   final PredictBlock block;
-  const LessonPredict(this.block, {super.key});
+  /// Called once the learner has tried it (lesson completion, see LessonPlayer).
+  final VoidCallback? onTried;
+  const LessonPredict(this.block, {super.key, this.onTried});
 
   @override
   State<LessonPredict> createState() => _LessonPredictState();
@@ -249,6 +251,7 @@ class _LessonPredictState extends State<LessonPredict> {
             _running = false;
             _actual = started ? out : widget.block.output;
           });
+          widget.onTried?.call();
       }
     });
   }
@@ -331,7 +334,9 @@ class _LessonPredictState extends State<LessonPredict> {
 
 class LessonQuiz extends StatefulWidget {
   final QuizBlock block;
-  const LessonQuiz(this.block, {super.key});
+  /// Called once the learner has tried it (lesson completion, see LessonPlayer).
+  final VoidCallback? onTried;
+  const LessonQuiz(this.block, {super.key, this.onTried});
 
   @override
   State<LessonQuiz> createState() => _LessonQuizState();
@@ -364,7 +369,10 @@ class _LessonQuizState extends State<LessonQuiz> {
             semanticsLabel: '${l.quizOptionLabel(String.fromCharCode(65 + i), i + 1)}: ${o.text}',
             selected: _picked == i,
             correct: _picked == i ? o.correct : null,
-            onTap: () => setState(() => _picked = i),
+            onTap: () {
+              setState(() => _picked = i);
+              widget.onTried?.call();
+            },
           ),
         if (picked != null)
           _Feedback(good: picked.correct, text: '${picked.correct ? l.quizRight : l.quizNotQuite} ${picked.why}'),
@@ -430,7 +438,9 @@ class _HintsState extends State<_Hints> {
 
 class LessonFillGap extends StatefulWidget {
   final FillGapBlock block;
-  const LessonFillGap(this.block, {super.key});
+  /// Called once the learner has tried it (lesson completion, see LessonPlayer).
+  final VoidCallback? onTried;
+  const LessonFillGap(this.block, {super.key, this.onTried});
 
   @override
   State<LessonFillGap> createState() => _LessonFillGapState();
@@ -450,16 +460,22 @@ class _LessonFillGapState extends State<LessonFillGap> {
     super.dispose();
   }
 
-  void _check() => setState(() {
-    _results = [for (var i = 0; i < _fields.length; i++) widget.block.answers[i].any((a) => _norm(a) == _norm(_fields[i].text))];
-  });
+  void _check() {
+    setState(() {
+      _results = [for (var i = 0; i < _fields.length; i++) widget.block.answers[i].any((a) => _norm(a) == _norm(_fields[i].text))];
+    });
+    widget.onTried?.call();
+  }
 
-  void _showAnswer() => setState(() {
-    for (var i = 0; i < _fields.length; i++) {
-      _fields[i].text = widget.block.answers[i].first;
-    }
-    _results = List.filled(_fields.length, true);
-  });
+  void _showAnswer() {
+    setState(() {
+      for (var i = 0; i < _fields.length; i++) {
+        _fields[i].text = widget.block.answers[i].first;
+      }
+      _results = List.filled(_fields.length, true);
+    });
+    widget.onTried?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -566,7 +582,9 @@ extension on Widget {
 
 class LessonSpotBug extends StatefulWidget {
   final SpotBugBlock block;
-  const LessonSpotBug(this.block, {super.key});
+  /// Called once the learner has tried it (lesson completion, see LessonPlayer).
+  final VoidCallback? onTried;
+  const LessonSpotBug(this.block, {super.key, this.onTried});
 
   @override
   State<LessonSpotBug> createState() => _LessonSpotBugState();
@@ -587,14 +605,17 @@ class _LessonSpotBugState extends State<LessonSpotBug> {
     super.dispose();
   }
 
-  void _tap(int line) => setState(() {
-    _lastTap = line;
-    if (line == widget.block.bugLine) {
-      _found = true;
-    } else {
-      _wrong.add(line);
-    }
-  });
+  void _tap(int line) {
+    setState(() {
+      _lastTap = line;
+      if (line == widget.block.bugLine) {
+        _found = true;
+      } else {
+        _wrong.add(line);
+      }
+    });
+    widget.onTried?.call();
+  }
 
   void _move(int delta) {
     final current = _focus.indexWhere((f) => f.hasFocus);

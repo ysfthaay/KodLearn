@@ -30,7 +30,10 @@ class LessonCompletion {
 /// One idea per card, progress dots, Back/Next by button, ←/→ keys or a
 /// swipe. Nothing moves on its own; with reduced motion cards simply swap.
 /// After the last card comes a "lesson complete" card; [onFinished] asks
-/// the server for the points and its answer is shown there.
+/// the server for the points and its answer is shown there. The learner can
+/// move between cards freely, but the lesson counts as finished only once
+/// every exercise was tried at least once (right or not); until then the
+/// last card lists what's left, with a way back to each.
 class LessonPlayer extends StatefulWidget {
   final String topicId;
   final Lesson lesson;
@@ -70,6 +73,29 @@ class _LessonPlayerState extends State<LessonPlayer> {
   final Map<String, LessonKodaThread> _threads = {};
   LessonKodaThread _thread(String key) => _threads.putIfAbsent(key, LessonKodaThread.new);
 
+  /// Exercises tried so far, as "card:block".
+  final Set<String> _tried = {};
+  void _markTried(String key) {
+    if (mounted && _tried.add(key)) setState(() {});
+  }
+
+  /// Blocks the learner has to try before the lesson counts as finished.
+  static bool _isExercise(LessonBlock b) =>
+      b is RunnableBlock ||
+      b is ChallengeBlock ||
+      b is PredictBlock ||
+      b is QuizBlock ||
+      b is FillGapBlock ||
+      b is SpotBugBlock ||
+      b is TraceBlock;
+
+  /// Exercises not tried yet: (card, block).
+  List<(int, LessonBlock)> get _left => [
+        for (final (c, card) in widget.lesson.cards.indexed)
+          for (final (i, b) in card.blocks.indexed)
+            if (_isExercise(b) && !_tried.contains('$c:$i')) (c, b),
+      ];
+
   int get _cardCount => widget.lesson.cards.length;
   bool get _atEnd => _index >= _cardCount;
 
@@ -92,7 +118,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
     if (index < 0 || index > _cardCount || index == _index) return;
     setState(() => _index = index);
     if (index < _cardCount) widget.onCardChanged?.call(index);
-    if (index == _cardCount) _finish();
+    if (index == _cardCount && _left.isEmpty) _finish();
   }
 
   Future<void> _finish() async {
@@ -272,19 +298,21 @@ class _LessonPlayerState extends State<LessonPlayer> {
             child: switch (b) {
               TextBlock(:final text) => LessonText(text, highlight: partIn(starts[i], lessonParagraphs(text).length)),
               CodeBlock(:final code) => LessonCode(code),
-              RunnableBlock(:final code) => LessonRunnable(code: code, editKey: '$c:$i', edits: _edits),
+              RunnableBlock(:final code) =>
+                LessonRunnable(code: code, editKey: '$c:$i', edits: _edits, onTried: () => _markTried('$c:$i')),
               ChallengeBlock(:final goal, :final code, :final expectedOutput) => LessonRunnable(
                   code: code,
                   editKey: '$c:$i',
                   edits: _edits,
                   goal: LessonGoal(goal: goal, expectedOutput: expectedOutput),
+                  onTried: () => _markTried('$c:$i'),
                 ),
-              final PredictBlock b => LessonPredict(b),
-              final QuizBlock b => LessonQuiz(b),
-              final FillGapBlock b => LessonFillGap(b),
-              final SpotBugBlock b => LessonSpotBug(b),
+              final PredictBlock b => LessonPredict(b, onTried: () => _markTried('$c:$i')),
+              final QuizBlock b => LessonQuiz(b, onTried: () => _markTried('$c:$i')),
+              final FillGapBlock b => LessonFillGap(b, onTried: () => _markTried('$c:$i')),
+              final SpotBugBlock b => LessonSpotBug(b, onTried: () => _markTried('$c:$i')),
               SimplerBlock(:final text) => LessonSimpler(text),
-              final TraceBlock b => LessonTrace(b),
+              final TraceBlock b => LessonTrace(b, onTried: () => _markTried('$c:$i')),
               ReflectBlock(:final prompt) => LessonReflect(
                   topicId: widget.topicId,
                   cardTitle: card.title,
@@ -310,8 +338,70 @@ class _LessonPlayerState extends State<LessonPlayer> {
     );
   }
 
+  /// What's left before the lesson counts as finished, each with a way back.
+  Widget _leftCard(BuildContext context, List<(int, LessonBlock)> left) {
+    final l = context.l10n;
+    String task(LessonBlock b) => switch (b) {
+          ChallengeBlock() => l.lessonTaskChallenge,
+          PredictBlock() => l.lessonTaskPredict,
+          QuizBlock() => l.lessonTaskQuiz,
+          FillGapBlock() => l.lessonTaskFillGap,
+          SpotBugBlock() => l.lessonTaskSpotBug,
+          TraceBlock() => l.lessonTaskTrace,
+          _ => l.lessonTaskRun,
+        };
+    return Semantics(
+      liveRegion: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 8),
+          Icon(Icons.flag_circle_outlined, size: 44, color: kod.accent),
+          const SizedBox(height: 12),
+          Text(
+            l.lessonLeftTitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kod.ink),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l.lessonLeftBody,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              color: kod.inkMuted,
+              fontWeight: FontWeight.w600,
+              height: PreferencesScope.readingHeight(context, 1.4),
+            ),
+          ),
+          const SizedBox(height: 16),
+          for (final (c, b) in left)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton.icon(
+                onPressed: () => _go(c),
+                icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                label: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(l.lessonLeftItem(c + 1, widget.lesson.cards[c].title, task(b))),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: kod.ink,
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  side: BorderSide(color: kod.accent.withValues(alpha: 0.4)),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _finishedCard(BuildContext context) {
     final l = context.l10n;
+    final left = _left;
+    if (_completion == null && !_finishing && left.isNotEmpty) return _leftCard(context, left);
     final celebration = PreferencesScope.celebrationOf(context);
     final completion = _completion;
     final String? pointsLine = completion == null

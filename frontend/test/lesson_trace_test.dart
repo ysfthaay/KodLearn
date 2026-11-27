@@ -25,7 +25,8 @@ const _call = TraceBlock(
   ],
 );
 
-Future<void> pump(WidgetTester tester, TraceBlock block, {bool reduceMotion = true, Size size = const Size(1100, 900)}) async {
+Future<void> pump(WidgetTester tester, TraceBlock block,
+    {bool reduceMotion = true, Size size = const Size(1100, 900), VoidCallback? onTried}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -37,7 +38,7 @@ Future<void> pump(WidgetTester tester, TraceBlock block, {bool reduceMotion = tr
       controller: PreferencesController(),
       child: MediaQuery(
         data: MediaQueryData(size: size, disableAnimations: reduceMotion),
-        child: Scaffold(body: SingleChildScrollView(child: LessonTrace(block))),
+        child: Scaffold(body: SingleChildScrollView(child: LessonTrace(block, onTried: onTried))),
       ),
     ),
   ));
@@ -130,5 +131,17 @@ void main() {
     await tester.tap(find.text('İleri'));
     await tester.pump();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('says it was tried once the last step is reached', (tester) async {
+    var tried = 0;
+    await pump(tester, _counter, onTried: () => tried++);
+    await tester.tap(find.text('İleri'));
+    await tester.tap(find.text('İleri'));
+    await tester.pump();
+    expect(tried, 0);
+    await tester.tap(find.text('İleri'));
+    await tester.pump();
+    expect(tried, 1);
   });
 }

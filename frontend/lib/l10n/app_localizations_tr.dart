@@ -1579,4 +1579,79 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get traceIntro =>
       'İleri\'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir.';
+
+  @override
+  String get memTitle => 'Bellek';
+
+  @override
+  String get memStack => 'Stack (yerel değişkenler)';
+
+  @override
+  String get memHeap => 'Heap (malloc ile ayrılan)';
+
+  @override
+  String get memFreed => 'serbest bırakıldı';
+
+  @override
+  String memBytes(int n) {
+    return '$n bayt';
+  }
+
+  @override
+  String memPointsTo(String name, String target) {
+    return '$name şunu gösteriyor: $target';
+  }
+
+  @override
+  String memPointsNull(String name) {
+    return '$name hiçbir yeri göstermiyor (NULL)';
+  }
+
+  @override
+  String get memDangling => 'serbest bırakılmış bir bloğu gösteriyor';
+
+  @override
+  String memAddress(String addr) {
+    return 'adres $addr';
+  }
+
+  @override
+  String get memEmpty => 'Henüz bellekte bir şey yok.';
+
+  @override
+  String get memShortAddresses =>
+      'Adresler kısaltıldı; gerçek adresler daha uzundur.';
+
+  @override
+  String get lessonLeftTitle => 'Neredeyse bitti!';
+
+  @override
+  String get lessonLeftBody =>
+      'Dersi bitirmek için bu alıştırmaları birer kez dene. Doğru olmaları gerekmiyor.';
+
+  @override
+  String lessonLeftItem(int card, String title, String task) {
+    return '$card. $title: $task';
+  }
+
+  @override
+  String get lessonTaskRun => 'Örneği çalıştır';
+
+  @override
+  String get lessonTaskChallenge => 'Görevi dene';
+
+  @override
+  String get lessonTaskPredict => 'Tahminini kontrol et';
+
+  @override
+  String get lessonTaskQuiz => 'Soruyu cevapla';
+
+  @override
+  String get lessonTaskFillGap => 'Boşlukları doldur';
+
+  @override
+  String get lessonTaskSpotBug => 'Hatayı bul';
+
+  @override
+  String get lessonTaskTrace => 'Adım adım izle, sonuna kadar';
 }

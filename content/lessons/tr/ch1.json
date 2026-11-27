@@ -341,6 +341,56 @@
               "text": "Değişken, üstünde isim yazan bir kutu gibidir. Kutunun içine bir sayı koyarsın; sonra o sayıyı ismiyle çağırırsın."
             },
             {
+              "type": "text",
+              "text": "Bellekte nasıl göründüğüne bak. Her değişkenin bir adı, bir tipi, bir değeri ve bir [[address|adresi]] vardır. Adres, kutunun [[memory|bellekteki]] yeridir."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    yas = 21;\n    printf(\"%d\\n\", yas);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "yas",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "20"
+                    }
+                  ],
+                  "note": "Bellekte `yas` adında 4 baytlık bir kutu açıldı ve içine 20 kondu. Kutunun adresi `0x10`."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "yas",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "21"
+                    }
+                  ],
+                  "note": "Aynı kutuya 21 yazıldı. Kutu ve adres aynı kaldı; sadece içindeki değer değişti."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "yas",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "21"
+                    }
+                  ],
+                  "out": "21\n",
+                  "note": "`printf` kutudaki değeri okudu ve yazdı."
+                }
+              ]
+            },
+            {
               "type": "reflect",
               "prompt": "Değişken nedir? Kendi cümlenle, bir arkadaşına anlatır gibi yaz."
             }
@@ -595,6 +645,104 @@
             {
               "type": "runnable",
               "code": "#include <stdio.h>\n\nint main() {\n    printf(\"char:   %zu bayt\\n\", sizeof(char));\n    printf(\"int:    %zu bayt\\n\", sizeof(int));\n    printf(\"float:  %zu bayt\\n\", sizeof(float));\n    printf(\"double: %zu bayt\\n\", sizeof(double));\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Şimdi bu kutuları bellekte yan yana gör. Her kutunun boyu tipine göre değişir."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    char harf = 'K';\n    int yas = 20;\n    double boy = 1.75;\n    printf(\"%zu %zu %zu\\n\", sizeof harf, sizeof yas, sizeof boy);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "harf",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    }
+                  ],
+                  "note": "`harf` 1 bayt kaplar: adresi `0x10`."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "harf",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    },
+                    {
+                      "name": "yas",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x14",
+                      "value": "20"
+                    }
+                  ],
+                  "note": "`yas` 4 bayt kaplar. `0x11`'den değil `0x14`'ten başladı: bilgisayar `int`'leri 4'ün katı olan adreslere koymayı sever."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "harf",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    },
+                    {
+                      "name": "yas",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x14",
+                      "value": "20"
+                    },
+                    {
+                      "name": "boy",
+                      "type": "double",
+                      "size": 8,
+                      "addr": "0x18",
+                      "value": "1.75"
+                    }
+                  ],
+                  "note": "`boy` 8 bayt kaplar ve `0x18`'den başlar."
+                },
+                {
+                  "line": 7,
+                  "boxes": [
+                    {
+                      "name": "harf",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    },
+                    {
+                      "name": "yas",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x14",
+                      "value": "20"
+                    },
+                    {
+                      "name": "boy",
+                      "type": "double",
+                      "size": 8,
+                      "addr": "0x18",
+                      "value": "1.75"
+                    }
+                  ],
+                  "out": "1 4 8\n",
+                  "note": "`sizeof` her kutunun boyunu verdi: 1, 4 ve 8 bayt."
+                }
+              ]
             }
           ]
         },

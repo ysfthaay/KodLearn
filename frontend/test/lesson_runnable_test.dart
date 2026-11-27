@@ -45,7 +45,7 @@ class FakeRunner implements CodeRunner {
 const _hello = '#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}';
 
 Future<FakeRunner> pumpBlock(WidgetTester tester, List<RunEvent> Function(String code) script,
-    {LessonGoal? goal, LessonEdits? edits}) async {
+    {LessonGoal? goal, LessonEdits? edits, VoidCallback? onTried}) async {
   final runner = FakeRunner(script);
   tester.view.physicalSize = const Size(1000, 900);
   tester.view.devicePixelRatio = 1;
@@ -60,7 +60,7 @@ Future<FakeRunner> pumpBlock(WidgetTester tester, List<RunEvent> Function(String
         create: () => runner,
         child: Scaffold(
           body: SingleChildScrollView(
-            child: LessonRunnable(code: _hello, editKey: '0:0', edits: edits ?? {}, goal: goal),
+            child: LessonRunnable(code: _hello, editKey: '0:0', edits: edits ?? {}, goal: goal, onTried: onTried),
           ),
         ),
       ),
@@ -72,6 +72,15 @@ Future<FakeRunner> pumpBlock(WidgetTester tester, List<RunEvent> Function(String
 List<RunEvent> printed(String out) => [const RunStarted(), RunOutput(out), const RunDone(0)];
 
 void main() {
+  testWidgets('says it was tried once a run finishes, whatever it printed', (tester) async {
+    var tried = 0;
+    await pumpBlock(tester, (_) => printed('anything\n'), onTried: () => tried++);
+    expect(tried, 0);
+    await tester.tap(find.text('Çalıştır'));
+    await tester.pumpAndSettle();
+    expect(tried, 1);
+  });
+
   testWidgets('Run sends the code and shows the output', (tester) async {
     final runner = await pumpBlock(tester, (_) => printed('Merhaba Dunya!\n'));
     await tester.tap(find.text('Çalıştır'));

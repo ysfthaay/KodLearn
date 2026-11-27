@@ -102,12 +102,63 @@ class SimplerBlock extends LessonBlock {
 }
 
 /// One function's variables at a trace step (Phase 6).
+/// A box in memory (Phase 7): a variable, pointer, array, string or struct
+/// with a short address. Exactly one of [value], [points], [cells], [chars]
+/// and [fields] is set (the content generator checks this).
+class MemBox {
+  final String name;
+
+  /// A short address like `0x10`; real ones are longer.
+  final String addr;
+  final String? type;
+
+  /// Bytes; per element for arrays and strings.
+  final int? size;
+  final String? value;
+
+  /// What a pointer points at: `x`, `a[2]`, `o.yas`, `main:x` or `NULL`.
+  final String? points;
+  final List<String>? cells;
+
+  /// A string's characters; the `\0` after them is drawn too.
+  final String? chars;
+  final Map<String, String>? fields;
+
+  /// A heap block after `free`.
+  final bool freed;
+
+  const MemBox({
+    required this.name,
+    required this.addr,
+    this.type,
+    this.size,
+    this.value,
+    this.points,
+    this.cells,
+    this.chars,
+    this.fields,
+    this.freed = false,
+  });
+
+  bool get isPointer => points != null;
+
+  /// The cells as drawn: an array's values, or a string's characters and `\0`.
+  List<String>? get shownCells => cells ?? (chars == null ? null : [...chars!.split('').map((c) => "'$c'"), r"'\0'"]);
+
+  /// What the box holds, to tell whether it changed between steps.
+  String get signature =>
+      [value, points, cells?.join('\u0001'), chars, fields?.entries.map((e) => '${e.key}=${e.value}').join('\u0001'), freed].join('\u0002');
+}
+
 class TraceFrame {
   final String fn;
 
   /// Name → value as shown (`"3"`, `"'K'"`, `"?"`), in declaration order.
   final Map<String, String> vars;
-  const TraceFrame({required this.fn, required this.vars});
+
+  /// Memory boxes (Phase 7) instead of [vars], in the order they're drawn.
+  final List<MemBox> boxes;
+  const TraceFrame({required this.fn, this.vars = const {}, this.boxes = const []});
 }
 
 /// The state right after [line] ran: the call stack (outermost first), what
@@ -115,9 +166,14 @@ class TraceFrame {
 class TraceStep {
   final int line;
   final List<TraceFrame> frames;
+
+  /// Blocks from `malloc` (Phase 7), drawn apart from the stack.
+  final List<MemBox> heap;
   final String out;
   final String? note;
-  const TraceStep({required this.line, required this.frames, this.out = '', this.note});
+  const TraceStep({required this.line, required this.frames, this.heap = const [], this.out = '', this.note});
+
+  bool get hasMemory => heap.isNotEmpty || frames.any((f) => f.boxes.isNotEmpty);
 }
 
 /// Step-through visualizer (Phase 6): written in the content; a test runs
@@ -151,8 +207,7 @@ const Map<String, Map<String, Lesson>> _lessons = {'tr': kLessonsTr, 'en': kLess
 /// The lesson for a topic in the content language, or null when there is
 /// none in that language yet: a Turkish draft waiting for its translation
 /// isn't shown in English or German. Unknown languages fall back to Turkish.
-Lesson? lessonFor(String topicId, [String? language]) =>
-    (_lessons[language ?? contentLanguage] ?? kLessonsTr)[topicId];
+Lesson? lessonFor(String topicId, [String? language]) => (_lessons[language ?? contentLanguage] ?? kLessonsTr)[topicId];
 
 /// The lesson card a problem relies on, in the content language: the first
 /// card (in course order) that lists the problem. Null when there's none,

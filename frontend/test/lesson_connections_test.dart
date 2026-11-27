@@ -48,8 +48,11 @@ void main() {
           body: SingleChildScrollView(
             child: LessonPlayer(
               topicId: 'ch1-t7',
-              lesson: lessonFor('ch1-t7')!,
-              initialCard: lessonFor('ch1-t7')!.cards.length - 1,
+              // The lesson's practice list, on a card with nothing to try first.
+              lesson: Lesson(
+                cards: const [LessonCard(title: 'Özet', blocks: [TextBlock('Özet.')])],
+                practice: lessonFor('ch1-t7')!.practice,
+              ),
               onPracticeProblem: (id) => opened = id,
             ),
           ),

@@ -10,6 +10,22 @@ import 'package:frontend/widgets/lesson_player.dart';
 
 final _turkishOnly = RegExp('[ğışĞİŞ]');
 
+// A small lesson: a text card, then a card with one question.
+const _quizLesson = Lesson(cards: [
+  LessonCard(title: 'Giriş', blocks: [TextBlock('Merhaba.')]),
+  LessonCard(title: 'Bir soru', blocks: [
+    QuizBlock(question: 'C hızlı mı?', options: [
+      QuizOption(text: 'Evet', correct: true, why: 'Donanıma yakın.'),
+      QuizOption(text: 'Hayır', correct: false, why: 'Aslında hızlı.'),
+    ]),
+  ]),
+]);
+
+// Nothing to try: finishing works straight away.
+const _readingLesson = Lesson(cards: [
+  LessonCard(title: 'Read me', blocks: [TextBlock('Just reading.')]),
+]);
+
 Future<void> pumpHost(WidgetTester tester, Widget child,
     {String lang = 'tr', Size size = const Size(1200, 900), double scale = 1.0}) async {
   tester.view.physicalSize = size;
@@ -68,7 +84,7 @@ void main() {
     late List<int> changes;
     late int finishedCalls;
 
-    Future<void> pumpPlayer(WidgetTester tester, {LessonCompletion? completion, String lang = 'tr'}) async {
+    Future<void> pumpPlayer(WidgetTester tester, {LessonCompletion? completion, String lang = 'tr', Lesson? lesson}) async {
       changes = [];
       finishedCalls = 0;
       await pumpHost(
@@ -77,7 +93,7 @@ void main() {
           body: SingleChildScrollView(
             child: LessonPlayer(
               topicId: 'ch1-t1',
-              lesson: lessonFor('ch1-t1', lang)!,
+              lesson: lesson ?? lessonFor('ch1-t1', lang)!,
               onCardChanged: changes.add,
               onFinished: () async {
                 finishedCalls++;
@@ -134,14 +150,49 @@ void main() {
       expect(find.textContaining('printf("Merhaba Dunya!\\n");', findRichText: true), findsWidgets);
     });
 
-    testWidgets('finishing asks for the points once and shows them', (tester) async {
+    testWidgets('clicking through is not finishing: the exercises left are listed, with a way back', (tester) async {
       await pumpPlayer(tester, completion: const LessonCompletion(newlyCompleted: true, points: 2));
       await tester.tap(find.bySemanticsLabel('10. karta git'));
       await tester.pumpAndSettle();
-      expect(find.text('Dersi bitir'), findsOneWidget);
       await tester.tap(find.text('Dersi bitir'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Ders tamamlandı!'), findsOneWidget);
+      expect(find.text('Neredeyse bitti!'), findsOneWidget);
+      expect(find.textContaining('Ders tamamlandı!'), findsNothing);
+      expect(finishedCalls, 0, reason: 'no points for clicking through');
+
+      final lesson = lessonFor('ch1-t1')!;
+      final exercises = [
+        for (final card in lesson.cards)
+          for (final b in card.blocks)
+            if (b is! TextBlock && b is! CodeBlock && b is! ReflectBlock && b is! SimplerBlock) b,
+      ];
+      expect(exercises, isNotEmpty);
+      final items = find.byWidgetPredicate((w) => w is Text && (w.data ?? '').contains(RegExp(r'^\d+\. .+: ')));
+      expect(items, findsNWidgets(exercises.length));
+
+      // Each item goes back to its card.
+      final first = tester.widget<Text>(items.first).data!;
+      await tester.tap(items.first);
+      await tester.pumpAndSettle();
+      expect(find.text(first.substring(first.indexOf(' ') + 1, first.indexOf(':'))), findsOneWidget);
+    });
+
+    testWidgets('finishing asks for the points once, after the exercises, and shows them', (tester) async {
+      await pumpPlayer(tester, completion: const LessonCompletion(newlyCompleted: true, points: 2), lesson: _quizLesson);
+      await tester.tap(find.text('Sonraki'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dersi bitir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Neredeyse bitti!'), findsOneWidget);
+      expect(finishedCalls, 0);
+
+      await tester.tap(find.text('2. Bir soru: Soruyu cevapla'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hayır'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dersi bitir'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Ders tamamlandı!'), findsOneWidget, reason: 'a wrong answer still counts as trying');
       expect(find.text('+2 puan'), findsOneWidget);
       expect(finishedCalls, 1);
 
@@ -153,13 +204,11 @@ void main() {
 
       await tester.tap(find.text('Baştan başla'));
       await tester.pumpAndSettle();
-      expect(find.text('C nedir?'), findsOneWidget);
+      expect(find.text('Giriş'), findsOneWidget);
     });
 
     testWidgets('a lesson finished before says so instead of points', (tester) async {
-      await pumpPlayer(tester, completion: const LessonCompletion(newlyCompleted: false, points: 0), lang: 'en');
-      await tester.tap(find.bySemanticsLabel('Go to card 10'));
-      await tester.pumpAndSettle();
+      await pumpPlayer(tester, completion: const LessonCompletion(newlyCompleted: false, points: 0), lang: 'en', lesson: _readingLesson);
       await tester.tap(find.text('Finish lesson'));
       await tester.pumpAndSettle();
       expect(find.text('You finished this lesson before.'), findsOneWidget);

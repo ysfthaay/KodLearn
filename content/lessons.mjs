@@ -5,6 +5,7 @@
 // looks and works the same in every language. Called by generate.mjs.
 
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { framesOf, checkMemory, boxDart, boxText } from './memory.mjs';
 
 export const LESSON_LANGUAGES = ['tr', 'en', 'de'];
 const NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
@@ -23,9 +24,6 @@ const BLOCK_FIELDS = {
   simpler: ['text'],
   trace: ['code', 'steps'],
 };
-
-/** A trace step's call stack: `frames`, or plain `vars` meaning main only. */
-const framesOf = (step) => step.frames || [{ fn: 'main', vars: step.vars || {} }];
 
 const BLANK = '___';
 // Line by line, like the app's output comparison: spaces inside a line are
@@ -70,6 +68,7 @@ function checkBlockDetails(where, b, errors) {
           for (const v of Object.values(f.vars || {})) if (typeof v !== 'string') errors.push(`${where}: trace step ${k + 1} values must be strings`);
         }
         if (st.out !== undefined && typeof st.out !== 'string') errors.push(`${where}: trace step ${k + 1} out must be a string`);
+        checkMemory(`${where}: trace step ${k + 1}`, st, errors);
       });
       break;
     }
@@ -197,8 +196,10 @@ function dartBlock(b) {
     case 'reflect': return `ReflectBlock(${q(b.prompt)})`;
     case 'trace':
       return `TraceBlock(code: ${q(b.code)}, steps: [${b.steps.map((st) => `TraceStep(line: ${st.line}, frames: [${framesOf(st)
-        .map((f) => `TraceFrame(fn: ${q(f.fn)}, vars: {${Object.entries(f.vars || {}).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')}})`)
-        .join(', ')}]${st.out ? `, out: ${q(st.out)}` : ''}${st.note ? `, note: ${q(st.note)}` : ''})`).join(', ')}])`;
+        .map((f) => `TraceFrame(fn: ${q(f.fn)}, vars: {${Object.entries(f.vars || {}).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')}}${
+          f.boxes ? `, boxes: [${f.boxes.map((x) => boxDart(x, q)).join(', ')}]` : ''})`)
+        .join(', ')}]${st.heap ? `, heap: [${st.heap.map((x) => boxDart(x, q)).join(', ')}]` : ''}${st.out ? `, out: ${q(st.out)}` : ''}${
+          st.note ? `, note: ${q(st.note)}` : ''})`).join(', ')}])`;
     case 'simpler': return `SimplerBlock(${q(b.text)})`;
     case 'spotBug':
       return `SpotBugBlock(code: ${q(b.code)}, bugLine: ${b.bugLine}, explanation: ${q(b.explanation)}${
@@ -252,7 +253,7 @@ function blockText(b) {
     case 'predict': return `*Predict:* output \`${b.output.trimEnd().replaceAll('\n', '↵')}\`${b.options ? `\n\nOptions: ${b.options.map((o) => '`' + o.replaceAll('\n', '↵') + '`').join(' · ')}` : ' (typed)'}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'reflect': return `*In your own words (Koda gives feedback):* ${b.prompt}`;
     case 'simpler': return `*Simpler explanation:* ${b.text}`;
-    case 'trace': return `*Step through (${b.steps.length} steps):*\n\n${b.steps.map((st, k) => `${k + 1}. line ${st.line} — ${framesOf(st).map((f) => `${f.fn}(${Object.entries(f.vars || {}).map(([n, v]) => `${n}=${v}`).join(', ')})`).join(' › ')}${st.out ? ` · prints \`${st.out.replaceAll('\n', '↵')}\`` : ''}${st.note ? ` · ${st.note}` : ''}`).join('\n')}\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    case 'trace': return `*Step through (${b.steps.length} steps):*\n\n${b.steps.map((st, k) => `${k + 1}. line ${st.line} — ${framesOf(st).map((f) => `${f.fn}(${[...Object.entries(f.vars || {}).map(([n, v]) => `${n}=${v}`), ...(f.boxes || []).map(boxText)].join(', ')})`).join(' › ')}${st.heap ? ` · heap: ${st.heap.map(boxText).join(', ')}` : ''}${st.out ? ` · prints \`${st.out.replaceAll('\n', '↵')}\`` : ''}${st.note ? ` · ${st.note}` : ''}`).join('\n')}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'quiz': return `*Quiz:* ${b.question}\n\n${b.options.map((o) => `- ${o.correct ? '✅' : '◻️'} ${o.text} — ${o.why}`).join('\n')}`;
     case 'fillGap': return `*Fill the gap:* answers ${b.answers.map((a) => '`' + a.join(' / ') + '`').join(', ')}${b.hints ? `\n\nHints: ${b.hints.join(' · ')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${b.explanation}${b.lineHints ? `\n\n${Object.entries(b.lineHints).map(([k, v]) => `- line ${k}: ${v}`).join('\n')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;

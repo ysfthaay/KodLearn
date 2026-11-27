@@ -2847,6 +2847,132 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İleri\'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir.'**
   String get traceIntro;
+
+  /// No description provided for @memTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bellek'**
+  String get memTitle;
+
+  /// No description provided for @memStack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Stack (yerel değişkenler)'**
+  String get memStack;
+
+  /// No description provided for @memHeap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Heap (malloc ile ayrılan)'**
+  String get memHeap;
+
+  /// No description provided for @memFreed.
+  ///
+  /// In tr, this message translates to:
+  /// **'serbest bırakıldı'**
+  String get memFreed;
+
+  /// No description provided for @memBytes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} bayt'**
+  String memBytes(int n);
+
+  /// No description provided for @memPointsTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} şunu gösteriyor: {target}'**
+  String memPointsTo(String name, String target);
+
+  /// No description provided for @memPointsNull.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hiçbir yeri göstermiyor (NULL)'**
+  String memPointsNull(String name);
+
+  /// No description provided for @memDangling.
+  ///
+  /// In tr, this message translates to:
+  /// **'serbest bırakılmış bir bloğu gösteriyor'**
+  String get memDangling;
+
+  /// No description provided for @memAddress.
+  ///
+  /// In tr, this message translates to:
+  /// **'adres {addr}'**
+  String memAddress(String addr);
+
+  /// No description provided for @memEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bellekte bir şey yok.'**
+  String get memEmpty;
+
+  /// No description provided for @memShortAddresses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adresler kısaltıldı; gerçek adresler daha uzundur.'**
+  String get memShortAddresses;
+
+  /// No description provided for @lessonLeftTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neredeyse bitti!'**
+  String get lessonLeftTitle;
+
+  /// No description provided for @lessonLeftBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi bitirmek için bu alıştırmaları birer kez dene. Doğru olmaları gerekmiyor.'**
+  String get lessonLeftBody;
+
+  /// No description provided for @lessonLeftItem.
+  ///
+  /// In tr, this message translates to:
+  /// **'{card}. {title}: {task}'**
+  String lessonLeftItem(int card, String title, String task);
+
+  /// No description provided for @lessonTaskRun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örneği çalıştır'**
+  String get lessonTaskRun;
+
+  /// No description provided for @lessonTaskChallenge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi dene'**
+  String get lessonTaskChallenge;
+
+  /// No description provided for @lessonTaskPredict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminini kontrol et'**
+  String get lessonTaskPredict;
+
+  /// No description provided for @lessonTaskQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruyu cevapla'**
+  String get lessonTaskQuiz;
+
+  /// No description provided for @lessonTaskFillGap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşlukları doldur'**
+  String get lessonTaskFillGap;
+
+  /// No description provided for @lessonTaskSpotBug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatayı bul'**
+  String get lessonTaskSpotBug;
+
+  /// No description provided for @lessonTaskTrace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adım izle, sonuna kadar'**
+  String get lessonTaskTrace;
 }
 
 class _AppLocalizationsDelegate

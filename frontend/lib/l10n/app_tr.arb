@@ -983,5 +983,70 @@
   "traceNoVars": "Henüz değişken yok.",
   "traceChanged": "değişti",
   "traceJump": "Adıma git",
-  "traceIntro": "İleri'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir."
+  "traceIntro": "İleri'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir.",
+  "memTitle": "Bellek",
+  "memStack": "Stack (yerel değişkenler)",
+  "memHeap": "Heap (malloc ile ayrılan)",
+  "memFreed": "serbest bırakıldı",
+  "memBytes": "{n} bayt",
+  "@memBytes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "memPointsTo": "{name} şunu gösteriyor: {target}",
+  "@memPointsTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "memPointsNull": "{name} hiçbir yeri göstermiyor (NULL)",
+  "@memPointsNull": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memDangling": "serbest bırakılmış bir bloğu gösteriyor",
+  "memAddress": "adres {addr}",
+  "@memAddress": {
+    "placeholders": {
+      "addr": {
+        "type": "String"
+      }
+    }
+  },
+  "memEmpty": "Henüz bellekte bir şey yok.",
+  "memShortAddresses": "Adresler kısaltıldı; gerçek adresler daha uzundur.",
+  "lessonLeftTitle": "Neredeyse bitti!",
+  "lessonLeftBody": "Dersi bitirmek için bu alıştırmaları birer kez dene. Doğru olmaları gerekmiyor.",
+  "lessonLeftItem": "{card}. {title}: {task}",
+  "@lessonLeftItem": {
+    "placeholders": {
+      "card": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonTaskRun": "Örneği çalıştır",
+  "lessonTaskChallenge": "Görevi dene",
+  "lessonTaskPredict": "Tahminini kontrol et",
+  "lessonTaskQuiz": "Soruyu cevapla",
+  "lessonTaskFillGap": "Boşlukları doldur",
+  "lessonTaskSpotBug": "Hatayı bul",
+  "lessonTaskTrace": "Adım adım izle, sonuna kadar"
 }

@@ -1649,4 +1649,78 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get traceIntro =>
       'Drück auf Weiter: Jeder Schritt führt eine Zeile aus und aktualisiert Variablen und Ausgabe.';
+
+  @override
+  String get memTitle => 'Speicher';
+
+  @override
+  String get memStack => 'Stack (lokale Variablen)';
+
+  @override
+  String get memHeap => 'Heap (von malloc)';
+
+  @override
+  String get memFreed => 'freigegeben';
+
+  @override
+  String memBytes(int n) {
+    return '$n Byte';
+  }
+
+  @override
+  String memPointsTo(String name, String target) {
+    return '$name zeigt auf $target';
+  }
+
+  @override
+  String memPointsNull(String name) {
+    return '$name zeigt nirgendwohin (NULL)';
+  }
+
+  @override
+  String get memDangling => 'zeigt auf einen freigegebenen Block';
+
+  @override
+  String memAddress(String addr) {
+    return 'Adresse $addr';
+  }
+
+  @override
+  String get memEmpty => 'Noch nichts im Speicher.';
+
+  @override
+  String get memShortAddresses => 'Adressen sind gekürzt; echte sind länger.';
+
+  @override
+  String get lessonLeftTitle => 'Fast geschafft!';
+
+  @override
+  String get lessonLeftBody =>
+      'Um die Lektion abzuschließen, probiere jede dieser Übungen einmal aus. Sie müssen nicht richtig sein.';
+
+  @override
+  String lessonLeftItem(int card, String title, String task) {
+    return '$card. $title: $task';
+  }
+
+  @override
+  String get lessonTaskRun => 'Beispiel ausführen';
+
+  @override
+  String get lessonTaskChallenge => 'Aufgabe ausprobieren';
+
+  @override
+  String get lessonTaskPredict => 'Vorhersage prüfen';
+
+  @override
+  String get lessonTaskQuiz => 'Frage beantworten';
+
+  @override
+  String get lessonTaskFillGap => 'Lücken füllen';
+
+  @override
+  String get lessonTaskSpotBug => 'Fehler finden';
+
+  @override
+  String get lessonTaskTrace => 'Schritt für Schritt bis zum Ende';
 }

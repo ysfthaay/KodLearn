@@ -283,6 +283,25 @@ Bir [[variable|değişken]], bellekte bir değer tutan, adı olan bir kutudur. B
 
 *Simpler explanation:* Değişken, üstünde isim yazan bir kutu gibidir. Kutunun içine bir sayı koyarsın; sonra o sayıyı ismiyle çağırırsın.
 
+Bellekte nasıl göründüğüne bak. Her değişkenin bir adı, bir tipi, bir değeri ve bir [[address|adresi]] vardır. Adres, kutunun [[memory|bellekteki]] yeridir.
+
+*Step through (3 steps):*
+
+1. line 4 — main(yas=20) · Bellekte `yas` adında 4 baytlık bir kutu açıldı ve içine 20 kondu. Kutunun adresi `0x10`.
+2. line 5 — main(yas=21) · Aynı kutuya 21 yazıldı. Kutu ve adres aynı kaldı; sadece içindeki değer değişti.
+3. line 6 — main(yas=21) · prints `21↵` · `printf` kutudaki değeri okudu ve yazdı.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 20;
+    yas = 21;
+    printf("%d\n", yas);
+    return 0;
+}
+```
+
 *In your own words (Koda gives feedback):* Değişken nedir? Kendi cümlenle, bir arkadaşına anlatır gibi yaz.
 
 ### Kart 2: İlk değişkenin
@@ -512,6 +531,27 @@ int main() {
     printf("int:    %zu bayt\n", sizeof(int));
     printf("float:  %zu bayt\n", sizeof(float));
     printf("double: %zu bayt\n", sizeof(double));
+    return 0;
+}
+```
+
+Şimdi bu kutuları bellekte yan yana gör. Her kutunun boyu tipine göre değişir.
+
+*Step through (4 steps):*
+
+1. line 4 — main(harf='K') · `harf` 1 bayt kaplar: adresi `0x10`.
+2. line 5 — main(harf='K', yas=20) · `yas` 4 bayt kaplar. `0x11`'den değil `0x14`'ten başladı: bilgisayar `int`'leri 4'ün katı olan adreslere koymayı sever.
+3. line 6 — main(harf='K', yas=20, boy=1.75) · `boy` 8 bayt kaplar ve `0x18`'den başlar.
+4. line 7 — main(harf='K', yas=20, boy=1.75) · prints `1 4 8↵` · `sizeof` her kutunun boyunu verdi: 1, 4 ve 8 bayt.
+
+```c
+#include <stdio.h>
+
+int main() {
+    char harf = 'K';
+    int yas = 20;
+    double boy = 1.75;
+    printf("%zu %zu %zu\n", sizeof harf, sizeof yas, sizeof boy);
     return 0;
 }
 ```

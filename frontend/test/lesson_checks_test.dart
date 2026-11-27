@@ -186,4 +186,36 @@ void main() {
       expect(find.text('Buldun! Üçüncü satırda ; eksik.'), findsOneWidget);
     });
   });
+
+  group('lesson completion', () {
+    testWidgets('each check says it was tried, right or not', (tester) async {
+      var tried = 0;
+      await pump(tester, LessonQuiz(_quiz, onTried: () => tried++));
+      await tester.tap(find.text('Programı bitirir'));
+      await tester.pump();
+      expect(tried, 1, reason: 'a wrong answer counts too');
+
+      tried = 0;
+      await pump(tester, LessonFillGap(_fill, onTried: () => tried++));
+      await tester.tap(find.text('Kontrol et'));
+      await tester.pump();
+      expect(tried, 1);
+
+      tried = 0;
+      await pump(tester, LessonSpotBug(_bug, onTried: () => tried++));
+      await tester.tap(find.bySemanticsLabel('1. satır: a'));
+      await tester.pump();
+      expect(tried, 1);
+
+      tried = 0;
+      await pump(tester, LessonPredict(_predict, onTried: () => tried++),
+          runner: ScriptRunner(const [RunStarted(), RunOutput('C x\n'), RunDone(0)]));
+      await tester.tap(find.text('C x'));
+      await tester.pump();
+      expect(tried, 0, reason: 'picking a guess is not trying yet');
+      await tester.tap(find.text('Çalıştır ve gör'));
+      await tester.pumpAndSettle();
+      expect(tried, 1);
+    });
+  });
 }

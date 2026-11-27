@@ -7,6 +7,7 @@ import '../l10n/languages.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
+import 'lesson_memory.dart';
 import 'lesson_text.dart' show inlineSpans;
 
 const _codeBg = Color(0xFF1A1A1A);
@@ -19,7 +20,10 @@ const _mono = TextStyle(fontFamily: 'monospace', fontSize: 13.5, height: 1.6, co
 /// Play, which reduced motion hides.
 class LessonTrace extends StatefulWidget {
   final TraceBlock block;
-  const LessonTrace(this.block, {super.key});
+
+  /// Called when the last step is reached (lesson completion).
+  final VoidCallback? onTried;
+  const LessonTrace(this.block, {super.key, this.onTried});
 
   @override
   State<LessonTrace> createState() => _LessonTraceState();
@@ -33,12 +37,30 @@ class _LessonTraceState extends State<LessonTrace> {
   List<TraceStep> get _steps => widget.block.steps;
 
   @override
+  void didUpdateWidget(LessonTrace old) {
+    super.didUpdateWidget(old);
+    // Another trace in the same place starts from the beginning.
+    if (!identical(old.block, widget.block)) {
+      _play?.cancel();
+      _play = null;
+      _i = -1;
+    }
+  }
+
+  @override
   void dispose() {
     _play?.cancel();
     super.dispose();
   }
 
-  void _go(int i) => setState(() => _i = i.clamp(-1, _steps.length - 1));
+  void _go(int i) {
+    setState(() => _i = i.clamp(-1, _steps.length - 1));
+    _reportEnd();
+  }
+
+  void _reportEnd() {
+    if (_i == _steps.length - 1) widget.onTried?.call();
+  }
 
   void _togglePlay() {
     if (_play != null) {
@@ -55,6 +77,7 @@ class _LessonTraceState extends State<LessonTrace> {
           return;
         }
         setState(() => _i++);
+        _reportEnd();
       });
     });
   }
@@ -66,14 +89,16 @@ class _LessonTraceState extends State<LessonTrace> {
     final prev = _i <= 0 ? null : _steps[_i - 1];
     final output = _steps.take(_i + 1).map((s) => s.out).join();
 
+    // With memory boxes (Phase 7), they take the variables' place, full width
+    // under the code.
+    final memory = _steps.any((s) => s.hasMemory);
     final code = _code(step?.line);
     final side = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _stateLine(context, step),
         const SizedBox(height: 10),
-        _variables(context, step, prev),
-        const SizedBox(height: 10),
+        if (!memory) ...[_variables(context, step, prev), const SizedBox(height: 10)],
         _output(context, output),
       ],
     );
@@ -120,6 +145,10 @@ class _LessonTraceState extends State<LessonTrace> {
                   : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [code, const SizedBox(height: 10), side]);
             },
           ),
+          if (memory) ...[
+            const SizedBox(height: 10),
+            LessonMemory(step: step, prev: prev, isFirst: _i == 0, showAreas: _steps.any((s) => s.heap.isNotEmpty)),
+          ],
           const SizedBox(height: 12),
           _controls(context),
         ],
