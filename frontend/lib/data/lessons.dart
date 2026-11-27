@@ -100,10 +100,11 @@ class Lesson {
 
 const Map<String, Map<String, Lesson>> _lessons = {'tr': kLessonsTr, 'en': kLessonsEn, 'de': kLessonsDe};
 
-/// The lesson for a topic in the content language (Turkish if that
-/// language has none), or null when the topic has no lesson yet.
+/// The lesson for a topic in the content language, or null when there is
+/// none in that language yet: a Turkish draft waiting for its translation
+/// isn't shown in English or German. Unknown languages fall back to Turkish.
 Lesson? lessonFor(String topicId, [String? language]) =>
-    _lessons[language ?? contentLanguage]?[topicId] ?? kLessonsTr[topicId];
+    (_lessons[language ?? contentLanguage] ?? kLessonsTr)[topicId];
 
 /// Points for finishing a lesson (decision 1); the server awards them.
 const kLessonPoints = 2;

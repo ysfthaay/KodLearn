@@ -189,4 +189,31 @@ void main() {
       });
     }
   }
+
+  test('Turkish drafts show in Turkish only until they are translated', () {
+    for (final id in ['ch1-t2', 'ch1-t3', 'ch1-t4', 'ch1-t5', 'ch1-t6', 'ch1-t7']) {
+      expect(lessonFor(id, 'tr'), isNotNull, reason: id);
+      expect(lessonFor(id, 'en'), isNull, reason: '$id has no English version yet');
+      expect(lessonFor(id, 'de'), isNull, reason: '$id has no German version yet');
+    }
+  });
+
+  for (final id in ['ch1-t2', 'ch1-t3', 'ch1-t4', 'ch1-t5', 'ch1-t6', 'ch1-t7']) {
+    for (final (name, size, scale) in [
+      ('desktop', const Size(1440, 900), 1.0),
+      ('phone, very large text', const Size(390, 844), 1.3),
+    ]) {
+      testWidgets('$id ($name): every card fits', (tester) async {
+        await pumpHost(tester, ContextPage(topicId: id), size: size, scale: scale);
+        final lesson = lessonFor(id, 'tr')!;
+        for (var i = 0; i < lesson.cards.length; i++) {
+          expect(tester.takeException(), isNull, reason: 'card ${i + 1}');
+          expect(find.text(lesson.cards[i].title), findsOneWidget, reason: 'card ${i + 1}');
+          await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 }

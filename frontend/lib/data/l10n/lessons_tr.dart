@@ -45,4 +45,195 @@ const Map<String, Lesson> kLessonsTr = {
       TextBlock('- C, hızlı ve donanıma yakın bir programlama dilidir.\n- Her C programı `main` fonksiyonundan başlar.\n- `printf` ekrana yazar, `\\n` yeni satıra geçer.\n- Derleyici kodu çalıştırılabilir hâle getirir.\n\nSıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.'),
     ]),
   ]),
+  'ch1-t2': Lesson(cards: [
+    LessonCard(title: 'C\'nin ayrılmış kelimeleri', blocks: [
+      TextBlock('C bazı kelimeleri kendine ayırmıştır. Bunlara **anahtar kelime** (keyword) denir. Her birinin sabit bir anlamı vardır; onları başka bir şeyin adı olarak kullanamazsın.\n\nBugüne kadar gördüğün `int` ve `return` birer anahtar kelimedir.'),
+    ]),
+    LessonCard(title: 'Sık gördüğün anahtar kelimeler', blocks: [
+      CodeBlock('#include <stdio.h>\n\nint main() {\n    int sayi = 7;\n    if (sayi > 5) {\n        printf("Buyuk\\n");\n    } else {\n        printf("Kucuk\\n");\n    }\n    return 0;\n}'),
+      TextBlock('- `int`, `float`, `char`: veri tipleri.\n- `if`, `else`: karar verme.\n- `for`, `while`: tekrar (döngü).\n- `return`: fonksiyondan çıkıp bir değer döndürme.\n\nEditör anahtar kelimeleri farklı renkte gösterir; bu, onları tanımana yardım eder.'),
+    ]),
+    LessonCard(title: 'Tanımlayıcı nedir?', blocks: [
+      TextBlock('Senin verdiğin isimlere **tanımlayıcı** (identifier) denir: değişkenlerin, fonksiyonların adları.\n\nAşağıdaki programda `yas`, `boy` ve `main` birer tanımlayıcıdır.'),
+      CodeBlock('#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    float boy = 1.75;\n    printf("%d %.2f\\n", yas, boy);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'İsim verme kuralları', blocks: [
+      TextBlock('- Harfle ya da alt çizgiyle (`_`) başlar, rakamla başlamaz.\n- Harf, rakam ve `_` içerebilir; boşluk içeremez.\n- Bir anahtar kelime olamaz (`int` adında bir değişken olmaz).\n- Büyük ve küçük harf farklıdır: `sayi` ile `Sayi` iki ayrı isimdir.\n- Türkçe karakterleri (ç, ğ, ı, ö, ş, ü) kullanma; `ogrenci` gibi yaz.'),
+      QuizBlock(question: 'Hangisi geçerli bir tanımlayıcıdır?', options: [QuizOption(text: '`ogrenci_sayisi`', correct: true, why: 'Harfle başlıyor; yalnızca harf ve `_` içeriyor.'), QuizOption(text: '`2sayi`', correct: false, why: 'Tanımlayıcılar rakamla başlayamaz.'), QuizOption(text: '`int`', correct: false, why: '`int` bir anahtar kelime; isim olarak kullanılamaz.'), QuizOption(text: '`toplam puan`', correct: false, why: 'İsimde boşluk olamaz; `toplam_puan` yazabilirsin.')]),
+    ]),
+    LessonCard(title: 'Büyük harf, küçük harf', blocks: [
+      TextBlock('C, harflerin büyük ya da küçük olmasını önemser. Çalıştırmadan önce tahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayi = 1;\n    int Sayi = 2;\n    printf("%d %d\\n", sayi, Sayi);\n    return 0;\n}', output: '1 2\n', options: ['1 1', '1 2', '2 2']),
+    ]),
+    LessonCard(title: 'Bir isim yanlış', blocks: [
+      TextBlock('Bu program derlenmiyor. Sorun hangi satırda?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    int float = 3;\n    printf("%d\\n", yas);\n    return 0;\n}', bugLine: 5, explanation: '`float` bir anahtar kelime; değişken adı olarak kullanılamaz. Örneğin `int adet = 3;` yazabilirsin.', lineHints: {4: '`yas` geçerli bir isim: harfle başlıyor.', 6: 'Bu `printf` satırı doğru.'}),
+    ]),
+    LessonCard(title: 'İyi isimler seç', blocks: [
+      TextBlock('Kurallara uyan her isim çalışır, ama iyi bir isim kodu okumayı kolaylaştırır.\n\n- `x` yerine `ogrenci_sayisi` ne tuttuğunu söyler.\n- Çok kısa ya da çok uzun isimlerden kaçın.\n- Bir yazım biçimi seç ve ona sadık kal: `toplam_puan` ya da `toplamPuan`.'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Anahtar kelimeler C\'ye aittir: `int`, `if`, `return`…\n- Tanımlayıcılar senin verdiğin isimlerdir.\n- İsimler harf ya da `_` ile başlar, boşluk içermez, anahtar kelime olamaz.\n- `sayi` ile `Sayi` farklıdır.'),
+    ]),
+  ]),
+  'ch1-t3': Lesson(cards: [
+    LessonCard(title: 'Değişken nedir?', blocks: [
+      TextBlock('Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.\n\n`int yas = 20;` → tipi `int`, adı `yas`, değeri `20`.'),
+    ]),
+    LessonCard(title: 'İlk değişkenin', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    printf("Yasim: %d\\n", yas);\n    return 0;\n}'),
+      TextBlock('`%d`, `printf`\'e "buraya bir tam sayı gelecek" der; virgülden sonraki `yas` o sayıyı verir. Değeri değiştirip tekrar çalıştır.'),
+    ]),
+    LessonCard(title: 'Değeri değiştirmek', blocks: [
+      TextBlock('Bir değişkene `=` ile yeni bir değer verebilirsin; eski değer silinir. Tahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int puan = 10;\n    puan = 25;\n    printf("%d\\n", puan);\n    return 0;\n}', output: '25\n', options: ['10', '25', '35']),
+    ]),
+    LessonCard(title: 'Kendisiyle güncellemek', blocks: [
+      TextBlock('`sayac = sayac + 2;` önce sağ tarafı hesaplar, sonra sonucu `sayac`\'a yazar. Bu kez tahminini kendin yaz:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    sayac = sayac + 2;\n    sayac = sayac * 2;\n    printf("%d\\n", sayac);\n    return 0;\n}', output: '10\n'),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`elma` değişkeninin değerini 8 yap; program `Elma: 8` yazsın.', code: '#include <stdio.h>\n\nint main() {\n    int elma = 3;\n    printf("Elma: %d\\n", elma);\n    return 0;\n}', expectedOutput: 'Elma: 8\n'),
+    ]),
+    LessonCard(title: 'Sabitler', blocks: [
+      TextBlock('Bazı değerler hiç değişmez: haftadaki gün sayısı, pi sayısı. Bunlar için **sabit** kullanırsın:\n\n- `const int HAFTA = 7;` değiştirilemeyen bir değişken.\n- `#define PI 3.14` derlemeden önce her `PI`\'yi `3.14` ile değiştirir.\n\nSabit isimleri genelde BÜYÜK harfle yazılır; böylece kodda hemen fark edilir.'),
+      RunnableBlock('#include <stdio.h>\n#define PI 3.14\n\nint main() {\n    const int HAFTA = 7;\n    printf("Bir haftada %d gun var.\\n", HAFTA);\n    printf("Pi yaklasik %.2f\\n", PI);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Bir sabit değişmez', blocks: [
+      TextBlock('Bu program derlenmiyor. Hangi satır bir kuralı bozuyor?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    const int max = 100;\n    int sayi = 50;\n    max = 200;\n    printf("%d %d\\n", max, sayi);\n    return 0;\n}', bugLine: 6, explanation: '`max` bir `const`: değeri tanımlandıktan sonra değiştirilemez. Değişmesi gerekiyorsa `const` yazma.', lineHints: {4: '`const` tanımı doğru; ilk değer burada verilir.', 5: '`sayi` sıradan bir değişken, sorun yok.'}),
+    ]),
+    LessonCard(title: 'İlk değer vermezsen?', blocks: [
+      QuizBlock(question: 'İlk değer vermeden tanımlanan bir yerel değişkenin (`int x;`) değeri nedir?', options: [QuizOption(text: 'Belirsizdir: içinde rastgele bir sayı olabilir.', correct: true, why: 'C yerel değişkenleri kendiliğinden sıfırlamaz. Kullanmadan önce mutlaka bir değer ver.'), QuizOption(text: 'Her zaman 0 olur.', correct: false, why: 'Bazen 0 görünebilir, ama buna güvenemezsin.'), QuizOption(text: 'Program derlenmez.', correct: false, why: 'Genellikle derlenir; sorun çalışırken yanlış sonuç olarak çıkar.')]),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Değişken: tipi, adı ve değeri olan bir kutu (`int yas = 20;`).\n- `=` yeni değer verir; `sayac = sayac + 1` kendini günceller.\n- Sabitler değişmez: `const` ya da `#define`.\n- Bir değişkeni kullanmadan önce mutlaka ilk değer ver.'),
+    ]),
+  ]),
+  'ch1-t4': Lesson(cards: [
+    LessonCard(title: 'Neden tipler var?', blocks: [
+      TextBlock('Her değişkenin bir **tipi** vardır. Tip, değişkenin ne tür bir değer tuttuğunu ve bellekte ne kadar yer kapladığını söyler: tam sayı mı, ondalıklı sayı mı, tek bir karakter mi?'),
+    ]),
+    LessonCard(title: 'Temel tipler', blocks: [
+      TextBlock('- `int`: tam sayı (`42`, `-7`). `printf`\'te `%d`.\n- `float`: ondalıklı sayı (`1.75`). `printf`\'te `%f`.\n- `double`: daha hassas ondalıklı sayı. `printf`\'te `%f`, `scanf`\'te `%lf`.\n- `char`: tek bir karakter, tek tırnakla (`\'K\'`). `printf`\'te `%c`.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    float boy = 1.75;\n    char harf = \'K\';\n    printf("Yas: %d\\n", yas);\n    printf("Boy: %.2f\\n", boy);\n    printf("Harf: %c\\n", harf);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Tam sayı bölmesi', blocks: [
+      TextBlock('İki `int`\'i böldüğünde sonuç da `int` olur: küsurat atılır. Tahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 7 / 2);\n    return 0;\n}', output: '3\n', options: ['3', '3.5', '4']),
+    ]),
+    LessonCard(title: 'Ondalıklı bölme', blocks: [
+      TextBlock('Sayılardan biri ondalıklıysa (`7.0`) bölme de ondalıklı yapılır. `%.1f` virgülden sonra bir basamak gösterir. Tahminini yaz:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%.1f\\n", 7.0 / 2);\n    return 0;\n}', output: '3.5\n'),
+    ]),
+    LessonCard(title: 'Kaç bayt?', blocks: [
+      TextBlock('`sizeof` bir tipin bellekte kaç bayt kapladığını söyler. Sonuçlar bilgisayara göre değişebilir; çoğu bilgisayarda `int` 4 bayttır.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("char:   %zu bayt\\n", sizeof(char));\n    printf("int:    %zu bayt\\n", sizeof(int));\n    printf("float:  %zu bayt\\n", sizeof(float));\n    printf("double: %zu bayt\\n", sizeof(double));\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Doğru format tutucu', blocks: [
+      TextBlock('Her tipin kendi format tutucusu vardır. Boşlukları doldur:'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int adet = 3;\n    float fiyat = 2.5;\n    printf("%___ adet\\n", adet);\n    printf("%.2___ TL\\n", fiyat);\n    return 0;\n}', answers: [['d', 'i'], ['f']], hints: ['Tam sayılar için `printf`\'te kullandığın harfi hatırla.', 'Ondalıklı sayılar için kullanılan harf `float` kelimesinin ilk harfi.']),
+    ]),
+    LessonCard(title: 'Tek tırnak, çift tırnak', blocks: [
+      QuizBlock(question: 'Hangisi bir `char` değeridir?', options: [QuizOption(text: '`\'A\'`', correct: true, why: 'Tek tırnak, tek bir karakter demektir.'), QuizOption(text: '`"A"`', correct: false, why: 'Çift tırnak bir metindir (string), tek karakter değil.'), QuizOption(text: '`A`', correct: false, why: 'Tırnaksız `A`, bir değişkenin adı gibi okunur.')]),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `int` tam sayı, `float`/`double` ondalıklı sayı, `char` tek karakter tutar.\n- Format tutucular: `%d`, `%f`, `%c`.\n- İki tam sayının bölmesi küsuratı atar: `7 / 2` → `3`.\n- `sizeof` bir tipin kaç bayt olduğunu söyler.'),
+    ]),
+  ]),
+  'ch1-t5': Lesson(cards: [
+    LessonCard(title: 'printf ile yazdırmak', blocks: [
+      TextBlock('`printf` ekrana yazar. Metnin içine format tutucular koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf("%d ile %d toplami %d\\n", a, b, a + b);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Özel karakterler', blocks: [
+      TextBlock('Bazı karakterler ters bölüyle yazılır:\n\n- `\\n` yeni satır\n- `\\t` sekme (tab)\n- `\\\\` ters bölü\n- `%%` yüzde işareti (çünkü tek `%` bir format tutucuyu başlatır)\n\nTahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("100%%\\n");\n    return 0;\n}', output: '100%\n', options: ['100%%', '100%', '100']),
+    ]),
+    LessonCard(title: 'scanf ile okumak', blocks: [
+      TextBlock('`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin adresi).\n\n**Çalıştır**\'a bas: program senden bir sayı isteyecek. Terminaldeki kutuya yaz ve Enter\'a bas.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 0;\n    printf("Yasini gir: ");\n    scanf("%d", &yas);\n    printf("Gelecek yil %d olacaksin.\\n", yas + 1);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: '& unutulmasın', blocks: [
+      TextBlock('Bu program bir sayı okuyup iki katını yazmalı, ama bir satırda önemli bir şey eksik.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayi = 0;\n    printf("Bir sayi gir: ");\n    scanf("%d", sayi);\n    printf("%d\\n", sayi * 2);\n    return 0;\n}', bugLine: 6, explanation: '`scanf` değerin yazılacağı adresi ister: `&sayi` yazılmalı. `&` olmadan program çökebilir.', lineHints: {5: 'Kullanıcıya ne yazacağını söyleyen satır; doğru.', 7: 'İki katını yazdıran satır doğru.'}),
+    ]),
+    LessonCard(title: 'Ondalıklı bir sayı oku', blocks: [
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    float boy = 0;\n    printf("Boyunu gir: ");\n    scanf("%___", ___boy);\n    printf("Boyun %.2f\\n", boy);\n    return 0;\n}', answers: [['f'], ['&']], hints: ['`float` okurken kullanılan harf, yazdırırken kullandığınla aynı.', 'İkinci boşluk, değişkenin adresini veren işaret.']),
+    ]),
+    LessonCard(title: 'Doğru tutucu', blocks: [
+      QuizBlock(question: '`double` tipinde bir değişkeni `scanf` ile okurken hangi format tutucuyu kullanırsın?', options: [QuizOption(text: '`%lf`', correct: true, why: '`scanf` `double` için `%lf` ister (`printf`\'te `%f` yeterli).'), QuizOption(text: '`%d`', correct: false, why: '`%d` tam sayılar içindir.'), QuizOption(text: '`%c`', correct: false, why: '`%c` tek bir karakter okur.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Programı `4 + 6 = 10` yazacak şekilde değiştir. Sonucu elle yazma; `a + b` kullan.', code: '#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf("%d\\n", a);\n    return 0;\n}', expectedOutput: '4 + 6 = 10\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `printf` yazar, `scanf` okur.\n- Format tutucular değerlerin yerini gösterir: `%d`, `%f`, `%c`, `%lf` (`scanf` ile `double`).\n- `scanf`\'te değişkenin önüne `&` koy.\n- `\\n` yeni satır, `%%` yüzde işareti.'),
+    ]),
+  ]),
+  'ch1-t6': Lesson(cards: [
+    LessonCard(title: 'Aritmetik operatörler', blocks: [
+      TextBlock('- `+` toplama, `-` çıkarma, `*` çarpma, `/` bölme\n- `%` kalan (mod): bölmeden kalan sayı'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int a = 17;\n    int b = 5;\n    printf("%d + %d = %d\\n", a, b, a + b);\n    printf("%d - %d = %d\\n", a, b, a - b);\n    printf("%d * %d = %d\\n", a, b, a * b);\n    printf("%d / %d = %d\\n", a, b, a / b);\n    printf("%d %% %d = %d\\n", a, b, a % b);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Kalan operatörü', blocks: [
+      TextBlock('`%` bölmeden kalanı verir. Bir sayının çift olup olmadığını anlamanın en kolay yolu budur: `sayi % 2` 0 ise sayı çifttir. Tahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 17 % 5);\n    return 0;\n}', output: '2\n', options: ['2', '3', '3.4']),
+    ]),
+    LessonCard(title: 'İşlem önceliği', blocks: [
+      TextBlock('Matematikte olduğu gibi `*`, `/` ve `%`, `+` ve `-`\'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 2 + 3 * 4);\n    return 0;\n}', output: '14\n', options: ['20', '14', '24']),
+    ]),
+    LessonCard(title: 'Karşılaştırma', blocks: [
+      TextBlock('`==` eşit mi, `!=` eşit değil mi, `<`, `>`, `<=`, `>=`. Sonuç doğruysa `1`, yanlışsa `0` olur. Tahmin et:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 5 > 3);\n    return 0;\n}', output: '1\n', options: ['1', '0', 'true']),
+    ]),
+    LessonCard(title: '= ile ==', blocks: [
+      QuizBlock(question: '`x = 5` ile `x == 5` arasındaki fark nedir?', options: [QuizOption(text: '`=` atama yapar, `==` karşılaştırır.', correct: true, why: '`x = 5` x\'e 5 yazar; `x == 5` x 5 mi diye sorar ve 1 ya da 0 verir.'), QuizOption(text: 'İkisi aynıdır.', correct: false, why: 'Çok sık yapılan bir hata: `if (x = 5)` karşılaştırma değil, atamadır.'), QuizOption(text: '`==` atama yapar, `=` karşılaştırır.', correct: false, why: 'Tam tersi: atama tek `=`, karşılaştırma çift `==`.')]),
+    ]),
+    LessonCard(title: 'Mantıksal operatörler', blocks: [
+      TextBlock('- `&&` ve: iki koşul da doğruysa doğru.\n- `||` veya: koşullardan biri doğruysa doğru.\n- `!` değil: doğruyu yanlış, yanlışı doğru yapar.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    int bilet = 1;\n    printf("Girebilir mi? %d\\n", yas >= 18 && bilet == 1);\n    printf("Indirim var mi? %d\\n", yas < 12 || yas > 65);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Kısaltmalar', blocks: [
+      TextBlock('`x += 3` demek `x = x + 3` demektir. `x++` x\'i bir artırır. Tahminini yaz:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf("%d\\n", x);\n    return 0;\n}', output: '9\n'),
+    ]),
+    LessonCard(title: 'Çift mi?', blocks: [
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayi = 14;\n    if (sayi ___ 2 == 0) {\n        printf("Cift\\n");\n    }\n    return 0;\n}', answers: [['%']], hints: ['Bölmeden kalanı veren operatörü düşün.']),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Aritmetik: `+ - * / %`.\n- `*`, `/`, `%` önce yapılır; parantez sırayı değiştirir.\n- Karşılaştırma `1` ya da `0` verir; `==` karşılaştırma, `=` atamadır.\n- Mantıksal: `&&`, `||`, `!`.\n- `x += 3`, `x++` kısaltmalardır.'),
+    ]),
+  ]),
+  'ch1-t7': Lesson(cards: [
+    LessonCard(title: 'Öğrendiklerini birleştir', blocks: [
+      TextBlock('Bu bölümde değişkenleri, tipleri, `printf`/`scanf`\'i ve operatörleri gördün. Şimdi bunları küçük programlarda birlikte kullanacaksın.'),
+    ]),
+    LessonCard(title: 'Dikdörtgenin alanı', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int en = 8;\n    int boy = 5;\n    int alan = en * boy;\n    printf("Alan: %d\\n", alan);\n    return 0;\n}'),
+      TextBlock('Değerleri değiştir ve tekrar çalıştır. Alanı ayrı bir değişkende tutmak, sonucu adlandırmanı sağlar.'),
+    ]),
+    LessonCard(title: 'Saniyeleri çevir', blocks: [
+      ChallengeBlock(goal: '`dakika` ve `kalan` değişkenlerini `/` ve `%` ile hesapla; program `2 dakika 30 saniye` yazsın.', code: '#include <stdio.h>\n\nint main() {\n    int saniye = 150;\n    int dakika = 0;\n    int kalan = 0;\n    printf("%d dakika %d saniye\\n", dakika, kalan);\n    return 0;\n}', expectedOutput: '2 dakika 30 saniye\n'),
+    ]),
+    LessonCard(title: 'Ortalama (tam sayı)', blocks: [
+      TextBlock('İki notun ortalamasını hesaplayan bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf("%d\\n", (a + b) / 2);\n    return 0;\n}', output: '7\n', options: ['7', '7.5', '8']),
+    ]),
+    LessonCard(title: 'Neden 7.0?', blocks: [
+      TextBlock('Bu program `7.5` yazmalı, ama `7.0` yazıyor. Sorun hangi satırda?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int toplam = 15;\n    int adet = 2;\n    float ortalama = toplam / adet;\n    printf("%.1f\\n", ortalama);\n    return 0;\n}', bugLine: 6, explanation: '`toplam / adet` iki tam sayının bölmesi: önce `7` olur, sonra `float`\'a çevrilir. `(float)toplam / adet` yazarsan bölme ondalıklı yapılır.', lineHints: {4: '`toplam` tam sayı olabilir; sorun burada değil.', 7: '`%.1f` doğru; yazdırılan değer zaten yanlış.'}),
+    ]),
+    LessonCard(title: 'Hafta ve gün', blocks: [
+      TextBlock('Bir gün sayısı oku, kaç hafta kaç gün ettiğini yazdır. **Çalıştır**\'a bas ve bir sayı gir (örneğin 23).'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int gun = 0;\n    printf("Kac gun? ");\n    scanf("%d", &gun);\n    printf("%d hafta %d gun\\n", gun / 7, gun % 7);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Hatırla', blocks: [
+      QuizBlock(question: '`int` tipindeki `toplam = 15` ve `adet = 2` için `7.5` sonucunu hangi ifade verir?', options: [QuizOption(text: '`(float)toplam / adet`', correct: true, why: 'Bölmeden önce `toplam` ondalıklıya çevrilir, böylece küsurat kaybolmaz.'), QuizOption(text: '`(float)(toplam / adet)`', correct: false, why: 'Parantez içindeki tam sayı bölmesi önce yapılır: sonuç `7.0` olur.'), QuizOption(text: '`toplam / adet`', correct: false, why: 'İki tam sayının bölmesi `7` verir.')]),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.\n- `/` ve `%` birlikte birim çevirmede çok işe yarar.\n- Tam sayı bölmesine dikkat: gerekiyorsa `(float)` ile çevir.\n\nŞimdi Bölüm 1\'in problemlerini çözerek öğrendiklerini dene.'),
+    ]),
+  ]),
 };

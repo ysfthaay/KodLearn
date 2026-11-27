@@ -46,6 +46,7 @@ Görevi oku, sonra **sessiz kal ve izle**. Hemen yardım etme; katılımcı 2 da
 | 4 | "Kodunu çalıştır. Yanlışsa, nerede yanlış olduğunu bulmaya çalış." | Durum satırı ("Neredeyse! 1. satırda fark var…") ve Karşılaştırma sekmesi anlaşılıyor mu? Hata rengi/ifadesi stres yaratıyor mu? |
 | 5 | "Koda'dan yardım iste: önce bir ipucu, sonra bir soru sor." | İpuçları 1→2→3 doğru tempoda mı? Koda'nın üslubu (Sıcak / Sade) ve uzunluğu nasıl geliyor? |
 | 6 | (İsteğe bağlı) "Sesli okumayı açıp görevi dinle." | Türkçe ses anlaşılır mı? Düğme bulunuyor mu? |
+| 7 | "Ana ekrandaki C Programlama menüsünden 'Değişkenler ve Sabitler' konusunu aç ve dersi bitir." | Kartlar arasında geçiş (düğme, ← →, kaydırma) anlaşılıyor mu? Kod çalıştırma, tahmin, boşluk doldurma ve hata bulma kartlarında takılıyor mu? Geri bildirimler cesaret kırıcı mı? "+2 puan" fark ediliyor mu? Ders uzun mu geldi? |
 
 ### Klavye ve ekran okuyucu turu (Phase 7'den kalan, 10 dk)
 
@@ -76,6 +77,7 @@ Görevlerin kısa çevirileri:
 | 4 | "Run your code. If it's wrong, try to find where." | „Führ deinen Code aus. Wenn er falsch ist, versuch herauszufinden, wo.“ |
 | 5 | "Ask Koda for help: first a hint, then a question." | „Bitte Koda um Hilfe: erst um einen Tipp, dann stell eine Frage.“ |
 | 6 | (Optional) "Turn on Read aloud and listen to the task." | (Optional) „Schalte Vorlesen ein und hör dir die Aufgabe an.“ |
+| 7 | "Open 'Getting to Know C' from the C Programming menu and finish the lesson." *(Only this lesson is translated so far.)* | „Öffne ‚C kennenlernen‘ im Menü C-Programmierung und schließ die Lektion ab.“ *(Bisher ist nur diese Lektion übersetzt.)* |
 
 ## 5. Kapanış soruları (8–10 dk)
 
@@ -106,6 +108,7 @@ Görev | Tamamladı mı (E/K/Yardımla) | Süre | Takıldığı yer / söyledikl
   4   |                            |      |
   5   |                            |      |
   6   |                            |      |
+  7   |                            |      |
 
 Kalan Türkçe ya da garip çeviri (sayfa, yer, metin):
 Stres / rahatsızlık işaretleri (ne zaman, neyle):

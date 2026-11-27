@@ -126,6 +126,9 @@ export function loadLessons(topicIds) {
   for (const [id, lesson] of Object.entries(all.tr)) {
     for (const lang of LESSON_LANGUAGES.slice(1)) {
       const other = all[lang][id];
+      // A Turkish draft waiting for review is translated afterwards (plan,
+      // Phase 3); until then English and German simply don't show it.
+      if (!other && lesson.pendingTranslation) continue;
       if (!other) { errors.push(`${lang}: lesson ${id} is missing`); continue; }
       if (other.cards?.length !== lesson.cards.length) {
         errors.push(`${lang} ${id}: ${other.cards?.length ?? 0} cards, Turkish has ${lesson.cards.length}`);
@@ -241,7 +244,7 @@ export function writeLessonsReview(lang, lessons, topicTitles) {
       '',
     );
     for (const [id, lesson] of Object.entries(tr)) {
-      out.push('---', '', `## ${id} · ${topicTitles[id] ?? ''}`, '');
+      out.push('---', '', `## ${id} · ${topicTitles[id] ?? ''}${lesson.pendingTranslation ? ' — *draft, waiting for review; English and German follow*' : ''}`, '');
       lesson.cards.forEach((card, i) => {
         out.push(`### Kart ${i + 1}: ${card.title}`, '');
         for (const b of card.blocks) out.push(blockText(b), '');
@@ -258,6 +261,7 @@ export function writeLessonsReview(lang, lessons, topicTitles) {
     );
     for (const [id, lesson] of Object.entries(tr)) {
       const other = lessons[lang][id];
+      if (!other) continue; // translation pending
       out.push('---', '', `## ${id} · ${topicTitles[id] ?? ''}`, '');
       lesson.cards.forEach((card, i) => {
         const o = other.cards[i];

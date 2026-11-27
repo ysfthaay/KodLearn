@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–1 done; Phase 2 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -76,7 +76,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - A backend test (`test/lesson-code.test.js`) compiles and runs every code block in every language, and fails if a challenge's starting code already prints its expected output.
   - The sample lesson's first program is now runnable, and it has a new challenge card: "print Merhaba KodLearn!" (7 cards).
 
-### Phase 2: Checks (built)
+### Phase 2: Checks ✅
 - `predict`: the learner picks or types a guess, then the real run reveals the output beside the guess. It is a reflection, not a test: any answer can continue.
 - `quiz`: multiple choice with a short explanation for every option, correct or not.
 - `fillGap`: blanks inside code, checked with the grader's leniency (whitespace, case).
@@ -93,11 +93,18 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - The backend test checks that predict's stored output is the real one and that fill-the-gap compiles with its answers filled in.
   - The sample lesson now has 10 cards: a quiz on `\n`, a predict, fill the gaps and spot the bug.
 
-### Phase 3: Pilot content: Chapter 1
+### Phase 3: Pilot content: Chapter 1 (Turkish drafts written, review pending)
 - Claude drafts the 7 Chapter 1 lessons in Turkish, using every block type built so far: about 6–10 cards each, short sentences, one idea per card.
 - Yusuf reviews them in `docs/translations/lessons-tr.md` (decision 4).
 - English and German drafts follow, with the same review flow.
 - First user check: two or three learners try Chapter 1 (testing guide updated).
+- *Done so far:*
+  - Six new Turkish lessons, `ch1-t2` … `ch1-t7`, with 50 cards. Each uses runnable code and at least two kinds of checks, and five of them include a "Kendin dene" challenge.
+  - They're marked `pendingTranslation`: the generator allows a Turkish draft without English and German versions, and those languages don't show it until it's translated.
+  - The backend test runs every example (79 tests).
+  - App tests step through every card on desktop and on a phone with large text.
+  - The testing guide has a lesson task (task 7).
+- *Next:* Yusuf reviews `docs/translations/lessons-tr.md`, then Claude writes English and German and removes `pendingTranslation`.
 
 ### Phase 4: Koda in lessons
 - **Explain this differently** on any card or code line. Koda gets the card's text and code and answers in the learner's tone, length and language.

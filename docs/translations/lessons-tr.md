@@ -148,4 +148,780 @@ Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.
 
 ---
 
-**Total:** 1 lessons, 10 cards.
+## ch1-t2 · C Anahtar Kelimeler ve Tanımlayıcılar — *draft, waiting for review; English and German follow*
+
+### Kart 1: C'nin ayrılmış kelimeleri
+
+C bazı kelimeleri kendine ayırmıştır. Bunlara **anahtar kelime** (keyword) denir. Her birinin sabit bir anlamı vardır; onları başka bir şeyin adı olarak kullanamazsın.
+
+Bugüne kadar gördüğün `int` ve `return` birer anahtar kelimedir.
+
+### Kart 2: Sık gördüğün anahtar kelimeler
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayi = 7;
+    if (sayi > 5) {
+        printf("Buyuk\n");
+    } else {
+        printf("Kucuk\n");
+    }
+    return 0;
+}
+```
+
+- `int`, `float`, `char`: veri tipleri.
+- `if`, `else`: karar verme.
+- `for`, `while`: tekrar (döngü).
+- `return`: fonksiyondan çıkıp bir değer döndürme.
+
+Editör anahtar kelimeleri farklı renkte gösterir; bu, onları tanımana yardım eder.
+
+### Kart 3: Tanımlayıcı nedir?
+
+Senin verdiğin isimlere **tanımlayıcı** (identifier) denir: değişkenlerin, fonksiyonların adları.
+
+Aşağıdaki programda `yas`, `boy` ve `main` birer tanımlayıcıdır.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 20;
+    float boy = 1.75;
+    printf("%d %.2f\n", yas, boy);
+    return 0;
+}
+```
+
+### Kart 4: İsim verme kuralları
+
+- Harfle ya da alt çizgiyle (`_`) başlar, rakamla başlamaz.
+- Harf, rakam ve `_` içerebilir; boşluk içeremez.
+- Bir anahtar kelime olamaz (`int` adında bir değişken olmaz).
+- Büyük ve küçük harf farklıdır: `sayi` ile `Sayi` iki ayrı isimdir.
+- Türkçe karakterleri (ç, ğ, ı, ö, ş, ü) kullanma; `ogrenci` gibi yaz.
+
+*Quiz:* Hangisi geçerli bir tanımlayıcıdır?
+
+- ✅ `ogrenci_sayisi` — Harfle başlıyor; yalnızca harf ve `_` içeriyor.
+- ◻️ `2sayi` — Tanımlayıcılar rakamla başlayamaz.
+- ◻️ `int` — `int` bir anahtar kelime; isim olarak kullanılamaz.
+- ◻️ `toplam puan` — İsimde boşluk olamaz; `toplam_puan` yazabilirsin.
+
+### Kart 5: Büyük harf, küçük harf
+
+C, harflerin büyük ya da küçük olmasını önemser. Çalıştırmadan önce tahmin et:
+
+*Predict:* output `1 2`
+
+Options: `1 1` · `1 2` · `2 2`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayi = 1;
+    int Sayi = 2;
+    printf("%d %d\n", sayi, Sayi);
+    return 0;
+}
+```
+
+### Kart 6: Bir isim yanlış
+
+Bu program derlenmiyor. Sorun hangi satırda?
+
+*Spot the bug:* line 5 — `float` bir anahtar kelime; değişken adı olarak kullanılamaz. Örneğin `int adet = 3;` yazabilirsin.
+
+- line 4: `yas` geçerli bir isim: harfle başlıyor.
+- line 6: Bu `printf` satırı doğru.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 20;
+    int float = 3;
+    printf("%d\n", yas);
+    return 0;
+}
+```
+
+### Kart 7: İyi isimler seç
+
+Kurallara uyan her isim çalışır, ama iyi bir isim kodu okumayı kolaylaştırır.
+
+- `x` yerine `ogrenci_sayisi` ne tuttuğunu söyler.
+- Çok kısa ya da çok uzun isimlerden kaçın.
+- Bir yazım biçimi seç ve ona sadık kal: `toplam_puan` ya da `toplamPuan`.
+
+### Kart 8: Özet
+
+- Anahtar kelimeler C'ye aittir: `int`, `if`, `return`…
+- Tanımlayıcılar senin verdiğin isimlerdir.
+- İsimler harf ya da `_` ile başlar, boşluk içermez, anahtar kelime olamaz.
+- `sayi` ile `Sayi` farklıdır.
+
+---
+
+## ch1-t3 · Değişkenler ve Sabitler — *draft, waiting for review; English and German follow*
+
+### Kart 1: Değişken nedir?
+
+Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.
+
+`int yas = 20;` → tipi `int`, adı `yas`, değeri `20`.
+
+### Kart 2: İlk değişkenin
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 20;
+    printf("Yasim: %d\n", yas);
+    return 0;
+}
+```
+
+`%d`, `printf`'e "buraya bir tam sayı gelecek" der; virgülden sonraki `yas` o sayıyı verir. Değeri değiştirip tekrar çalıştır.
+
+### Kart 3: Değeri değiştirmek
+
+Bir değişkene `=` ile yeni bir değer verebilirsin; eski değer silinir. Tahmin et:
+
+*Predict:* output `25`
+
+Options: `10` · `25` · `35`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int puan = 10;
+    puan = 25;
+    printf("%d\n", puan);
+    return 0;
+}
+```
+
+### Kart 4: Kendisiyle güncellemek
+
+`sayac = sayac + 2;` önce sağ tarafı hesaplar, sonra sonucu `sayac`'a yazar. Bu kez tahminini kendin yaz:
+
+*Predict:* output `10` (typed)
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayac = 3;
+    sayac = sayac + 2;
+    sayac = sayac * 2;
+    printf("%d\n", sayac);
+    return 0;
+}
+```
+
+### Kart 5: Kendin dene
+
+*Challenge:* `elma` değişkeninin değerini 8 yap; program `Elma: 8` yazsın.
+
+Expected output: `Elma: 8`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int elma = 3;
+    printf("Elma: %d\n", elma);
+    return 0;
+}
+```
+
+### Kart 6: Sabitler
+
+Bazı değerler hiç değişmez: haftadaki gün sayısı, pi sayısı. Bunlar için **sabit** kullanırsın:
+
+- `const int HAFTA = 7;` değiştirilemeyen bir değişken.
+- `#define PI 3.14` derlemeden önce her `PI`'yi `3.14` ile değiştirir.
+
+Sabit isimleri genelde BÜYÜK harfle yazılır; böylece kodda hemen fark edilir.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+#define PI 3.14
+
+int main() {
+    const int HAFTA = 7;
+    printf("Bir haftada %d gun var.\n", HAFTA);
+    printf("Pi yaklasik %.2f\n", PI);
+    return 0;
+}
+```
+
+### Kart 7: Bir sabit değişmez
+
+Bu program derlenmiyor. Hangi satır bir kuralı bozuyor?
+
+*Spot the bug:* line 6 — `max` bir `const`: değeri tanımlandıktan sonra değiştirilemez. Değişmesi gerekiyorsa `const` yazma.
+
+- line 4: `const` tanımı doğru; ilk değer burada verilir.
+- line 5: `sayi` sıradan bir değişken, sorun yok.
+
+```c
+#include <stdio.h>
+
+int main() {
+    const int max = 100;
+    int sayi = 50;
+    max = 200;
+    printf("%d %d\n", max, sayi);
+    return 0;
+}
+```
+
+### Kart 8: İlk değer vermezsen?
+
+*Quiz:* İlk değer vermeden tanımlanan bir yerel değişkenin (`int x;`) değeri nedir?
+
+- ✅ Belirsizdir: içinde rastgele bir sayı olabilir. — C yerel değişkenleri kendiliğinden sıfırlamaz. Kullanmadan önce mutlaka bir değer ver.
+- ◻️ Her zaman 0 olur. — Bazen 0 görünebilir, ama buna güvenemezsin.
+- ◻️ Program derlenmez. — Genellikle derlenir; sorun çalışırken yanlış sonuç olarak çıkar.
+
+### Kart 9: Özet
+
+- Değişken: tipi, adı ve değeri olan bir kutu (`int yas = 20;`).
+- `=` yeni değer verir; `sayac = sayac + 1` kendini günceller.
+- Sabitler değişmez: `const` ya da `#define`.
+- Bir değişkeni kullanmadan önce mutlaka ilk değer ver.
+
+---
+
+## ch1-t4 · C Veri Tipleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Neden tipler var?
+
+Her değişkenin bir **tipi** vardır. Tip, değişkenin ne tür bir değer tuttuğunu ve bellekte ne kadar yer kapladığını söyler: tam sayı mı, ondalıklı sayı mı, tek bir karakter mi?
+
+### Kart 2: Temel tipler
+
+- `int`: tam sayı (`42`, `-7`). `printf`'te `%d`.
+- `float`: ondalıklı sayı (`1.75`). `printf`'te `%f`.
+- `double`: daha hassas ondalıklı sayı. `printf`'te `%f`, `scanf`'te `%lf`.
+- `char`: tek bir karakter, tek tırnakla (`'K'`). `printf`'te `%c`.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 20;
+    float boy = 1.75;
+    char harf = 'K';
+    printf("Yas: %d\n", yas);
+    printf("Boy: %.2f\n", boy);
+    printf("Harf: %c\n", harf);
+    return 0;
+}
+```
+
+### Kart 3: Tam sayı bölmesi
+
+İki `int`'i böldüğünde sonuç da `int` olur: küsurat atılır. Tahmin et:
+
+*Predict:* output `3`
+
+Options: `3` · `3.5` · `4`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("%d\n", 7 / 2);
+    return 0;
+}
+```
+
+### Kart 4: Ondalıklı bölme
+
+Sayılardan biri ondalıklıysa (`7.0`) bölme de ondalıklı yapılır. `%.1f` virgülden sonra bir basamak gösterir. Tahminini yaz:
+
+*Predict:* output `3.5` (typed)
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("%.1f\n", 7.0 / 2);
+    return 0;
+}
+```
+
+### Kart 5: Kaç bayt?
+
+`sizeof` bir tipin bellekte kaç bayt kapladığını söyler. Sonuçlar bilgisayara göre değişebilir; çoğu bilgisayarda `int` 4 bayttır.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("char:   %zu bayt\n", sizeof(char));
+    printf("int:    %zu bayt\n", sizeof(int));
+    printf("float:  %zu bayt\n", sizeof(float));
+    printf("double: %zu bayt\n", sizeof(double));
+    return 0;
+}
+```
+
+### Kart 6: Doğru format tutucu
+
+Her tipin kendi format tutucusu vardır. Boşlukları doldur:
+
+*Fill the gap:* answers `d / i`, `f`
+
+Hints: Tam sayılar için `printf`'te kullandığın harfi hatırla. · Ondalıklı sayılar için kullanılan harf `float` kelimesinin ilk harfi.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int adet = 3;
+    float fiyat = 2.5;
+    printf("%___ adet\n", adet);
+    printf("%.2___ TL\n", fiyat);
+    return 0;
+}
+```
+
+### Kart 7: Tek tırnak, çift tırnak
+
+*Quiz:* Hangisi bir `char` değeridir?
+
+- ✅ `'A'` — Tek tırnak, tek bir karakter demektir.
+- ◻️ `"A"` — Çift tırnak bir metindir (string), tek karakter değil.
+- ◻️ `A` — Tırnaksız `A`, bir değişkenin adı gibi okunur.
+
+### Kart 8: Özet
+
+- `int` tam sayı, `float`/`double` ondalıklı sayı, `char` tek karakter tutar.
+- Format tutucular: `%d`, `%f`, `%c`.
+- İki tam sayının bölmesi küsuratı atar: `7 / 2` → `3`.
+- `sizeof` bir tipin kaç bayt olduğunu söyler.
+
+---
+
+## ch1-t5 · C Giriş / Çıkış — *draft, waiting for review; English and German follow*
+
+### Kart 1: printf ile yazdırmak
+
+`printf` ekrana yazar. Metnin içine format tutucular koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 4;
+    int b = 6;
+    printf("%d ile %d toplami %d\n", a, b, a + b);
+    return 0;
+}
+```
+
+### Kart 2: Özel karakterler
+
+Bazı karakterler ters bölüyle yazılır:
+
+- `\n` yeni satır
+- `\t` sekme (tab)
+- `\\` ters bölü
+- `%%` yüzde işareti (çünkü tek `%` bir format tutucuyu başlatır)
+
+Tahmin et:
+
+*Predict:* output `100%`
+
+Options: `100%%` · `100%` · `100`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("100%%\n");
+    return 0;
+}
+```
+
+### Kart 3: scanf ile okumak
+
+`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin adresi).
+
+**Çalıştır**'a bas: program senden bir sayı isteyecek. Terminaldeki kutuya yaz ve Enter'a bas.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 0;
+    printf("Yasini gir: ");
+    scanf("%d", &yas);
+    printf("Gelecek yil %d olacaksin.\n", yas + 1);
+    return 0;
+}
+```
+
+### Kart 4: & unutulmasın
+
+Bu program bir sayı okuyup iki katını yazmalı, ama bir satırda önemli bir şey eksik.
+
+*Spot the bug:* line 6 — `scanf` değerin yazılacağı adresi ister: `&sayi` yazılmalı. `&` olmadan program çökebilir.
+
+- line 5: Kullanıcıya ne yazacağını söyleyen satır; doğru.
+- line 7: İki katını yazdıran satır doğru.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayi = 0;
+    printf("Bir sayi gir: ");
+    scanf("%d", sayi);
+    printf("%d\n", sayi * 2);
+    return 0;
+}
+```
+
+### Kart 5: Ondalıklı bir sayı oku
+
+*Fill the gap:* answers `f`, `&`
+
+Hints: `float` okurken kullanılan harf, yazdırırken kullandığınla aynı. · İkinci boşluk, değişkenin adresini veren işaret.
+
+```c
+#include <stdio.h>
+
+int main() {
+    float boy = 0;
+    printf("Boyunu gir: ");
+    scanf("%___", ___boy);
+    printf("Boyun %.2f\n", boy);
+    return 0;
+}
+```
+
+### Kart 6: Doğru tutucu
+
+*Quiz:* `double` tipinde bir değişkeni `scanf` ile okurken hangi format tutucuyu kullanırsın?
+
+- ✅ `%lf` — `scanf` `double` için `%lf` ister (`printf`'te `%f` yeterli).
+- ◻️ `%d` — `%d` tam sayılar içindir.
+- ◻️ `%c` — `%c` tek bir karakter okur.
+
+### Kart 7: Kendin dene
+
+*Challenge:* Programı `4 + 6 = 10` yazacak şekilde değiştir. Sonucu elle yazma; `a + b` kullan.
+
+Expected output: `4 + 6 = 10`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 4;
+    int b = 6;
+    printf("%d\n", a);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `printf` yazar, `scanf` okur.
+- Format tutucular değerlerin yerini gösterir: `%d`, `%f`, `%c`, `%lf` (`scanf` ile `double`).
+- `scanf`'te değişkenin önüne `&` koy.
+- `\n` yeni satır, `%%` yüzde işareti.
+
+---
+
+## ch1-t6 · C Operatörleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Aritmetik operatörler
+
+- `+` toplama, `-` çıkarma, `*` çarpma, `/` bölme
+- `%` kalan (mod): bölmeden kalan sayı
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 17;
+    int b = 5;
+    printf("%d + %d = %d\n", a, b, a + b);
+    printf("%d - %d = %d\n", a, b, a - b);
+    printf("%d * %d = %d\n", a, b, a * b);
+    printf("%d / %d = %d\n", a, b, a / b);
+    printf("%d %% %d = %d\n", a, b, a % b);
+    return 0;
+}
+```
+
+### Kart 2: Kalan operatörü
+
+`%` bölmeden kalanı verir. Bir sayının çift olup olmadığını anlamanın en kolay yolu budur: `sayi % 2` 0 ise sayı çifttir. Tahmin et:
+
+*Predict:* output `2`
+
+Options: `2` · `3` · `3.4`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("%d\n", 17 % 5);
+    return 0;
+}
+```
+
+### Kart 3: İşlem önceliği
+
+Matematikte olduğu gibi `*`, `/` ve `%`, `+` ve `-`'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:
+
+*Predict:* output `14`
+
+Options: `20` · `14` · `24`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("%d\n", 2 + 3 * 4);
+    return 0;
+}
+```
+
+### Kart 4: Karşılaştırma
+
+`==` eşit mi, `!=` eşit değil mi, `<`, `>`, `<=`, `>=`. Sonuç doğruysa `1`, yanlışsa `0` olur. Tahmin et:
+
+*Predict:* output `1`
+
+Options: `1` · `0` · `true`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("%d\n", 5 > 3);
+    return 0;
+}
+```
+
+### Kart 5: = ile ==
+
+*Quiz:* `x = 5` ile `x == 5` arasındaki fark nedir?
+
+- ✅ `=` atama yapar, `==` karşılaştırır. — `x = 5` x'e 5 yazar; `x == 5` x 5 mi diye sorar ve 1 ya da 0 verir.
+- ◻️ İkisi aynıdır. — Çok sık yapılan bir hata: `if (x = 5)` karşılaştırma değil, atamadır.
+- ◻️ `==` atama yapar, `=` karşılaştırır. — Tam tersi: atama tek `=`, karşılaştırma çift `==`.
+
+### Kart 6: Mantıksal operatörler
+
+- `&&` ve: iki koşul da doğruysa doğru.
+- `||` veya: koşullardan biri doğruysa doğru.
+- `!` değil: doğruyu yanlış, yanlışı doğru yapar.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 20;
+    int bilet = 1;
+    printf("Girebilir mi? %d\n", yas >= 18 && bilet == 1);
+    printf("Indirim var mi? %d\n", yas < 12 || yas > 65);
+    return 0;
+}
+```
+
+### Kart 7: Kısaltmalar
+
+`x += 3` demek `x = x + 3` demektir. `x++` x'i bir artırır. Tahminini yaz:
+
+*Predict:* output `9` (typed)
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    x += 3;
+    x++;
+    printf("%d\n", x);
+    return 0;
+}
+```
+
+### Kart 8: Çift mi?
+
+*Fill the gap:* answers `%`
+
+Hints: Bölmeden kalanı veren operatörü düşün.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayi = 14;
+    if (sayi ___ 2 == 0) {
+        printf("Cift\n");
+    }
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- Aritmetik: `+ - * / %`.
+- `*`, `/`, `%` önce yapılır; parantez sırayı değiştirir.
+- Karşılaştırma `1` ya da `0` verir; `==` karşılaştırma, `=` atamadır.
+- Mantıksal: `&&`, `||`, `!`.
+- `x += 3`, `x++` kısaltmalardır.
+
+---
+
+## ch1-t7 · C Programlamaya Giriş Örnekleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Öğrendiklerini birleştir
+
+Bu bölümde değişkenleri, tipleri, `printf`/`scanf`'i ve operatörleri gördün. Şimdi bunları küçük programlarda birlikte kullanacaksın.
+
+### Kart 2: Dikdörtgenin alanı
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int en = 8;
+    int boy = 5;
+    int alan = en * boy;
+    printf("Alan: %d\n", alan);
+    return 0;
+}
+```
+
+Değerleri değiştir ve tekrar çalıştır. Alanı ayrı bir değişkende tutmak, sonucu adlandırmanı sağlar.
+
+### Kart 3: Saniyeleri çevir
+
+*Challenge:* `dakika` ve `kalan` değişkenlerini `/` ve `%` ile hesapla; program `2 dakika 30 saniye` yazsın.
+
+Expected output: `2 dakika 30 saniye`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int saniye = 150;
+    int dakika = 0;
+    int kalan = 0;
+    printf("%d dakika %d saniye\n", dakika, kalan);
+    return 0;
+}
+```
+
+### Kart 4: Ortalama (tam sayı)
+
+İki notun ortalamasını hesaplayan bu program ne yazar?
+
+*Predict:* output `7`
+
+Options: `7` · `7.5` · `8`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 7;
+    int b = 8;
+    printf("%d\n", (a + b) / 2);
+    return 0;
+}
+```
+
+### Kart 5: Neden 7.0?
+
+Bu program `7.5` yazmalı, ama `7.0` yazıyor. Sorun hangi satırda?
+
+*Spot the bug:* line 6 — `toplam / adet` iki tam sayının bölmesi: önce `7` olur, sonra `float`'a çevrilir. `(float)toplam / adet` yazarsan bölme ondalıklı yapılır.
+
+- line 4: `toplam` tam sayı olabilir; sorun burada değil.
+- line 7: `%.1f` doğru; yazdırılan değer zaten yanlış.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int toplam = 15;
+    int adet = 2;
+    float ortalama = toplam / adet;
+    printf("%.1f\n", ortalama);
+    return 0;
+}
+```
+
+### Kart 6: Hafta ve gün
+
+Bir gün sayısı oku, kaç hafta kaç gün ettiğini yazdır. **Çalıştır**'a bas ve bir sayı gir (örneğin 23).
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int gun = 0;
+    printf("Kac gun? ");
+    scanf("%d", &gun);
+    printf("%d hafta %d gun\n", gun / 7, gun % 7);
+    return 0;
+}
+```
+
+### Kart 7: Hatırla
+
+*Quiz:* `int` tipindeki `toplam = 15` ve `adet = 2` için `7.5` sonucunu hangi ifade verir?
+
+- ✅ `(float)toplam / adet` — Bölmeden önce `toplam` ondalıklıya çevrilir, böylece küsurat kaybolmaz.
+- ◻️ `(float)(toplam / adet)` — Parantez içindeki tam sayı bölmesi önce yapılır: sonuç `7.0` olur.
+- ◻️ `toplam / adet` — İki tam sayının bölmesi `7` verir.
+
+### Kart 8: Özet
+
+- Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.
+- `/` ve `%` birlikte birim çevirmede çok işe yarar.
+- Tam sayı bölmesine dikkat: gerekiyorsa `(float)` ile çevir.
+
+Şimdi Bölüm 1'in problemlerini çözerek öğrendiklerini dene.
+
+---
+
+**Total:** 7 lessons, 60 cards.
