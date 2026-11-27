@@ -13,6 +13,8 @@ const NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
 const BLOCK_FIELDS = {
   text: ['text'],
   code: ['code'],
+  runnable: ['code'],
+  challenge: ['goal', 'code', 'expectedOutput'],
 };
 
 function readLessons(lang) {
@@ -41,6 +43,9 @@ function checkLesson(lang, id, lesson, errors) {
       const fields = BLOCK_FIELDS[b.type];
       if (!fields) errors.push(`${lang} ${id} card ${c + 1} block ${i + 1}: unknown type "${b.type}"`);
       else for (const f of fields) if (!b[f]) errors.push(`${lang} ${id} card ${c + 1} block ${i + 1}: missing ${f}`);
+      if (b.type === 'challenge' && b.expectedOutput && /[^\x00-\x7F]/.test(b.expectedOutput)) {
+        errors.push(`${lang} ${id} card ${c + 1} block ${i + 1}: expected output must be ASCII`);
+      }
     });
   });
 }
@@ -85,6 +90,8 @@ function dartBlock(b) {
   switch (b.type) {
     case 'text': return `TextBlock(${q(b.text)})`;
     case 'code': return `CodeBlock(${q(b.code)})`;
+    case 'runnable': return `RunnableBlock(${q(b.code)})`;
+    case 'challenge': return `ChallengeBlock(goal: ${q(b.goal)}, code: ${q(b.code)}, expectedOutput: ${q(b.expectedOutput)})`;
     default: throw new Error(`no Dart for block type ${b.type}`);
   }
 }
@@ -121,8 +128,23 @@ export function writeLessonsServer(lessons) {
 }
 
 const cell = (s) => String(s).replaceAll('|', '\\|').replaceAll('\n', '<br>');
-const blockText = (b) => (b.type === 'code' ? '```c\n' + b.code + '\n```' : b.text);
-const blockCell = (b) => (b.type === 'code' ? `<pre>${cell(b.code.replaceAll('<', '&lt;'))}</pre>` : cell(b.text));
+const pre = (code) => `<pre>${cell(code.replaceAll('<', '&lt;'))}</pre>`;
+function blockText(b) {
+  switch (b.type) {
+    case 'code': return '```c\n' + b.code + '\n```';
+    case 'runnable': return '*Runnable:*\n\n```c\n' + b.code + '\n```';
+    case 'challenge': return `*Challenge:* ${b.goal}\n\nExpected output: \`${b.expectedOutput.trimEnd().replaceAll('\n', '↵')}\`\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    default: return b.text;
+  }
+}
+function blockCell(b) {
+  switch (b.type) {
+    case 'code': return pre(b.code);
+    case 'runnable': return '*Runnable:* ' + pre(b.code);
+    case 'challenge': return `*Challenge:* ${cell(b.goal)}<br>Expected: \`${cell(b.expectedOutput.trimEnd())}\`` + pre(b.code);
+    default: return cell(b.text);
+  }
+}
 
 /** docs/translations/lessons-<lang>.md: Turkish on its own, others side by side. */
 export function writeLessonsReview(lang, lessons, topicTitles) {

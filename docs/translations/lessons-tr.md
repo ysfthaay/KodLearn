@@ -24,6 +24,8 @@ C hızlıdır ve bilgisayarın donanımına yakındır. Bu yüzden işletim sist
 
 Çoğu programcı yeni bir dile ekrana bir selam yazdırarak başlar. C'de bu program şöyle görünür:
 
+*Runnable:*
+
 ```c
 #include <stdio.h>
 
@@ -33,7 +35,7 @@ int main() {
 }
 ```
 
-Program çalışınca ekranda `Merhaba Dunya!` yazar.
+Program çalışınca ekranda `Merhaba Dunya!` yazar. **Çalıştır**'a basıp dene; istersen metni değiştirip tekrar çalıştır.
 
 ### Kart 4: Satır satır
 
@@ -52,13 +54,30 @@ int main() {
 - `return 0;`: programın sorunsuz bittiğini söyler.
 - `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir.
 
-### Kart 5: Kod nasıl çalışır?
+### Kart 5: Kendin dene
+
+Şimdi küçük bir değişiklik yap. Sadece tırnak içindeki metni değiştirmen yeterli.
+
+*Challenge:* Programı, ekrana Merhaba KodLearn! yazacak şekilde değiştir.
+
+Expected output: `Merhaba KodLearn!`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("Merhaba Dunya!\n");
+    return 0;
+}
+```
+
+### Kart 6: Kod nasıl çalışır?
 
 Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.
 
 KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.
 
-### Kart 6: Özet
+### Kart 7: Özet
 
 - C, hızlı ve donanıma yakın bir programlama dilidir.
 - Her C programı `main` fonksiyonundan başlar.
@@ -69,4 +88,4 @@ Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.
 
 ---
 
-**Total:** 1 lessons, 6 cards.
+**Total:** 1 lessons, 7 cards.

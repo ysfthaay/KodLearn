@@ -1394,4 +1394,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonFinishedMark => 'Lesson finished';
+
+  @override
+  String lessonEditableCode(String key) {
+    return 'Editable code. $key + Enter to run, Esc to leave the code field.';
+  }
+
+  @override
+  String get lessonOutput => 'Output';
+
+  @override
+  String get lessonNoOutput => '(The program printed nothing.)';
+
+  @override
+  String get lessonInputHint =>
+      'The program is waiting for input: type and press Enter';
+
+  @override
+  String get lessonStop => 'Stop';
+
+  @override
+  String get lessonResetCode => 'Back to the example';
+
+  @override
+  String get lessonEdited => 'edited';
+
+  @override
+  String get lessonChallengeTitle => 'Your turn';
+
+  @override
+  String get lessonChallengePass =>
+      'Correct! Your output matches the expected output.';
+
+  @override
+  String get lessonCompileProblem =>
+      'The code doesn\'t compile yet. The compiler\'s message is below.';
+
+  @override
+  String get lessonRunUnavailable =>
+      'The code couldn\'t be run right now. Check your connection and try again.';
 }

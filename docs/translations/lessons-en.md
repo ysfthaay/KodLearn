@@ -25,8 +25,8 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 | Türkçe | English |
 |---|---|
 | Çoğu programcı yeni bir dile ekrana bir selam yazdırarak başlar. C'de bu program şöyle görünür: | Most programmers start a new language by printing a greeting. In C, that program looks like this: |
-| <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n");<br>    return 0;<br>}</pre> | <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n");<br>    return 0;<br>}</pre> |
-| Program çalışınca ekranda `Merhaba Dunya!` yazar. | When the program runs, it prints `Hello World!` on the screen. |
+| *Runnable:* <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n");<br>    return 0;<br>}</pre> | *Runnable:* <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n");<br>    return 0;<br>}</pre> |
+| Program çalışınca ekranda `Merhaba Dunya!` yazar. **Çalıştır**'a basıp dene; istersen metni değiştirip tekrar çalıştır. | When the program runs, it prints `Hello World!` on the screen. Press **Run** to try it; change the text and run it again if you like. |
 
 ### 4. Satır satır → Line by line
 
@@ -35,13 +35,20 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 | <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n");<br>    return 0;<br>}</pre> | <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n");<br>    return 0;<br>}</pre> |
 | - `#include <stdio.h>`: ekrana yazmak için gereken araçları (`printf` gibi) programa ekler.<br>- `int main()`: programın başladığı yer. Her C programında bir `main` vardır.<br>- `printf("...")`: tırnak içindeki metni ekrana yazar. `\n` satır sonu demektir.<br>- `return 0;`: programın sorunsuz bittiğini söyler.<br>- `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir. | - `#include <stdio.h>`: adds the tools for printing (such as `printf`) to the program.<br>- `int main()`: where the program starts. Every C program has a `main`.<br>- `printf("...")`: prints the text in quotes. `\n` means a new line.<br>- `return 0;`: says the program finished without problems.<br>- Curly braces `{ }` mark the start and end of a block; `;` ends every statement. |
 
-### 5. Kod nasıl çalışır? → How does code run?
+### 5. Kendin dene → Try it yourself
+
+| Türkçe | English |
+|---|---|
+| Şimdi küçük bir değişiklik yap. Sadece tırnak içindeki metni değiştirmen yeterli. | Now make one small change. You only need to change the text in quotes. |
+| *Challenge:* Programı, ekrana Merhaba KodLearn! yazacak şekilde değiştir.<br>Expected: `Merhaba KodLearn!`<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n");<br>    return 0;<br>}</pre> | *Challenge:* Change the program so it prints Hello KodLearn!.<br>Expected: `Hello KodLearn!`<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n");<br>    return 0;<br>}</pre> |
+
+### 6. Kod nasıl çalışır? → How does code run?
 
 | Türkçe | English |
 |---|---|
 | Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.<br><br>KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler. | A computer doesn't understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.<br><br>KodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there's a typo, the compiler tells you which line it's on. |
 
-### 6. Özet → Summary
+### 7. Özet → Summary
 
 | Türkçe | English |
 |---|---|
@@ -49,4 +56,4 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 
 ---
 
-**Total:** 1 lessons, 6 cards.
+**Total:** 1 lessons, 7 cards.

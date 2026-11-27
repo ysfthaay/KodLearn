@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phase 0 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phase 0 done; Phase 1 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -45,7 +45,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
 
 ## Phases
 
-### Phase 0: Lesson player and format (built)
+### Phase 0: Lesson player and format ✅
 - A lesson data model in Dart, and an extended generator, with validation and review docs.
 - A new topic page: a card player with progress dots, Back/Next (buttons, ←/→ keys and swipe), and a "lesson finished" card that leads to practice.
 - `text` and `code` blocks, read-aloud for each card, and the reading settings (font, line spacing, text size).
@@ -65,11 +65,16 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - The sample lesson `ch1-t1` (6 cards) is written in all three languages.
 - *Not yet:* a "finished" mark in the command palette, which doesn't load user data yet. It comes with Phase 5's links.
 
-### Phase 1: Runnable examples
+### Phase 1: Runnable examples (built)
 - A `runnable` block: an editable copy of the example, Run (also Ctrl/⌘+Enter), a small terminal, and stdin when the program asks for input. It uses the existing WebSocket runner, so nothing is graded or recorded.
 - A `challenge` block ("Make it print 5 to 1"): the output is checked in the app with the same comparison as the editor (`output_diff.dart`), with a gentle line-by-line hint.
 - Reset to the original example; edits are kept per card while the lesson is open.
 - Tests: the block states (idle, running, output, error), challenge checks in every language.
+- *Built:*
+  - `runnable` and `challenge` blocks (`lib/widgets/lesson_runnable.dart`), on a new runner client `lib/services/code_runner.dart` that tests swap for a fake.
+  - Expected outputs of challenges must be ASCII.
+  - A backend test (`test/lesson-code.test.js`) compiles and runs every code block in every language, and fails if a challenge's starting code already prints its expected output.
+  - The sample lesson's first program is now runnable, and it has a new challenge card: "print Merhaba KodLearn!" (7 cards).
 
 ### Phase 2: Checks
 - `predict`: the learner picks or types a guess, then the real run reveals the output beside the guess. It is a reflection, not a test: any answer can continue.

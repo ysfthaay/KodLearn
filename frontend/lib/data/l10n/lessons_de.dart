@@ -14,12 +14,16 @@ const Map<String, Lesson> kLessonsDe = {
     ]),
     LessonCard(title: 'Dein erstes Programm', blocks: [
       TextBlock('Die meisten fangen mit einer neuen Sprache an, indem sie einen Gruß ausgeben. In C sieht dieses Programm so aus:'),
-      CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Hallo Welt!\\n");\n    return 0;\n}'),
-      TextBlock('Wenn das Programm läuft, steht auf dem Bildschirm `Hallo Welt!`.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("Hallo Welt!\\n");\n    return 0;\n}'),
+      TextBlock('Wenn das Programm läuft, steht auf dem Bildschirm `Hallo Welt!`. Drück auf **Ausführen**, um es auszuprobieren; ändere ruhig den Text und führ es noch einmal aus.'),
     ]),
     LessonCard(title: 'Zeile für Zeile', blocks: [
       CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Hallo Welt!\\n");\n    return 0;\n}'),
       TextBlock('- `#include <stdio.h>`: bindet die Werkzeuge zum Ausgeben (wie `printf`) ins Programm ein.\n- `int main()`: hier beginnt das Programm. Jedes C-Programm hat ein `main`.\n- `printf("...")`: gibt den Text in Anführungszeichen aus. `\\n` bedeutet neue Zeile.\n- `return 0;`: sagt, dass das Programm ohne Probleme beendet wurde.\n- Geschweifte Klammern `{ }` markieren Anfang und Ende eines Blocks; `;` steht am Ende jeder Anweisung.'),
+    ]),
+    LessonCard(title: 'Probier es selbst', blocks: [
+      TextBlock('Jetzt eine kleine Änderung. Du musst nur den Text in den Anführungszeichen ändern.'),
+      ChallengeBlock(goal: 'Ändere das Programm so, dass es Hallo KodLearn! ausgibt.', code: '#include <stdio.h>\n\nint main() {\n    printf("Hallo Welt!\\n");\n    return 0;\n}', expectedOutput: 'Hallo KodLearn!\n'),
     ]),
     LessonCard(title: 'Wie läuft Code?', blocks: [
       TextBlock('Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht.'),

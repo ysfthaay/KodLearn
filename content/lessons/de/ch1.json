@@ -6,40 +6,82 @@
         {
           "title": "Was ist C?",
           "blocks": [
-            { "type": "text", "text": "C ist eine Programmiersprache. Sie wurde 1972 von **Dennis Ritchie** bei den Bell Labs entwickelt.\n\nC ist schnell und nah an der Hardware des Computers. Deshalb sind Betriebssysteme (zum Beispiel Linux), Spiele-Engines und die kleinen Computer in Geräten wie Waschmaschinen oft in C geschrieben." }
+            {
+              "type": "text",
+              "text": "C ist eine Programmiersprache. Sie wurde 1972 von **Dennis Ritchie** bei den Bell Labs entwickelt.\n\nC ist schnell und nah an der Hardware des Computers. Deshalb sind Betriebssysteme (zum Beispiel Linux), Spiele-Engines und die kleinen Computer in Geräten wie Waschmaschinen oft in C geschrieben."
+            }
           ]
         },
         {
           "title": "Warum C lernen?",
           "blocks": [
-            { "type": "text", "text": "- Du siehst Schritt für Schritt, wie ein Computer seinen Speicher nutzt.\n- Viele Sprachen wie C++, Java und Python wurden von C beeinflusst; wer C kann, lernt sie leichter.\n- C ist eine kleine, schlichte Sprache: wenige Regeln, viel Übung." }
+            {
+              "type": "text",
+              "text": "- Du siehst Schritt für Schritt, wie ein Computer seinen Speicher nutzt.\n- Viele Sprachen wie C++, Java und Python wurden von C beeinflusst; wer C kann, lernt sie leichter.\n- C ist eine kleine, schlichte Sprache: wenige Regeln, viel Übung."
+            }
           ]
         },
         {
           "title": "Dein erstes Programm",
           "blocks": [
-            { "type": "text", "text": "Die meisten fangen mit einer neuen Sprache an, indem sie einen Gruß ausgeben. In C sieht dieses Programm so aus:" },
-            { "type": "code", "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}" },
-            { "type": "text", "text": "Wenn das Programm läuft, steht auf dem Bildschirm `Hallo Welt!`." }
+            {
+              "type": "text",
+              "text": "Die meisten fangen mit einer neuen Sprache an, indem sie einen Gruß ausgeben. In C sieht dieses Programm so aus:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Wenn das Programm läuft, steht auf dem Bildschirm `Hallo Welt!`. Drück auf **Ausführen**, um es auszuprobieren; ändere ruhig den Text und führ es noch einmal aus."
+            }
           ]
         },
         {
           "title": "Zeile für Zeile",
           "blocks": [
-            { "type": "code", "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}" },
-            { "type": "text", "text": "- `#include <stdio.h>`: bindet die Werkzeuge zum Ausgeben (wie `printf`) ins Programm ein.\n- `int main()`: hier beginnt das Programm. Jedes C-Programm hat ein `main`.\n- `printf(\"...\")`: gibt den Text in Anführungszeichen aus. `\\n` bedeutet neue Zeile.\n- `return 0;`: sagt, dass das Programm ohne Probleme beendet wurde.\n- Geschweifte Klammern `{ }` markieren Anfang und Ende eines Blocks; `;` steht am Ende jeder Anweisung." }
+            {
+              "type": "code",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "- `#include <stdio.h>`: bindet die Werkzeuge zum Ausgeben (wie `printf`) ins Programm ein.\n- `int main()`: hier beginnt das Programm. Jedes C-Programm hat ein `main`.\n- `printf(\"...\")`: gibt den Text in Anführungszeichen aus. `\\n` bedeutet neue Zeile.\n- `return 0;`: sagt, dass das Programm ohne Probleme beendet wurde.\n- Geschweifte Klammern `{ }` markieren Anfang und Ende eines Blocks; `;` steht am Ende jeder Anweisung."
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jetzt eine kleine Änderung. Du musst nur den Text in den Anführungszeichen ändern."
+            },
+            {
+              "type": "challenge",
+              "goal": "Ändere das Programm so, dass es Hallo KodLearn! ausgibt.",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}",
+              "expectedOutput": "Hallo KodLearn!\n"
+            }
           ]
         },
         {
           "title": "Wie läuft Code?",
           "blocks": [
-            { "type": "text", "text": "Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht." }
+            {
+              "type": "text",
+              "text": "Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht."
+            }
           ]
         },
         {
           "title": "Zusammenfassung",
           "blocks": [
-            { "type": "text", "text": "- C ist eine schnelle Programmiersprache, nah an der Hardware.\n- Jedes C-Programm beginnt in der Funktion `main`.\n- `printf` gibt etwas auf dem Bildschirm aus, `\\n` beginnt eine neue Zeile.\n- Ein Compiler macht aus Code etwas, das laufen kann.\n\nNächster Schritt: Löse die erste Aufgabe und schreib deine eigene `printf`-Zeile." }
+            {
+              "type": "text",
+              "text": "- C ist eine schnelle Programmiersprache, nah an der Hardware.\n- Jedes C-Programm beginnt in der Funktion `main`.\n- `printf` gibt etwas auf dem Bildschirm aus, `\\n` beginnt eine neue Zeile.\n- Ein Compiler macht aus Code etwas, das laufen kann.\n\nNächster Schritt: Löse die erste Aufgabe und schreib deine eigene `printf`-Zeile."
+            }
           ]
         }
       ]

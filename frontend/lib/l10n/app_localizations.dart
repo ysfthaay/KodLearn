@@ -2433,6 +2433,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ders bitti'**
   String get lessonFinishedMark;
+
+  /// No description provided for @lessonEditableCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlenebilir kod. Çalıştırmak için {key} + Enter, kod alanından çıkmak için Esc.'**
+  String lessonEditableCode(String key);
+
+  /// No description provided for @lessonOutput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıktı'**
+  String get lessonOutput;
+
+  /// No description provided for @lessonNoOutput.
+  ///
+  /// In tr, this message translates to:
+  /// **'(Program hiçbir şey yazdırmadı.)'**
+  String get lessonNoOutput;
+
+  /// No description provided for @lessonInputHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Program girdi bekliyor: yaz ve Enter\'a bas'**
+  String get lessonInputHint;
+
+  /// No description provided for @lessonStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durdur'**
+  String get lessonStop;
+
+  /// No description provided for @lessonResetCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örneğe dön'**
+  String get lessonResetCode;
+
+  /// No description provided for @lessonEdited.
+  ///
+  /// In tr, this message translates to:
+  /// **'düzenlendi'**
+  String get lessonEdited;
+
+  /// No description provided for @lessonChallengeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get lessonChallengeTitle;
+
+  /// No description provided for @lessonChallengePass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru! Çıktın beklenen çıktıyla aynı.'**
+  String get lessonChallengePass;
+
+  /// No description provided for @lessonCompileProblem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod henüz derlenmiyor. Derleyicinin mesajı aşağıda.'**
+  String get lessonCompileProblem;
+
+  /// No description provided for @lessonRunUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene.'**
+  String get lessonRunUnavailable;
 }
 
 class _AppLocalizationsDelegate

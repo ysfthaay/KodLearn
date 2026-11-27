@@ -14,12 +14,16 @@ const Map<String, Lesson> kLessonsEn = {
     ]),
     LessonCard(title: 'Your first program', blocks: [
       TextBlock('Most programmers start a new language by printing a greeting. In C, that program looks like this:'),
-      CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}'),
-      TextBlock('When the program runs, it prints `Hello World!` on the screen.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}'),
+      TextBlock('When the program runs, it prints `Hello World!` on the screen. Press **Run** to try it; change the text and run it again if you like.'),
     ]),
     LessonCard(title: 'Line by line', blocks: [
       CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}'),
       TextBlock('- `#include <stdio.h>`: adds the tools for printing (such as `printf`) to the program.\n- `int main()`: where the program starts. Every C program has a `main`.\n- `printf("...")`: prints the text in quotes. `\\n` means a new line.\n- `return 0;`: says the program finished without problems.\n- Curly braces `{ }` mark the start and end of a block; `;` ends every statement.'),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      TextBlock('Now make one small change. You only need to change the text in quotes.'),
+      ChallengeBlock(goal: 'Change the program so it prints Hello KodLearn!.', code: '#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}', expectedOutput: 'Hello KodLearn!\n'),
     ]),
     LessonCard(title: 'How does code run?', blocks: [
       TextBlock('A computer doesn\'t understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.\n\nKodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there\'s a typo, the compiler tells you which line it\'s on.'),

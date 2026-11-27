@@ -1344,4 +1344,41 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lessonFinishedMark => 'Ders bitti';
+
+  @override
+  String lessonEditableCode(String key) {
+    return 'Düzenlenebilir kod. Çalıştırmak için $key + Enter, kod alanından çıkmak için Esc.';
+  }
+
+  @override
+  String get lessonOutput => 'Çıktı';
+
+  @override
+  String get lessonNoOutput => '(Program hiçbir şey yazdırmadı.)';
+
+  @override
+  String get lessonInputHint => 'Program girdi bekliyor: yaz ve Enter\'a bas';
+
+  @override
+  String get lessonStop => 'Durdur';
+
+  @override
+  String get lessonResetCode => 'Örneğe dön';
+
+  @override
+  String get lessonEdited => 'düzenlendi';
+
+  @override
+  String get lessonChallengeTitle => 'Sıra sende';
+
+  @override
+  String get lessonChallengePass => 'Doğru! Çıktın beklenen çıktıyla aynı.';
+
+  @override
+  String get lessonCompileProblem =>
+      'Kod henüz derlenmiyor. Derleyicinin mesajı aşağıda.';
+
+  @override
+  String get lessonRunUnavailable =>
+      'Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene.';
 }

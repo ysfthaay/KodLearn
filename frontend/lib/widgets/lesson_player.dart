@@ -6,6 +6,7 @@ import '../l10n/languages.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
+import 'lesson_runnable.dart';
 import 'lesson_text.dart';
 import 'read_aloud.dart';
 import 'tap_target.dart';
@@ -50,6 +51,9 @@ class _LessonPlayerState extends State<LessonPlayer> {
   late int _index;
   bool _finishing = false;
   LessonCompletion? _completion;
+
+  /// Code the learner changed, kept while the lesson is open.
+  final LessonEdits _edits = {};
 
   int get _cardCount => widget.lesson.cards.length;
   bool get _atEnd => _index >= _cardCount;
@@ -164,11 +168,13 @@ class _LessonPlayerState extends State<LessonPlayer> {
           switch (b) {
             TextBlock(:final text) => plainLessonText(text),
             // Spoken as "(code example)" by the read-aloud cleaner.
-            CodeBlock(:final code) => '```$code```',
+            CodeBlock(:final code) || RunnableBlock(:final code) => '```$code```',
+            ChallengeBlock(:final goal) => goal,
           },
       ].join('\n\n');
 
   Widget _card(BuildContext context, LessonCard card) {
+    final c = widget.lesson.cards.indexOf(card);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -177,12 +183,19 @@ class _LessonPlayerState extends State<LessonPlayer> {
           child: Text(card.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kod.ink)),
         ),
         const SizedBox(height: 14),
-        for (final b in card.blocks)
+        for (final (i, b) in card.blocks.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: switch (b) {
               TextBlock(:final text) => LessonText(text),
               CodeBlock(:final code) => LessonCode(code),
+              RunnableBlock(:final code) => LessonRunnable(code: code, editKey: '$c:$i', edits: _edits),
+              ChallengeBlock(:final goal, :final code, :final expectedOutput) => LessonRunnable(
+                  code: code,
+                  editKey: '$c:$i',
+                  edits: _edits,
+                  goal: LessonGoal(goal: goal, expectedOutput: expectedOutput),
+                ),
             },
           ),
       ],

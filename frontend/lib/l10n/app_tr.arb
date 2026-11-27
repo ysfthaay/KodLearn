@@ -826,5 +826,23 @@
   "lessonAlreadyDone": "Bu dersi daha önce bitirmiştin.",
   "lessonRestart": "Baştan başla",
   "lessonToProblems": "Problemlere geç",
-  "lessonFinishedMark": "Ders bitti"
+  "lessonFinishedMark": "Ders bitti",
+  "lessonEditableCode": "Düzenlenebilir kod. Çalıştırmak için {key} + Enter, kod alanından çıkmak için Esc.",
+  "@lessonEditableCode": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonOutput": "Çıktı",
+  "lessonNoOutput": "(Program hiçbir şey yazdırmadı.)",
+  "lessonInputHint": "Program girdi bekliyor: yaz ve Enter'a bas",
+  "lessonStop": "Durdur",
+  "lessonResetCode": "Örneğe dön",
+  "lessonEdited": "düzenlendi",
+  "lessonChallengeTitle": "Sıra sende",
+  "lessonChallengePass": "Doğru! Çıktın beklenen çıktıyla aynı.",
+  "lessonCompileProblem": "Kod henüz derlenmiyor. Derleyicinin mesajı aşağıda.",
+  "lessonRunUnavailable": "Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene."
 }

@@ -38,7 +38,7 @@ class EditorPage extends StatefulWidget {
 class _EditorPageState extends State<EditorPage> {
   // Custom controller paints the same text with token-level colors via
   // `buildTextSpan`. The TextField itself doesn't need to know.
-  final _codeController = _CSyntaxController(text: starterCodeFor(null, greeting: 'Merhaba Dunya!'));
+  final _codeController = CSyntaxController(text: starterCodeFor(null, greeting: 'Merhaba Dunya!'));
 
   /// Starter greetings per language, to recognise an untouched starter.
   static final Map<String, String> _greetings = {
@@ -1766,14 +1766,3 @@ class _TerminalRunButtonState extends State<_TerminalRunButton> {
 // TextField is otherwise untouched: cursor, selection, and editing all
 // continue to work as they would with a plain TextEditingController.
 // ─────────────────────────────────────────────────────────────────────────────
-class _CSyntaxController extends TextEditingController {
-  _CSyntaxController({super.text});
-
-  @override
-  TextSpan buildTextSpan({
-    required BuildContext context,
-    TextStyle? style,
-    required bool withComposing,
-  }) =>
-      highlightC(text, style ?? const TextStyle());
-}

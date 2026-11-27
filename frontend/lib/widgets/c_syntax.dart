@@ -56,3 +56,12 @@ TextSpan highlightC(String src, TextStyle base) {
   if (cursor < src.length) children.add(TextSpan(text: src.substring(cursor), style: base));
   return TextSpan(style: base, children: children);
 }
+
+/// A text controller that paints C code highlighted.
+class CSyntaxController extends TextEditingController {
+  CSyntaxController({super.text});
+
+  @override
+  TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) =>
+      highlightC(text, style ?? const TextStyle());
+}

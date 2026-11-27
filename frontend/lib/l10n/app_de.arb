@@ -388,5 +388,16 @@
   "lessonAlreadyDone": "Diese Lektion hast du schon abgeschlossen.",
   "lessonRestart": "Von vorn beginnen",
   "lessonToProblems": "Zu den Aufgaben",
-  "lessonFinishedMark": "Lektion abgeschlossen"
+  "lessonFinishedMark": "Lektion abgeschlossen",
+  "lessonEditableCode": "Bearbeitbarer Code. {key} + Enter zum Ausführen, Esc zum Verlassen des Codefelds.",
+  "lessonOutput": "Ausgabe",
+  "lessonNoOutput": "(Das Programm hat nichts ausgegeben.)",
+  "lessonInputHint": "Das Programm wartet auf eine Eingabe: tippen und Enter drücken",
+  "lessonStop": "Stoppen",
+  "lessonResetCode": "Zurück zum Beispiel",
+  "lessonEdited": "bearbeitet",
+  "lessonChallengeTitle": "Du bist dran",
+  "lessonChallengePass": "Richtig! Deine Ausgabe stimmt mit der erwarteten überein.",
+  "lessonCompileProblem": "Der Code lässt sich noch nicht kompilieren. Die Meldung des Compilers steht unten.",
+  "lessonRunUnavailable": "Der Code konnte gerade nicht ausgeführt werden. Prüfe deine Verbindung und versuch es noch einmal."
 }

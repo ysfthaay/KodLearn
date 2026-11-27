@@ -26,6 +26,21 @@ class CodeBlock extends LessonBlock {
   const CodeBlock(this.code);
 }
 
+/// Editable C code with its own Run button and terminal (Phase 1).
+class RunnableBlock extends LessonBlock {
+  final String code;
+  const RunnableBlock(this.code);
+}
+
+/// "Change one thing": a goal, starting code, and the output that shows the
+/// goal is reached (Phase 1). Checked in the app, never graded.
+class ChallengeBlock extends LessonBlock {
+  final String goal;
+  final String code;
+  final String expectedOutput;
+  const ChallengeBlock({required this.goal, required this.code, required this.expectedOutput});
+}
+
 class LessonCard {
   final String title;
   final List<LessonBlock> blocks;

@@ -388,5 +388,16 @@
   "lessonAlreadyDone": "You finished this lesson before.",
   "lessonRestart": "Start again",
   "lessonToProblems": "Go to the problems",
-  "lessonFinishedMark": "Lesson finished"
+  "lessonFinishedMark": "Lesson finished",
+  "lessonEditableCode": "Editable code. {key} + Enter to run, Esc to leave the code field.",
+  "lessonOutput": "Output",
+  "lessonNoOutput": "(The program printed nothing.)",
+  "lessonInputHint": "The program is waiting for input: type and press Enter",
+  "lessonStop": "Stop",
+  "lessonResetCode": "Back to the example",
+  "lessonEdited": "edited",
+  "lessonChallengeTitle": "Your turn",
+  "lessonChallengePass": "Correct! Your output matches the expected output.",
+  "lessonCompileProblem": "The code doesn't compile yet. The compiler's message is below.",
+  "lessonRunUnavailable": "The code couldn't be run right now. Check your connection and try again."
 }

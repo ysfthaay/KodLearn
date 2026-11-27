@@ -14,12 +14,16 @@ const Map<String, Lesson> kLessonsTr = {
     ]),
     LessonCard(title: 'İlk programın', blocks: [
       TextBlock('Çoğu programcı yeni bir dile ekrana bir selam yazdırarak başlar. C\'de bu program şöyle görünür:'),
-      CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}'),
-      TextBlock('Program çalışınca ekranda `Merhaba Dunya!` yazar.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}'),
+      TextBlock('Program çalışınca ekranda `Merhaba Dunya!` yazar. **Çalıştır**\'a basıp dene; istersen metni değiştirip tekrar çalıştır.'),
     ]),
     LessonCard(title: 'Satır satır', blocks: [
       CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}'),
       TextBlock('- `#include <stdio.h>`: ekrana yazmak için gereken araçları (`printf` gibi) programa ekler.\n- `int main()`: programın başladığı yer. Her C programında bir `main` vardır.\n- `printf("...")`: tırnak içindeki metni ekrana yazar. `\\n` satır sonu demektir.\n- `return 0;`: programın sorunsuz bittiğini söyler.\n- `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir.'),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      TextBlock('Şimdi küçük bir değişiklik yap. Sadece tırnak içindeki metni değiştirmen yeterli.'),
+      ChallengeBlock(goal: 'Programı, ekrana Merhaba KodLearn! yazacak şekilde değiştir.', code: '#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}', expectedOutput: 'Merhaba KodLearn!\n'),
     ]),
     LessonCard(title: 'Kod nasıl çalışır?', blocks: [
       TextBlock('Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**\'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.'),
