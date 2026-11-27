@@ -37,10 +37,22 @@ class EditorPage extends StatefulWidget {
 class _EditorPageState extends State<EditorPage> {
   // Custom controller paints the same text with token-level colors via
   // `buildTextSpan`. The TextField itself doesn't need to know.
-  final _codeController = _CSyntaxController(text: _starterCode('Merhaba Dunya!'));
+  final _codeController = _CSyntaxController(text: starterCodeFor(null, greeting: 'Merhaba Dunya!'));
 
-  /// The code a fresh editor starts with; the greeting follows the language.
-  static String _starterCode(String greeting) => '#include <stdio.h>\n\nint main() {\n    printf("$greeting\\n");\n    return 0;\n}';
+  /// Starter greetings per language, to recognise an untouched starter.
+  static final Map<String, String> _greetings = {
+    for (final (code, _) in kAppLanguages) code: lookupAppLocalizations(Locale(code)).starterGreeting,
+  };
+
+  /// Untouched starter code (any language, or plain hello world) becomes this
+  /// problem's skeleton in the current language; anything typed stays.
+  void _refreshStarter() {
+    final id = _problem?['id'] as String?;
+    if (isUntouchedStarter(_codeController.text, id, _greetings)) {
+      final starter = starterCodeFor(id, greeting: context.l10n.starterGreeting, language: contentLanguage);
+      if (_codeController.text != starter) _codeController.text = starter;
+    }
+  }
 
   final _chatController = TextEditingController();
   final _chatScrollController = ScrollController();
@@ -142,14 +154,7 @@ class _EditorPageState extends State<EditorPage> {
     // shared link still opens the right problem.
     final id = GoRouterState.of(context).uri.queryParameters['id'];
     _problem = findProblemById(id)?.toMap();
-    // Untouched starter code follows the language; anything typed stays.
-    for (final (code, _) in kAppLanguages) {
-      final greeting = lookupAppLocalizations(Locale(code)).starterGreeting;
-      if (_codeController.text == _starterCode(greeting)) {
-        _codeController.text = _starterCode(context.l10n.starterGreeting);
-        break;
-      }
-    }
+    _refreshStarter();
     // Kick off the session restore exactly once, after _problem is known.
     if (!_sessionInitialised && _problem != null) {
       _sessionInitialised = true;
@@ -482,6 +487,9 @@ class _EditorPageState extends State<EditorPage> {
         // Restore code only if there is meaningful saved content.
         if (savedCode != null && savedCode.trim().isNotEmpty) {
           _codeController.text = savedCode;
+          // A saved but untouched starter (e.g. hello world from before the
+          // templates, or another language's) becomes today's template.
+          _refreshStarter();
         }
 
         // "Son oturum" toast: only if the learner wants info messages

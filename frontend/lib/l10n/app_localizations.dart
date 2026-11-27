@@ -2337,6 +2337,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'kod örneği'**
   String get readAloudCodeExample;
+
+  /// No description provided for @progressRingDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'tamam'**
+  String get progressRingDone;
 }
 
 class _AppLocalizationsDelegate

@@ -1287,4 +1287,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get readAloudCodeExample => 'kod örneği';
+
+  @override
+  String get progressRingDone => 'tamam';
 }

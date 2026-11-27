@@ -94,3 +94,67 @@ String shortChapterTitle(String title) {
   final i = title.indexOf(':');
   return i < 0 ? title : title.substring(i + 1).trim();
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Starter code. A problem the learner hasn't touched opens with a skeleton
+// built from its reviewed steps, as numbered comments in the content
+// language: no solution, the same plan as the checklist. Steps that belong
+// outside `main` (functions, structs) go above it. Without a problem, the
+// editor opens with hello world.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Step numbers (1-based) that go above `main`: function and struct
+/// definitions. The same in every language (step lists align by index).
+const Map<String, Set<int>> _stepsAboveMain = {
+  '11': {1, 2, 3},
+  '12': {1, 2},
+  '13': {1, 2, 3},
+  '14': {1, 2},
+  '15': {1, 2},
+  '25': {1, 2},
+  '26': {1},
+  '27': {1},
+  '28': {1, 3},
+};
+
+/// Steps the skeleton already does (include stdio.h, write main, return 0).
+const Map<String, Set<int>> _stepsInSkeleton = {
+  '1': {1, 2, 4},
+};
+
+/// The starter for the editor: hello world printing [greeting] when there's
+/// no problem, otherwise the problem's step skeleton in [language].
+String starterCodeFor(String? problemId, {required String greeting, String? language}) {
+  final steps = problemId == null ? null : problemSteps(problemId, language);
+  if (steps == null) {
+    return '#include <stdio.h>\n\nint main() {\n    printf("$greeting\\n");\n    return 0;\n}';
+  }
+  final above = _stepsAboveMain[problemId] ?? const <int>{};
+  final skip = _stepsInSkeleton[problemId] ?? const <int>{};
+  String comment(int i) => '// ${i + 1}. ${steps[i].replaceAll('`', '')}';
+  final outside = [for (var i = 0; i < steps.length; i++) if (above.contains(i + 1)) comment(i)];
+  final inside = [
+    for (var i = 0; i < steps.length; i++)
+      if (!above.contains(i + 1) && !skip.contains(i + 1)) '    ${comment(i)}',
+  ];
+  return [
+    '#include <stdio.h>',
+    '',
+    if (outside.isNotEmpty) ...[...outside, ''],
+    'int main() {',
+    ...inside,
+    '',
+    '    return 0;',
+    '}',
+  ].join('\n');
+}
+
+/// Whether [code] is an untouched starter (any language) for [problemId] or
+/// the plain hello world, so it may be swapped for the current language's.
+bool isUntouchedStarter(String code, String? problemId, Map<String, String> greetings) {
+  for (final MapEntry(key: lang, value: greeting) in greetings.entries) {
+    if (code == starterCodeFor(null, greeting: greeting)) return true;
+    if (problemId != null && code == starterCodeFor(problemId, greeting: greeting, language: lang)) return true;
+  }
+  return false;
+}

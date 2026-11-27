@@ -70,4 +70,44 @@ void main() {
     expect(shortChapterTitle('Chapter 5: Pointers'), 'Pointers');
     expect(shortChapterTitle('Arrays'), 'Arrays');
   });
+
+  group('starter templates', () {
+    const greetings = {'tr': 'Merhaba Dunya!', 'en': 'Hello World!', 'de': 'Hallo Welt!'};
+
+    test('every problem, every language: a compilable skeleton with its steps as comments', () {
+      for (final lang in ['tr', 'en', 'de']) {
+        for (final p in kProblemsTr) {
+          final code = starterCodeFor(p.id, greeting: greetings[lang]!, language: lang);
+          expect(code, startsWith('#include <stdio.h>\n'), reason: '$lang ${p.id}');
+          expect(code, contains('int main() {'));
+          expect(code, contains('    return 0;\n}'));
+          expect(RegExp(r'^\s*// \d+\. ', multiLine: true).hasMatch(code), isTrue, reason: '$lang ${p.id}');
+          // Comments only: no statements beyond the skeleton (never the solution).
+          final statements = code
+              .split('\n')
+              .map((l) => l.trim())
+              .where((l) => l.isNotEmpty && !l.startsWith('//'))
+              .toList();
+          expect(statements, ['#include <stdio.h>', 'int main() {', 'return 0;', '}'], reason: '$lang ${p.id}');
+          if (lang != 'tr') expect(code, isNot(matches(_turkishOnly)), reason: '$lang ${p.id}');
+        }
+      }
+    });
+
+    test('function and struct steps sit above main', () {
+      final code = starterCodeFor('11', greeting: '', language: 'en');
+      expect(code.indexOf('// 1. Define a function called factorial'), lessThan(code.indexOf('int main()')));
+      expect(code.indexOf('// 4. In main'), greaterThan(code.indexOf('int main()')));
+    });
+
+    test("an untouched starter in any language is recognised, the learner's code isn't", () {
+      for (final lang in ['tr', 'en', 'de']) {
+        expect(isUntouchedStarter(starterCodeFor('7', greeting: greetings[lang]!, language: lang), '7', greetings), isTrue);
+        expect(isUntouchedStarter(starterCodeFor(null, greeting: greetings[lang]!), '7', greetings), isTrue);
+      }
+      final edited = starterCodeFor('7', greeting: '', language: 'en').replaceFirst('return 0;', 'int n = 14;\n    return 0;');
+      expect(isUntouchedStarter(edited, '7', greetings), isFalse);
+      expect(isUntouchedStarter(starterCodeFor('8', greeting: '', language: 'en'), '7', greetings), isFalse);
+    });
+  });
 }

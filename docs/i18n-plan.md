@@ -64,10 +64,13 @@
 - *Built:* `backend/src/i18n/index.js` picks the language (`Accept-Language`, or `lang` on WebSocket runs, Turkish as the fallback) and holds about 20 server messages in three languages. `getProblem(id, lang)` reads `backend/src/data/l10n/<lang>.json`, which the generator writes, so task text, expected output and Koda's concepts follow the learner's language, while ids, chapters and unlocks don't change. The grader folds case per language and knows the negators of all three languages (`not`, `keine`, `degil` …). Koda's instructions stay in Turkish with one language rule, written in both Turkish and the target language, and hints use a per-language schema. Read-aloud picks a tr-TR, en-US or de-DE voice, and falls back to any voice of that language.
 - *Deploy:* backend and frontend together again: the new app sends `Accept-Language`; an old server simply answers in Turkish.
 
-### Phase 4: Review and polish
+### Phase 4: Review and polish (in progress)
 - Yusuf reviews the drafts, and Claude applies the fixes.
 - Check every page in each language in the browser, in light and dark mode, including large text.
 - Add English and German notes to the user-testing guide.
+- *Done so far:* terms are consistent ("leaderboard"/"Bestenliste" everywhere). The testing guide has an English/German section, with the tasks translated and a "leftover Turkish" line in the note template. The browser check (signed in; German dark, German light with very large text, English profile) found a hard-coded "tamam" in the profile's progress ring and month names cut to two letters in the heatmap; both are fixed, and the leak test now also catches common Turkish words without Turkish-only letters. The "Bald verfügbar"/"Yakında" card is hidden once every setting is ready.
+- *Starter templates:* a problem the learner hasn't touched opens with a skeleton in the learner's language: `#include <stdio.h>`, `main`, and the problem's steps as numbered comments, with function and struct steps above `main`. These are comments only, never the solution. Built from the reviewed steps (`starterCodeFor` in `content_translation.dart`), so they need no separate translation. An untouched template, including an old saved hello world, switches language with the app; code the learner has typed is never changed.
+- *Waiting for:* Yusuf's review of `docs/translations/content-*.md` and the interface wording.
 
 ---
 

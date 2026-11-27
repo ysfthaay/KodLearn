@@ -107,8 +107,13 @@ class ActivityHeatmap extends StatelessWidget {
                       width: cellSize + cellGap,
                       child: label == null
                           ? const SizedBox.shrink()
+                          // A label may be wider than one column ("Dez.", "Ara");
+                          // it never wraps and simply runs into the next,
+                          // empty column.
                           : Text(
                               label,
+                              softWrap: false,
+                              overflow: TextOverflow.visible,
                               style: TextStyle(
                                 fontSize: 9,
                                 color: _kSubtitle,

@@ -324,14 +324,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setShowLeaderboard => 'Show the leaderboard';
 
   @override
-  String get setShowLeaderboardDesc => 'When off, the ranking card is hidden.';
+  String get setShowLeaderboardDesc =>
+      'When off, the leaderboard card is hidden.';
 
   @override
-  String get setHideMe => 'Hide me from the ranking';
+  String get setHideMe => 'Hide me from the leaderboard';
 
   @override
   String get setHideMeDesc =>
-      'Nobody sees your name on the leaderboard; the ranking continues with the people after you.';
+      'Nobody sees your name on the leaderboard; the list continues with the people after you.';
 
   @override
   String get setGroupReading => 'Reading';
@@ -714,7 +715,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDataYet => 'No data yet.';
 
   @override
-  String get hiddenFromRanking => 'You don\'t appear in the ranking.';
+  String get hiddenFromRanking => 'You don\'t appear on the leaderboard.';
 
   @override
   String get lockedChapter => 'Locked Chapter';
@@ -1330,4 +1331,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readAloudCodeExample => 'code example';
+
+  @override
+  String get progressRingDone => 'done';
 }

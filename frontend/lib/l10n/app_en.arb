@@ -95,9 +95,9 @@
   "setRestDays": "Rest day",
   "setRestDaysDesc": "Taking one day off a week doesn't break your streak. That day shows with a moon in the week row.",
   "setShowLeaderboard": "Show the leaderboard",
-  "setShowLeaderboardDesc": "When off, the ranking card is hidden.",
-  "setHideMe": "Hide me from the ranking",
-  "setHideMeDesc": "Nobody sees your name on the leaderboard; the ranking continues with the people after you.",
+  "setShowLeaderboardDesc": "When off, the leaderboard card is hidden.",
+  "setHideMe": "Hide me from the leaderboard",
+  "setHideMeDesc": "Nobody sees your name on the leaderboard; the list continues with the people after you.",
   "setGroupReading": "Reading",
   "setReadAloud": "Read aloud",
   "setReadAloudDesc": "Adds a speaker button next to the task and Koda's answers, read by your browser's voice for your language. The text never leaves your device. If your device has no voice for the language, the button doesn't show.",
@@ -212,7 +212,7 @@
   "quickReference": "Quick Reference",
   "leaderboard": "Leaderboard",
   "noDataYet": "No data yet.",
-  "hiddenFromRanking": "You don't appear in the ranking.",
+  "hiddenFromRanking": "You don't appear on the leaderboard.",
   "lockedChapter": "Locked Chapter",
   "quickTip1": "In C, pointers are the basis of memory management. They hold the address of data.",
   "quickTip2": "When you use `scanf`, remember to pass the variable's address (&).",
@@ -372,5 +372,6 @@
   "runningShort": "Running",
   "breakDialogBody": "You've focused for {work} minutes. Get up for {rest} minutes, move a little, drink some water. Your code will be waiting here.",
   "starterGreeting": "Hello World!",
-  "readAloudCodeExample": "code example"
+  "readAloudCodeExample": "code example",
+  "progressRingDone": "done"
 }

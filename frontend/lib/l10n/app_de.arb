@@ -95,12 +95,12 @@
   "setRestDays": "Ruhetag",
   "setRestDaysDesc": "Ein freier Tag pro Woche unterbricht deine Serie nicht. Dieser Tag erscheint in der Wochenzeile mit einem Mond.",
   "setShowLeaderboard": "Bestenliste anzeigen",
-  "setShowLeaderboardDesc": "Wenn aus, ist die Ranglistenkarte ausgeblendet.",
-  "setHideMe": "Mich nicht in der Rangliste zeigen",
-  "setHideMeDesc": "Niemand sieht deinen Namen in der Bestenliste; die Rangliste geht mit den Nächsten weiter.",
+  "setShowLeaderboardDesc": "Wenn aus, ist die Karte mit der Bestenliste ausgeblendet.",
+  "setHideMe": "Mich nicht in der Bestenliste zeigen",
+  "setHideMeDesc": "Niemand sieht deinen Namen in der Bestenliste; die Liste geht mit den Nächsten weiter.",
   "setGroupReading": "Lesen",
   "setReadAloud": "Vorlesen",
-  "setReadAloudDesc": "Fügt neben der Aufgabe und Kodas Antworten einen Lautsprecher-Knopf hinzu, vorgelesen von der Stimme deines Browsers für deine Sprache. Der Text verlässt dein Gerät nicht. Hat dein Gerät keine Stimme für die Sprache, erscheint der Knopf nicht.",
+  "setReadAloudDesc": "Fügt neben der Aufgabe und Kodas Antworten einen Lautsprecher-Knopf hinzu. Die Stimme deines Browsers liest in deiner Sprache vor; der Text verlässt dein Gerät nicht. Hat dein Gerät keine Stimme für die Sprache, erscheint der Knopf nicht.",
   "setBannerSubtitle": "Passe KodLearn an dich an. Änderungen gelten sofort.",
   "setResetDefaults": "Standard wiederherstellen",
   "setActiveModes": "Aktive Modi",
@@ -212,7 +212,7 @@
   "quickReference": "Kurzübersicht",
   "leaderboard": "Bestenliste",
   "noDataYet": "Noch keine Daten.",
-  "hiddenFromRanking": "Du erscheinst nicht in der Rangliste.",
+  "hiddenFromRanking": "Du erscheinst nicht in der Bestenliste.",
   "lockedChapter": "Gesperrtes Kapitel",
   "quickTip1": "In C sind Zeiger die Grundlage der Speicherverwaltung. Sie enthalten die Adresse von Daten.",
   "quickTip2": "Denk bei `scanf` daran, die Adresse der Variable (&) zu übergeben.",
@@ -372,5 +372,6 @@
   "runningShort": "Läuft",
   "breakDialogBody": "Du warst {work} Minuten konzentriert. Steh für {rest} Minuten auf, beweg dich, trink etwas Wasser. Dein Code wartet hier auf dich.",
   "starterGreeting": "Hallo Welt!",
-  "readAloudCodeExample": "Codebeispiel"
+  "readAloudCodeExample": "Codebeispiel",
+  "progressRingDone": "erledigt"
 }

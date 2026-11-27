@@ -26,7 +26,8 @@ Test edilen **uygulama**, öğrenci değil. Yanlış cevap ya da "başarısız" 
 - [ ] Frontend açık (Chrome, tam ekran; tarayıcı yakınlaştırması %100).
 - [ ] Katılımcı için yeni test hesabı; e-posta doğrulaması yapılmış.
 - [ ] Bildirimler kapalı (Rahatsız Etmeyin), sessiz ve sakin bir oda.
-- [ ] Sesli okuma için: Mac'te Türkçe ses var mı? (`say -v '?' | grep tr_TR` → Yelda)
+- [ ] Sesli okuma için: Mac'te oturumun dilinde ses var mı? (`say -v '?' | grep -E 'tr_TR|en_US|de_DE'` → Yelda, Samantha, Anna)
+- [ ] Oturumun dili (Türkçe / English / Deutsch): katılımcının en rahat okuduğu dil. Giriş ekranının sağ üstündeki menüden **giriş yapmadan önce** seç.
 - [ ] Not şablonu (bölüm 6) her katılımcı için ayrı kopya.
 
 ## 3. Açılış — katılımcıya okunacak (2 dk)
@@ -53,6 +54,29 @@ Bu bölümü klavye ya da ekran okuyucu kullanan bir katılımcıyla, yoksa kend
 1. **Yalnızca klavye:** fareye dokunmadan giriş yap → ana ekran → bir problemi aç → kod yaz → **Esc** ile editörden çık → **Ctrl/⌘ + Enter** ile çalıştır → Koda'ya soru sor. Her adımda odak halkası (mavi çerçeve) görünüyor mu? Takılınan bir yer var mı?
 2. **VoiceOver (Mac):** **⌘ + F5** ile aç. Aynı akışı dene. Düğmeler ad ve "düğme" olarak okunuyor mu? Kilitli problemler "devre dışı" mı okunuyor? Durum satırı değişince okunuyor mu? Kod editörü "Kod editörü — Girinti için Tab, editörden çıkmak için Esc" diye okunuyor mu?
 
+### İngilizce ya da Almanca oturumlar (Çoklu dil, Phase 4)
+
+Katılımcı İngilizce ya da Almanca kullanıyorsa görevler aynı; görev metnini o dilde oku (aşağıdaki kısa çeviriler). Ek olarak şunlara bak:
+
+| Neye bakıyoruz | Nasıl |
+|---|---|
+| Hiç Türkçe kalmış mı? | Gördüğü her Türkçe kelimeyi not al (sayfa + yer). |
+| Terimler anlaşılıyor mu? | "Problem / Aufgabe", "Step / Schritt", "Hint / Tipp", Koda'nın adı. Takıldığı kelimeyi yaz. |
+| Beklenen çıktı doğal mı? | Ör. `Even`, `Gerade`, `Uebung` (Almanca çıktılar ASCII). Garip gelen var mı? |
+| Koda o dilde mi konuşuyor? | Bir soru sor; cevap tamamen o dilde mi? İpucu (1→2→3) da öyle mi? |
+| Uzun Almanca kelimeler | Kesilen, taşan ya da üst üste binen yazı var mı? (Özellikle büyük yazı boyutunda.) |
+
+Görevlerin kısa çevirileri:
+
+| # | English | Deutsch |
+|:-:|---|---|
+| 1 | "Sign in and finish the tour you're shown." | „Melde dich an und schließ die Einführung ab.“ |
+| 2 | "Find the Accessibility page and set it up the way that's most comfortable for you." | „Finde die Seite Barrierefreiheit und stell sie so ein, wie es für dich am angenehmsten ist.“ |
+| 3 | "Open your next problem from the home screen and try to solve it." | „Öffne deine nächste Aufgabe von der Startseite und versuch, sie zu lösen.“ |
+| 4 | "Run your code. If it's wrong, try to find where." | „Führ deinen Code aus. Wenn er falsch ist, versuch herauszufinden, wo.“ |
+| 5 | "Ask Koda for help: first a hint, then a question." | „Bitte Koda um Hilfe: erst um einen Tipp, dann stell eine Frage.“ |
+| 6 | (Optional) "Turn on Read aloud and listen to the task." | (Optional) „Schalte Vorlesen ein und hör dir die Aufgabe an.“ |
+
 ## 5. Kapanış soruları (8–10 dk)
 
 Açık uçlu sor; "evet/hayır" sorularından kaçın.
@@ -70,7 +94,7 @@ Sonra teşekkür et ve test hesabını sil (ya da sileceğini söyle).
 ## 6. Not şablonu (her katılımcı için bir kopya)
 
 ```
-Katılımcı: __   Tarih: ____   Cihaz/tarayıcı: ________   Kayıt izni: E / H
+Katılımcı: __   Tarih: ____   Cihaz/tarayıcı: ________   Dil: TR / EN / DE   Kayıt izni: E / H
 
 Tanıtımda seçtiği modlar:          [ ] Sakin  [ ] Odak  [ ] Adım Adım  [ ] Hiçbiri
 Erişilebilirlik'te açtığı ayarlar: ______________________________________
@@ -83,6 +107,7 @@ Görev | Tamamladı mı (E/K/Yardımla) | Süre | Takıldığı yer / söyledikl
   5   |                            |      |
   6   |                            |      |
 
+Kalan Türkçe ya da garip çeviri (sayfa, yer, metin):
 Stres / rahatsızlık işaretleri (ne zaman, neyle):
 Olumlu tepkiler (ne zaman, neyle):
 Kapanış cevapları (1–7):

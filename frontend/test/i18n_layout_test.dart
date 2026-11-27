@@ -35,6 +35,11 @@ const _user = <String, dynamic>{
 /// on an English or German page means a text was missed.
 final _turkishOnly = RegExp('[ğışĞİŞ]');
 
+/// Common Turkish interface words written without Turkish-only letters
+/// (a hard-coded "tamam" slipped past the letter check once).
+final _turkishWords = RegExp(r'\b(tamam|adım|gün|ipucu|görev|bölüm|seviye|kilitli|sonraki|dön|yok|var|ile|ve)\b', caseSensitive: false);
+bool _looksTurkish(String s) => _turkishOnly.hasMatch(s) || _turkishWords.hasMatch(s);
+
 Future<AppLocalizations> pump(WidgetTester tester, Widget page, String code, Size size, double scale,
     {AppPreferences prefs = AppPreferences.defaults}) async {
   tester.view.physicalSize = size;
@@ -78,7 +83,7 @@ void main() {
           expect(tester.takeException(), isNull);
           expect(find.text(l.pageAccessibility), findsWidgets);
           expect(find.text(l.presetCalmTitle), findsWidgets);
-          final leaks = shownTexts(tester).where(_turkishOnly.hasMatch).toList();
+          final leaks = shownTexts(tester).where(_looksTurkish).toList();
           expect(leaks, isEmpty, reason: 'Turkish text on the $code page');
         });
 
@@ -90,7 +95,7 @@ void main() {
           expect(find.text(l.levelIntermediate), findsOneWidget);
           expect(find.text(l.daysCount(4)), findsOneWidget);
           expect(find.text(l.chapterProgress), findsOneWidget);
-          final leaks = shownTexts(tester).where(_turkishOnly.hasMatch).toList();
+          final leaks = shownTexts(tester).where(_looksTurkish).toList();
           expect(leaks, isEmpty, reason: 'Turkish text on the $code profile');
         });
       }
@@ -122,7 +127,7 @@ void main() {
         );
         expect(find.text(l.showDifference), findsOneWidget);
         expect(find.textContaining(l.diffAlmost.trim()), findsOneWidget);
-        expect(shownTexts(tester).where(_turkishOnly.hasMatch), isEmpty);
+        expect(shownTexts(tester).where(_looksTurkish), isEmpty);
       });
 
       testWidgets('focus timer speaks $code', (tester) async {

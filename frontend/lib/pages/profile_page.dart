@@ -497,10 +497,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            '${(pct * 100).round()}%',
+                            context.l10n.percent((pct * 100).round()),
                             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText),
                           ),
-                          Text('tamam', style: TextStyle(fontSize: 10, color: _kSubtitle)),
+                          Text(context.l10n.progressRingDone, style: TextStyle(fontSize: 10, color: _kSubtitle)),
                         ],
                       ),
                     ],

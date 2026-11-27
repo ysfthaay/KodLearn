@@ -253,7 +253,8 @@ class SettingsPage extends StatelessWidget {
       ),
       right: [
         _ChangedCard(prefs: prefs),
-        const _ComingSoonCard(),
+        // Only while some settings are still "coming soon" (all are built now).
+        if (_allItemsFor(context.l10n).any((i) => !i.available)) const _ComingSoonCard(),
         const _ShortcutCard(),
       ],
     );

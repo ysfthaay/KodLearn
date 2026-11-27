@@ -328,14 +328,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setShowLeaderboardDesc =>
-      'Wenn aus, ist die Ranglistenkarte ausgeblendet.';
+      'Wenn aus, ist die Karte mit der Bestenliste ausgeblendet.';
 
   @override
-  String get setHideMe => 'Mich nicht in der Rangliste zeigen';
+  String get setHideMe => 'Mich nicht in der Bestenliste zeigen';
 
   @override
   String get setHideMeDesc =>
-      'Niemand sieht deinen Namen in der Bestenliste; die Rangliste geht mit den Nächsten weiter.';
+      'Niemand sieht deinen Namen in der Bestenliste; die Liste geht mit den Nächsten weiter.';
 
   @override
   String get setGroupReading => 'Lesen';
@@ -345,7 +345,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setReadAloudDesc =>
-      'Fügt neben der Aufgabe und Kodas Antworten einen Lautsprecher-Knopf hinzu, vorgelesen von der Stimme deines Browsers für deine Sprache. Der Text verlässt dein Gerät nicht. Hat dein Gerät keine Stimme für die Sprache, erscheint der Knopf nicht.';
+      'Fügt neben der Aufgabe und Kodas Antworten einen Lautsprecher-Knopf hinzu. Die Stimme deines Browsers liest in deiner Sprache vor; der Text verlässt dein Gerät nicht. Hat dein Gerät keine Stimme für die Sprache, erscheint der Knopf nicht.';
 
   @override
   String get setBannerSubtitle =>
@@ -722,7 +722,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noDataYet => 'Noch keine Daten.';
 
   @override
-  String get hiddenFromRanking => 'Du erscheinst nicht in der Rangliste.';
+  String get hiddenFromRanking => 'Du erscheinst nicht in der Bestenliste.';
 
   @override
   String get lockedChapter => 'Gesperrtes Kapitel';
@@ -1341,4 +1341,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get readAloudCodeExample => 'Codebeispiel';
+
+  @override
+  String get progressRingDone => 'erledigt';
 }

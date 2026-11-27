@@ -776,5 +776,6 @@
   "readAloudCodeExample": "kod örneği",
   "@readAloudCodeExample": {
     "description": "Spoken instead of a code block when reading aloud."
-  }
+  },
+  "progressRingDone": "tamam"
 }

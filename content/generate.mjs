@@ -155,6 +155,7 @@ function review(lang, t) {
     '- Output words follow the language (decision 5) and stay ASCII: German writes `Uebung`, not `Übung`, because it is program output.',
     '- Function, struct and file names are translated where they are only suggestions (`factorial`, `Student`, `result.txt`). `veri.txt` stays: the runner creates that file.',
     '- `KodLearn`, `FizzBuzz`, `Bench Press` and C keywords are not translated.',
+    '- Starter code: a problem the learner hasn\'t touched opens with its steps as numbered comments in the learner\'s language (no solution), so reviewing the steps also reviews the templates.',
     '',
     '---',
     '',
