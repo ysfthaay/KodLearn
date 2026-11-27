@@ -7,6 +7,9 @@ import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
 import '../l10n/languages.dart';
+import '../data/lessons.dart';
+import '../services/lesson_progress.dart';
+import '../widgets/lesson_player.dart';
 
 // Design tokens — kept in sync with the rest of the app.
 Color get _kAccent => kod.accent;
@@ -61,20 +64,21 @@ class _TopicView extends StatelessWidget {
                 // ── Top nav row ──
                 StaggeredChild(
                   index: 0,
-                  child: Row(
+                  // Wraps on phones and with large text: the chapter name
+                  // moves under the back button instead of overflowing.
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
                     children: [
                       _BackTile(onTap: () => context.go('/dashboard')),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          chapter.title,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: _kAccent.withOpacity(0.85),
-                            letterSpacing: 0.4,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                      Text(
+                        chapter.title,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: _kAccent.withOpacity(0.85),
+                          letterSpacing: 0.4,
                         ),
                       ),
                     ],
@@ -89,37 +93,40 @@ class _TopicView extends StatelessWidget {
                 ),
                 SizedBox(height: 22),
 
-                // ── Theory / explanation placeholder ──
-                StaggeredChild(
-                  index: 2,
-                  child: _Section(
-                    icon: Icons.menu_book_rounded,
-                    title: context.l10n.topicExplanation,
-                    body: _PlaceholderText(context.l10n.topicExplanationSoon),
+                // ── The lesson, or placeholders until it's written ──
+                if (lessonFor(topic.id) != null)
+                  StaggeredChild(
+                    index: 2,
+                    child: _LessonSection(topicId: topic.id, lesson: lessonFor(topic.id)!),
+                  )
+                else ...[
+                  StaggeredChild(
+                    index: 2,
+                    child: _Section(
+                      icon: Icons.menu_book_rounded,
+                      title: context.l10n.topicExplanation,
+                      body: _PlaceholderText(context.l10n.topicExplanationSoon),
+                    ),
                   ),
-                ),
-                SizedBox(height: 16),
-
-                // ── Code example placeholder ──
-                StaggeredChild(
-                  index: 3,
-                  child: _Section(
-                    icon: Icons.code_rounded,
-                    title: context.l10n.topicExampleCode,
-                    body: _CodePlaceholder(),
+                  SizedBox(height: 16),
+                  StaggeredChild(
+                    index: 3,
+                    child: _Section(
+                      icon: Icons.code_rounded,
+                      title: context.l10n.topicExampleCode,
+                      body: _CodePlaceholder(),
+                    ),
                   ),
-                ),
-                SizedBox(height: 16),
-
-                // ── Detailed walkthrough placeholder ──
-                StaggeredChild(
-                  index: 4,
-                  child: _Section(
-                    icon: Icons.school_rounded,
-                    title: context.l10n.topicWalkthrough,
-                    body: _PlaceholderText(context.l10n.topicWalkthroughSoon),
+                  SizedBox(height: 16),
+                  StaggeredChild(
+                    index: 4,
+                    child: _Section(
+                      icon: Icons.school_rounded,
+                      title: context.l10n.topicWalkthrough,
+                      body: _PlaceholderText(context.l10n.topicWalkthroughSoon),
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 16),
 
                 // ── CTA: jump to practice ──
@@ -140,6 +147,43 @@ class _TopicView extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 // Sub-components
 // ─────────────────────────────────────────────────────────────────────────────
+
+/// The lesson player plus its saved place (docs/lessons-plan.md, Phase 0):
+/// it resumes on the last card seen, saves each card change, and asks the
+/// server for the lesson points on the last card.
+class _LessonSection extends StatefulWidget {
+  final String topicId;
+  final Lesson lesson;
+  const _LessonSection({required this.topicId, required this.lesson});
+
+  @override
+  State<_LessonSection> createState() => _LessonSectionState();
+}
+
+class _LessonSectionState extends State<_LessonSection> {
+  int _startCard = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    loadLessonProgress(widget.topicId).then((p) {
+      // A finished lesson starts again at the beginning.
+      if (mounted && !p.finished && p.card > 0) setState(() => _startCard = p.card);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LessonPlayer(
+      topicId: widget.topicId,
+      lesson: widget.lesson,
+      initialCard: _startCard,
+      onCardChanged: (card) => saveLessonCard(widget.topicId, card),
+      onFinished: () => completeLesson(widget.topicId),
+      onPractice: () => context.go('/dashboard'),
+    );
+  }
+}
 
 class _BackTile extends StatefulWidget {
   final VoidCallback onTap;
@@ -189,12 +233,14 @@ class _BackTileState extends State<_BackTile> {
                 child: Icon(Icons.arrow_back_rounded, color: _kAccent, size: 15),
               ),
               const SizedBox(width: 10),
-              Text(
-                context.l10n.backToDashboard,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  color: _kText,
+              Flexible(
+                child: Text(
+                  context.l10n.backToDashboard,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: _kText,
+                  ),
                 ),
               ),
             ],
@@ -285,15 +331,17 @@ class _HeroCard extends StatelessWidget {
                     children: [
                       Icon(Icons.tag_rounded, size: 12, color: Colors.white),
                       SizedBox(width: 6),
-                      Text(
-                        // Visible to the user, also matches the route segment.
-                        // Useful while content is sparse.
-                        context.l10n.topicId,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0.4,
+                      Flexible(
+                        child: Text(
+                          // Visible to the user, also matches the route segment.
+                          // Useful while content is sparse.
+                          context.l10n.topicId,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.4,
+                          ),
                         ),
                       ),
                     ],

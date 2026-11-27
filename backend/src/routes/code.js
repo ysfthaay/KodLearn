@@ -10,6 +10,7 @@ const { CHAPTERS, getProblem } = require('../data/problems');
 const { computeStreak } = require('../services/streak');
 const { buildLeaders } = require('../services/leaderboard');
 const { t } = require('../i18n');
+const { LESSON_POINTS, lessonExists } = require('../data/lessons');
 
 const POINTS_PER_PROBLEM = 10;
 
@@ -194,6 +195,41 @@ router.get('/level/:uid', requireAuth, async (req, res) => {
 
   } catch (error) {
     console.error('Level hatası:', error);
+    res.status(500).json({ error: t(req.lang, 'serverError') });
+  }
+});
+
+// Marks a lesson finished and awards its points exactly once (lessons plan,
+// decision 1). Only lessons that exist count, so a client can't farm points
+// with made-up topic ids.
+async function _awardLesson(userRef, topicId) {
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(userRef);
+    const done = (snap.data() || {}).completedLessons || [];
+    if (done.includes(topicId)) return false;
+    tx.set(userRef, {
+      completedLessons: FieldValue.arrayUnion(topicId),
+      totalScore: FieldValue.increment(LESSON_POINTS),
+    }, { merge: true });
+    return true;
+  });
+}
+
+router.post('/lesson/complete', requireAuth, async (req, res) => {
+  try {
+    const { topicId } = req.body || {};
+    if (!lessonExists(topicId)) {
+      return res.status(404).json({ error: t(req.lang, 'lessonNotFound') });
+    }
+    const userRef = db.collection('users').doc(req.user.uid);
+    const newlyCompleted = await _awardLesson(userRef, topicId);
+    if (newlyCompleted) {
+      const userData = (await userRef.get()).data() || {};
+      await _recordActivity(userRef, userData, 1);
+    }
+    res.json({ newlyCompleted, points: newlyCompleted ? LESSON_POINTS : 0 });
+  } catch (error) {
+    console.error('Lesson hatası:', error);
     res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });

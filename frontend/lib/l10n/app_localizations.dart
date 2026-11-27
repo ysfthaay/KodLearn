@@ -2343,6 +2343,96 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'tamam'**
   String get progressRingDone;
+
+  /// No description provided for @lessonTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders'**
+  String get lessonTitle;
+
+  /// No description provided for @lessonCardOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current} / {total}'**
+  String lessonCardOf(int current, int total);
+
+  /// No description provided for @lessonCardLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart {current} / {total}'**
+  String lessonCardLabel(int current, int total);
+
+  /// No description provided for @lessonGoToCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. karta git'**
+  String lessonGoToCard(int number);
+
+  /// No description provided for @lessonPrev.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get lessonPrev;
+
+  /// No description provided for @lessonNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki'**
+  String get lessonNext;
+
+  /// No description provided for @lessonFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi bitir'**
+  String get lessonFinish;
+
+  /// No description provided for @lessonKeysHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'← → tuşlarıyla da kartlar arasında geçebilirsin.'**
+  String get lessonKeysHint;
+
+  /// No description provided for @lessonDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders tamamlandı!'**
+  String get lessonDoneTitle;
+
+  /// No description provided for @lessonDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi öğrendiklerini bir problemde dene.'**
+  String get lessonDoneBody;
+
+  /// No description provided for @lessonPointsEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{points} puan'**
+  String lessonPointsEarned(int points);
+
+  /// No description provided for @lessonAlreadyDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dersi daha önce bitirmiştin.'**
+  String get lessonAlreadyDone;
+
+  /// No description provided for @lessonRestart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Baştan başla'**
+  String get lessonRestart;
+
+  /// No description provided for @lessonToProblems.
+  ///
+  /// In tr, this message translates to:
+  /// **'Problemlere geç'**
+  String get lessonToProblems;
+
+  /// No description provided for @lessonFinishedMark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders bitti'**
+  String get lessonFinishedMark;
 }
 
 class _AppLocalizationsDelegate

@@ -26,6 +26,7 @@ import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
 import '../l10n/languages.dart';
 import '../data/content_translation.dart';
+import '../widgets/c_syntax.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -1768,74 +1769,11 @@ class _TerminalRunButtonState extends State<_TerminalRunButton> {
 class _CSyntaxController extends TextEditingController {
   _CSyntaxController({super.text});
 
-  // One Dark-ish palette, picked to read well on the editor's #1A1A1A bg.
-  static const _kComment      = Color(0xFF6B7280); // gray, italic
-  static const _kString       = Color(0xFF98C379); // green
-  static const _kPreprocessor = Color(0xFFC678DD); // purple
-  static const _kNumber       = Color(0xFFD19A66); // amber
-  static const _kKeyword      = Color(0xFFE5C07B); // soft yellow-orange
-  static const _kType         = Color(0xFF56B6C2); // cyan
-  static const _kFunction     = Color(0xFF61AFEF); // blue
-
-  // Single regex with named groups, alternation tried left-to-right. The
-  // order matters: comments and strings come first so their contents (which
-  // might look like keywords) are not re-highlighted.
-  static final RegExp _regex = RegExp(
-    r'(?<comment>//[^\n]*|/\*[\s\S]*?\*/)'
-    r'|(?<string>"(?:\\.|[^"\\])*"' r"|'(?:\\.|[^'\\])*')"
-    r'|(?<preprocessor>^\s*#\s*\w+)'
-    r'|(?<number>\b\d+(?:\.\d+)?[fFlLuU]?\b)'
-    r'|(?<keyword>\b(?:if|else|for|while|do|switch|case|break|continue|return|goto|default|sizeof|typedef|struct|union|enum|const|static|extern|volatile|register|inline|auto)\b)'
-    r'|(?<type>\b(?:int|char|float|double|long|short|void|signed|unsigned|bool|_Bool|FILE|size_t|ssize_t)\b)'
-    r'|(?<function>\b[a-zA-Z_]\w*(?=\s*\())',
-    multiLine: true,
-  );
-
   @override
   TextSpan buildTextSpan({
     required BuildContext context,
     TextStyle? style,
     required bool withComposing,
-  }) {
-    final base = style ?? const TextStyle();
-    final src = text;
-    if (src.isEmpty) {
-      return TextSpan(text: '', style: base);
-    }
-
-    final children = <TextSpan>[];
-    int cursor = 0;
-    for (final m in _regex.allMatches(src)) {
-      if (m.start > cursor) {
-        children.add(TextSpan(text: src.substring(cursor, m.start), style: base));
-      }
-      Color? color;
-      FontStyle? fontStyle;
-      if (m.namedGroup('comment') != null) {
-        color = _kComment;
-        fontStyle = FontStyle.italic;
-      } else if (m.namedGroup('string') != null) {
-        color = _kString;
-      } else if (m.namedGroup('preprocessor') != null) {
-        color = _kPreprocessor;
-      } else if (m.namedGroup('number') != null) {
-        color = _kNumber;
-      } else if (m.namedGroup('keyword') != null) {
-        color = _kKeyword;
-      } else if (m.namedGroup('type') != null) {
-        color = _kType;
-      } else if (m.namedGroup('function') != null) {
-        color = _kFunction;
-      }
-      children.add(TextSpan(
-        text: m[0],
-        style: base.copyWith(color: color, fontStyle: fontStyle),
-      ));
-      cursor = m.end;
-    }
-    if (cursor < src.length) {
-      children.add(TextSpan(text: src.substring(cursor), style: base));
-    }
-    return TextSpan(style: base, children: children);
-  }
+  }) =>
+      highlightC(text, style ?? const TextStyle());
 }

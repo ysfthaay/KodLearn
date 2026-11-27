@@ -777,5 +777,54 @@
   "@readAloudCodeExample": {
     "description": "Spoken instead of a code block when reading aloud."
   },
-  "progressRingDone": "tamam"
+  "progressRingDone": "tamam",
+  "lessonTitle": "Ders",
+  "lessonCardOf": "{current} / {total}",
+  "@lessonCardOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonCardLabel": "Kart {current} / {total}",
+  "@lessonCardLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonGoToCard": "{number}. karta git",
+  "@lessonGoToCard": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonPrev": "Önceki",
+  "lessonNext": "Sonraki",
+  "lessonFinish": "Dersi bitir",
+  "lessonKeysHint": "← → tuşlarıyla da kartlar arasında geçebilirsin.",
+  "lessonDoneTitle": "Ders tamamlandı!",
+  "lessonDoneBody": "Şimdi öğrendiklerini bir problemde dene.",
+  "lessonPointsEarned": "+{points} puan",
+  "@lessonPointsEarned": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonAlreadyDone": "Bu dersi daha önce bitirmiştin.",
+  "lessonRestart": "Baştan başla",
+  "lessonToProblems": "Problemlere geç",
+  "lessonFinishedMark": "Ders bitti"
 }

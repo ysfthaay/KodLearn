@@ -6,6 +6,10 @@
 //   → docs/translations/content-<lang>.md         (Turkish and translation side by side)
 //   → backend/src/data/l10n/<lang>.json           (task, expected output, concepts for the server)
 //
+//   content/lessons/<lang>/*.json           ← lessons (see lessons.mjs)
+//   → frontend/lib/data/l10n/lessons_<lang>.dart, backend/src/data/l10n/lessons.json,
+//     docs/translations/lessons-<lang>.md
+//
 // Turkish stays where it was: backend/src/data/problems.js, the frontend's
 // problems.dart and course_content.dart, and docs/problem-steps.md.
 // The script also checks that every language has every chapter, topic,
@@ -15,6 +19,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { LESSON_LANGUAGES, loadLessons, writeLessonsDart, writeLessonsServer, writeLessonsReview } from './lessons.mjs';
 
 const require = createRequire(import.meta.url);
 const LANGUAGES = { en: 'English', de: 'Deutsch' };
@@ -224,3 +229,12 @@ for (const lang of Object.keys(LANGUAGES)) {
   writeFileSync(`backend/src/data/l10n/${lang}.json`, JSON.stringify({ language: lang, generatedFrom: `content/${lang}.json`, problems: server }, null, 2) + '\n');
   console.log(`${lang}: ok`);
 }
+
+// ── Lessons ─────────────────────────────────────────────────────────────────
+const lessons = loadLessons(Object.keys(tr.topics));
+for (const lang of LESSON_LANGUAGES) {
+  writeLessonsDart(lang, lessons[lang]);
+  writeLessonsReview(lang, lessons, tr.topics);
+}
+writeLessonsServer(lessons);
+console.log(`lessons: ok (${Object.keys(lessons.tr).length})`);

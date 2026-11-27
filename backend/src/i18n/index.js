@@ -28,6 +28,7 @@ const MESSAGES = {
   messageEmpty: { tr: 'Mesaj boş olamaz.', en: "The message can't be empty.", de: 'Die Nachricht darf nicht leer sein.' },
   serverError: { tr: 'Sunucu hatası.', en: 'Server error.', de: 'Serverfehler.' },
   problemNotFound: { tr: 'Problem bulunamadı.', en: 'Problem not found.', de: 'Aufgabe nicht gefunden.' },
+  lessonNotFound: { tr: 'Ders bulunamadı.', en: 'Lesson not found.', de: 'Lektion nicht gefunden.' },
   forbidden: { tr: 'Yetkisiz.', en: 'Not allowed.', de: 'Nicht erlaubt.' },
   sessionRequired: { tr: 'Oturum gerekli.', en: 'You need to sign in.', de: 'Du musst angemeldet sein.' },
   emailNotVerified: { tr: 'E-posta doğrulanmamış.', en: 'Email not verified.', de: 'E-Mail nicht bestätigt.' },

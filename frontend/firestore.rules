@@ -25,6 +25,14 @@ service cloud.firestore {
         || (d.preferences is map && d.preferences.size() <= 40);
     }
 
+    // Lessons (docs/lessons-plan.md): the last card seen per topic, a small
+    // map of numbers. Finished lessons and their points are written only by
+    // the backend (completedLessons, totalScore).
+    function validLessonProgress(d) {
+      return !('lessonProgress' in d)
+        || (d.lessonProgress is map && d.lessonProgress.size() <= 60);
+    }
+
     // A new doc may only carry starting values for progress fields.
     function isFreshProfile(d) {
       return d.keys().hasOnly(clientFields())
@@ -39,8 +47,9 @@ service cloud.firestore {
       allow create: if isOwner(uid) && isFreshProfile(request.resource.data);
       allow update: if isOwner(uid)
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['name', 'surname', 'onboardingCompleted', 'preferences'])
-        && validPreferences(request.resource.data);
+             .hasOnly(['name', 'surname', 'onboardingCompleted', 'preferences', 'lessonProgress'])
+        && validPreferences(request.resource.data)
+        && validLessonProgress(request.resource.data);
 
       // Editor autosave drafts.
       match /editorSessions/{problemId} {

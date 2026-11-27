@@ -1,0 +1,48 @@
+{
+  "chapter": "ch1",
+  "topics": {
+    "ch1-t1": {
+      "cards": [
+        {
+          "title": "What is C?",
+          "blocks": [
+            { "type": "text", "text": "C is a programming language. It was created in 1972 by **Dennis Ritchie** at Bell Labs.\n\nC is fast and close to the computer's hardware. That's why operating systems (such as Linux), game engines and the small computers inside devices like washing machines are often written in C." }
+          ]
+        },
+        {
+          "title": "Why learn C?",
+          "blocks": [
+            { "type": "text", "text": "- You see, step by step, how a computer uses its memory.\n- Many languages, such as C++, Java and Python, were influenced by C; knowing C makes them easier to learn.\n- It's a small, simple language: few rules, lots of practice." }
+          ]
+        },
+        {
+          "title": "Your first program",
+          "blocks": [
+            { "type": "text", "text": "Most programmers start a new language by printing a greeting. In C, that program looks like this:" },
+            { "type": "code", "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\\n\");\n    return 0;\n}" },
+            { "type": "text", "text": "When the program runs, it prints `Hello World!` on the screen." }
+          ]
+        },
+        {
+          "title": "Line by line",
+          "blocks": [
+            { "type": "code", "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\\n\");\n    return 0;\n}" },
+            { "type": "text", "text": "- `#include <stdio.h>`: adds the tools for printing (such as `printf`) to the program.\n- `int main()`: where the program starts. Every C program has a `main`.\n- `printf(\"...\")`: prints the text in quotes. `\\n` means a new line.\n- `return 0;`: says the program finished without problems.\n- Curly braces `{ }` mark the start and end of a block; `;` ends every statement." }
+          ]
+        },
+        {
+          "title": "How does code run?",
+          "blocks": [
+            { "type": "text", "text": "A computer doesn't understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.\n\nKodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there's a typo, the compiler tells you which line it's on." }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            { "type": "text", "text": "- C is a fast programming language that is close to the hardware.\n- Every C program starts in the `main` function.\n- `printf` prints to the screen, and `\\n` moves to a new line.\n- A compiler turns code into something that can run.\n\nNext step: solve the first problem by writing your own `printf` line." }
+          ]
+        }
+      ]
+    }
+  }
+}

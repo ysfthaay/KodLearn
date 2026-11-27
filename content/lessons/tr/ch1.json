@@ -1,0 +1,48 @@
+{
+  "chapter": "ch1",
+  "topics": {
+    "ch1-t1": {
+      "cards": [
+        {
+          "title": "C nedir?",
+          "blocks": [
+            { "type": "text", "text": "C bir programlama dilidir. 1972'de Bell Labs'te **Dennis Ritchie** tarafından geliştirildi.\n\nC hızlıdır ve bilgisayarın donanımına yakındır. Bu yüzden işletim sistemleri (örneğin Linux), oyun motorları ve çamaşır makinesi gibi cihazlardaki küçük bilgisayarlar çoğunlukla C ile yazılır." }
+          ]
+        },
+        {
+          "title": "Neden C öğrenmeli?",
+          "blocks": [
+            { "type": "text", "text": "- Bilgisayarın belleği nasıl kullandığını adım adım görürsün.\n- C++, Java ve Python gibi birçok dil C'den etkilenmiştir; C'yi bilen onları daha kolay öğrenir.\n- Küçük ve sade bir dildir: az kural, çok pratik." }
+          ]
+        },
+        {
+          "title": "İlk programın",
+          "blocks": [
+            { "type": "text", "text": "Çoğu programcı yeni bir dile ekrana bir selam yazdırarak başlar. C'de bu program şöyle görünür:" },
+            { "type": "code", "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Merhaba Dunya!\\n\");\n    return 0;\n}" },
+            { "type": "text", "text": "Program çalışınca ekranda `Merhaba Dunya!` yazar." }
+          ]
+        },
+        {
+          "title": "Satır satır",
+          "blocks": [
+            { "type": "code", "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Merhaba Dunya!\\n\");\n    return 0;\n}" },
+            { "type": "text", "text": "- `#include <stdio.h>`: ekrana yazmak için gereken araçları (`printf` gibi) programa ekler.\n- `int main()`: programın başladığı yer. Her C programında bir `main` vardır.\n- `printf(\"...\")`: tırnak içindeki metni ekrana yazar. `\\n` satır sonu demektir.\n- `return 0;`: programın sorunsuz bittiğini söyler.\n- `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir." }
+          ]
+        },
+        {
+          "title": "Kod nasıl çalışır?",
+          "blocks": [
+            { "type": "text", "text": "Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler." }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            { "type": "text", "text": "- C, hızlı ve donanıma yakın bir programlama dilidir.\n- Her C programı `main` fonksiyonundan başlar.\n- `printf` ekrana yazar, `\\n` yeni satıra geçer.\n- Derleyici kodu çalıştırılabilir hâle getirir.\n\nSıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz." }
+          ]
+        }
+      ]
+    }
+  }
+}

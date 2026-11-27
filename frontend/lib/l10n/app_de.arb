@@ -373,5 +373,20 @@
   "breakDialogBody": "Du warst {work} Minuten konzentriert. Steh für {rest} Minuten auf, beweg dich, trink etwas Wasser. Dein Code wartet hier auf dich.",
   "starterGreeting": "Hallo Welt!",
   "readAloudCodeExample": "Codebeispiel",
-  "progressRingDone": "erledigt"
+  "progressRingDone": "erledigt",
+  "lessonTitle": "Lektion",
+  "lessonCardOf": "{current} / {total}",
+  "lessonCardLabel": "Karte {current} von {total}",
+  "lessonGoToCard": "Zu Karte {number}",
+  "lessonPrev": "Zurück",
+  "lessonNext": "Weiter",
+  "lessonFinish": "Lektion abschließen",
+  "lessonKeysHint": "Du kannst auch mit den Tasten ← → zwischen den Karten wechseln.",
+  "lessonDoneTitle": "Lektion abgeschlossen!",
+  "lessonDoneBody": "Probier das Gelernte jetzt in einer Aufgabe aus.",
+  "lessonPointsEarned": "{points, plural, =1{+1 Punkt} other{+{points} Punkte}}",
+  "lessonAlreadyDone": "Diese Lektion hast du schon abgeschlossen.",
+  "lessonRestart": "Von vorn beginnen",
+  "lessonToProblems": "Zu den Aufgaben",
+  "lessonFinishedMark": "Lektion abgeschlossen"
 }

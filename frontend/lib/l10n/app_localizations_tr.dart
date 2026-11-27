@@ -1290,4 +1290,58 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get progressRingDone => 'tamam';
+
+  @override
+  String get lessonTitle => 'Ders';
+
+  @override
+  String lessonCardOf(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String lessonCardLabel(int current, int total) {
+    return 'Kart $current / $total';
+  }
+
+  @override
+  String lessonGoToCard(int number) {
+    return '$number. karta git';
+  }
+
+  @override
+  String get lessonPrev => 'Önceki';
+
+  @override
+  String get lessonNext => 'Sonraki';
+
+  @override
+  String get lessonFinish => 'Dersi bitir';
+
+  @override
+  String get lessonKeysHint =>
+      '← → tuşlarıyla da kartlar arasında geçebilirsin.';
+
+  @override
+  String get lessonDoneTitle => 'Ders tamamlandı!';
+
+  @override
+  String get lessonDoneBody => 'Şimdi öğrendiklerini bir problemde dene.';
+
+  @override
+  String lessonPointsEarned(int points) {
+    return '+$points puan';
+  }
+
+  @override
+  String get lessonAlreadyDone => 'Bu dersi daha önce bitirmiştin.';
+
+  @override
+  String get lessonRestart => 'Baştan başla';
+
+  @override
+  String get lessonToProblems => 'Problemlere geç';
+
+  @override
+  String get lessonFinishedMark => 'Ders bitti';
 }

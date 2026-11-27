@@ -1344,4 +1344,65 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get progressRingDone => 'erledigt';
+
+  @override
+  String get lessonTitle => 'Lektion';
+
+  @override
+  String lessonCardOf(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String lessonCardLabel(int current, int total) {
+    return 'Karte $current von $total';
+  }
+
+  @override
+  String lessonGoToCard(int number) {
+    return 'Zu Karte $number';
+  }
+
+  @override
+  String get lessonPrev => 'Zurück';
+
+  @override
+  String get lessonNext => 'Weiter';
+
+  @override
+  String get lessonFinish => 'Lektion abschließen';
+
+  @override
+  String get lessonKeysHint =>
+      'Du kannst auch mit den Tasten ← → zwischen den Karten wechseln.';
+
+  @override
+  String get lessonDoneTitle => 'Lektion abgeschlossen!';
+
+  @override
+  String get lessonDoneBody =>
+      'Probier das Gelernte jetzt in einer Aufgabe aus.';
+
+  @override
+  String lessonPointsEarned(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '+$points Punkte',
+      one: '+1 Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonAlreadyDone => 'Diese Lektion hast du schon abgeschlossen.';
+
+  @override
+  String get lessonRestart => 'Von vorn beginnen';
+
+  @override
+  String get lessonToProblems => 'Zu den Aufgaben';
+
+  @override
+  String get lessonFinishedMark => 'Lektion abgeschlossen';
 }

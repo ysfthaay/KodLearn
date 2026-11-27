@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** plan, decisions agreed, not started (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phase 0 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -45,7 +45,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
 
 ## Phases
 
-### Phase 0: Lesson player and format
+### Phase 0: Lesson player and format (built)
 - A lesson data model in Dart, and an extended generator, with validation and review docs.
 - A new topic page: a card player with progress dots, Back/Next (buttons, ←/→ keys and swipe), and a "lesson finished" card that leads to practice.
 - `text` and `code` blocks, read-aloud for each card, and the reading settings (font, line spacing, text size).
@@ -54,6 +54,16 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
 - A "lesson finished" mark on the dashboard's topic list and the command palette.
 - One sample lesson, `ch1-t1` in Turkish, to prove the format.
 - Tests: the format, generator checks, player navigation by keyboard, layout at the usual sizes and in all three languages.
+- *Built:*
+  - `content/lessons/<lang>/<chapter>.json` is checked by `content/lessons.mjs`, which writes `lib/data/l10n/lessons_*.dart`, `backend/src/data/l10n/lessons.json` and `docs/translations/lessons-*.md`.
+  - `LessonPlayer` (`lib/widgets/lesson_player.dart`) shows the cards on the topic page.
+  - Progress is saved through `lib/services/lesson_progress.dart`; `POST /api/code/lesson/complete` awards the points.
+  - The dashboard shows a check for finished lessons.
+  - The C highlighter moved to `lib/widgets/c_syntax.dart`, shared by the editor and lessons.
+  - The topic page's top row and hero badge now wrap on phones.
+  - Firestore rules: 47 emulator checks, 7 of them new for lessons.
+  - The sample lesson `ch1-t1` (6 cards) is written in all three languages.
+- *Not yet:* a "finished" mark in the command palette, which doesn't load user data yet. It comes with Phase 5's links.
 
 ### Phase 1: Runnable examples
 - A `runnable` block: an editable copy of the example, Run (also Ctrl/⌘+Enter), a small terminal, and stdin when the program asks for input. It uses the existing WebSocket runner, so nothing is graded or recorded.

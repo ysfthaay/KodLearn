@@ -42,6 +42,8 @@ class _DashboardPageState extends State<DashboardPage> {
   // older backend responses.
   List<String> _unlockedProblems = [];
   List<String> _completedProblems = [];
+  // Lessons the server marked finished (lessons plan, Phase 0).
+  List<String> _completedLessons = [];
 
   bool _filterKolay = false;
   bool _filterOrta = false;
@@ -201,6 +203,7 @@ class _DashboardPageState extends State<DashboardPage> {
           _unlockedDifficulties = List<String>.from(data['unlockedDifficulties'] ?? ['Kolay']);
           _unlockedProblems = List<String>.from(data['unlockedProblems'] ?? const []);
           _completedProblems = List<String>.from(data['completedProblems'] ?? []);
+          _completedLessons = List<String>.from(userData?['completedLessons'] ?? const []);
           _userName = '${userData?['name'] ?? ''} ${userData?['surname'] ?? ''}'.trim();
           _currentStreak = streakData['streak'] ?? 0;
           final lastLoginMs = streakData['lastLoginDate'];
@@ -449,6 +452,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     accentColor: accentColor,
                     subtitleColor: subtitleColor,
                     textColor: textColor,
+                    lessonFinished: _completedLessons.contains(topic.id),
                     onTap: () => context.go('/context/${topic.id}'),
                   );
                 }).toList(),
@@ -1530,6 +1534,9 @@ class _TopicRow extends StatefulWidget {
   final Color subtitleColor;
   final VoidCallback onTap;
 
+  /// The topic's lesson is finished: a small check instead of the dot.
+  final bool lessonFinished;
+
   const _TopicRow({
     super.key,
     required this.topic,
@@ -1537,6 +1544,7 @@ class _TopicRow extends StatefulWidget {
     required this.textColor,
     required this.subtitleColor,
     required this.onTap,
+    this.lessonFinished = false,
   });
 
   @override
@@ -1554,6 +1562,7 @@ class _TopicRowState extends State<_TopicRow> {
       onExit: (_) => setState(() => _hovered = false),
       child: KodTapTarget(
         onTap: widget.onTap,
+        label: widget.lessonFinished ? '${widget.topic.title}, ${context.l10n.lessonFinishedMark}' : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
           curve: Curves.easeOut,
@@ -1567,14 +1576,23 @@ class _TopicRowState extends State<_TopicRow> {
           ),
           child: Row(
             children: [
-              Icon(
-                Icons.circle,
-                size: 6,
-                color: _hovered
-                    ? widget.accentColor
-                    : widget.accentColor.withOpacity(0.6),
-              ),
-              const SizedBox(width: 10),
+              if (widget.lessonFinished)
+                Tooltip(
+                  message: context.l10n.lessonFinishedMark,
+                  child: Icon(Icons.check_circle_rounded, size: 12, color: kod.success),
+                )
+              else
+                SizedBox(
+                  width: 12,
+                  child: Icon(
+                    Icons.circle,
+                    size: 6,
+                    color: _hovered
+                        ? widget.accentColor
+                        : widget.accentColor.withOpacity(0.6),
+                  ),
+                ),
+              const SizedBox(width: 7),
               Expanded(
                 child: Text(
                   widget.topic.title,
