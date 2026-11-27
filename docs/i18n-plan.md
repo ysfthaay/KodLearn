@@ -2,7 +2,7 @@
 
 **Goal:** KodLearn in **Turkish, English and German**: the interface, the course content, the server messages and Koda. A learner who picks English or German sees no Turkish.
 
-**Status:** Phases 0–1 done; Phase 2 built, content review pending (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
+**Status:** Phases 0–1 done; Phases 2–3 built, content review and live check pending (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
 
 ---
 
@@ -54,13 +54,15 @@
 - *Drafting choices to confirm in review:* German output words are ASCII (`Uebung`, `Saetze`); suggested names are translated (`factorial`/`fakultaet`, `Student`/`Schueler`, `result.txt`/`ergebnis.txt`); `veri.txt` stays because the runner creates it.
 - *For Phase 3:* two expected outputs contain their own negation ("Prime" / "Not Prime", "Primzahl" / "Keine Primzahl"), so the grader's negation guard needs `not` and `keine`/`nicht` as well as `degil`.
 
-### Phase 3: Server and Koda
+### Phase 3: Server and Koda (built)
 - The app sends the learner's language with every request (`Accept-Language`).
 - Server error messages are translated.
 - Each language gets its own expected output (decision 5). The grader's "not" words get English and German versions, for example "not passed" and "nicht bestanden".
 - Koda's prompts are written per language: Koda answers in the learner's language and keeps the tone, length and hint settings.
 - Read-aloud picks the matching voice: tr-TR, en-US or de-DE.
 - Tests: the backend grader and Koda prompts for each language.
+- *Built:* `backend/src/i18n/index.js` picks the language (`Accept-Language`, or `lang` on WebSocket runs, Turkish as the fallback) and holds about 20 server messages in three languages. `getProblem(id, lang)` reads `backend/src/data/l10n/<lang>.json`, which the generator writes, so task text, expected output and Koda's concepts follow the learner's language, while ids, chapters and unlocks don't change. The grader folds case per language and knows the negators of all three languages (`not`, `keine`, `degil` …). Koda's instructions stay in Turkish with one language rule, written in both Turkish and the target language, and hints use a per-language schema. Read-aloud picks a tr-TR, en-US or de-DE voice, and falls back to any voice of that language.
+- *Deploy:* backend and frontend together again: the new app sends `Accept-Language`; an old server simply answers in Turkish.
 
 ### Phase 4: Review and polish
 - Yusuf reviews the drafts, and Claude applies the fixes.

@@ -19,15 +19,18 @@ console.log(`🤖 AI provider: Gemini  |  key loaded: ${_hasGemini ? 'yes' : 'NO
 const codeRoutes = require('./routes/code');
 const { createWorkspace, compile, RUN_TIMEOUT_MS } = require('./services/codeRunner');
 const { verifyToken } = require('./middleware/auth');
+const { language, pickLanguage, t } = require('./i18n');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+// The learner's language (Accept-Language) on every request as req.lang.
+app.use(language);
 
 app.get('/', (req, res) => {
-  res.json({ message: 'KodLearn API çalışıyor 🚀' });
+  res.json({ message: t(req.lang, 'apiRunning') });
 });
 
 app.use('/api/code', codeRoutes);
@@ -38,7 +41,7 @@ const server = http.createServer(app);
 // ─────────────────────────────────────────────────────────────────────────────
 // WebSocket server — interactive runs (live stdout, stdin typed by the user).
 //
-// Protocol: client sends {type:'run', code, token}, {type:'input', data},
+// Protocol: client sends {type:'run', code, token, lang}, {type:'input', data},
 // {type:'kill'}. `token` is the user's Firebase ID token; runs without a
 // valid one are refused.
 // Server sends 'started', 'output', 'error', and exactly one 'done' per run.
@@ -49,6 +52,7 @@ wss.on('connection', (ws) => {
   let child = null;     // the running program, if any
   let workspace = null; // temp dir of the current run
   let timer = null;     // run timeout
+  let lang = 'tr';      // the learner's language, sent with each run
 
   const send = (msg) => {
     if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
@@ -95,7 +99,7 @@ wss.on('connection', (ws) => {
     proc.stdout.on('data', (chunk) => send({ type: 'output', data: chunk.toString() }));
     proc.stderr.on('data', (chunk) => send({ type: 'error', data: chunk.toString() }));
     proc.stdin.on('error', () => {}); // program exited before reading input
-    proc.on('error', (e) => send({ type: 'error', data: `Çalıştırma hatası: ${e.message}` }));
+    proc.on('error', (e) => send({ type: 'error', data: t(lang, 'runFailed', { error: e.message }) }));
 
     proc.on('close', (code) => {
       if (child === proc) {
@@ -112,7 +116,7 @@ wss.on('connection', (ws) => {
     // 'done'. (Sending 'done' here too made the client grade the run twice.)
     timer = setTimeout(() => {
       if (child === proc) {
-        send({ type: 'error', data: '\nZaman aşımı (10s)' });
+        send({ type: 'error', data: `\n${t(lang, 'timeout')}` });
         proc.kill();
       }
     }, RUN_TIMEOUT_MS);
@@ -123,19 +127,20 @@ wss.on('connection', (ws) => {
     try {
       data = JSON.parse(message);
     } catch (_) {
-      send({ type: 'error', data: 'Geçersiz mesaj.' });
+      send({ type: 'error', data: t(lang, 'invalidMessage') });
       return;
     }
 
     try {
       if (data.type === 'run') {
+        lang = pickLanguage(data.lang);
         if (!(await verifyToken(data.token))) {
-          send({ type: 'error', data: 'Oturum doğrulanamadı. Sayfayı yenileyip tekrar giriş yap.' });
+          send({ type: 'error', data: t(lang, 'wsSessionInvalid') });
           send({ type: 'done' });
           return;
         }
         if (typeof data.code !== 'string' || data.code.trim() === '') {
-          send({ type: 'error', data: 'Kod boş olamaz.' });
+          send({ type: 'error', data: t(lang, 'codeEmpty') });
           send({ type: 'done' });
           return;
         }
@@ -151,7 +156,7 @@ wss.on('connection', (ws) => {
       }
     } catch (e) {
       console.error('WebSocket hatası:', e);
-      send({ type: 'error', data: 'Sunucu hatası.' });
+      send({ type: 'error', data: t(lang, 'serverError') });
       send({ type: 'done' });
     }
   });

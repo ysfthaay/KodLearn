@@ -233,9 +233,41 @@ const PROBLEMS = [
 
 const _byId = new Map(PROBLEMS.map((p) => [p.id, p]));
 
-/** Returns the problem with this id, or null. Safe for any input type. */
-function getProblem(id) {
-  return typeof id === 'string' ? _byId.get(id) || null : null;
+// Translations (docs/i18n-plan.md, Phase 3): copies of content/<lang>.json,
+// written by `node content/generate.mjs`. Ids, chapter and difficulty never
+// change; title, description, expected output and concepts follow the
+// learner's language, so grading checks "Even" in English and "Gerade" in
+// German (decision 5).
+const _translations = {};
+for (const lang of ['en', 'de']) {
+  try {
+    _translations[lang] = require(`./l10n/${lang}.json`).problems;
+  } catch (_) {
+    console.error(`Problem translations for "${lang}" are missing; run node content/generate.mjs`);
+  }
+}
+const _localized = new Map();
+
+/**
+ * Returns the problem with this id in `lang` ('tr' when omitted or unknown),
+ * or null. Safe for any input type.
+ */
+function getProblem(id, lang = 'tr') {
+  const base = typeof id === 'string' ? _byId.get(id) || null : null;
+  const t = base && _translations[lang] && _translations[lang][id];
+  if (!t) return base;
+  const key = `${lang}:${id}`;
+  if (!_localized.has(key)) {
+    _localized.set(key, Object.freeze({
+      ...base,
+      title: t.title,
+      description: t.description,
+      expectedOutput: t.expectedOutput || base.expectedOutput,
+      concepts: t.concepts,
+      lang,
+    }));
+  }
+  return _localized.get(key);
 }
 
 // Per-chapter, per-difficulty id lists used by the unlock logic:

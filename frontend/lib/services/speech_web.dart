@@ -27,34 +27,44 @@ extension type _Utterance._(JSObject _) implements JSObject {
   external set onerror(JSFunction handler);
 }
 
-_Voice? _turkish() {
+/// BCP 47 tag the utterance is spoken in, per app language.
+const _tags = {'tr': 'tr-TR', 'en': 'en-US', 'de': 'de-DE'};
+
+/// A voice for [language]: the exact regional one if there is one
+/// (en-US), otherwise any voice of that language (en-GB).
+_Voice? _voiceFor(String language) {
   final synth = _synth;
   if (synth == null) return null;
-  for (final v in synth.getVoices().toDart) {
-    if (v.lang.toLowerCase().startsWith('tr')) return v;
+  final voices = synth.getVoices().toDart;
+  final tag = (_tags[language] ?? language).toLowerCase();
+  for (final v in voices) {
+    if (v.lang.toLowerCase().replaceAll('_', '-') == tag) return v;
+  }
+  for (final v in voices) {
+    if (v.lang.toLowerCase().startsWith(language)) return v;
   }
   return null;
 }
 
-/// Browsers load voices lazily, so look for a Turkish one for up to ~2 s.
-Future<bool> turkishVoiceAvailable() async {
+/// Browsers load voices lazily, so look for one for up to ~2 s.
+Future<bool> voiceAvailable(String language) async {
   for (var i = 0; i < 10; i++) {
-    if (_turkish() != null) return true;
+    if (_voiceFor(language) != null) return true;
     await Future<void>.delayed(const Duration(milliseconds: 200));
   }
   return false;
 }
 
-void speak(String text, void Function() onDone) {
+void speak(String text, String language, void Function() onDone) {
   final synth = _synth;
-  final voice = _turkish();
+  final voice = _voiceFor(language);
   if (synth == null || voice == null) {
     onDone();
     return;
   }
   synth.cancel();
   final u = _Utterance(text)
-    ..lang = 'tr-TR'
+    ..lang = _tags[language] ?? language
     ..voice = voice
     ..rate = 0.95;
   void done(JSObject _) => onDone();

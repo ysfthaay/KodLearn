@@ -1,3 +1,4 @@
+import '../data/content_translation.dart';
 import '../l10n/app_localizations.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -124,7 +125,10 @@ List<String> _splitLines(String s) {
 
 String _collapse(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
 
-// Turkish-aware lower case: I → ı and İ → i, then the rest.
-String _lower(String s) => s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
+// Lower case the way the grader does it: Turkish maps I → ı and İ → i;
+// English and German don't (else "FILE" and "file" would differ).
+String _lower(String s) => contentLanguage == 'tr'
+    ? s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase()
+    : s.toLowerCase();
 
 String _norm(String s) => _lower(_collapse(s));

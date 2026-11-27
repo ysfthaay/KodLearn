@@ -87,6 +87,7 @@ void main() {
       expect(cleanForSpeech('**Harika!** 🎉 `printf` kullan.'), 'Harika! printf kullan.');
       expect(cleanForSpeech('Şöyle:\n```c\nint x;\n```\nTamam'), contains('(kod örneği)'));
       expect(cleanForSpeech('# Başlık'), 'Başlık');
+      expect(cleanForSpeech('Look:\n```c\nint x;\n```', codeLabel: 'code example'), contains('(code example)'));
     });
 
     testWidgets('hidden when the setting is off', (tester) async {

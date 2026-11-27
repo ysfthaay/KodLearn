@@ -2331,6 +2331,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Merhaba Dunya!'**
   String get starterGreeting;
+
+  /// Spoken instead of a code block when reading aloud.
+  ///
+  /// In tr, this message translates to:
+  /// **'kod örneği'**
+  String get readAloudCodeExample;
 }
 
 class _AppLocalizationsDelegate

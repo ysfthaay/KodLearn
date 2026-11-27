@@ -772,5 +772,9 @@
   "starterGreeting": "Merhaba Dunya!",
   "@starterGreeting": {
     "description": "Printed by the starter code. ASCII only, same as problem 1 expected output."
+  },
+  "readAloudCodeExample": "kod örneği",
+  "@readAloudCodeExample": {
+    "description": "Spoken instead of a code block when reading aloud."
   }
 }

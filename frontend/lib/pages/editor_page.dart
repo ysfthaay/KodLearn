@@ -607,6 +607,7 @@ class _EditorPageState extends State<EditorPage> {
       'type': 'run',
       'code': _codeController.text,
       'token': token,
+      'lang': contentLanguage,
     }));
   }
 

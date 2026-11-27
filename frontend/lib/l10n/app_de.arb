@@ -371,5 +371,6 @@
   "send": "Senden",
   "runningShort": "Läuft",
   "breakDialogBody": "Du warst {work} Minuten konzentriert. Steh für {rest} Minuten auf, beweg dich, trink etwas Wasser. Dein Code wartet hier auf dich.",
-  "starterGreeting": "Hallo Welt!"
+  "starterGreeting": "Hallo Welt!",
+  "readAloudCodeExample": "Codebeispiel"
 }

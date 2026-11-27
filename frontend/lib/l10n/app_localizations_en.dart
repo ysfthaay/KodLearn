@@ -1327,4 +1327,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get starterGreeting => 'Hello World!';
+
+  @override
+  String get readAloudCodeExample => 'code example';
 }

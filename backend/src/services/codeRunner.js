@@ -1,4 +1,5 @@
 const { execFile } = require('child_process');
+const { t } = require('../i18n');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -66,7 +67,7 @@ function compile(workspace) {
   });
 }
 
-const runCode = async (code, stdin = '') => {
+const runCode = async (code, stdin = '', lang = 'tr') => {
   const workspace = createWorkspace(code);
   try {
     const compiled = await compile(workspace);
@@ -81,10 +82,10 @@ const runCode = async (code, stdin = '') => {
         { cwd: workspace.dir, timeout: RUN_TIMEOUT_MS, maxBuffer: MAX_OUTPUT_BYTES },
         (runErr, stdout, stderr) => {
           if (runErr && runErr.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
-            return resolve({ status: 'RUNTIME_ERROR', output: null, error: 'Çıktı çok uzun (1 MB sınırı)' });
+            return resolve({ status: 'RUNTIME_ERROR', output: null, error: t(lang, 'outputTooLong') });
           }
           if (runErr && runErr.killed) {
-            return resolve({ status: 'RUNTIME_ERROR', output: null, error: 'Zaman aşımı (10s)' });
+            return resolve({ status: 'RUNTIME_ERROR', output: null, error: t(lang, 'timeout') });
           }
           if (runErr && !stdout) {
             return resolve({ status: 'RUNTIME_ERROR', output: null, error: stderr || runErr.message });

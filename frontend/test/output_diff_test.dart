@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart';
+import 'package:frontend/data/content_translation.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 import 'package:frontend/logic/output_diff.dart';
 
@@ -63,5 +64,13 @@ void main() {
     expect(OutputDiff.compare('a\nb\nc\n', 'a\n').summary(en), 'Your output is missing 2 lines.');
     expect(OutputDiff.compare('a\n', 'a\nb\n').summary(de), 'Fast! Deine Ausgabe hat 1 Zeile zu viel.');
     expect(describeLineDifference('Cevre: 22', 'Cevre:22', en), 'A space is missing at character 7.');
+  });
+
+  test('case is folded like the grader: Turkish I → ı only in Turkish', () {
+    addTearDown(() => contentLanguage = 'tr');
+    contentLanguage = 'en';
+    expect(OutputDiff.compare('File written\n', 'FILE WRITTEN\n').firstDifference, isNull);
+    contentLanguage = 'tr';
+    expect(OutputDiff.compare('Cift\n', 'CİFT\n').firstDifference, isNull);
   });
 }

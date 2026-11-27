@@ -1284,4 +1284,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get starterGreeting => 'Merhaba Dunya!';
+
+  @override
+  String get readAloudCodeExample => 'kod örneği';
 }

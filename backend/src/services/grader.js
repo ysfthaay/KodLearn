@@ -10,27 +10,38 @@
 //
 //   1. Exact byte-for-byte:                                   100
 //   2. Whitespace-normalised:                                 100
-//   3. Case-insensitive (Turkish locale):                      98
+//   3. Case-insensitive (in the learner's language):          98
 //   4. Expected appears as a word-bounded substring of actual: 95
 //   5. Otherwise, character-similarity ratio (capped at 80):  variable
 //
-// A negation check blocks (4) when one side contains a Turkish negator
-// ("değil", "yok", "kaldı") and the other doesn't, so "Asal" never matches
-// "Asal Değil".
+// A negation check blocks (4) when one side contains a negator and the
+// other doesn't, so "Asal" never matches "Asal Degil", "Prime" never matches
+// "Not Prime" and "Primzahl" never matches "Keine Primzahl". The words of
+// every language are checked, whatever the learner's language.
+//
+// Case folding follows the language: Turkish maps I → ı, which would make
+// "FILE WRITTEN" differ from "file written" in English.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PASS_THRESHOLD = 90;
 
-const _NEGATION_WORDS_TR = [
+const _NEGATION_WORDS = [
+  // Turkish
   'değil', 'degil', 'yok', 'hayır', 'hayir', 'kaldı', 'kaldi',
+  // English
+  'not', 'no', 'failed',
+  // German
+  'nicht', 'kein', 'keine', 'durchgefallen',
 ];
+
+const _LOCALES = { tr: 'tr-TR', en: 'en-US', de: 'de-DE' };
 
 function _hasNegation(s, word) {
   return new RegExp(`(?:^|\\W)${word}(?:\\W|$)`, 'u').test(s);
 }
 
 function _negationMismatch(eLower, aLower) {
-  for (const w of _NEGATION_WORDS_TR) {
+  for (const w of _NEGATION_WORDS) {
     if (_hasNegation(eLower, w) !== _hasNegation(aLower, w)) return true;
   }
   return false;
@@ -46,7 +57,7 @@ function _escRe(s) {
  *   'exact' | 'whitespace' | 'case' | 'contains' | 'similarity'.
  * The editor uses `check` to explain the score in plain words.
  */
-function gradeDetails(expectedRaw, actualRaw) {
+function gradeDetails(expectedRaw, actualRaw, lang = 'tr') {
   const e0 = expectedRaw || '';
   const a0 = actualRaw || '';
 
@@ -58,9 +69,10 @@ function gradeDetails(expectedRaw, actualRaw) {
   const aN = a0.replace(/\s+/g, ' ').trim();
   if (eN === aN) return { score: 100, check: 'whitespace' };
 
-  // 3) Case-insensitive (Turkish-aware) match.
-  const eL = eN.toLocaleLowerCase('tr-TR');
-  const aL = aN.toLocaleLowerCase('tr-TR');
+  // 3) Case-insensitive match, folded the way the learner's language does it.
+  const locale = _LOCALES[lang] || _LOCALES.tr;
+  const eL = eN.toLocaleLowerCase(locale);
+  const aL = aN.toLocaleLowerCase(locale);
   if (eL === aL) return { score: 98, check: 'case' };
 
   // 4) Expected output appears verbatim inside the actual output, with word
@@ -80,8 +92,8 @@ function gradeDetails(expectedRaw, actualRaw) {
   return { score: Math.min(80, Math.round((matches / maxLen) * 100)), check: 'similarity' };
 }
 
-function gradeOutput(expectedRaw, actualRaw) {
-  return gradeDetails(expectedRaw, actualRaw).score;
+function gradeOutput(expectedRaw, actualRaw, lang = 'tr') {
+  return gradeDetails(expectedRaw, actualRaw, lang).score;
 }
 
 module.exports = { gradeOutput, gradeDetails, PASS_THRESHOLD };

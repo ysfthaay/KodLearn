@@ -9,6 +9,7 @@ const { gradeDetails, PASS_THRESHOLD } = require('../services/grader');
 const { CHAPTERS, getProblem } = require('../data/problems');
 const { computeStreak } = require('../services/streak');
 const { buildLeaders } = require('../services/leaderboard');
+const { t } = require('../i18n');
 
 const POINTS_PER_PROBLEM = 10;
 
@@ -70,19 +71,20 @@ router.post('/run', requireAuth, async (req, res) => {
   try {
     const { code, problemId, stdin, style, step } = req.body;
     const uid = req.user.uid;
-    const problem = getProblem(problemId);
+    const lang = req.lang;
+    const problem = getProblem(problemId, lang);
 
     if (typeof code !== 'string' || code.trim() === '') {
-      return res.status(400).json({ error: 'Kod boş olamaz' });
+      return res.status(400).json({ error: t(lang, 'codeEmpty') });
     }
 
-    const result = await runCode(code, typeof stdin === 'string' ? stdin : '');
-    const feedback = await getFeedback(code, result, problem ? problem.id : null, { style, step });
+    const result = await runCode(code, typeof stdin === 'string' ? stdin : '', lang);
+    const feedback = await getFeedback(code, result, problem ? problem.id : null, { style, step, lang });
 
     let accuracy = 0;
     let gradeCheck = null;
     if (result.status === 'SUCCESS' && problem) {
-      ({ score: accuracy, check: gradeCheck } = gradeDetails(problem.expectedOutput, result.output || ''));
+      ({ score: accuracy, check: gradeCheck } = gradeDetails(problem.expectedOutput, result.output || '', lang));
     }
 
     const userRef = db.collection('users').doc(uid);
@@ -119,7 +121,7 @@ router.post('/run', requireAuth, async (req, res) => {
 
   } catch (error) {
     console.error('Run hatası:', error);
-    res.status(500).json({ error: 'Sunucu hatası' });
+    res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });
 
@@ -127,8 +129,8 @@ router.post('/run', requireAuth, async (req, res) => {
 // before the learner runs anything. The backend catalog stays the single
 // source for expected outputs.
 router.get('/problem/:id', requireAuth, (req, res) => {
-  const problem = getProblem(req.params.id);
-  if (!problem) return res.status(404).json({ error: 'Problem bulunamadı' });
+  const problem = getProblem(req.params.id, req.lang);
+  if (!problem) return res.status(404).json({ error: t(req.lang, 'problemNotFound') });
   const { id, title, description, expectedOutput, difficulty, topic } = problem;
   res.json({ id, title, description, expectedOutput, difficulty, topic });
 });
@@ -137,7 +139,7 @@ router.get('/level/:uid', requireAuth, async (req, res) => {
   try {
     const { uid } = req.params;
     if (uid !== req.user.uid) {
-      return res.status(403).json({ error: 'Yetkisiz' });
+      return res.status(403).json({ error: t(req.lang, 'forbidden') });
     }
 
     const userRef = db.collection('users').doc(uid);
@@ -192,7 +194,7 @@ router.get('/level/:uid', requireAuth, async (req, res) => {
 
   } catch (error) {
     console.error('Level hatası:', error);
-    res.status(500).json({ error: 'Sunucu hatası' });
+    res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });
 
@@ -200,19 +202,19 @@ router.post('/hint', requireAuth, async (req, res) => {
   try {
     const { code, problemId, style, level, previousHints, step } = req.body;
     if (typeof code !== 'string' || code.trim() === '') {
-      return res.status(400).json({ error: 'Kod boş olamaz' });
+      return res.status(400).json({ error: t(req.lang, 'codeEmpty') });
     }
 
-    const problem = getProblem(problemId);
+    const problem = getProblem(problemId, req.lang);
     // `level` (1–3) asks for a progressive hint; without it, the classic
     // single hint. `previousHints` keeps a sequence from repeating itself.
-    const result = await getHint(code, problem ? problem.id : null, { style, level, previousHints, step });
+    const result = await getHint(code, problem ? problem.id : null, { style, level, previousHints, step, lang: req.lang });
     // Always returns { success, errorLine, hint, level, hasMore }, even on
     // internal errors.
     res.json(result);
   } catch (error) {
     console.error('Hint hatası:', error);
-    res.status(500).json({ error: 'Sunucu hatası' });
+    res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });
 
@@ -221,22 +223,23 @@ router.post('/chat', requireAuth, async (req, res) => {
     const { message, problemId, chatHistory, style, step } = req.body;
 
     if (typeof message !== 'string' || message.trim() === '') {
-      return res.status(400).json({ error: 'Mesaj boş olamaz' });
+      return res.status(400).json({ error: t(req.lang, 'messageEmpty') });
     }
 
-    const problem = getProblem(problemId);
+    const problem = getProblem(problemId, req.lang);
     const response = await chat(
       message,
       problem ? problem.id : null,
       Array.isArray(chatHistory) ? chatHistory : [],
       style,
       step,
+      req.lang,
     );
     res.json({ response });
 
   } catch (error) {
     console.error('Chat hatası:', error);
-    res.status(500).json({ error: 'Sunucu hatası' });
+    res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });
 
@@ -287,7 +290,7 @@ router.post('/streak', requireAuth, async (req, res) => {
 
   } catch (error) {
     console.error('Streak hatası:', error);
-    res.status(500).json({ error: 'Sunucu hatası' });
+    res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });
 
@@ -307,7 +310,7 @@ router.get('/leaderboard', async (req, res) => {
     res.json({ leaders });
   } catch (error) {
     console.error('Leaderboard hatası:', error);
-    res.status(500).json({ error: 'Sunucu hatası' });
+    res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });
 

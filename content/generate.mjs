@@ -4,6 +4,7 @@
 //   content/<lang>.json                     ← the translations (edit these)
 //   → frontend/lib/data/l10n/content_<lang>.dart   (titles, topics, steps for the app)
 //   → docs/translations/content-<lang>.md         (Turkish and translation side by side)
+//   → backend/src/data/l10n/<lang>.json           (task, expected output, concepts for the server)
 //
 // Turkish stays where it was: backend/src/data/problems.js, the frontend's
 // problems.dart and course_content.dart, and docs/problem-steps.md.
@@ -206,11 +207,19 @@ function review(lang, t) {
 // ── Run ─────────────────────────────────────────────────────────────────────
 
 mkdirSync('frontend/lib/data/l10n', { recursive: true });
+mkdirSync('backend/src/data/l10n', { recursive: true });
 mkdirSync('docs/translations', { recursive: true });
 for (const lang of Object.keys(LANGUAGES)) {
   const t = JSON.parse(readFileSync(`content/${lang}.json`, 'utf8'));
   check(lang, t);
   writeFileSync(`frontend/lib/data/l10n/content_${lang}.dart`, dart(lang, t));
   writeFileSync(`docs/translations/content-${lang}.md`, review(lang, t));
+  // The server's copy: only what grading and Koda need, so the backend can be
+  // deployed on its own.
+  const server = Object.fromEntries(PROBLEMS.map((p) => {
+    const { title, description, expectedOutput, concepts } = t.problems[p.id];
+    return [p.id, { title, description, ...(expectedOutput ? { expectedOutput } : {}), concepts }];
+  }));
+  writeFileSync(`backend/src/data/l10n/${lang}.json`, JSON.stringify({ language: lang, generatedFrom: `content/${lang}.json`, problems: server }, null, 2) + '\n');
   console.log(`${lang}: ok`);
 }

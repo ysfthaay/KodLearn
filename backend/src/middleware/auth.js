@@ -1,4 +1,5 @@
 const { admin } = require('../config/firebase');
+const { t, pickLanguage } = require('../i18n');
 
 /**
  * Verifies the Firebase ID token in `Authorization: Bearer <token>` and puts
@@ -9,19 +10,20 @@ const { admin } = require('../config/firebase');
  * which keeps unverified users on the login page.
  */
 async function requireAuth(req, res, next) {
+  const lang = req.lang || pickLanguage(req.get('Accept-Language'));
   const match = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!match) {
-    return res.status(401).json({ error: 'Oturum gerekli' });
+    return res.status(401).json({ error: t(lang, 'sessionRequired') });
   }
   try {
     const decoded = await admin.auth().verifyIdToken(match[1]);
     if (!decoded.email_verified) {
-      return res.status(403).json({ error: 'E-posta doğrulanmamış' });
+      return res.status(403).json({ error: t(lang, 'emailNotVerified') });
     }
     req.user = decoded;
     next();
   } catch (_) {
-    res.status(401).json({ error: 'Geçersiz veya süresi dolmuş oturum' });
+    res.status(401).json({ error: t(lang, 'sessionInvalid') });
   }
 }
 

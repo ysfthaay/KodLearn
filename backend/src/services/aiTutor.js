@@ -41,6 +41,31 @@ console.log(`📡 aiTutor: Gemini  |  key ${resolveGeminiKey() ? 'present' : 'MI
 const TEXT_MODEL = 'gemini-2.5-flash';
 
 const { getProblem } = require('../data/problems');
+const { t } = require('../i18n');
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Koda's language (docs/i18n-plan.md, Phase 3). The instructions stay in
+// Turkish, the language they were written and tested in; one rule tells Koda
+// which language to answer in, repeated in that language so the model can't
+// miss it. Problem details come from getProblem(id, lang), so the task and
+// expected output Koda sees match the learner's screen.
+// ─────────────────────────────────────────────────────────────────────────────
+const LANGUAGE_NAMES = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca' };
+
+function normalizeLanguage(lang) {
+  return Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, lang) ? lang : 'tr';
+}
+
+function languageRule(lang) {
+  switch (normalizeLanguage(lang)) {
+    case 'en':
+      return 'Öğrenciyle İngilizce konuşuyorsun: bütün cevaplarını yalnızca İngilizce yaz.\nAlways reply in English only.';
+    case 'de':
+      return 'Öğrenciyle Almanca konuşuyorsun: bütün cevaplarını yalnızca Almanca yaz; öğrenciye "du" diye hitap et.\nAntworte immer nur auf Deutsch und duze die lernende Person.';
+    default:
+      return 'Türkçe konuşuyorsun.';
+  }
+}
 
 // Gemini's `Content` shape uses `parts` and `role` (`model` instead of
 // `assistant`). Converts the {role, content} history the editor keeps.
@@ -48,7 +73,7 @@ const { getProblem } = require('../data/problems');
 // Gemini rejects a history whose first turn isn't from the user, but the
 // editor's history usually starts with Koda's post-run feedback. In that case
 // a short user turn is prepended so the chat call doesn't fail.
-function toGeminiHistory(chatHistory) {
+function toGeminiHistory(chatHistory, lang = 'tr') {
   const turns = (chatHistory || [])
     .filter((m) => m && typeof m.content === 'string' && m.content.trim() !== '')
     .map((m) => ({
@@ -57,7 +82,7 @@ function toGeminiHistory(chatHistory) {
       parts: [{ text: m.content }],
     }));
   if (turns.length > 0 && turns[0].role !== 'user') {
-    turns.unshift({ role: 'user', parts: [{ text: 'Kodumu çalıştırdım.' }] });
+    turns.unshift({ role: 'user', parts: [{ text: t(lang, 'ranMyCode') }] });
   }
   return turns;
 }
@@ -120,8 +145,8 @@ Yardımını bu adıma odakla; sonraki adımları önceden anlatma.`
     : '';
 }
 
-const buildTutorSystemPrompt = (problem, extraLines = '', style = null, step = null) => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
-Türkçe konuşuyorsun.
+const buildTutorSystemPrompt = (problem, extraLines = '', style = null, step = null, lang = 'tr') => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
+${languageRule(lang)}
 Öğrenciye asla direkt cevabı söylemiyorsun.
 Onları düşündürecek sorular soruyorsun.
 Hataları nazikçe işaret ediyorsun.
@@ -134,7 +159,7 @@ Bu problemde öğrencinin öğrenmesi gereken kavramlar: ${problem.concepts.join
 Yönlendirmelerini bu kavramlara göre yap.
 ` : ''}${extraLines}${stepRule(step)}`;
 
-const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null, step = null } = {}) => {
+const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null, step = null, lang = 'tr' } = {}) => {
   try {
     const statusMessages = {
       SUCCESS: 'Kod başarıyla çalıştı.',
@@ -142,8 +167,8 @@ const getFeedback = async (code, result, problemId = null, { chatHistory = [], s
       RUNTIME_ERROR: 'Kod çalışma sırasında hata verdi.',
     };
 
-    const problem = getProblem(problemId);
-    const systemPrompt = buildTutorSystemPrompt(problem, '', style, step);
+    const problem = getProblem(problemId, lang);
+    const systemPrompt = buildTutorSystemPrompt(problem, '', style, step, lang);
 
     const prompt = `Öğrencinin yazdığı C kodu:
 \`\`\`c
@@ -160,24 +185,25 @@ Lütfen öğrenciye bu problemi çözmesi için yardımcı ol.`;
       systemInstruction: systemPrompt,
     });
 
-    const chat = model.startChat({ history: toGeminiHistory(chatHistory) });
+    const chat = model.startChat({ history: toGeminiHistory(chatHistory, lang) });
     const resp = await chat.sendMessage(prompt);
     return resp.response.text();
 
   } catch (error) {
     console.error('Gemini feedback hatası:', error);
-    return 'Şu an geri bildirim verilemiyor, lütfen tekrar dene.';
+    return t(lang, 'feedbackUnavailable');
   }
 };
 
-const chat = async (userMessage, problemId = null, chatHistory = [], style = null, step = null) => {
+const chat = async (userMessage, problemId = null, chatHistory = [], style = null, step = null, lang = 'tr') => {
   try {
-    const problem = getProblem(problemId);
+    const problem = getProblem(problemId, lang);
     const systemPrompt = buildTutorSystemPrompt(
       problem,
       '\nCevapların çok uzun olmamalı, kısa ve öz olmalı.',
       style,
       step,
+      lang,
     );
 
     const model = genAI().getGenerativeModel({
@@ -191,13 +217,13 @@ const chat = async (userMessage, problemId = null, chatHistory = [], style = nul
     const last = history[history.length - 1];
     if (last && last.role === 'user' && last.content === userMessage) history.pop();
 
-    const session = model.startChat({ history: toGeminiHistory(history) });
+    const session = model.startChat({ history: toGeminiHistory(history, lang) });
     const resp = await session.sendMessage(userMessage);
     return resp.response.text();
 
   } catch (error) {
     console.error('Gemini chat hatası:', error);
-    return 'Şu an cevap verilemiyor, lütfen tekrar dene.';
+    return t(lang, 'chatUnavailable');
   }
 };
 
@@ -208,7 +234,7 @@ const chat = async (userMessage, problemId = null, chatHistory = [], style = nul
 // is enforced server-side by Gemini, so we don't have to defensively re-parse
 // free-form text. errorLine is 1-indexed; 0 means "no specific line".
 // ─────────────────────────────────────────────────────────────────────────────
-const HINT_SCHEMA = {
+const hintSchema = (lang = 'tr') => ({
   type: SchemaType.OBJECT,
   properties: {
     success: {
@@ -223,11 +249,11 @@ const HINT_SCHEMA = {
     hint: {
       type: SchemaType.STRING,
       description:
-        'Türkçe, kısa ipucu. Direkt cevap verme; öğrenciyi yönlendiren bir cümle.',
+        `${LANGUAGE_NAMES[normalizeLanguage(lang)]}, kısa ipucu. Direkt cevap verme; öğrenciyi yönlendiren bir cümle.`,
     },
   },
   required: ['success', 'errorLine', 'hint'],
-};
+});
 
 // Progressive hints: each level reveals a little more, and never the code.
 const HINT_LEVELS = {
@@ -260,7 +286,7 @@ function normalizePreviousHints(previousHints) {
     .map((h) => h.slice(0, 500));
 }
 
-function buildHintSystemPrompt(problem, { style = null, level = null, previousHints = [], step = null } = {}) {
+function buildHintSystemPrompt(problem, { style = null, level = null, previousHints = [], step = null, lang = 'tr' } = {}) {
   const lvl = normalizeHintLevel(level);
   const earlier = normalizePreviousHints(previousHints);
   return `Sen "Koda" adında bir C programlama eğitmenisin.
@@ -270,7 +296,8 @@ Açıklama: ${problem.description}
 Beklenen çıktı: ${_expectedForPrompt(problem)}
 Kavramlar: ${problem.concepts.join(', ')}
 ` : ''}
-Kural: "hint" alanı Türkçe olmalı, kısa olmalı, doğrudan cevabı vermemeli.
+Kural: "hint" alanı ${LANGUAGE_NAMES[normalizeLanguage(lang)]} olmalı, kısa olmalı, doğrudan cevabı vermemeli.
+${languageRule(lang)}
 "errorLine" 1'den başlar. Belirgin bir tek satır işaret edilemiyorsa 0 ver.
 ${lvl ? HINT_LEVELS[lvl] : ''}
 ${earlier.length ? `Bu kod için daha önce verilen ipuçları (tekrarlama, bir adım ileri git):
@@ -279,18 +306,18 @@ ${earlier.map((h, i) => `${i + 1}. ${h}`).join('\n')}` : ''}${stepRule(step)}
 ${styleRules(style)}`;
 }
 
-const getHint = async (code, problemId = null, { style = null, level = null, previousHints = [], step = null } = {}) => {
+const getHint = async (code, problemId = null, { style = null, level = null, previousHints = [], step = null, lang = 'tr' } = {}) => {
   const lvl = normalizeHintLevel(level);
   const fallback = {
     success: false,
     errorLine: 0,
-    hint: 'Şu an ipucu üretilemiyor, lütfen birazdan tekrar dene.',
+    hint: t(lang, 'hintUnavailable'),
     level: lvl,
     hasMore: false,
   };
   try {
-    const problem = getProblem(problemId);
-    const systemPrompt = buildHintSystemPrompt(problem, { style, level: lvl, previousHints, step });
+    const problem = getProblem(problemId, lang);
+    const systemPrompt = buildHintSystemPrompt(problem, { style, level: lvl, previousHints, step, lang });
 
     const userPrompt = `Öğrencinin kodu:
 \`\`\`c
@@ -302,7 +329,7 @@ ${code}
       systemInstruction: systemPrompt,
       generationConfig: {
         responseMimeType: 'application/json',
-        responseSchema: HINT_SCHEMA,
+        responseSchema: hintSchema(lang),
         temperature: 0.4,
       },
     });
@@ -348,4 +375,6 @@ module.exports = {
   normalizeHintLevel,
   normalizePreviousHints,
   normalizeStep,
+  languageRule,
+  hintSchema,
 };
