@@ -6,6 +6,7 @@ import '../l10n/languages.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
+import 'lesson_checks.dart';
 import 'lesson_runnable.dart';
 import 'lesson_text.dart';
 import 'read_aloud.dart';
@@ -170,6 +171,9 @@ class _LessonPlayerState extends State<LessonPlayer> {
             // Spoken as "(code example)" by the read-aloud cleaner.
             CodeBlock(:final code) || RunnableBlock(:final code) => '```$code```',
             ChallengeBlock(:final goal) => goal,
+            PredictBlock(:final code) => '```$code```',
+            QuizBlock(:final question, :final options) => [question, ...options.map((o) => o.text)].join('\n'),
+            FillGapBlock(:final code) || SpotBugBlock(:final code) => '```$code```',
           },
       ].join('\n\n');
 
@@ -196,6 +200,10 @@ class _LessonPlayerState extends State<LessonPlayer> {
                   edits: _edits,
                   goal: LessonGoal(goal: goal, expectedOutput: expectedOutput),
                 ),
+              final PredictBlock b => LessonPredict(b),
+              final QuizBlock b => LessonQuiz(b),
+              final FillGapBlock b => LessonFillGap(b),
+              final SpotBugBlock b => LessonSpotBug(b),
             },
           ),
       ],

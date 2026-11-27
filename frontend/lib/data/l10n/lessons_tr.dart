@@ -20,10 +20,23 @@ const Map<String, Lesson> kLessonsTr = {
     LessonCard(title: 'Satır satır', blocks: [
       CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}'),
       TextBlock('- `#include <stdio.h>`: ekrana yazmak için gereken araçları (`printf` gibi) programa ekler.\n- `int main()`: programın başladığı yer. Her C programında bir `main` vardır.\n- `printf("...")`: tırnak içindeki metni ekrana yazar. `\\n` satır sonu demektir.\n- `return 0;`: programın sorunsuz bittiğini söyler.\n- `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir.'),
+      QuizBlock(question: '`printf` içindeki `\\n` ne yapar?', options: [QuizOption(text: 'Yeni bir satıra geçer.', correct: true, why: '`\\n` "satır sonu" karakteridir; sonra yazılanlar bir alt satırda başlar.'), QuizOption(text: 'Ekrana ters bölü ve n harfi yazar.', correct: false, why: 'Ters bölü bir kaçış işaretidir: `\\n` iki harf değil, tek bir özel karakterdir.'), QuizOption(text: 'Programı bitirir.', correct: false, why: 'Programı bitiren `return 0;` satırıdır; `\\n` sadece satır atlar.')]),
+    ]),
+    LessonCard(title: 'Önce düşün', blocks: [
+      TextBlock('Çalıştırmadan önce düşün: iki `printf` arka arkaya ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("C ");\n    printf("ogreniyorum\\n");\n    return 0;\n}', output: 'C ogreniyorum\n', options: ['C\nogreniyorum', 'C ogreniyorum', 'Cogreniyorum']),
     ]),
     LessonCard(title: 'Kendin dene', blocks: [
       TextBlock('Şimdi küçük bir değişiklik yap. Sadece tırnak içindeki metni değiştirmen yeterli.'),
       ChallengeBlock(goal: 'Programı, ekrana Merhaba KodLearn! yazacak şekilde değiştir.', code: '#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n");\n    return 0;\n}', expectedOutput: 'Merhaba KodLearn!\n'),
+    ]),
+    LessonCard(title: 'Eksik parçalar', blocks: [
+      TextBlock('Eksik iki parçayı yaz, sonra **Kontrol et**\'e bas.'),
+      FillGapBlock(code: '#include <___>\n\nint main() {\n    ___("Merhaba!\\n");\n    return 0;\n}', answers: [['stdio.h'], ['printf']], hints: ['İlk boşluk, ekrana yazma araçlarını getiren kütüphanenin adı.', 'İkinci boşluk, ekrana metin yazan fonksiyon.']),
+    ]),
+    LessonCard(title: 'Bir şey eksik', blocks: [
+      TextBlock('Bu program derlenmiyor. Hangi satırda bir şey eksik?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("Merhaba Dunya!\\n")\n    return 0;\n}', bugLine: 4, explanation: '4. satırın sonunda `;` eksik. C\'de her komut noktalı virgülle biter.', lineHints: {1: 'Bu satır doğru: `stdio.h` eklenmiş.', 3: '`main` doğru yazılmış; süslü parantez de açılmış.', 5: '`return 0;` doğru, sonunda `;` var.'}),
     ]),
     LessonCard(title: 'Kod nasıl çalışır?', blocks: [
       TextBlock('Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**\'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.'),

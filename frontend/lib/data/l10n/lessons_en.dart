@@ -20,10 +20,23 @@ const Map<String, Lesson> kLessonsEn = {
     LessonCard(title: 'Line by line', blocks: [
       CodeBlock('#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}'),
       TextBlock('- `#include <stdio.h>`: adds the tools for printing (such as `printf`) to the program.\n- `int main()`: where the program starts. Every C program has a `main`.\n- `printf("...")`: prints the text in quotes. `\\n` means a new line.\n- `return 0;`: says the program finished without problems.\n- Curly braces `{ }` mark the start and end of a block; `;` ends every statement.'),
+      QuizBlock(question: 'What does `\\n` do inside `printf`?', options: [QuizOption(text: 'It moves to a new line.', correct: true, why: '`\\n` is the "newline" character; whatever is printed next starts on the line below.'), QuizOption(text: 'It prints a backslash and the letter n.', correct: false, why: 'The backslash is an escape sign: `\\n` isn\'t two letters but one special character.'), QuizOption(text: 'It ends the program.', correct: false, why: '`return 0;` ends the program; `\\n` only starts a new line.')]),
+    ]),
+    LessonCard(title: 'Think first', blocks: [
+      TextBlock('Think before running it: what do two `printf` calls in a row print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("C ");\n    printf("is fun\\n");\n    return 0;\n}', output: 'C is fun\n', options: ['C\nis fun', 'C is fun', 'Cis fun']),
     ]),
     LessonCard(title: 'Try it yourself', blocks: [
       TextBlock('Now make one small change. You only need to change the text in quotes.'),
       ChallengeBlock(goal: 'Change the program so it prints Hello KodLearn!.', code: '#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}', expectedOutput: 'Hello KodLearn!\n'),
+    ]),
+    LessonCard(title: 'Missing pieces', blocks: [
+      TextBlock('Write the two missing parts, then press **Check**.'),
+      FillGapBlock(code: '#include <___>\n\nint main() {\n    ___("Hello!\\n");\n    return 0;\n}', answers: [['stdio.h'], ['printf']], hints: ['The first gap is the name of the library that brings the printing tools.', 'The second gap is the function that prints text.']),
+    ]),
+    LessonCard(title: 'Something is missing', blocks: [
+      TextBlock('This program doesn\'t compile. Which line is missing something?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n")\n    return 0;\n}', bugLine: 4, explanation: 'Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.', lineHints: {1: 'This line is fine: `stdio.h` is included.', 3: '`main` is written correctly, and the curly brace is opened.', 5: '`return 0;` is fine; it ends with `;`.'}),
     ]),
     LessonCard(title: 'How does code run?', blocks: [
       TextBlock('A computer doesn\'t understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.\n\nKodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there\'s a typo, the compiler tells you which line it\'s on.'),

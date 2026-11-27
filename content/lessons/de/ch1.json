@@ -48,6 +48,46 @@
             {
               "type": "text",
               "text": "- `#include <stdio.h>`: bindet die Werkzeuge zum Ausgeben (wie `printf`) ins Programm ein.\n- `int main()`: hier beginnt das Programm. Jedes C-Programm hat ein `main`.\n- `printf(\"...\")`: gibt den Text in Anführungszeichen aus. `\\n` bedeutet neue Zeile.\n- `return 0;`: sagt, dass das Programm ohne Probleme beendet wurde.\n- Geschweifte Klammern `{ }` markieren Anfang und Ende eines Blocks; `;` steht am Ende jeder Anweisung."
+            },
+            {
+              "type": "quiz",
+              "question": "Was macht `\\n` in `printf`?",
+              "options": [
+                {
+                  "text": "Es beginnt eine neue Zeile.",
+                  "correct": true,
+                  "why": "`\\n` ist das Zeichen für \"neue Zeile\"; was danach ausgegeben wird, beginnt eine Zeile tiefer."
+                },
+                {
+                  "text": "Es gibt einen Rückwärtsschrägstrich und den Buchstaben n aus.",
+                  "correct": false,
+                  "why": "Der Rückwärtsschrägstrich ist ein Escape-Zeichen: `\\n` sind nicht zwei Buchstaben, sondern ein besonderes Zeichen."
+                },
+                {
+                  "text": "Es beendet das Programm.",
+                  "correct": false,
+                  "why": "`return 0;` beendet das Programm; `\\n` beginnt nur eine neue Zeile."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Erst nachdenken",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Denk nach, bevor du es ausführst: Was geben zwei `printf` hintereinander aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"C \");\n    printf(\"macht Spass\\n\");\n    return 0;\n}",
+              "output": "C macht Spass\n",
+              "options": [
+                "C\nmacht Spass",
+                "C macht Spass",
+                "Cmacht Spass"
+              ]
             }
           ]
         },
@@ -63,6 +103,51 @@
               "goal": "Ändere das Programm so, dass es Hallo KodLearn! ausgibt.",
               "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}",
               "expectedOutput": "Hallo KodLearn!\n"
+            }
+          ]
+        },
+        {
+          "title": "Fehlende Teile",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Schreib die zwei fehlenden Teile und drück dann auf **Prüfen**."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <___>\n\nint main() {\n    ___(\"Hallo!\\n\");\n    return 0;\n}",
+              "answers": [
+                [
+                  "stdio.h"
+                ],
+                [
+                  "printf"
+                ]
+              ],
+              "hints": [
+                "Die erste Lücke ist der Name der Bibliothek mit den Werkzeugen zum Ausgeben.",
+                "Die zweite Lücke ist die Funktion, die Text ausgibt."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Da fehlt etwas",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm lässt sich nicht kompilieren. In welcher Zeile fehlt etwas?"
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\")\n    return 0;\n}",
+              "bugLine": 4,
+              "explanation": "Am Ende von Zeile 4 fehlt ein `;`. In C endet jede Anweisung mit einem Semikolon.",
+              "lineHints": {
+                "1": "Diese Zeile stimmt: `stdio.h` ist eingebunden.",
+                "3": "`main` ist richtig geschrieben, und die geschweifte Klammer ist geöffnet.",
+                "5": "`return 0;` stimmt; es endet mit `;`."
+              }
             }
           ]
         },

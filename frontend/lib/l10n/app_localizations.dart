@@ -2499,6 +2499,156 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene.'**
   String get lessonRunUnavailable;
+
+  /// No description provided for @predictTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin et'**
+  String get predictTitle;
+
+  /// No description provided for @predictPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu program ne yazdırır?'**
+  String get predictPrompt;
+
+  /// No description provided for @predictTypeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminini yaz'**
+  String get predictTypeHint;
+
+  /// No description provided for @predictReveal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalıştır ve gör'**
+  String get predictReveal;
+
+  /// No description provided for @predictYourGuess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminin'**
+  String get predictYourGuess;
+
+  /// No description provided for @predictActual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek çıktı'**
+  String get predictActual;
+
+  /// No description provided for @predictRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminin doğru!'**
+  String get predictRight;
+
+  /// No description provided for @predictDifferent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahminin biraz farklıydı; sorun değil. İkisini yan yana karşılaştır.'**
+  String get predictDifferent;
+
+  /// No description provided for @quizTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa soru'**
+  String get quizTitle;
+
+  /// No description provided for @quizRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru!'**
+  String get quizRight;
+
+  /// No description provided for @quizNotQuite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam değil.'**
+  String get quizNotQuite;
+
+  /// No description provided for @quizOptionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{option}. Seçenek {number}'**
+  String quizOptionLabel(String option, int number);
+
+  /// No description provided for @fillGapTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşluğu doldur'**
+  String get fillGapTitle;
+
+  /// No description provided for @fillGapBlank.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. boşluk'**
+  String fillGapBlank(int number);
+
+  /// No description provided for @fillGapAllRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi doğru!'**
+  String get fillGapAllRight;
+
+  /// No description provided for @fillGapSomeRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'{right}/{total} boşluk doğru. İşaretli olana tekrar bak.'**
+  String fillGapSomeRight(int right, int total);
+
+  /// No description provided for @checkAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrol et'**
+  String get checkAnswer;
+
+  /// No description provided for @showAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabı göster'**
+  String get showAnswer;
+
+  /// No description provided for @lessonHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu'**
+  String get lessonHint;
+
+  /// No description provided for @lessonNextHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki ipucu'**
+  String get lessonNextHint;
+
+  /// No description provided for @spotBugTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatayı bul'**
+  String get spotBugTitle;
+
+  /// No description provided for @spotBugPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatalı satıra dokun ya da ok tuşlarıyla seçip Enter\'a bas.'**
+  String get spotBugPrompt;
+
+  /// No description provided for @spotBugFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buldun!'**
+  String get spotBugFound;
+
+  /// No description provided for @spotBugNotThis.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu satır doğru görünüyor. Başka bir satıra bak.'**
+  String get spotBugNotThis;
+
+  /// No description provided for @spotBugLineLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. satır: {code}'**
+  String spotBugLineLabel(int number, String code);
 }
 
 class _AppLocalizationsDelegate

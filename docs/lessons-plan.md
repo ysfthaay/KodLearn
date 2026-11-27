@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phase 0 done; Phase 1 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–1 done; Phase 2 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -65,7 +65,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - The sample lesson `ch1-t1` (6 cards) is written in all three languages.
 - *Not yet:* a "finished" mark in the command palette, which doesn't load user data yet. It comes with Phase 5's links.
 
-### Phase 1: Runnable examples (built)
+### Phase 1: Runnable examples ✅
 - A `runnable` block: an editable copy of the example, Run (also Ctrl/⌘+Enter), a small terminal, and stdin when the program asks for input. It uses the existing WebSocket runner, so nothing is graded or recorded.
 - A `challenge` block ("Make it print 5 to 1"): the output is checked in the app with the same comparison as the editor (`output_diff.dart`), with a gentle line-by-line hint.
 - Reset to the original example; edits are kept per card while the lesson is open.
@@ -76,7 +76,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - A backend test (`test/lesson-code.test.js`) compiles and runs every code block in every language, and fails if a challenge's starting code already prints its expected output.
   - The sample lesson's first program is now runnable, and it has a new challenge card: "print Merhaba KodLearn!" (7 cards).
 
-### Phase 2: Checks
+### Phase 2: Checks (built)
 - `predict`: the learner picks or types a guess, then the real run reveals the output beside the guess. It is a reflection, not a test: any answer can continue.
 - `quiz`: multiple choice with a short explanation for every option, correct or not.
 - `fillGap`: blanks inside code, checked with the grader's leniency (whitespace, case).
@@ -84,6 +84,14 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
 - With "Hints one at a time" on, hints come one by one, as in the editor.
 - No points and no streak; answers are private (decision 3).
 - Tests: every check type, keyboard-only use, screen-reader labels.
+- *Built:*
+  - `predict`, `quiz`, `fillGap` and `spotBug` blocks in `lib/widgets/lesson_checks.dart`.
+  - Feedback is amber or green, never red, and a "Show the answer" button appears after wrong tries.
+  - Fill-the-gap answers are compared ignoring spaces but not case, because C is case-sensitive.
+  - Predict and the generator compare line by line, so a line break counts.
+  - The generator checks each block (one matching predict option, a correct quiz option, one answer list per blank, a valid bug line) and that every language has the same shape.
+  - The backend test checks that predict's stored output is the real one and that fill-the-gap compiles with its answers filled in.
+  - The sample lesson now has 10 cards: a quiz on `\n`, a predict, fill the gaps and spot the bug.
 
 ### Phase 3: Pilot content: Chapter 1
 - Claude drafts the 7 Chapter 1 lessons in Turkish, using every block type built so far: about 6–10 cards each, short sentences, one idea per card.

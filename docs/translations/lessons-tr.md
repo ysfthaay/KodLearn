@@ -54,7 +54,31 @@ int main() {
 - `return 0;`: programın sorunsuz bittiğini söyler.
 - `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir.
 
-### Kart 5: Kendin dene
+*Quiz:* `printf` içindeki `\n` ne yapar?
+
+- ✅ Yeni bir satıra geçer. — `\n` "satır sonu" karakteridir; sonra yazılanlar bir alt satırda başlar.
+- ◻️ Ekrana ters bölü ve n harfi yazar. — Ters bölü bir kaçış işaretidir: `\n` iki harf değil, tek bir özel karakterdir.
+- ◻️ Programı bitirir. — Programı bitiren `return 0;` satırıdır; `\n` sadece satır atlar.
+
+### Kart 5: Önce düşün
+
+Çalıştırmadan önce düşün: iki `printf` arka arkaya ne yazar?
+
+*Predict:* output `C ogreniyorum`
+
+Options: `C↵ogreniyorum` · `C ogreniyorum` · `Cogreniyorum`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("C ");
+    printf("ogreniyorum\n");
+    return 0;
+}
+```
+
+### Kart 6: Kendin dene
 
 Şimdi küçük bir değişiklik yap. Sadece tırnak içindeki metni değiştirmen yeterli.
 
@@ -71,13 +95,49 @@ int main() {
 }
 ```
 
-### Kart 6: Kod nasıl çalışır?
+### Kart 7: Eksik parçalar
+
+Eksik iki parçayı yaz, sonra **Kontrol et**'e bas.
+
+*Fill the gap:* answers `stdio.h`, `printf`
+
+Hints: İlk boşluk, ekrana yazma araçlarını getiren kütüphanenin adı. · İkinci boşluk, ekrana metin yazan fonksiyon.
+
+```c
+#include <___>
+
+int main() {
+    ___("Merhaba!\n");
+    return 0;
+}
+```
+
+### Kart 8: Bir şey eksik
+
+Bu program derlenmiyor. Hangi satırda bir şey eksik?
+
+*Spot the bug:* line 4 — 4. satırın sonunda `;` eksik. C'de her komut noktalı virgülle biter.
+
+- line 1: Bu satır doğru: `stdio.h` eklenmiş.
+- line 3: `main` doğru yazılmış; süslü parantez de açılmış.
+- line 5: `return 0;` doğru, sonunda `;` var.
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("Merhaba Dunya!\n")
+    return 0;
+}
+```
+
+### Kart 9: Kod nasıl çalışır?
 
 Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.
 
 KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.
 
-### Kart 7: Özet
+### Kart 10: Özet
 
 - C, hızlı ve donanıma yakın bir programlama dilidir.
 - Her C programı `main` fonksiyonundan başlar.
@@ -88,4 +148,4 @@ Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.
 
 ---
 
-**Total:** 1 lessons, 7 cards.
+**Total:** 1 lessons, 10 cards.

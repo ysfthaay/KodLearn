@@ -1433,4 +1433,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lessonRunUnavailable =>
       'The code couldn\'t be run right now. Check your connection and try again.';
+
+  @override
+  String get predictTitle => 'Predict';
+
+  @override
+  String get predictPrompt => 'What will this program print?';
+
+  @override
+  String get predictTypeHint => 'Type your guess';
+
+  @override
+  String get predictReveal => 'Run it and see';
+
+  @override
+  String get predictYourGuess => 'Your guess';
+
+  @override
+  String get predictActual => 'Actual output';
+
+  @override
+  String get predictRight => 'Your guess was right!';
+
+  @override
+  String get predictDifferent =>
+      'Your guess was a little different, and that\'s fine. Compare the two side by side.';
+
+  @override
+  String get quizTitle => 'Quick question';
+
+  @override
+  String get quizRight => 'Correct!';
+
+  @override
+  String get quizNotQuite => 'Not quite.';
+
+  @override
+  String quizOptionLabel(String option, int number) {
+    return '$option. Option $number';
+  }
+
+  @override
+  String get fillGapTitle => 'Fill the gap';
+
+  @override
+  String fillGapBlank(int number) {
+    return 'Blank $number';
+  }
+
+  @override
+  String get fillGapAllRight => 'All correct!';
+
+  @override
+  String fillGapSomeRight(int right, int total) {
+    return '$right of $total blanks are right. Look again at the marked one.';
+  }
+
+  @override
+  String get checkAnswer => 'Check';
+
+  @override
+  String get showAnswer => 'Show the answer';
+
+  @override
+  String get lessonHint => 'Hint';
+
+  @override
+  String get lessonNextHint => 'Next hint';
+
+  @override
+  String get spotBugTitle => 'Find the bug';
+
+  @override
+  String get spotBugPrompt =>
+      'Tap the wrong line, or move with the arrow keys and press Enter.';
+
+  @override
+  String get spotBugFound => 'You found it!';
+
+  @override
+  String get spotBugNotThis => 'This line looks fine. Look at another line.';
+
+  @override
+  String spotBugLineLabel(int number, String code) {
+    return 'Line $number: $code';
+  }
 }

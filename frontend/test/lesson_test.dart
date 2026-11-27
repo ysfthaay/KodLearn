@@ -94,7 +94,7 @@ void main() {
     testWidgets('Next and Back move one card; Back is off on the first card', (tester) async {
       await pumpPlayer(tester);
       expect(find.text('C nedir?'), findsOneWidget);
-      expect(find.text('1 / 7'), findsOneWidget);
+      expect(find.text('1 / 10'), findsOneWidget);
       expect(tester.widget<OutlinedButton>(find.ancestor(of: find.text('Önceki'), matching: find.byType(OutlinedButton))).onPressed, isNull);
 
       await tester.tap(find.text('Sonraki'));
@@ -136,7 +136,7 @@ void main() {
 
     testWidgets('finishing asks for the points once and shows them', (tester) async {
       await pumpPlayer(tester, completion: const LessonCompletion(newlyCompleted: true, points: 2));
-      await tester.tap(find.bySemanticsLabel('7. karta git'));
+      await tester.tap(find.bySemanticsLabel('10. karta git'));
       await tester.pumpAndSettle();
       expect(find.text('Dersi bitir'), findsOneWidget);
       await tester.tap(find.text('Dersi bitir'));
@@ -158,7 +158,7 @@ void main() {
 
     testWidgets('a lesson finished before says so instead of points', (tester) async {
       await pumpPlayer(tester, completion: const LessonCompletion(newlyCompleted: false, points: 0), lang: 'en');
-      await tester.tap(find.bySemanticsLabel('Go to card 7'));
+      await tester.tap(find.bySemanticsLabel('Go to card 10'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Finish lesson'));
       await tester.pumpAndSettle();

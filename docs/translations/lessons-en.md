@@ -34,21 +34,43 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 |---|---|
 | <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n");<br>    return 0;<br>}</pre> | <pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n");<br>    return 0;<br>}</pre> |
 | - `#include <stdio.h>`: ekrana yazmak için gereken araçları (`printf` gibi) programa ekler.<br>- `int main()`: programın başladığı yer. Her C programında bir `main` vardır.<br>- `printf("...")`: tırnak içindeki metni ekrana yazar. `\n` satır sonu demektir.<br>- `return 0;`: programın sorunsuz bittiğini söyler.<br>- `{ }` süslü parantezler bir bloğun başını ve sonunu gösterir; `;` her komutun sonuna gelir. | - `#include <stdio.h>`: adds the tools for printing (such as `printf`) to the program.<br>- `int main()`: where the program starts. Every C program has a `main`.<br>- `printf("...")`: prints the text in quotes. `\n` means a new line.<br>- `return 0;`: says the program finished without problems.<br>- Curly braces `{ }` mark the start and end of a block; `;` ends every statement. |
+| *Quiz:* `printf` içindeki `\n` ne yapar?<br>✅ Yeni bir satıra geçer. — `\n` "satır sonu" karakteridir; sonra yazılanlar bir alt satırda başlar.<br>◻️ Ekrana ters bölü ve n harfi yazar. — Ters bölü bir kaçış işaretidir: `\n` iki harf değil, tek bir özel karakterdir.<br>◻️ Programı bitirir. — Programı bitiren `return 0;` satırıdır; `\n` sadece satır atlar. | *Quiz:* What does `\n` do inside `printf`?<br>✅ It moves to a new line. — `\n` is the "newline" character; whatever is printed next starts on the line below.<br>◻️ It prints a backslash and the letter n. — The backslash is an escape sign: `\n` isn't two letters but one special character.<br>◻️ It ends the program. — `return 0;` ends the program; `\n` only starts a new line. |
 
-### 5. Kendin dene → Try it yourself
+### 5. Önce düşün → Think first
+
+| Türkçe | English |
+|---|---|
+| Çalıştırmadan önce düşün: iki `printf` arka arkaya ne yazar? | Think before running it: what do two `printf` calls in a row print? |
+| *Predict:* `C ogreniyorum`<br>Options: C<br>ogreniyorum · C ogreniyorum · Cogreniyorum<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("C ");<br>    printf("ogreniyorum\n");<br>    return 0;<br>}</pre> | *Predict:* `C is fun`<br>Options: C<br>is fun · C is fun · Cis fun<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("C ");<br>    printf("is fun\n");<br>    return 0;<br>}</pre> |
+
+### 6. Kendin dene → Try it yourself
 
 | Türkçe | English |
 |---|---|
 | Şimdi küçük bir değişiklik yap. Sadece tırnak içindeki metni değiştirmen yeterli. | Now make one small change. You only need to change the text in quotes. |
 | *Challenge:* Programı, ekrana Merhaba KodLearn! yazacak şekilde değiştir.<br>Expected: `Merhaba KodLearn!`<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n");<br>    return 0;<br>}</pre> | *Challenge:* Change the program so it prints Hello KodLearn!.<br>Expected: `Hello KodLearn!`<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n");<br>    return 0;<br>}</pre> |
 
-### 6. Kod nasıl çalışır? → How does code run?
+### 7. Eksik parçalar → Missing pieces
+
+| Türkçe | English |
+|---|---|
+| Eksik iki parçayı yaz, sonra **Kontrol et**'e bas. | Write the two missing parts, then press **Check**. |
+| *Fill the gap:* `stdio.h`, `printf`<br>Hints: İlk boşluk, ekrana yazma araçlarını getiren kütüphanenin adı. · İkinci boşluk, ekrana metin yazan fonksiyon.<pre>#include &lt;___><br><br>int main() {<br>    ___("Merhaba!\n");<br>    return 0;<br>}</pre> | *Fill the gap:* `stdio.h`, `printf`<br>Hints: The first gap is the name of the library that brings the printing tools. · The second gap is the function that prints text.<pre>#include &lt;___><br><br>int main() {<br>    ___("Hello!\n");<br>    return 0;<br>}</pre> |
+
+### 8. Bir şey eksik → Something is missing
+
+| Türkçe | English |
+|---|---|
+| Bu program derlenmiyor. Hangi satırda bir şey eksik? | This program doesn't compile. Which line is missing something? |
+| *Spot the bug:* line 4 — 4. satırın sonunda `;` eksik. C'de her komut noktalı virgülle biter.<br>line 1: Bu satır doğru: `stdio.h` eklenmiş.<br>line 3: `main` doğru yazılmış; süslü parantez de açılmış.<br>line 5: `return 0;` doğru, sonunda `;` var.<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Merhaba Dunya!\n")<br>    return 0;<br>}</pre> | *Spot the bug:* line 4 — Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.<br>line 1: This line is fine: `stdio.h` is included.<br>line 3: `main` is written correctly, and the curly brace is opened.<br>line 5: `return 0;` is fine; it ends with `;`.<pre>#include &lt;stdio.h><br><br>int main() {<br>    printf("Hello World!\n")<br>    return 0;<br>}</pre> |
+
+### 9. Kod nasıl çalışır? → How does code run?
 
 | Türkçe | English |
 |---|---|
 | Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.<br><br>KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler. | A computer doesn't understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.<br><br>KodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there's a typo, the compiler tells you which line it's on. |
 
-### 7. Özet → Summary
+### 10. Özet → Summary
 
 | Türkçe | English |
 |---|---|
@@ -56,4 +78,4 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 
 ---
 
-**Total:** 1 lessons, 7 cards.
+**Total:** 1 lessons, 10 cards.

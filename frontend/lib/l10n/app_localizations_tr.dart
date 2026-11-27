@@ -1381,4 +1381,90 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get lessonRunUnavailable =>
       'Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get predictTitle => 'Tahmin et';
+
+  @override
+  String get predictPrompt => 'Bu program ne yazdırır?';
+
+  @override
+  String get predictTypeHint => 'Tahminini yaz';
+
+  @override
+  String get predictReveal => 'Çalıştır ve gör';
+
+  @override
+  String get predictYourGuess => 'Tahminin';
+
+  @override
+  String get predictActual => 'Gerçek çıktı';
+
+  @override
+  String get predictRight => 'Tahminin doğru!';
+
+  @override
+  String get predictDifferent =>
+      'Tahminin biraz farklıydı; sorun değil. İkisini yan yana karşılaştır.';
+
+  @override
+  String get quizTitle => 'Kısa soru';
+
+  @override
+  String get quizRight => 'Doğru!';
+
+  @override
+  String get quizNotQuite => 'Tam değil.';
+
+  @override
+  String quizOptionLabel(String option, int number) {
+    return '$option. Seçenek $number';
+  }
+
+  @override
+  String get fillGapTitle => 'Boşluğu doldur';
+
+  @override
+  String fillGapBlank(int number) {
+    return '$number. boşluk';
+  }
+
+  @override
+  String get fillGapAllRight => 'Hepsi doğru!';
+
+  @override
+  String fillGapSomeRight(int right, int total) {
+    return '$right/$total boşluk doğru. İşaretli olana tekrar bak.';
+  }
+
+  @override
+  String get checkAnswer => 'Kontrol et';
+
+  @override
+  String get showAnswer => 'Cevabı göster';
+
+  @override
+  String get lessonHint => 'İpucu';
+
+  @override
+  String get lessonNextHint => 'Sonraki ipucu';
+
+  @override
+  String get spotBugTitle => 'Hatayı bul';
+
+  @override
+  String get spotBugPrompt =>
+      'Hatalı satıra dokun ya da ok tuşlarıyla seçip Enter\'a bas.';
+
+  @override
+  String get spotBugFound => 'Buldun!';
+
+  @override
+  String get spotBugNotThis =>
+      'Bu satır doğru görünüyor. Başka bir satıra bak.';
+
+  @override
+  String spotBugLineLabel(int number, String code) {
+    return '$number. satır: $code';
+  }
 }

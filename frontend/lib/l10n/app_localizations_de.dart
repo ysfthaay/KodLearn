@@ -1444,4 +1444,90 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lessonRunUnavailable =>
       'Der Code konnte gerade nicht ausgeführt werden. Prüfe deine Verbindung und versuch es noch einmal.';
+
+  @override
+  String get predictTitle => 'Vorhersagen';
+
+  @override
+  String get predictPrompt => 'Was gibt dieses Programm aus?';
+
+  @override
+  String get predictTypeHint => 'Schreib deine Vermutung';
+
+  @override
+  String get predictReveal => 'Ausführen und nachsehen';
+
+  @override
+  String get predictYourGuess => 'Deine Vermutung';
+
+  @override
+  String get predictActual => 'Tatsächliche Ausgabe';
+
+  @override
+  String get predictRight => 'Deine Vermutung stimmt!';
+
+  @override
+  String get predictDifferent =>
+      'Deine Vermutung war etwas anders, und das ist in Ordnung. Vergleich die beiden nebeneinander.';
+
+  @override
+  String get quizTitle => 'Kurze Frage';
+
+  @override
+  String get quizRight => 'Richtig!';
+
+  @override
+  String get quizNotQuite => 'Nicht ganz.';
+
+  @override
+  String quizOptionLabel(String option, int number) {
+    return '$option. Option $number';
+  }
+
+  @override
+  String get fillGapTitle => 'Füll die Lücke';
+
+  @override
+  String fillGapBlank(int number) {
+    return 'Lücke $number';
+  }
+
+  @override
+  String get fillGapAllRight => 'Alles richtig!';
+
+  @override
+  String fillGapSomeRight(int right, int total) {
+    return '$right von $total Lücken stimmen. Schau dir die markierte noch einmal an.';
+  }
+
+  @override
+  String get checkAnswer => 'Prüfen';
+
+  @override
+  String get showAnswer => 'Lösung zeigen';
+
+  @override
+  String get lessonHint => 'Tipp';
+
+  @override
+  String get lessonNextHint => 'Nächster Tipp';
+
+  @override
+  String get spotBugTitle => 'Finde den Fehler';
+
+  @override
+  String get spotBugPrompt =>
+      'Tippe auf die falsche Zeile oder wähle sie mit den Pfeiltasten und drück Enter.';
+
+  @override
+  String get spotBugFound => 'Gefunden!';
+
+  @override
+  String get spotBugNotThis =>
+      'Diese Zeile sieht gut aus. Schau dir eine andere an.';
+
+  @override
+  String spotBugLineLabel(int number, String code) {
+    return 'Zeile $number: $code';
+  }
 }

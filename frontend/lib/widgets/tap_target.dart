@@ -15,12 +15,16 @@ class KodTapTarget extends StatefulWidget {
   final String? label;
   final BorderRadius borderRadius;
 
+  /// Lets a parent move focus between targets (e.g. arrow keys in a list).
+  final FocusNode? focusNode;
+
   const KodTapTarget({
     super.key,
     required this.child,
     required this.onTap,
     this.label,
     this.borderRadius = const BorderRadius.all(Radius.circular(12)),
+    this.focusNode,
   });
 
   @override
@@ -38,6 +42,7 @@ class _KodTapTargetState extends State<KodTapTarget> {
       enabled: enabled,
       label: widget.label,
       child: FocusableActionDetector(
+        focusNode: widget.focusNode,
         enabled: enabled,
         mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _showFocus = v),

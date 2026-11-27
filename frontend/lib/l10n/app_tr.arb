@@ -844,5 +844,67 @@
   "lessonChallengeTitle": "Sıra sende",
   "lessonChallengePass": "Doğru! Çıktın beklenen çıktıyla aynı.",
   "lessonCompileProblem": "Kod henüz derlenmiyor. Derleyicinin mesajı aşağıda.",
-  "lessonRunUnavailable": "Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene."
+  "lessonRunUnavailable": "Kod şu an çalıştırılamadı. Bağlantını kontrol edip tekrar dene.",
+  "predictTitle": "Tahmin et",
+  "predictPrompt": "Bu program ne yazdırır?",
+  "predictTypeHint": "Tahminini yaz",
+  "predictReveal": "Çalıştır ve gör",
+  "predictYourGuess": "Tahminin",
+  "predictActual": "Gerçek çıktı",
+  "predictRight": "Tahminin doğru!",
+  "predictDifferent": "Tahminin biraz farklıydı; sorun değil. İkisini yan yana karşılaştır.",
+  "quizTitle": "Kısa soru",
+  "quizRight": "Doğru!",
+  "quizNotQuite": "Tam değil.",
+  "quizOptionLabel": "{option}. Seçenek {number}",
+  "@quizOptionLabel": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "fillGapTitle": "Boşluğu doldur",
+  "fillGapBlank": "{number}. boşluk",
+  "@fillGapBlank": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "fillGapAllRight": "Hepsi doğru!",
+  "fillGapSomeRight": "{right}/{total} boşluk doğru. İşaretli olana tekrar bak.",
+  "@fillGapSomeRight": {
+    "placeholders": {
+      "right": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checkAnswer": "Kontrol et",
+  "showAnswer": "Cevabı göster",
+  "lessonHint": "İpucu",
+  "lessonNextHint": "Sonraki ipucu",
+  "spotBugTitle": "Hatayı bul",
+  "spotBugPrompt": "Hatalı satıra dokun ya da ok tuşlarıyla seçip Enter'a bas.",
+  "spotBugFound": "Buldun!",
+  "spotBugNotThis": "Bu satır doğru görünüyor. Başka bir satıra bak.",
+  "spotBugLineLabel": "{number}. satır: {code}",
+  "@spotBugLineLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

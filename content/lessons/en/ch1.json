@@ -48,6 +48,46 @@
             {
               "type": "text",
               "text": "- `#include <stdio.h>`: adds the tools for printing (such as `printf`) to the program.\n- `int main()`: where the program starts. Every C program has a `main`.\n- `printf(\"...\")`: prints the text in quotes. `\\n` means a new line.\n- `return 0;`: says the program finished without problems.\n- Curly braces `{ }` mark the start and end of a block; `;` ends every statement."
+            },
+            {
+              "type": "quiz",
+              "question": "What does `\\n` do inside `printf`?",
+              "options": [
+                {
+                  "text": "It moves to a new line.",
+                  "correct": true,
+                  "why": "`\\n` is the \"newline\" character; whatever is printed next starts on the line below."
+                },
+                {
+                  "text": "It prints a backslash and the letter n.",
+                  "correct": false,
+                  "why": "The backslash is an escape sign: `\\n` isn't two letters but one special character."
+                },
+                {
+                  "text": "It ends the program.",
+                  "correct": false,
+                  "why": "`return 0;` ends the program; `\\n` only starts a new line."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Think first",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Think before running it: what do two `printf` calls in a row print?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"C \");\n    printf(\"is fun\\n\");\n    return 0;\n}",
+              "output": "C is fun\n",
+              "options": [
+                "C\nis fun",
+                "C is fun",
+                "Cis fun"
+              ]
             }
           ]
         },
@@ -63,6 +103,51 @@
               "goal": "Change the program so it prints Hello KodLearn!.",
               "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\\n\");\n    return 0;\n}",
               "expectedOutput": "Hello KodLearn!\n"
+            }
+          ]
+        },
+        {
+          "title": "Missing pieces",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Write the two missing parts, then press **Check**."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <___>\n\nint main() {\n    ___(\"Hello!\\n\");\n    return 0;\n}",
+              "answers": [
+                [
+                  "stdio.h"
+                ],
+                [
+                  "printf"
+                ]
+              ],
+              "hints": [
+                "The first gap is the name of the library that brings the printing tools.",
+                "The second gap is the function that prints text."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Something is missing",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "This program doesn't compile. Which line is missing something?"
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\\n\")\n    return 0;\n}",
+              "bugLine": 4,
+              "explanation": "Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.",
+              "lineHints": {
+                "1": "This line is fine: `stdio.h` is included.",
+                "3": "`main` is written correctly, and the curly brace is opened.",
+                "5": "`return 0;` is fine; it ends with `;`."
+              }
             }
           ]
         },

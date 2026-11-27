@@ -15,7 +15,67 @@ const BLOCK_FIELDS = {
   code: ['code'],
   runnable: ['code'],
   challenge: ['goal', 'code', 'expectedOutput'],
+  predict: ['code', 'output'],
+  quiz: ['question', 'options'],
+  fillGap: ['code', 'answers'],
+  spotBug: ['code', 'bugLine', 'explanation'],
 };
+
+const BLANK = '___';
+// Line by line, like the app's output comparison: spaces inside a line are
+// collapsed, but a line break still counts.
+const norm = (s) => String(s).replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).join('\n').trim();
+
+/** Checks inside one block that the field list can't express. */
+function checkBlockDetails(where, b, errors) {
+  switch (b.type) {
+    case 'predict':
+      if (b.options) {
+        if (!Array.isArray(b.options) || b.options.length < 2) errors.push(`${where}: predict needs 2+ options or none`);
+        else if (b.options.filter((o) => norm(o) === norm(b.output)).length !== 1) {
+          errors.push(`${where}: exactly one predict option must match the output`);
+        }
+      }
+      if (/[^\x00-\x7F]/.test(b.output)) errors.push(`${where}: predict output must be ASCII`);
+      break;
+    case 'quiz':
+      if (!Array.isArray(b.options) || b.options.length < 2) errors.push(`${where}: quiz needs 2+ options`);
+      else {
+        b.options.forEach((o, k) => { if (!o.text || !o.why) errors.push(`${where}: quiz option ${k + 1} needs text and why`); });
+        if (!b.options.some((o) => o.correct === true)) errors.push(`${where}: quiz needs a correct option`);
+      }
+      break;
+    case 'fillGap': {
+      const blanks = b.code.split(BLANK).length - 1;
+      if (blanks < 1) errors.push(`${where}: fillGap code has no ${BLANK}`);
+      if (!Array.isArray(b.answers) || b.answers.length !== blanks
+          || b.answers.some((a) => !Array.isArray(a) || a.length === 0 || a.some((x) => !x))) {
+        errors.push(`${where}: fillGap needs one non-empty answer list per blank (${blanks})`);
+      }
+      break;
+    }
+    case 'spotBug': {
+      const lines = b.code.split('\n').length;
+      if (!Number.isInteger(b.bugLine) || b.bugLine < 1 || b.bugLine > lines) errors.push(`${where}: bugLine out of range`);
+      for (const k of Object.keys(b.lineHints || {})) {
+        const n = Number(k);
+        if (!Number.isInteger(n) || n < 1 || n > lines || n === b.bugLine) errors.push(`${where}: lineHints key ${k} is not another line`);
+      }
+      break;
+    }
+  }
+}
+
+/** What must match across languages inside a block (beyond its type). */
+function blockShape(b) {
+  switch (b.type) {
+    case 'quiz': return `quiz:${b.options?.length}:${(b.options || []).map((o) => (o.correct ? 1 : 0)).join('')}`;
+    case 'predict': return `predict:${b.options ? b.options.length : 'typed'}`;
+    case 'fillGap': return `fillGap:${b.answers?.length}`;
+    case 'spotBug': return `spotBug:${b.bugLine}:${b.code.split('\n').length}`;
+    default: return b.type;
+  }
+}
 
 function readLessons(lang) {
   const dir = `content/lessons/${lang}`;
@@ -46,11 +106,12 @@ function checkLesson(lang, id, lesson, errors) {
       if (b.type === 'challenge' && b.expectedOutput && /[^\x00-\x7F]/.test(b.expectedOutput)) {
         errors.push(`${lang} ${id} card ${c + 1} block ${i + 1}: expected output must be ASCII`);
       }
+      if (fields && fields.every((f) => b[f] !== undefined && b[f] !== '')) checkBlockDetails(`${lang} ${id} card ${c + 1} block ${i + 1}`, b, errors);
     });
   });
 }
 
-const shape = (lesson) => lesson.cards.map((c) => (c.blocks || []).map((b) => b.type).join(','));
+const shape = (lesson) => lesson.cards.map((c) => (c.blocks || []).map(blockShape).join(','));
 
 /** Reads and checks every language; returns { tr, en, de } or exits with a list of problems. */
 export function loadLessons(topicIds) {
@@ -92,6 +153,18 @@ function dartBlock(b) {
     case 'code': return `CodeBlock(${q(b.code)})`;
     case 'runnable': return `RunnableBlock(${q(b.code)})`;
     case 'challenge': return `ChallengeBlock(goal: ${q(b.goal)}, code: ${q(b.code)}, expectedOutput: ${q(b.expectedOutput)})`;
+    case 'predict':
+      return `PredictBlock(code: ${q(b.code)}, output: ${q(b.output)}${b.options ? `, options: [${b.options.map(q).join(', ')}]` : ''})`;
+    case 'quiz':
+      return `QuizBlock(question: ${q(b.question)}, options: [${b.options
+        .map((o) => `QuizOption(text: ${q(o.text)}, correct: ${o.correct === true}, why: ${q(o.why)})`)
+        .join(', ')}])`;
+    case 'fillGap':
+      return `FillGapBlock(code: ${q(b.code)}, answers: [${b.answers.map((a) => `[${a.map(q).join(', ')}]`).join(', ')}]${
+        b.hints ? `, hints: [${b.hints.map(q).join(', ')}]` : ''})`;
+    case 'spotBug':
+      return `SpotBugBlock(code: ${q(b.code)}, bugLine: ${b.bugLine}, explanation: ${q(b.explanation)}${
+        b.lineHints ? `, lineHints: {${Object.entries(b.lineHints).map(([k, v]) => `${Number(k)}: ${q(v)}`).join(', ')}}` : ''})`;
     default: throw new Error(`no Dart for block type ${b.type}`);
   }
 }
@@ -134,6 +207,10 @@ function blockText(b) {
     case 'code': return '```c\n' + b.code + '\n```';
     case 'runnable': return '*Runnable:*\n\n```c\n' + b.code + '\n```';
     case 'challenge': return `*Challenge:* ${b.goal}\n\nExpected output: \`${b.expectedOutput.trimEnd().replaceAll('\n', '↵')}\`\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    case 'predict': return `*Predict:* output \`${b.output.trimEnd().replaceAll('\n', '↵')}\`${b.options ? `\n\nOptions: ${b.options.map((o) => '`' + o.replaceAll('\n', '↵') + '`').join(' · ')}` : ' (typed)'}\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    case 'quiz': return `*Quiz:* ${b.question}\n\n${b.options.map((o) => `- ${o.correct ? '✅' : '◻️'} ${o.text} — ${o.why}`).join('\n')}`;
+    case 'fillGap': return `*Fill the gap:* answers ${b.answers.map((a) => '`' + a.join(' / ') + '`').join(', ')}${b.hints ? `\n\nHints: ${b.hints.join(' · ')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${b.explanation}${b.lineHints ? `\n\n${Object.entries(b.lineHints).map(([k, v]) => `- line ${k}: ${v}`).join('\n')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     default: return b.text;
   }
 }
@@ -142,6 +219,10 @@ function blockCell(b) {
     case 'code': return pre(b.code);
     case 'runnable': return '*Runnable:* ' + pre(b.code);
     case 'challenge': return `*Challenge:* ${cell(b.goal)}<br>Expected: \`${cell(b.expectedOutput.trimEnd())}\`` + pre(b.code);
+    case 'predict': return `*Predict:* \`${cell(b.output.trimEnd())}\`${b.options ? `<br>Options: ${b.options.map((o) => cell(o)).join(' · ')}` : ''}` + pre(b.code);
+    case 'quiz': return `*Quiz:* ${cell(b.question)}<br>${b.options.map((o) => `${o.correct ? '✅' : '◻️'} ${cell(o.text)} — ${cell(o.why)}`).join('<br>')}`;
+    case 'fillGap': return `*Fill the gap:* ${b.answers.map((a) => '`' + cell(a.join(' / ')) + '`').join(', ')}${b.hints ? `<br>Hints: ${b.hints.map(cell).join(' · ')}` : ''}` + pre(b.code);
+    case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${cell(b.explanation)}${b.lineHints ? '<br>' + Object.entries(b.lineHints).map(([k, v]) => `line ${k}: ${cell(v)}`).join('<br>') : ''}` + pre(b.code);
     default: return cell(b.text);
   }
 }

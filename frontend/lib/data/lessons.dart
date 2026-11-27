@@ -41,6 +41,52 @@ class ChallengeBlock extends LessonBlock {
   const ChallengeBlock({required this.goal, required this.code, required this.expectedOutput});
 }
 
+/// "What will this print?" (Phase 2). With [options] it's multiple choice,
+/// otherwise the learner types a guess. A real run reveals the output;
+/// [output] is what the program prints (checked by a backend test) and is
+/// shown when the runner can't be reached.
+class PredictBlock extends LessonBlock {
+  final String code;
+  final String output;
+  final List<String>? options;
+  const PredictBlock({required this.code, required this.output, this.options});
+}
+
+class QuizOption {
+  final String text;
+  final bool correct;
+
+  /// Why this option is right or not; shown whichever is picked.
+  final String why;
+  const QuizOption({required this.text, required this.correct, required this.why});
+}
+
+/// Multiple choice with an explanation for every option (Phase 2).
+class QuizBlock extends LessonBlock {
+  final String question;
+  final List<QuizOption> options;
+  const QuizBlock({required this.question, required this.options});
+}
+
+/// Code with blanks written as `___` (Phase 2). [answers] has the accepted
+/// answers for each blank, compared ignoring spaces.
+class FillGapBlock extends LessonBlock {
+  final String code;
+  final List<List<String>> answers;
+  final List<String> hints;
+  const FillGapBlock({required this.code, required this.answers, this.hints = const []});
+}
+
+/// "Find the wrong line" (Phase 2). [lineHints] answers a tap on a correct
+/// line (1-based); other lines get a general nudge.
+class SpotBugBlock extends LessonBlock {
+  final String code;
+  final int bugLine;
+  final String explanation;
+  final Map<int, String> lineHints;
+  const SpotBugBlock({required this.code, required this.bugLine, required this.explanation, this.lineHints = const {}});
+}
+
 class LessonCard {
   final String title;
   final List<LessonBlock> blocks;
