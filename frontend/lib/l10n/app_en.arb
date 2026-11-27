@@ -432,5 +432,17 @@
   "reflectTitle": "In your own words",
   "reflectHint": "Write one or two sentences…",
   "reflectSend": "Show Koda",
-  "lessonKodaHide": "Close Koda"
+  "lessonKodaHide": "Close Koda",
+  "lessonPracticeTitle": "Now practise",
+  "lessonRefresher": "Refresher: {card}",
+  "lessonRefresherHint": "Opens the lesson card this problem relies on.",
+  "lessonSimpler": "Simpler explanation",
+  "glossaryTitle": "Glossary",
+  "glossarySubtitle": "Words that come up often in C, with short explanations.",
+  "glossarySearch": "Search terms…",
+  "glossaryNoMatch": "No term matches this search.",
+  "glossaryOpen": "Open in the glossary",
+  "glossaryTermLabel": "{term}, glossary term",
+  "glossaryCount": "{count, plural, =1{1 term} other{{count} terms}}",
+  "pageGlossaryHint": "Words and short explanations"
 }

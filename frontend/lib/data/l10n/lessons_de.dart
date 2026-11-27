@@ -5,14 +5,15 @@
 import '../lessons.dart';
 
 const Map<String, Lesson> kLessonsDe = {
-  'ch1-t1': Lesson(cards: [
+  'ch1-t1': Lesson(practice: ['1'], cards: [
     LessonCard(title: 'Was ist C?', blocks: [
       TextBlock('C ist eine Programmiersprache. Sie wurde 1972 von **Dennis Ritchie** bei den Bell Labs entwickelt.\n\nC ist schnell und nah an der Hardware des Computers. Deshalb sind Betriebssysteme (zum Beispiel Linux), Spiele-Engines und die kleinen Computer in Geräten wie Waschmaschinen oft in C geschrieben.'),
+      SimplerBlock('C ist eine Sprache, mit der wir einem Computer sagen, was er tun soll. Sie ist schnell, deshalb sind Programme in Handys, Spielen und Haushaltsgeräten oft in C geschrieben.'),
     ]),
     LessonCard(title: 'Warum C lernen?', blocks: [
       TextBlock('- Du siehst Schritt für Schritt, wie ein Computer seinen Speicher nutzt.\n- Viele Sprachen wie C++, Java und Python wurden von C beeinflusst; wer C kann, lernt sie leichter.\n- C ist eine kleine, schlichte Sprache: wenige Regeln, viel Übung.'),
     ]),
-    LessonCard(title: 'Dein erstes Programm', blocks: [
+    LessonCard(title: 'Dein erstes Programm', refreshes: ['1'], blocks: [
       TextBlock('Die meisten fangen mit einer neuen Sprache an, indem sie einen Gruß ausgeben. In C sieht dieses Programm so aus:'),
       RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("Hallo Welt!\\n");\n    return 0;\n}'),
       TextBlock('Wenn das Programm läuft, steht auf dem Bildschirm `Hallo Welt!`. Drück auf **Ausführen**, um es auszuprobieren; ändere ruhig den Text und führ es noch einmal aus.'),
@@ -39,7 +40,8 @@ const Map<String, Lesson> kLessonsDe = {
       SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("Hallo Welt!\\n")\n    return 0;\n}', bugLine: 4, explanation: 'Am Ende von Zeile 4 fehlt ein `;`. In C endet jede Anweisung mit einem Semikolon.', lineHints: {1: 'Diese Zeile stimmt: `stdio.h` ist eingebunden.', 3: '`main` ist richtig geschrieben, und die geschweifte Klammer ist geöffnet.', 5: '`return 0;` stimmt; es endet mit `;`.'}),
     ]),
     LessonCard(title: 'Wie läuft Code?', blocks: [
-      TextBlock('Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht.'),
+      TextBlock('Ein Computer versteht C-Code nicht direkt. Ein Programm namens [[compiler|Compiler]] (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht.'),
+      SimplerBlock('Du schreibst in C, aber der Computer spricht eine andere Sprache. Ein **Compiler** ist wie ein Übersetzer: Er übersetzt deinen Code in die Sprache des Computers.'),
       ReflectBlock('Was macht ein **Compiler**? Schreib ein, zwei Sätze, als würdest du es einem Freund erklären.'),
     ]),
     LessonCard(title: 'Zusammenfassung', blocks: [

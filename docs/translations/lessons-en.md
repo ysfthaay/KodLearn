@@ -13,6 +13,7 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 | Türkçe | English |
 |---|---|
 | C bir programlama dilidir. 1972'de Bell Labs'te **Dennis Ritchie** tarafından geliştirildi.<br><br>C hızlıdır ve bilgisayarın donanımına yakındır. Bu yüzden işletim sistemleri (örneğin Linux), oyun motorları ve çamaşır makinesi gibi cihazlardaki küçük bilgisayarlar çoğunlukla C ile yazılır. | C is a programming language. It was created in 1972 by **Dennis Ritchie** at Bell Labs.<br><br>C is fast and close to the computer's hardware. That's why operating systems (such as Linux), game engines and the small computers inside devices like washing machines are often written in C. |
+| *Simpler:* C, bilgisayara ne yapacağını söylediğimiz bir dildir. Hızlıdır; telefonlarda, oyunlarda ve ev aletlerinde çalışan programlar çoğu zaman C ile yazılır. | *Simpler:* C is a language for telling a computer what to do. It is fast, so programs in phones, games and home appliances are often written in C. |
 
 ### 2. Neden C öğrenmeli? → Why learn C?
 
@@ -68,14 +69,15 @@ Source: `content/lessons/en/*.json`, generated into this file by `node content/g
 
 | Türkçe | English |
 |---|---|
-| Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.<br><br>KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler. | A computer doesn't understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.<br><br>KodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there's a typo, the compiler tells you which line it's on. |
+| Bilgisayar C kodunu doğrudan anlamaz. [[compiler\|Derleyici]] denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.<br><br>KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler. | A computer doesn't understand C code directly. A program called a [[compiler\|compiler]] (for example `gcc`) translates your code into machine code the computer understands; then that code runs.<br><br>KodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there's a typo, the compiler tells you which line it's on. |
+| *Simpler:* Sen C ile yazarsın, bilgisayar başka bir dil konuşur. **Derleyici** bir çevirmen gibidir: senin kodunu bilgisayarın diline çevirir. | *Simpler:* You write in C, but the computer speaks another language. A **compiler** is like a translator: it turns your code into the computer's language. |
 | *In your own words:* **Derleyici** ne iş yapar? Bir arkadaşına anlatır gibi bir iki cümleyle yaz. | *In your own words:* What does a **compiler** do? Write one or two sentences, as if explaining it to a friend. |
 
 ### 10. Özet → Summary
 
 | Türkçe | English |
 |---|---|
-| - C, hızlı ve donanıma yakın bir programlama dilidir.<br>- Her C programı `main` fonksiyonundan başlar.<br>- `printf` ekrana yazar, `\n` yeni satıra geçer.<br>- Derleyici kodu çalıştırılabilir hâle getirir.<br><br>Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz. | - C is a fast programming language that is close to the hardware.<br>- Every C program starts in the `main` function.<br>- `printf` prints to the screen, and `\n` moves to a new line.<br>- A compiler turns code into something that can run.<br><br>Next step: solve the first problem by writing your own `printf` line. |
+| - C, hızlı ve donanıma yakın bir programlama dilidir.<br>- Her C programı [[main\|main]] fonksiyonundan başlar.<br>- `printf` ekrana yazar, `\n` yeni satıra geçer.<br>- Derleyici kodu çalıştırılabilir hâle getirir.<br><br>Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz. | - C is a fast programming language that is close to the hardware.<br>- Every C program starts in the `main` function.<br>- `printf` prints to the screen, and `\n` moves to a new line.<br>- A compiler turns code into something that can run.<br><br>Next step: solve the first problem by writing your own `printf` line. |
 
 ---
 

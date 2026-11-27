@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/lessons.dart';
+import '../data/problems.dart';
 import '../l10n/languages.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
@@ -9,7 +10,9 @@ import 'c_syntax.dart';
 import 'lesson_checks.dart';
 import 'lesson_koda.dart';
 import 'lesson_runnable.dart';
+import 'lesson_simpler.dart';
 import 'lesson_text.dart';
+import '../services/speech.dart';
 import 'read_aloud.dart';
 import 'tap_target.dart';
 
@@ -35,6 +38,10 @@ class LessonPlayer extends StatefulWidget {
   final Future<LessonCompletion?> Function()? onFinished;
   final VoidCallback? onPractice;
 
+  /// Opens a practice problem (the lesson's `practice` list); without it the
+  /// finished card offers [onPractice] (the dashboard).
+  final void Function(String problemId)? onPracticeProblem;
+
   const LessonPlayer({
     super.key,
     required this.topicId,
@@ -43,6 +50,7 @@ class LessonPlayer extends StatefulWidget {
     this.onCardChanged,
     this.onFinished,
     this.onPractice,
+    this.onPracticeProblem,
   });
 
   @override
@@ -163,10 +171,29 @@ class _LessonPlayerState extends State<LessonPlayer> {
           child: Text(l.lessonCardOf(shown, _cardCount), style: TextStyle(fontSize: 12, color: kod.inkMuted)),
         ),
         const Spacer(),
-        if (!_atEnd) ReadAloudButton(id: 'lesson-${widget.topicId}-$_index', text: _speechText(widget.lesson.cards[_index])),
+        if (!_atEnd)
+          ReadAloudButton(
+            id: _speechId(_index),
+            text: _speechText(widget.lesson.cards[_index]),
+            parts: _speechParts(widget.lesson.cards[_index]),
+          ),
       ],
     );
   }
+
+  String _speechId(int card) => 'lesson-${widget.topicId}-$card';
+
+  /// What read-aloud says, part by part: the title, then each paragraph and
+  /// bullet of text blocks (highlighted while read), then one part for each
+  /// other block. The order matches [_card]'s highlight offsets.
+  List<String> _speechParts(LessonCard card) => [
+        card.title,
+        for (final b in card.blocks)
+          if (b is TextBlock)
+            for (final p in lessonParagraphs(b.text)) plainLessonText(p)
+          else
+            _speechText(LessonCard(title: '', blocks: [b])).trim(),
+      ];
 
   String _speechText(LessonCard card) => [
         card.title,
@@ -180,6 +207,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
             QuizBlock(:final question, :final options) => [question, ...options.map((o) => o.text)].join('\n'),
             FillGapBlock(:final code) || SpotBugBlock(:final code) => '```$code```',
             ReflectBlock(:final prompt) => prompt,
+            SimplerBlock(:final text) => plainLessonText(text),
           },
       ].join('\n\n');
 
@@ -196,24 +224,50 @@ class _LessonPlayerState extends State<LessonPlayer> {
             FillGapBlock(:final code) => 'Boşluk doldurma: ```c\n$code\n```',
             SpotBugBlock(:final code) => 'Hata bulma: ```c\n$code\n```',
             ReflectBlock(:final prompt) => prompt,
+            SimplerBlock(:final text) => plainLessonText(text),
           },
       ].join('\n\n');
 
   Widget _card(BuildContext context, LessonCard card) {
     final c = widget.lesson.cards.indexOf(card);
+    return ValueListenableBuilder<String?>(
+      valueListenable: ReadAloudSpeech.speakingId,
+      builder: (context, speaking, _) => ValueListenableBuilder<int?>(
+        valueListenable: ReadAloudSpeech.speakingPart,
+        builder: (context, part, _) => _cardBody(context, card, c, speaking == _speechId(c) ? part : null),
+      ),
+    );
+  }
+
+  Widget _cardBody(BuildContext context, LessonCard card, int c, int? reading) {
+    // Part 0 is the title; text blocks take one part per paragraph/bullet,
+    // every other block one part.
+    final starts = <int>[];
+    var next = 1;
+    for (final b in card.blocks) {
+      starts.add(next);
+      next += b is TextBlock ? lessonParagraphs(b.text).length : 1;
+    }
+    int? partIn(int start, int count) =>
+        reading != null && reading >= start && reading < start + count ? reading - start : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(
           header: true,
-          child: Text(card.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kod.ink)),
+          child: Container(
+            decoration: reading == 0
+                ? BoxDecoration(color: kod.accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(6))
+                : null,
+            child: Text(card.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kod.ink)),
+          ),
         ),
         const SizedBox(height: 14),
         for (final (i, b) in card.blocks.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: switch (b) {
-              TextBlock(:final text) => LessonText(text),
+              TextBlock(:final text) => LessonText(text, highlight: partIn(starts[i], lessonParagraphs(text).length)),
               CodeBlock(:final code) => LessonCode(code),
               RunnableBlock(:final code) => LessonRunnable(code: code, editKey: '$c:$i', edits: _edits),
               ChallengeBlock(:final goal, :final code, :final expectedOutput) => LessonRunnable(
@@ -226,6 +280,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
               final QuizBlock b => LessonQuiz(b),
               final FillGapBlock b => LessonFillGap(b),
               final SpotBugBlock b => LessonSpotBug(b),
+              SimplerBlock(:final text) => LessonSimpler(text),
               ReflectBlock(:final prompt) => LessonReflect(
                   topicId: widget.topicId,
                   cardTitle: card.title,
@@ -282,7 +337,11 @@ class _LessonPlayerState extends State<LessonPlayer> {
           else if (pointsLine != null)
             Text(pointsLine, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: kod.success)),
           const SizedBox(height: 8),
-          Text(l.lessonDoneBody, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: kod.inkMuted)),
+          Text(
+            widget.lesson.practice.isNotEmpty && widget.onPracticeProblem != null ? l.lessonPracticeTitle : l.lessonDoneBody,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: kod.inkMuted, fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: 18),
           Wrap(
             alignment: WrapAlignment.center,
@@ -295,7 +354,16 @@ class _LessonPlayerState extends State<LessonPlayer> {
                 label: Text(l.lessonRestart),
                 style: OutlinedButton.styleFrom(foregroundColor: kod.accent, side: BorderSide(color: kod.accent.withValues(alpha: 0.4))),
               ),
-              if (widget.onPractice != null)
+              if (widget.onPracticeProblem != null)
+                for (final id in widget.lesson.practice)
+                  if (findProblemById(id) case final problem?)
+                    FilledButton.icon(
+                      onPressed: () => widget.onPracticeProblem!(id),
+                      icon: const Icon(Icons.code_rounded, size: 18),
+                      label: Text(problem.title),
+                      style: FilledButton.styleFrom(backgroundColor: kod.accent, foregroundColor: kod.onAccent),
+                    ),
+              if (widget.onPractice != null && (widget.onPracticeProblem == null || widget.lesson.practice.isEmpty))
                 FilledButton.icon(
                   onPressed: widget.onPractice,
                   icon: const Icon(Icons.code_rounded, size: 18),

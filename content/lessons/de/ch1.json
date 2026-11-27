@@ -9,6 +9,10 @@
             {
               "type": "text",
               "text": "C ist eine Programmiersprache. Sie wurde 1972 von **Dennis Ritchie** bei den Bell Labs entwickelt.\n\nC ist schnell und nah an der Hardware des Computers. Deshalb sind Betriebssysteme (zum Beispiel Linux), Spiele-Engines und die kleinen Computer in Geräten wie Waschmaschinen oft in C geschrieben."
+            },
+            {
+              "type": "simpler",
+              "text": "C ist eine Sprache, mit der wir einem Computer sagen, was er tun soll. Sie ist schnell, deshalb sind Programme in Handys, Spielen und Haushaltsgeräten oft in C geschrieben."
             }
           ]
         },
@@ -156,7 +160,11 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht."
+              "text": "Ein Computer versteht C-Code nicht direkt. Ein Programm namens [[compiler|Compiler]] (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht."
+            },
+            {
+              "type": "simpler",
+              "text": "Du schreibst in C, aber der Computer spricht eine andere Sprache. Ein **Compiler** ist wie ein Übersetzer: Er übersetzt deinen Code in die Sprache des Computers."
             },
             {
               "type": "reflect",

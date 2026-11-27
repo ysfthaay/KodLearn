@@ -2,6 +2,9 @@
   "chapter": "ch1",
   "topics": {
     "ch1-t1": {
+      "practice": [
+        "1"
+      ],
       "cards": [
         {
           "title": "C nedir?",
@@ -9,6 +12,10 @@
             {
               "type": "text",
               "text": "C bir programlama dilidir. 1972'de Bell Labs'te **Dennis Ritchie** tarafından geliştirildi.\n\nC hızlıdır ve bilgisayarın donanımına yakındır. Bu yüzden işletim sistemleri (örneğin Linux), oyun motorları ve çamaşır makinesi gibi cihazlardaki küçük bilgisayarlar çoğunlukla C ile yazılır."
+            },
+            {
+              "type": "simpler",
+              "text": "C, bilgisayara ne yapacağını söylediğimiz bir dildir. Hızlıdır; telefonlarda, oyunlarda ve ev aletlerinde çalışan programlar çoğu zaman C ile yazılır."
             }
           ]
         },
@@ -23,6 +30,9 @@
         },
         {
           "title": "İlk programın",
+          "refreshes": [
+            "1"
+          ],
           "blocks": [
             {
               "type": "text",
@@ -156,7 +166,11 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler."
+              "text": "Bilgisayar C kodunu doğrudan anlamaz. [[compiler|Derleyici]] denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler."
+            },
+            {
+              "type": "simpler",
+              "text": "Sen C ile yazarsın, bilgisayar başka bir dil konuşur. **Derleyici** bir çevirmen gibidir: senin kodunu bilgisayarın diline çevirir."
             },
             {
               "type": "reflect",
@@ -169,7 +183,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "- C, hızlı ve donanıma yakın bir programlama dilidir.\n- Her C programı `main` fonksiyonundan başlar.\n- `printf` ekrana yazar, `\\n` yeni satıra geçer.\n- Derleyici kodu çalıştırılabilir hâle getirir.\n\nSıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz."
+              "text": "- C, hızlı ve donanıma yakın bir programlama dilidir.\n- Her C programı [[main|main]] fonksiyonundan başlar.\n- `printf` ekrana yazar, `\\n` yeni satıra geçer.\n- Derleyici kodu çalıştırılabilir hâle getirir.\n\nSıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz."
             }
           ]
         }
@@ -177,13 +191,16 @@
     },
     "ch1-t2": {
       "pendingTranslation": true,
+      "practice": [
+        "1"
+      ],
       "cards": [
         {
           "title": "C'nin ayrılmış kelimeleri",
           "blocks": [
             {
               "type": "text",
-              "text": "C bazı kelimeleri kendine ayırmıştır. Bunlara **anahtar kelime** (keyword) denir. Her birinin sabit bir anlamı vardır; onları başka bir şeyin adı olarak kullanamazsın.\n\nBugüne kadar gördüğün `int` ve `return` birer anahtar kelimedir."
+              "text": "C bazı kelimeleri kendine ayırmıştır. Bunlara [[keyword|anahtar kelime]] (keyword) denir. Her birinin sabit bir anlamı vardır; onları başka bir şeyin adı olarak kullanamazsın.\n\nBugüne kadar gördüğün `int` ve `return` birer anahtar kelimedir."
             }
           ]
         },
@@ -205,7 +222,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Senin verdiğin isimlere **tanımlayıcı** (identifier) denir: değişkenlerin, fonksiyonların adları.\n\nAşağıdaki programda `yas`, `boy` ve `main` birer tanımlayıcıdır."
+              "text": "Senin verdiğin isimlere [[identifier|tanımlayıcı]] (identifier) denir: değişkenlerin, fonksiyonların adları.\n\nAşağıdaki programda `yas`, `boy` ve `main` birer tanımlayıcıdır."
             },
             {
               "type": "code",
@@ -308,13 +325,20 @@
     },
     "ch1-t3": {
       "pendingTranslation": true,
+      "practice": [
+        "2"
+      ],
       "cards": [
         {
           "title": "Değişken nedir?",
           "blocks": [
             {
               "type": "text",
-              "text": "Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.\n\n`int yas = 20;` → tipi `int`, adı `yas`, değeri `20`."
+              "text": "Bir [[variable|değişken]], bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.\n\n`int yas = 20;` → tipi `int`, adı `yas`, değeri `20`."
+            },
+            {
+              "type": "simpler",
+              "text": "Değişken, üstünde isim yazan bir kutu gibidir. Kutunun içine bir sayı koyarsın; sonra o sayıyı ismiyle çağırırsın."
             },
             {
               "type": "reflect",
@@ -324,6 +348,9 @@
         },
         {
           "title": "İlk değişkenin",
+          "refreshes": [
+            "2"
+          ],
           "blocks": [
             {
               "type": "runnable",
@@ -384,7 +411,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Bazı değerler hiç değişmez: haftadaki gün sayısı, pi sayısı. Bunlar için **sabit** kullanırsın:\n\n- `const int HAFTA = 7;` değiştirilemeyen bir değişken.\n- `#define PI 3.14` derlemeden önce her `PI`'yi `3.14` ile değiştirir.\n\nSabit isimleri genelde BÜYÜK harfle yazılır; böylece kodda hemen fark edilir."
+              "text": "Bazı değerler hiç değişmez: haftadaki gün sayısı, pi sayısı. Bunlar için [[constant|sabit]] kullanırsın:\n\n- `const int HAFTA = 7;` değiştirilemeyen bir değişken.\n- `#define PI 3.14` derlemeden önce her `PI`'yi `3.14` ile değiştirir.\n\nSabit isimleri genelde BÜYÜK harfle yazılır; böylece kodda hemen fark edilir."
             },
             {
               "type": "runnable",
@@ -450,18 +477,24 @@
     },
     "ch1-t4": {
       "pendingTranslation": true,
+      "practice": [
+        "3"
+      ],
       "cards": [
         {
           "title": "Neden tipler var?",
           "blocks": [
             {
               "type": "text",
-              "text": "Her değişkenin bir **tipi** vardır. Tip, değişkenin ne tür bir değer tuttuğunu ve bellekte ne kadar yer kapladığını söyler: tam sayı mı, ondalıklı sayı mı, tek bir karakter mi?"
+              "text": "Her değişkenin bir [[data-type|tipi]] vardır. Tip, değişkenin ne tür bir değer tuttuğunu ve bellekte ne kadar yer kapladığını söyler: tam sayı mı, ondalıklı sayı mı, tek bir karakter mi?"
             }
           ]
         },
         {
           "title": "Temel tipler",
+          "refreshes": [
+            "3"
+          ],
           "blocks": [
             {
               "type": "text",
@@ -511,7 +544,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "`sizeof` bir tipin bellekte kaç bayt kapladığını söyler. Sonuçlar bilgisayara göre değişebilir; çoğu bilgisayarda `int` 4 bayttır."
+              "text": "`sizeof` bir tipin bellekte kaç [[byte|bayt]] kapladığını söyler. Sonuçlar bilgisayara göre değişebilir; çoğu bilgisayarda `int` 4 bayttır."
             },
             {
               "type": "runnable",
@@ -584,13 +617,19 @@
     },
     "ch1-t5": {
       "pendingTranslation": true,
+      "practice": [
+        "5"
+      ],
       "cards": [
         {
           "title": "printf ile yazdırmak",
+          "refreshes": [
+            "5"
+          ],
           "blocks": [
             {
               "type": "text",
-              "text": "`printf` ekrana yazar. Metnin içine format tutucular koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer."
+              "text": "`printf` ekrana yazar. Metnin içine [[format-specifier|format tutucular]] koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer."
             },
             {
               "type": "runnable",
@@ -622,7 +661,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin adresi).\n\n**Çalıştır**'a bas: program senden bir sayı isteyecek. Terminaldeki kutuya yaz ve Enter'a bas."
+              "text": "`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin [[address|adresi]]).\n\n**Çalıştır**'a bas: program senden bir sayı isteyecek. Terminaldeki kutuya yaz ve Enter'a bas."
             },
             {
               "type": "runnable",
@@ -720,13 +759,20 @@
     },
     "ch1-t6": {
       "pendingTranslation": true,
+      "practice": [
+        "2"
+      ],
       "cards": [
         {
           "title": "Aritmetik operatörler",
           "blocks": [
             {
               "type": "text",
-              "text": "- `+` toplama, `-` çıkarma, `*` çarpma, `/` bölme\n- `%` kalan (mod): bölmeden kalan sayı"
+              "text": "- `+` toplama, `-` çıkarma, `*` çarpma, `/` bölme\n- `%` [[modulo|kalan (mod)]]: bölmeden kalan sayı"
+            },
+            {
+              "type": "simpler",
+              "text": "Operatörler hesap makinesinin tuşları gibidir: `+` toplar, `-` çıkarır, `*` çarpar, `/` böler. `%` ise bölmeden ne kaldığını söyler: 7 elmayı 2 kişiye paylaştırınca 1 elma kalır."
             },
             {
               "type": "runnable",
@@ -758,7 +804,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Matematikte olduğu gibi `*`, `/` ve `%`, `+` ve `-`'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:"
+              "text": "C'de de matematikteki gibi bir [[precedence|işlem önceliği]] vardır: `*`, `/` ve `%`, `+` ve `-`'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:"
             },
             {
               "type": "predict",
@@ -878,6 +924,10 @@
     },
     "ch1-t7": {
       "pendingTranslation": true,
+      "practice": [
+        "4",
+        "5"
+      ],
       "cards": [
         {
           "title": "Öğrendiklerini birleştir",
@@ -933,6 +983,9 @@
         },
         {
           "title": "Neden 7.0?",
+          "refreshes": [
+            "4"
+          ],
           "blocks": [
             {
               "type": "text",
@@ -994,7 +1047,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "- Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.\n- `/` ve `%` birlikte birim çevirmede çok işe yarar.\n- Tam sayı bölmesine dikkat: gerekiyorsa `(float)` ile çevir.\n\nŞimdi Bölüm 1'in problemlerini çözerek öğrendiklerini dene."
+              "text": "- Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.\n- `/` ve `%` birlikte birim çevirmede çok işe yarar.\n- [[integer-division|Tam sayı bölmesine]] dikkat: gerekiyorsa `(float)` ile çevir.\n\nŞimdi Bölüm 1'in problemlerini çözerek öğrendiklerini dene."
             }
           ]
         }

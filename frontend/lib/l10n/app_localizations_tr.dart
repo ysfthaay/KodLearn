@@ -1492,4 +1492,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lessonKodaHide => 'Koda\'yı kapat';
+
+  @override
+  String get lessonPracticeTitle => 'Şimdi pratik yap';
+
+  @override
+  String lessonRefresher(String card) {
+    return 'Hatırlatma: $card';
+  }
+
+  @override
+  String get lessonRefresherHint => 'Bu problemin dayandığı ders kartını açar.';
+
+  @override
+  String get lessonSimpler => 'Daha basit anlat';
+
+  @override
+  String get glossaryTitle => 'Sözlük';
+
+  @override
+  String get glossarySubtitle =>
+      'C\'de sık geçen kelimeler, kısa açıklamalarıyla.';
+
+  @override
+  String get glossarySearch => 'Terim ara…';
+
+  @override
+  String get glossaryNoMatch => 'Bu aramayla eşleşen terim yok.';
+
+  @override
+  String get glossaryOpen => 'Sözlükte aç';
+
+  @override
+  String glossaryTermLabel(String term) {
+    return '$term, sözlük terimi';
+  }
+
+  @override
+  String glossaryCount(int count) {
+    return '$count terim';
+  }
+
+  @override
+  String get pageGlossaryHint => 'Kelimeler ve kısa açıklamaları';
 }

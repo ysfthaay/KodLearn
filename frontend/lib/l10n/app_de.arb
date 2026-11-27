@@ -432,5 +432,17 @@
   "reflectTitle": "In deinen Worten",
   "reflectHint": "Schreib ein, zwei Sätze…",
   "reflectSend": "Koda zeigen",
-  "lessonKodaHide": "Koda schließen"
+  "lessonKodaHide": "Koda schließen",
+  "lessonPracticeTitle": "Jetzt üben",
+  "lessonRefresher": "Auffrischen: {card}",
+  "lessonRefresherHint": "Öffnet die Lektionskarte, auf der diese Aufgabe aufbaut.",
+  "lessonSimpler": "Einfacher erklärt",
+  "glossaryTitle": "Glossar",
+  "glossarySubtitle": "Wörter, die in C oft vorkommen, kurz erklärt.",
+  "glossarySearch": "Begriffe suchen…",
+  "glossaryNoMatch": "Kein Begriff passt zu dieser Suche.",
+  "glossaryOpen": "Im Glossar öffnen",
+  "glossaryTermLabel": "{term}, Glossarbegriff",
+  "glossaryCount": "{count, plural, =1{1 Begriff} other{{count} Begriffe}}",
+  "pageGlossaryHint": "Wörter und kurze Erklärungen"
 }

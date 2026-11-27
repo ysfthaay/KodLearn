@@ -914,5 +914,38 @@
   "reflectTitle": "Kendi cümlenle",
   "reflectHint": "Bir iki cümleyle yaz…",
   "reflectSend": "Koda'ya göster",
-  "lessonKodaHide": "Koda'yı kapat"
+  "lessonKodaHide": "Koda'yı kapat",
+  "lessonPracticeTitle": "Şimdi pratik yap",
+  "lessonRefresher": "Hatırlatma: {card}",
+  "@lessonRefresher": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonRefresherHint": "Bu problemin dayandığı ders kartını açar.",
+  "lessonSimpler": "Daha basit anlat",
+  "glossaryTitle": "Sözlük",
+  "glossarySubtitle": "C'de sık geçen kelimeler, kısa açıklamalarıyla.",
+  "glossarySearch": "Terim ara…",
+  "glossaryNoMatch": "Bu aramayla eşleşen terim yok.",
+  "glossaryOpen": "Sözlükte aç",
+  "glossaryTermLabel": "{term}, sözlük terimi",
+  "@glossaryTermLabel": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "glossaryCount": "{count} terim",
+  "@glossaryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pageGlossaryHint": "Kelimeler ve kısa açıklamaları"
 }

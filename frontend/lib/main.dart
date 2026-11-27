@@ -10,6 +10,7 @@ import 'pages/editor_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
 import 'pages/settings_page.dart';
+import 'pages/glossary_page.dart';
 import 'data/content_translation.dart';
 import 'l10n/languages.dart';
 import 'state/preferences.dart';
@@ -73,10 +74,17 @@ final _router = GoRouter(
     GoRoute(path: '/profile',   pageBuilder: (c, s) => _fadePage(s, const ProfilePage())),
     GoRoute(path: '/settings',  pageBuilder: (c, s) => _fadePage(s, const SettingsPage())),
     GoRoute(
+      path: '/glossary',
+      pageBuilder: (c, s) => _fadePage(s, GlossaryPage(term: s.uri.queryParameters['term'])),
+    ),
+    GoRoute(
       path: '/context/:topicId',
       pageBuilder: (c, s) => _fadePage(
         s,
-        ContextPage(topicId: s.pathParameters['topicId'] ?? ''),
+        ContextPage(
+          topicId: s.pathParameters['topicId'] ?? '',
+          card: int.tryParse(s.uri.queryParameters['card'] ?? ''),
+        ),
       ),
     ),
   ],

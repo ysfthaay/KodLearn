@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phase 4 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phase 4 done; Phase 5 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -106,7 +106,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - The testing guide has a lesson task (task 7).
 - *Next:* Yusuf reviews `docs/translations/lessons-tr.md`, then Claude writes English and German and removes `pendingTranslation`.
 
-### Phase 4: Koda in lessons (built)
+### Phase 4: Koda in lessons ✅
 - **Explain this differently** on any card or code line. Koda gets the card's text and code and answers in the learner's tone, length and language.
 - **Ask about this example:** a small chat that already has the example in context. It reuses the Koda panel's history handling.
 - **Check my answer:** some cards ask for a one-sentence explanation in the learner's own words, and Koda replies with friendly, ungraded feedback.
@@ -120,13 +120,19 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - A new `reflect` block ("In your own words") gets friendly, ungraded feedback; there are three in Chapter 1.
   - Lesson text now renders ```code``` fences, which Koda's replies use.
 
-### Phase 5: Connections and reading help
+### Phase 5: Connections and reading help (built)
 - **Lessons ↔ problems:**
   - Each lesson ends with "Practice this", which opens the matching problem with its starter template.
   - In the editor, each problem shows "Need a refresher?", which opens the lesson card the problem relies on.
 - **Glossary:** about 40 terms (pointer, null terminator, array index …) in three languages. Terms are underlined in the text; tapping one, or pressing Enter, shows a one-line definition. The glossary also has its own page.
 - **Simpler explanation** toggle per card (the `simpler` block). With Adım Adım on, it is open by default.
 - **Read-aloud highlighting:** the sentence being read is highlighted.
+- *Built:*
+  - Lessons list their `practice` problems and cards list the problems they `refreshes` (in the Turkish source, checked by the generator).
+  - The finished card offers the practice problems, and the editor's task card has "Hatırlatma: <card>", which opens `/context/<topic>?card=<n>`.
+  - `simpler` blocks show under a "Daha basit anlat" toggle (open with Adım Adım); four cards have one.
+  - The glossary has 43 terms in `content/glossary/<lang>.json`, linked in text as `[[id|text]]`. Tapping a term (or pressing Enter) opens its definition. The `/glossary` page has search, and the glossary is in the command palette and on topic pages. The review doc is `docs/translations/glossary.md`.
+  - Read-aloud reads a card part by part and highlights the paragraph or bullet being read; that's per paragraph, not per sentence, so the highlight stays readable.
 
 ### Phase 6: Step-through visualizer
 - A `trace` block: the code, with the current line highlighted, a variables table (name, type, value, with a gentle mark when a value changes), and the output so far.

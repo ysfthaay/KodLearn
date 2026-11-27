@@ -27,6 +27,7 @@ import '../theme/kod_palette.dart';
 import '../l10n/languages.dart';
 import '../data/content_translation.dart';
 import '../widgets/c_syntax.dart';
+import '../data/lessons.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -285,8 +286,11 @@ class _EditorPageState extends State<EditorPage> {
 
   /// The Görev card, above the code ([side] false) or as its own column.
   Widget _taskCard({required bool side}) {
+    final refresher = _problem == null ? null : refresherFor(_problem!['id'] as String);
     return TaskCard(
       side: side,
+      refresherTitle: refresher?.title,
+      onRefresher: refresher == null ? null : () => context.go('/context/${refresher.topicId}?card=${refresher.card}'),
       description: _taskDescription,
       expectedOutput: _expectedOutput,
       fallbackSummary: _problemDescription(),

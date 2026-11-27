@@ -14,6 +14,8 @@ C bir programlama dilidir. 1972'de Bell Labs'te **Dennis Ritchie** tarafından g
 
 C hızlıdır ve bilgisayarın donanımına yakındır. Bu yüzden işletim sistemleri (örneğin Linux), oyun motorları ve çamaşır makinesi gibi cihazlardaki küçük bilgisayarlar çoğunlukla C ile yazılır.
 
+*Simpler explanation:* C, bilgisayara ne yapacağını söylediğimiz bir dildir. Hızlıdır; telefonlarda, oyunlarda ve ev aletlerinde çalışan programlar çoğu zaman C ile yazılır.
+
 ### Kart 2: Neden C öğrenmeli?
 
 - Bilgisayarın belleği nasıl kullandığını adım adım görürsün.
@@ -133,16 +135,18 @@ int main() {
 
 ### Kart 9: Kod nasıl çalışır?
 
-Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.
+Bilgisayar C kodunu doğrudan anlamaz. [[compiler|Derleyici]] denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.
 
 KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.
+
+*Simpler explanation:* Sen C ile yazarsın, bilgisayar başka bir dil konuşur. **Derleyici** bir çevirmen gibidir: senin kodunu bilgisayarın diline çevirir.
 
 *In your own words (Koda gives feedback):* **Derleyici** ne iş yapar? Bir arkadaşına anlatır gibi bir iki cümleyle yaz.
 
 ### Kart 10: Özet
 
 - C, hızlı ve donanıma yakın bir programlama dilidir.
-- Her C programı `main` fonksiyonundan başlar.
+- Her C programı [[main|main]] fonksiyonundan başlar.
 - `printf` ekrana yazar, `\n` yeni satıra geçer.
 - Derleyici kodu çalıştırılabilir hâle getirir.
 
@@ -154,7 +158,7 @@ Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.
 
 ### Kart 1: C'nin ayrılmış kelimeleri
 
-C bazı kelimeleri kendine ayırmıştır. Bunlara **anahtar kelime** (keyword) denir. Her birinin sabit bir anlamı vardır; onları başka bir şeyin adı olarak kullanamazsın.
+C bazı kelimeleri kendine ayırmıştır. Bunlara [[keyword|anahtar kelime]] (keyword) denir. Her birinin sabit bir anlamı vardır; onları başka bir şeyin adı olarak kullanamazsın.
 
 Bugüne kadar gördüğün `int` ve `return` birer anahtar kelimedir.
 
@@ -183,7 +187,7 @@ Editör anahtar kelimeleri farklı renkte gösterir; bu, onları tanımana yard�
 
 ### Kart 3: Tanımlayıcı nedir?
 
-Senin verdiğin isimlere **tanımlayıcı** (identifier) denir: değişkenlerin, fonksiyonların adları.
+Senin verdiğin isimlere [[identifier|tanımlayıcı]] (identifier) denir: değişkenlerin, fonksiyonların adları.
 
 Aşağıdaki programda `yas`, `boy` ve `main` birer tanımlayıcıdır.
 
@@ -273,9 +277,11 @@ Kurallara uyan her isim çalışır, ama iyi bir isim kodu okumayı kolaylaştı
 
 ### Kart 1: Değişken nedir?
 
-Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.
+Bir [[variable|değişken]], bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.
 
 `int yas = 20;` → tipi `int`, adı `yas`, değeri `20`.
+
+*Simpler explanation:* Değişken, üstünde isim yazan bir kutu gibidir. Kutunun içine bir sayı koyarsın; sonra o sayıyı ismiyle çağırırsın.
 
 *In your own words (Koda gives feedback):* Değişken nedir? Kendi cümlenle, bir arkadaşına anlatır gibi yaz.
 
@@ -350,7 +356,7 @@ int main() {
 
 ### Kart 6: Sabitler
 
-Bazı değerler hiç değişmez: haftadaki gün sayısı, pi sayısı. Bunlar için **sabit** kullanırsın:
+Bazı değerler hiç değişmez: haftadaki gün sayısı, pi sayısı. Bunlar için [[constant|sabit]] kullanırsın:
 
 - `const int HAFTA = 7;` değiştirilemeyen bir değişken.
 - `#define PI 3.14` derlemeden önce her `PI`'yi `3.14` ile değiştirir.
@@ -413,7 +419,7 @@ int main() {
 
 ### Kart 1: Neden tipler var?
 
-Her değişkenin bir **tipi** vardır. Tip, değişkenin ne tür bir değer tuttuğunu ve bellekte ne kadar yer kapladığını söyler: tam sayı mı, ondalıklı sayı mı, tek bir karakter mi?
+Her değişkenin bir [[data-type|tipi]] vardır. Tip, değişkenin ne tür bir değer tuttuğunu ve bellekte ne kadar yer kapladığını söyler: tam sayı mı, ondalıklı sayı mı, tek bir karakter mi?
 
 ### Kart 2: Temel tipler
 
@@ -472,7 +478,7 @@ int main() {
 
 ### Kart 5: Kaç bayt?
 
-`sizeof` bir tipin bellekte kaç bayt kapladığını söyler. Sonuçlar bilgisayara göre değişebilir; çoğu bilgisayarda `int` 4 bayttır.
+`sizeof` bir tipin bellekte kaç [[byte|bayt]] kapladığını söyler. Sonuçlar bilgisayara göre değişebilir; çoğu bilgisayarda `int` 4 bayttır.
 
 *Runnable:*
 
@@ -529,7 +535,7 @@ int main() {
 
 ### Kart 1: printf ile yazdırmak
 
-`printf` ekrana yazar. Metnin içine format tutucular koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer.
+`printf` ekrana yazar. Metnin içine [[format-specifier|format tutucular]] koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer.
 
 *Runnable:*
 
@@ -570,7 +576,7 @@ int main() {
 
 ### Kart 3: scanf ile okumak
 
-`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin adresi).
+`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin [[address|adresi]]).
 
 **Çalıştır**'a bas: program senden bir sayı isteyecek. Terminaldeki kutuya yaz ve Enter'a bas.
 
@@ -666,7 +672,9 @@ int main() {
 ### Kart 1: Aritmetik operatörler
 
 - `+` toplama, `-` çıkarma, `*` çarpma, `/` bölme
-- `%` kalan (mod): bölmeden kalan sayı
+- `%` [[modulo|kalan (mod)]]: bölmeden kalan sayı
+
+*Simpler explanation:* Operatörler hesap makinesinin tuşları gibidir: `+` toplar, `-` çıkarır, `*` çarpar, `/` böler. `%` ise bölmeden ne kaldığını söyler: 7 elmayı 2 kişiye paylaştırınca 1 elma kalır.
 
 *Runnable:*
 
@@ -704,7 +712,7 @@ int main() {
 
 ### Kart 3: İşlem önceliği
 
-Matematikte olduğu gibi `*`, `/` ve `%`, `+` ve `-`'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:
+C'de de matematikteki gibi bir [[precedence|işlem önceliği]] vardır: `*`, `/` ve `%`, `+` ve `-`'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:
 
 *Predict:* output `14`
 
@@ -924,7 +932,7 @@ int main() {
 
 - Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.
 - `/` ve `%` birlikte birim çevirmede çok işe yarar.
-- Tam sayı bölmesine dikkat: gerekiyorsa `(float)` ile çevir.
+- [[integer-division|Tam sayı bölmesine]] dikkat: gerekiyorsa `(float)` ile çevir.
 
 Şimdi Bölüm 1'in problemlerini çözerek öğrendiklerini dene.
 

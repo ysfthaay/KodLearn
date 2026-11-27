@@ -93,6 +93,11 @@ class TaskCard extends StatelessWidget {
   /// scrolls inside; when hidden it becomes a slim vertical tab.
   final bool side;
 
+  /// "Need a refresher?": the lesson card this problem relies on (lessons
+  /// plan, Phase 5). Null when there's none in this language.
+  final String? refresherTitle;
+  final VoidCallback? onRefresher;
+
   const TaskCard({
     super.key,
     required this.description,
@@ -106,6 +111,8 @@ class TaskCard extends StatelessWidget {
     this.onToggleStep,
     this.maxBodyHeight = 240,
     this.side = false,
+    this.refresherTitle,
+    this.onRefresher,
   });
 
   Widget _fill(Widget body) => side ? Expanded(child: body) : body;
@@ -213,6 +220,23 @@ class TaskCard extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (refresherTitle != null && onRefresher != null)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Tooltip(
+                          message: context.l10n.lessonRefresherHint,
+                          child: TextButton.icon(
+                            onPressed: onRefresher,
+                            icon: const Icon(Icons.school_rounded, size: 16),
+                            label: Text(context.l10n.lessonRefresher(refresherTitle!)),
+                            style: TextButton.styleFrom(
+                              foregroundColor: _kAccent,
+                              visualDensity: VisualDensity.compact,
+                              padding: const EdgeInsets.symmetric(horizontal: 6),
+                            ),
+                          ),
+                        ),
+                      ),
                     if (expectedOutput != null) ...[
                       const SizedBox(height: 10),
                       Text(

@@ -94,15 +94,29 @@ class ReflectBlock extends LessonBlock {
   const ReflectBlock(this.prompt);
 }
 
+/// A plainer version of the card's text behind a "Simpler explanation"
+/// toggle (Phase 5); open by default with the Adım Adım mode.
+class SimplerBlock extends LessonBlock {
+  final String text;
+  const SimplerBlock(this.text);
+}
+
 class LessonCard {
   final String title;
   final List<LessonBlock> blocks;
-  const LessonCard({required this.title, required this.blocks});
+
+  /// Problems this card is the refresher for (Phase 5): the editor's "Need a
+  /// refresher?" link opens this card.
+  final List<String> refreshes;
+  const LessonCard({required this.title, required this.blocks, this.refreshes = const []});
 }
 
 class Lesson {
   final List<LessonCard> cards;
-  const Lesson({required this.cards});
+
+  /// Problems to practise after the lesson (Phase 5).
+  final List<String> practice;
+  const Lesson({required this.cards, this.practice = const []});
 }
 
 const Map<String, Map<String, Lesson>> _lessons = {'tr': kLessonsTr, 'en': kLessonsEn, 'de': kLessonsDe};
@@ -112,6 +126,21 @@ const Map<String, Map<String, Lesson>> _lessons = {'tr': kLessonsTr, 'en': kLess
 /// isn't shown in English or German. Unknown languages fall back to Turkish.
 Lesson? lessonFor(String topicId, [String? language]) =>
     (_lessons[language ?? contentLanguage] ?? kLessonsTr)[topicId];
+
+/// The lesson card a problem relies on, in the content language: the first
+/// card (in course order) that lists the problem. Null when there's none,
+/// or its lesson isn't available in this language yet.
+({String topicId, int card, String title})? refresherFor(String problemId, [String? language]) {
+  for (final MapEntry(key: topicId, value: source) in kLessonsTr.entries) {
+    for (var c = 0; c < source.cards.length; c++) {
+      if (!source.cards[c].refreshes.contains(problemId)) continue;
+      final shown = lessonFor(topicId, language);
+      if (shown == null) return null;
+      return (topicId: topicId, card: c, title: shown.cards[c].title);
+    }
+  }
+  return null;
+}
 
 /// Points for finishing a lesson (decision 1); the server awards them.
 const kLessonPoints = 2;

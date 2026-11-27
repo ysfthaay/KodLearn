@@ -126,6 +126,13 @@ List<_PaletteItem> _allItems(AppLocalizations l) {
     ),
     _PaletteItem(
       kind: _ItemKind.page,
+      title: l.glossaryTitle,
+      subtitle: l.pageGlossaryHint,
+      icon: Icons.menu_book_rounded,
+      path: '/glossary',
+    ),
+    _PaletteItem(
+      kind: _ItemKind.page,
       title: l.pageAccessibility,
       subtitle: l.pageAccessibilityHint,
       icon: Icons.accessibility_new_rounded,

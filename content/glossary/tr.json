@@ -1,0 +1,177 @@
+{
+  "language": "tr",
+  "terms": {
+    "keyword": {
+      "term": "anahtar kelime",
+      "definition": "C'nin kendine ayırdığı, sabit anlamı olan kelime (`int`, `if`, `return`). İsim olarak kullanılamaz."
+    },
+    "identifier": {
+      "term": "tanımlayıcı",
+      "definition": "Senin verdiğin isim: bir değişkenin ya da fonksiyonun adı (`yas`, `toplam`)."
+    },
+    "variable": {
+      "term": "değişken",
+      "definition": "Bellekte bir değer tutan, adı ve tipi olan kutu. Değeri sonradan değişebilir."
+    },
+    "constant": {
+      "term": "sabit",
+      "definition": "Değeri değiştirilemeyen değer: `const int HAFTA = 7;` ya da `#define PI 3.14`."
+    },
+    "data-type": {
+      "term": "veri tipi",
+      "definition": "Bir değerin türü: tam sayı mı, ondalıklı mı, karakter mi. Bellekte ne kadar yer kapladığını da belirler."
+    },
+    "int": {
+      "term": "int",
+      "definition": "Tam sayı tipi: `42`, `-7`. `printf` ile `%d` kullanılır."
+    },
+    "float": {
+      "term": "float",
+      "definition": "Ondalıklı sayı tipi: `1.75`. `printf` ile `%f` kullanılır."
+    },
+    "double": {
+      "term": "double",
+      "definition": "`float`'tan daha hassas ondalıklı sayı tipi. `scanf` ile `%lf` kullanılır."
+    },
+    "char": {
+      "term": "char",
+      "definition": "Tek bir karakter tipi, tek tırnakla yazılır: `'A'`. `%c` ile yazdırılır."
+    },
+    "compiler": {
+      "term": "derleyici",
+      "definition": "C kodunu bilgisayarın çalıştırabileceği makine koduna çeviren program (örneğin `gcc`)."
+    },
+    "compile-error": {
+      "term": "derleme hatası",
+      "definition": "Kod kurallara uymadığı için derlenemediğinde çıkan hata, örneğin eksik bir `;`. Derleyici satırını söyler."
+    },
+    "runtime-error": {
+      "term": "çalışma hatası",
+      "definition": "Program derlenip çalışırken ortaya çıkan hata, örneğin sıfıra bölme."
+    },
+    "function": {
+      "term": "fonksiyon",
+      "definition": "Bir işi yapan, adı olan kod parçası. Değer alabilir ve `return` ile değer döndürebilir."
+    },
+    "main": {
+      "term": "main",
+      "definition": "Programın başladığı fonksiyon. Her C programında bir tane vardır."
+    },
+    "library": {
+      "term": "kütüphane",
+      "definition": "Hazır fonksiyonlar topluluğu. `#include` ile programa eklenir (`stdio.h` gibi)."
+    },
+    "printf": {
+      "term": "printf",
+      "definition": "Ekrana yazan fonksiyon. Metnin içindeki format tutucuları değerlerle doldurur."
+    },
+    "scanf": {
+      "term": "scanf",
+      "definition": "Klavyeden okuyan fonksiyon. Değişkenin adresini ister: `scanf(\"%d\", &sayi);`"
+    },
+    "format-specifier": {
+      "term": "format tutucu",
+      "definition": "`printf` ve `scanf` metnindeki yer tutucu: `%d` tam sayı, `%f` ondalıklı, `%c` karakter, `%s` metin."
+    },
+    "escape-sequence": {
+      "term": "kaçış dizisi",
+      "definition": "Ters bölüyle başlayan özel karakter: `\\n` yeni satır, `\\t` sekme, `\\\\` ters bölü."
+    },
+    "operator": {
+      "term": "operatör",
+      "definition": "İşlem yapan işaret: `+`, `-`, `*`, `/`, `%`, `==`, `&&`…"
+    },
+    "assignment": {
+      "term": "atama",
+      "definition": "Bir değişkene `=` ile değer vermek: `yas = 21;`. Eski değer silinir."
+    },
+    "comparison": {
+      "term": "karşılaştırma",
+      "definition": "`==`, `!=`, `<`, `>`, `<=`, `>=` ile iki değeri kıyaslamak. Sonuç doğruysa 1, yanlışsa 0."
+    },
+    "logical-operator": {
+      "term": "mantıksal operatör",
+      "definition": "`&&` (ve), `||` (veya), `!` (değil): koşulları birleştirir ya da tersine çevirir."
+    },
+    "modulo": {
+      "term": "kalan (mod)",
+      "definition": "`%` operatörü: bölmeden kalanı verir. `17 % 5` → `2`."
+    },
+    "integer-division": {
+      "term": "tam sayı bölmesi",
+      "definition": "İki tam sayı bölününce küsurat atılır: `7 / 2` → `3`."
+    },
+    "precedence": {
+      "term": "işlem önceliği",
+      "definition": "Hangi işlemin önce yapıldığı: `*`, `/`, `%` önce, `+`, `-` sonra. Parantez sırayı değiştirir."
+    },
+    "type-cast": {
+      "term": "tip dönüşümü",
+      "definition": "Bir değeri başka bir tipe çevirmek: `(float)toplam`."
+    },
+    "byte": {
+      "term": "bayt",
+      "definition": "Bellek ölçüsü: 8 bit. `sizeof` bir tipin kaç bayt olduğunu söyler."
+    },
+    "memory": {
+      "term": "bellek",
+      "definition": "Programın çalışırken değerleri tuttuğu yer. Her değişken bellekte bir yerde durur."
+    },
+    "address": {
+      "term": "adres",
+      "definition": "Bir değişkenin bellekteki yeri. `&` işaretiyle alınır: `&sayi`."
+    },
+    "statement": {
+      "term": "komut",
+      "definition": "Programın yaptığı tek bir iş; C'de `;` ile biter: `yas = 20;`"
+    },
+    "block": {
+      "term": "blok",
+      "definition": "Süslü parantezler `{ }` arasındaki komutlar. Bir fonksiyonun ya da `if`'in gövdesi."
+    },
+    "condition": {
+      "term": "koşul",
+      "definition": "Doğru ya da yanlış olan ifade; `if` buna göre karar verir: `yas >= 18`."
+    },
+    "loop": {
+      "term": "döngü",
+      "definition": "Bir bloğu tekrar tekrar çalıştıran yapı: `for`, `while`, `do…while`."
+    },
+    "array": {
+      "term": "dizi",
+      "definition": "Aynı tipte birden çok değeri sırayla tutan yapı: `int notlar[5];`"
+    },
+    "index": {
+      "term": "indeks",
+      "definition": "Dizideki bir elemanın sırası. 0'dan başlar: `notlar[0]` ilk eleman."
+    },
+    "string": {
+      "term": "string (metin)",
+      "definition": "Karakterlerden oluşan metin, çift tırnakla yazılır: `\"Merhaba\"`. Sonunda `\\0` vardır."
+    },
+    "null-terminator": {
+      "term": "null karakteri",
+      "definition": "Bir string'in bittiğini gösteren özel karakter: `'\\0'`."
+    },
+    "pointer": {
+      "term": "işaretçi (pointer)",
+      "definition": "Başka bir değişkenin adresini tutan değişken: `int *p = &x;`"
+    },
+    "struct": {
+      "term": "yapı (struct)",
+      "definition": "Birbirine ait değerleri tek bir tipte toplayan yapı: ad, yaş, not."
+    },
+    "file": {
+      "term": "dosya",
+      "definition": "Diskte saklanan veri. `fopen` ile açılır, `fprintf`/`fscanf` ile yazılır ya da okunur, `fclose` ile kapatılır."
+    },
+    "return": {
+      "term": "return",
+      "definition": "Fonksiyondan çıkıp bir değer döndüren komut. `main` içindeki `return 0;` programın sorunsuz bittiğini söyler."
+    },
+    "sizeof": {
+      "term": "sizeof",
+      "definition": "Bir tipin ya da değişkenin bellekte kaç bayt kapladığını veren operatör."
+    }
+  }
+}

@@ -13,7 +13,10 @@ class ReadAloudButton extends StatelessWidget {
   final String text;
   final Color color;
 
-  const ReadAloudButton({super.key, required this.id, required this.text, this.color = const Color(0xFFAF4C00)});
+  /// When given, read part by part and highlight the part being read.
+  final List<String>? parts;
+
+  const ReadAloudButton({super.key, required this.id, required this.text, this.parts, this.color = const Color(0xFFAF4C00)});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,9 @@ class ReadAloudButton extends StatelessWidget {
               tooltip: active ? context.l10n.readAloudStop : context.l10n.readAloud,
               onPressed: () => active
                   ? ReadAloudSpeech.stop()
-                  : ReadAloudSpeech.speak(id, text, language, codeLabel: context.l10n.readAloudCodeExample),
+                  : parts != null
+                      ? ReadAloudSpeech.speakParts(id, parts!, language, codeLabel: context.l10n.readAloudCodeExample)
+                      : ReadAloudSpeech.speak(id, text, language, codeLabel: context.l10n.readAloudCodeExample),
               icon: Icon(active ? Icons.stop_circle_outlined : Icons.volume_up_rounded, size: 18),
               color: color,
               visualDensity: VisualDensity.compact,

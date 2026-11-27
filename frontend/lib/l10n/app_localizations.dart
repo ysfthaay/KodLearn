@@ -2697,6 +2697,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Koda\'yı kapat'**
   String get lessonKodaHide;
+
+  /// No description provided for @lessonPracticeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi pratik yap'**
+  String get lessonPracticeTitle;
+
+  /// No description provided for @lessonRefresher.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma: {card}'**
+  String lessonRefresher(String card);
+
+  /// No description provided for @lessonRefresherHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu problemin dayandığı ders kartını açar.'**
+  String get lessonRefresherHint;
+
+  /// No description provided for @lessonSimpler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha basit anlat'**
+  String get lessonSimpler;
+
+  /// No description provided for @glossaryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözlük'**
+  String get glossaryTitle;
+
+  /// No description provided for @glossarySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'C\'de sık geçen kelimeler, kısa açıklamalarıyla.'**
+  String get glossarySubtitle;
+
+  /// No description provided for @glossarySearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Terim ara…'**
+  String get glossarySearch;
+
+  /// No description provided for @glossaryNoMatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu aramayla eşleşen terim yok.'**
+  String get glossaryNoMatch;
+
+  /// No description provided for @glossaryOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sözlükte aç'**
+  String get glossaryOpen;
+
+  /// No description provided for @glossaryTermLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{term}, sözlük terimi'**
+  String glossaryTermLabel(String term);
+
+  /// No description provided for @glossaryCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} terim'**
+  String glossaryCount(int count);
+
+  /// No description provided for @pageGlossaryHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelimeler ve kısa açıklamaları'**
+  String get pageGlossaryHint;
 }
 
 class _AppLocalizationsDelegate

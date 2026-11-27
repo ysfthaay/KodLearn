@@ -19,14 +19,41 @@ class ReadAloudSpeech {
   static final ValueNotifier<String?> speakingId = ValueNotifier(null);
 
   static void speak(String id, String text, String language, {required String codeLabel}) {
+    _run++;
+    speakingPart.value = null;
     speakingId.value = id;
     impl.speak(cleanForSpeech(text, codeLabel: codeLabel), language, () {
       if (speakingId.value == id) speakingId.value = null;
     });
   }
 
+  /// Which part of [speakingId] is being read (index into the parts given to
+  /// [speakParts]), so the page can highlight it (lessons plan, Phase 5).
+  static final ValueNotifier<int?> speakingPart = ValueNotifier(null);
+  static int _run = 0;
+
+  /// Reads [parts] one after another, updating [speakingPart] as it goes.
+  static void speakParts(String id, List<String> parts, String language, {required String codeLabel}) {
+    final run = ++_run;
+    speakingId.value = id;
+    void next(int i) {
+      if (run != _run || speakingId.value != id) return;
+      if (i >= parts.length) {
+        speakingPart.value = null;
+        speakingId.value = null;
+        return;
+      }
+      speakingPart.value = i;
+      impl.speak(cleanForSpeech(parts[i], codeLabel: codeLabel), language, () => next(i + 1));
+    }
+
+    next(0);
+  }
+
   static void stop() {
+    _run++;
     impl.stop();
+    speakingPart.value = null;
     speakingId.value = null;
   }
 }

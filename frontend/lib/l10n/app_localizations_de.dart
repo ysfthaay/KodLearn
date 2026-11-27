@@ -1555,4 +1555,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lessonKodaHide => 'Koda schließen';
+
+  @override
+  String get lessonPracticeTitle => 'Jetzt üben';
+
+  @override
+  String lessonRefresher(String card) {
+    return 'Auffrischen: $card';
+  }
+
+  @override
+  String get lessonRefresherHint =>
+      'Öffnet die Lektionskarte, auf der diese Aufgabe aufbaut.';
+
+  @override
+  String get lessonSimpler => 'Einfacher erklärt';
+
+  @override
+  String get glossaryTitle => 'Glossar';
+
+  @override
+  String get glossarySubtitle =>
+      'Wörter, die in C oft vorkommen, kurz erklärt.';
+
+  @override
+  String get glossarySearch => 'Begriffe suchen…';
+
+  @override
+  String get glossaryNoMatch => 'Kein Begriff passt zu dieser Suche.';
+
+  @override
+  String get glossaryOpen => 'Im Glossar öffnen';
+
+  @override
+  String glossaryTermLabel(String term) {
+    return '$term, Glossarbegriff';
+  }
+
+  @override
+  String glossaryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Begriffe',
+      one: '1 Begriff',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pageGlossaryHint => 'Wörter und kurze Erklärungen';
 }

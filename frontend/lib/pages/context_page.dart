@@ -27,7 +27,11 @@ Color get _kSubtitle => kod.inkMuted;
 class ContextPage extends StatelessWidget {
   final String topicId;
 
-  const ContextPage({super.key, required this.topicId});
+  /// Opens the lesson on this card (0-based), e.g. from the editor's
+  /// "Need a refresher?" link. Saved progress is used otherwise.
+  final int? card;
+
+  const ContextPage({super.key, required this.topicId, this.card});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,7 @@ class ContextPage extends StatelessWidget {
       body: SafeArea(
         child: hit == null
             ? _NotFound(topicId: topicId)
-            : _TopicView(topic: hit.topic, chapter: hit.chapter),
+            : _TopicView(topic: hit.topic, chapter: hit.chapter, card: card),
       ),
     );
   }
@@ -47,7 +51,8 @@ class ContextPage extends StatelessWidget {
 class _TopicView extends StatelessWidget {
   final CourseTopic topic;
   final CourseChapter chapter;
-  const _TopicView({required this.topic, required this.chapter});
+  final int? card;
+  const _TopicView({required this.topic, required this.chapter, this.card});
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +77,12 @@ class _TopicView extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       _BackTile(onTap: () => context.go('/dashboard')),
+                      TextButton.icon(
+                        onPressed: () => context.go('/glossary'),
+                        icon: const Icon(Icons.menu_book_rounded, size: 16),
+                        label: Text(context.l10n.glossaryTitle),
+                        style: TextButton.styleFrom(foregroundColor: _kAccent),
+                      ),
                       Text(
                         chapter.title,
                         style: TextStyle(
@@ -97,7 +108,7 @@ class _TopicView extends StatelessWidget {
                 if (lessonFor(topic.id) != null)
                   StaggeredChild(
                     index: 2,
-                    child: _LessonSection(topicId: topic.id, lesson: lessonFor(topic.id)!),
+                    child: _LessonSection(topicId: topic.id, lesson: lessonFor(topic.id)!, card: card),
                   )
                 else ...[
                   StaggeredChild(
@@ -154,18 +165,20 @@ class _TopicView extends StatelessWidget {
 class _LessonSection extends StatefulWidget {
   final String topicId;
   final Lesson lesson;
-  const _LessonSection({required this.topicId, required this.lesson});
+  final int? card;
+  const _LessonSection({required this.topicId, required this.lesson, this.card});
 
   @override
   State<_LessonSection> createState() => _LessonSectionState();
 }
 
 class _LessonSectionState extends State<_LessonSection> {
-  int _startCard = 0;
+  late int _startCard = widget.card ?? 0;
 
   @override
   void initState() {
     super.initState();
+    if (widget.card != null) return; // a link asked for this card
     loadLessonProgress(widget.topicId).then((p) {
       // A finished lesson starts again at the beginning.
       if (mounted && !p.finished && p.card > 0) setState(() => _startCard = p.card);
@@ -181,6 +194,7 @@ class _LessonSectionState extends State<_LessonSection> {
       onCardChanged: (card) => saveLessonCard(widget.topicId, card),
       onFinished: () => completeLesson(widget.topicId),
       onPractice: () => context.go('/dashboard'),
+      onPracticeProblem: (id) => context.go('/editor?id=$id'),
     );
   }
 }

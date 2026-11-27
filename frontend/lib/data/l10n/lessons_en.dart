@@ -5,14 +5,15 @@
 import '../lessons.dart';
 
 const Map<String, Lesson> kLessonsEn = {
-  'ch1-t1': Lesson(cards: [
+  'ch1-t1': Lesson(practice: ['1'], cards: [
     LessonCard(title: 'What is C?', blocks: [
       TextBlock('C is a programming language. It was created in 1972 by **Dennis Ritchie** at Bell Labs.\n\nC is fast and close to the computer\'s hardware. That\'s why operating systems (such as Linux), game engines and the small computers inside devices like washing machines are often written in C.'),
+      SimplerBlock('C is a language for telling a computer what to do. It is fast, so programs in phones, games and home appliances are often written in C.'),
     ]),
     LessonCard(title: 'Why learn C?', blocks: [
       TextBlock('- You see, step by step, how a computer uses its memory.\n- Many languages, such as C++, Java and Python, were influenced by C; knowing C makes them easier to learn.\n- It\'s a small, simple language: few rules, lots of practice.'),
     ]),
-    LessonCard(title: 'Your first program', blocks: [
+    LessonCard(title: 'Your first program', refreshes: ['1'], blocks: [
       TextBlock('Most programmers start a new language by printing a greeting. In C, that program looks like this:'),
       RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n");\n    return 0;\n}'),
       TextBlock('When the program runs, it prints `Hello World!` on the screen. Press **Run** to try it; change the text and run it again if you like.'),
@@ -39,7 +40,8 @@ const Map<String, Lesson> kLessonsEn = {
       SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("Hello World!\\n")\n    return 0;\n}', bugLine: 4, explanation: 'Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.', lineHints: {1: 'This line is fine: `stdio.h` is included.', 3: '`main` is written correctly, and the curly brace is opened.', 5: '`return 0;` is fine; it ends with `;`.'}),
     ]),
     LessonCard(title: 'How does code run?', blocks: [
-      TextBlock('A computer doesn\'t understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.\n\nKodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there\'s a typo, the compiler tells you which line it\'s on.'),
+      TextBlock('A computer doesn\'t understand C code directly. A program called a [[compiler|compiler]] (for example `gcc`) translates your code into machine code the computer understands; then that code runs.\n\nKodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there\'s a typo, the compiler tells you which line it\'s on.'),
+      SimplerBlock('You write in C, but the computer speaks another language. A **compiler** is like a translator: it turns your code into the computer\'s language.'),
       ReflectBlock('What does a **compiler** do? Write one or two sentences, as if explaining it to a friend.'),
     ]),
     LessonCard(title: 'Summary', blocks: [

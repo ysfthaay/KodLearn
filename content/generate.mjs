@@ -20,6 +20,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { LESSON_LANGUAGES, loadLessons, writeLessonsDart, writeLessonsServer, writeLessonsReview } from './lessons.mjs';
+import { GLOSSARY_LANGUAGES, loadGlossary, checkGlossaryLinks, writeGlossaryDart, writeGlossaryReview } from './glossary.mjs';
 
 const require = createRequire(import.meta.url);
 const LANGUAGES = { en: 'English', de: 'Deutsch' };
@@ -231,10 +232,17 @@ for (const lang of Object.keys(LANGUAGES)) {
 }
 
 // ── Lessons ─────────────────────────────────────────────────────────────────
-const lessons = loadLessons(Object.keys(tr.topics));
+const lessons = loadLessons(Object.keys(tr.topics), PROBLEMS.map((p) => p.id));
 for (const lang of LESSON_LANGUAGES) {
-  writeLessonsDart(lang, lessons[lang]);
+  writeLessonsDart(lang, lessons[lang], lessons.tr);
   writeLessonsReview(lang, lessons, tr.topics);
 }
 writeLessonsServer(lessons);
+
+// ── Glossary ────────────────────────────────────────────────────────────────
+const glossary = loadGlossary();
+checkGlossaryLinks(lessons, glossary);
+for (const lang of GLOSSARY_LANGUAGES) writeGlossaryDart(lang, glossary[lang]);
+writeGlossaryReview(glossary);
+console.log(`glossary: ok (${Object.keys(glossary.tr).length})`);
 console.log(`lessons: ok (${Object.keys(lessons.tr).length})`);
