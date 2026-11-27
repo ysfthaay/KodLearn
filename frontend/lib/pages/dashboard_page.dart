@@ -85,11 +85,11 @@ class _DashboardPageState extends State<DashboardPage> {
   // Shared with the profile page and the command palette via
   // lib/data/problems.dart. Returns Map<String, dynamic> for backward-compat
   // with the existing dashboard call sites that index with ['id'] etc.
-  final List<Map<String, dynamic>> problems = kProblemsAsLegacyMap();
+  List<Map<String, dynamic>> get problems => kProblemsAsLegacyMap();
 
   // Imported from lib/data/course_content.dart — same catalog as the
   // Context page so topic ids stay consistent across both surfaces.
-  final List<CourseChapter> _courseContent = kCourseContent;
+  List<CourseChapter> get _courseContent => kCourseContent;
 
   // True when the backend has explicitly listed this problem as reachable,
   // OR (legacy fallback for older /level responses) when the difficulty

@@ -3,6 +3,8 @@
 ///
 /// Ids match the backend's problem ids in `backend/src/routes/code.js`.
 
+import 'content_translation.dart';
+
 class CourseProblem {
   /// Backend id (stringified integer).
   final String id;
@@ -42,7 +44,8 @@ class CourseProblem {
       };
 }
 
-const List<CourseProblem> kProblems = [
+/// Turkish source catalog. Read [kProblems] for the app's language.
+const List<CourseProblem> kProblemsTr = [
   // ── Bölüm 0: C Diline Giriş ──
   CourseProblem(id: '1',  title: 'Merhaba Dünya',                difficulty: 'Kolay', topic: 'Temel Giriş/Çıkış',  chapterIndex: 0, summary: 'printf ile "Merhaba Dunya!" yazdır.'),
   CourseProblem(id: '2',  title: 'Toplama İşlemi',               difficulty: 'Kolay', topic: 'Değişkenler',         chapterIndex: 0, summary: '5 ve 7\'yi topla, sonucu yazdır.'),
@@ -85,6 +88,9 @@ const List<CourseProblem> kProblems = [
   CourseProblem(id: '29', title: 'Dosyaya Metin Yazma',          difficulty: 'Orta',  topic: 'Yapı ve Dosya',       chapterIndex: 5, summary: '"sonuc.txt"e yaz, "Dosya yazildi" yazdır.'),
   CourseProblem(id: '30', title: 'Dosyadan Veri Okuma',          difficulty: 'Zor',   topic: 'Yapı ve Dosya',       chapterIndex: 5, summary: '"veri.txt" dosyasından oku ve yazdır.'),
 ];
+
+/// The catalog in the app's language (see content_translation.dart).
+List<CourseProblem> get kProblems => localizedProblems();
 
 /// Returns the problem with this id, or null.
 CourseProblem? findProblemById(String? id) {

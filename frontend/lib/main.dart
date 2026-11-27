@@ -10,6 +10,7 @@ import 'pages/editor_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
 import 'pages/settings_page.dart';
+import 'data/content_translation.dart';
 import 'l10n/languages.dart';
 import 'state/preferences.dart';
 import 'state/reading_font.dart';
@@ -148,7 +149,7 @@ class KodLearnApp extends StatelessWidget {
       //  - GlobalShortcuts: Cmd/Ctrl+K opens the command palette anywhere.
       builder: (context, child) => PreferencesScope(
         controller: appPreferences,
-        child: _PaletteSwitch(builder: (context) {
+        child: _PaletteSwitch(builder: (context) => _ContentLanguageSwitch(builder: (context) {
           final mq = MediaQuery.of(context);
           final p = PreferencesScope.of(context);
           Widget app = MediaQuery(
@@ -163,7 +164,7 @@ class KodLearnApp extends StatelessWidget {
             app = ColorFiltered(colorFilter: _kCalmColorFilter, child: app);
           }
           return app;
-        }),
+        })),
       ),
     );
   }
@@ -192,6 +193,24 @@ class _PaletteSwitch extends StatelessWidget {
     final palette = Theme.of(context).brightness == Brightness.dark ? KodPalette.dark : KodPalette.light;
     if (!identical(palette, kod)) {
       kod = palette;
+      rebuildAllChildren(context);
+    }
+    return builder(context);
+  }
+}
+
+/// Keeps the course content (problem titles, chapters, steps) in the
+/// language Flutter resolved. When it changes, every widget below rebuilds
+/// with the translated content, state intact.
+class _ContentLanguageSwitch extends StatelessWidget {
+  final WidgetBuilder builder;
+  const _ContentLanguageSwitch({required this.builder});
+
+  @override
+  Widget build(BuildContext context) {
+    final language = Localizations.localeOf(context).languageCode;
+    if (language != contentLanguage) {
+      contentLanguage = language;
       rebuildAllChildren(context);
     }
     return builder(context);

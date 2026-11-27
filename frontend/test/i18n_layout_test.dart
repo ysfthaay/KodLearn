@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:frontend/data/content_translation.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 import 'package:frontend/pages/profile_page.dart';
 import 'package:frontend/pages/settings_page.dart';
@@ -81,12 +82,16 @@ void main() {
           expect(leaks, isEmpty, reason: 'Turkish text on the $code page');
         });
 
-        testWidgets('profile page: $name, no overflow', (tester) async {
+        testWidgets('profile page: $name, no overflow, content translated too', (tester) async {
+          contentLanguage = code;
+          addTearDown(() => contentLanguage = 'tr');
           final l = await pump(tester, const ProfilePage(testUserData: _user), code, size, scale);
           expect(tester.takeException(), isNull);
           expect(find.text(l.levelIntermediate), findsOneWidget);
           expect(find.text(l.daysCount(4)), findsOneWidget);
           expect(find.text(l.chapterProgress), findsOneWidget);
+          final leaks = shownTexts(tester).where(_turkishOnly.hasMatch).toList();
+          expect(leaks, isEmpty, reason: 'Turkish text on the $code profile');
         });
       }
 

@@ -2325,6 +2325,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{work} dakika odaklandın. {rest} dakika kalk, biraz hareket et, su iç. Kodun burada seni bekliyor.'**
   String breakDialogBody(int work, int rest);
+
+  /// Printed by the starter code. ASCII only, same as problem 1 expected output.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba Dunya!'**
+  String get starterGreeting;
 }
 
 class _AppLocalizationsDelegate

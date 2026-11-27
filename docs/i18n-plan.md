@@ -2,7 +2,7 @@
 
 **Goal:** KodLearn in **Turkish, English and German**: the interface, the course content, the server messages and Koda. A learner who picks English or German sees no Turkish.
 
-**Status:** Phases 0–1 done (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
+**Status:** Phases 0–1 done; Phase 2 built, content review pending (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
 
 ---
 
@@ -46,10 +46,13 @@
 - *Left for Phase 2 (content):* the chapter names on the profile page, the starter code (`printf("Merhaba Dunya!")`), and problem titles and topics.
 - *Left for Phase 3 (server):* the read-aloud voice and its "(kod örneği)" label, and messages and hints that come from the server.
 
-### Phase 2: Content
+### Phase 2: Content (built, review pending)
 - Problems, course chapters and steps move to one file per language (`lib/data/l10n/…`). They share IDs, and the Turkish file stays the source.
 - Review documents for Yusuf: `docs/translations/content-en.md` and `content-de.md`. Each one puts the Turkish and the translation side by side for every problem, chapter and step.
 - A test checks that every language has every problem, step and chapter.
+- *Built:* the translations live in `content/en.json` and `content/de.json`, one file per language that the app and (in Phase 3) the server share. `node content/generate.mjs` checks them and writes `frontend/lib/data/l10n/content_*.dart` and the review docs `docs/translations/content-*.md`. In the app, `kProblems`, `kCourseContent` and `problemSteps()` follow the shown language. The starter code's greeting follows it too.
+- *Drafting choices to confirm in review:* German output words are ASCII (`Uebung`, `Saetze`); suggested names are translated (`factorial`/`fakultaet`, `Student`/`Schueler`, `result.txt`/`ergebnis.txt`); `veri.txt` stays because the runner creates it.
+- *For Phase 3:* two expected outputs contain their own negation ("Prime" / "Not Prime", "Primzahl" / "Keine Primzahl"), so the grader's negation guard needs `not` and `keine`/`nicht` as well as `degil`.
 
 ### Phase 3: Server and Koda
 - The app sends the learner's language with every request (`Accept-Language`).

@@ -768,5 +768,9 @@
         "type": "int"
       }
     }
+  },
+  "starterGreeting": "Merhaba Dunya!",
+  "@starterGreeting": {
+    "description": "Printed by the starter code. ASCII only, same as problem 1 expected output."
   }
 }

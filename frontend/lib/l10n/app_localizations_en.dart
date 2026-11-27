@@ -1324,4 +1324,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String breakDialogBody(int work, int rest) {
     return 'You\'ve focused for $work minutes. Get up for $rest minutes, move a little, drink some water. Your code will be waiting here.';
   }
+
+  @override
+  String get starterGreeting => 'Hello World!';
 }

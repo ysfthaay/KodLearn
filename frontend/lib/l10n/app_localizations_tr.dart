@@ -1281,4 +1281,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String breakDialogBody(int work, int rest) {
     return '$work dakika odaklandın. $rest dakika kalk, biraz hareket et, su iç. Kodun burada seni bekliyor.';
   }
+
+  @override
+  String get starterGreeting => 'Merhaba Dunya!';
 }

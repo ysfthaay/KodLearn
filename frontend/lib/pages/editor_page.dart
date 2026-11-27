@@ -11,7 +11,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import '../data/problem_steps.dart';
 import '../data/problems.dart';
 import '../services/api.dart';
 import '../state/preferences.dart';
@@ -26,6 +25,7 @@ import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
 import '../l10n/languages.dart';
+import '../data/content_translation.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -37,12 +37,10 @@ class EditorPage extends StatefulWidget {
 class _EditorPageState extends State<EditorPage> {
   // Custom controller paints the same text with token-level colors via
   // `buildTextSpan`. The TextField itself doesn't need to know.
-  final _codeController = _CSyntaxController(text: '''#include <stdio.h>
+  final _codeController = _CSyntaxController(text: _starterCode('Merhaba Dunya!'));
 
-int main() {
-    printf("Merhaba Dunya!\\n");
-    return 0;
-}''');
+  /// The code a fresh editor starts with; the greeting follows the language.
+  static String _starterCode(String greeting) => '#include <stdio.h>\n\nint main() {\n    printf("$greeting\\n");\n    return 0;\n}';
 
   final _chatController = TextEditingController();
   final _chatScrollController = ScrollController();
@@ -144,6 +142,14 @@ int main() {
     // shared link still opens the right problem.
     final id = GoRouterState.of(context).uri.queryParameters['id'];
     _problem = findProblemById(id)?.toMap();
+    // Untouched starter code follows the language; anything typed stays.
+    for (final (code, _) in kAppLanguages) {
+      final greeting = lookupAppLocalizations(Locale(code)).starterGreeting;
+      if (_codeController.text == _starterCode(greeting)) {
+        _codeController.text = _starterCode(context.l10n.starterGreeting);
+        break;
+      }
+    }
     // Kick off the session restore exactly once, after _problem is known.
     if (!_sessionInitialised && _problem != null) {
       _sessionInitialised = true;
@@ -226,7 +232,7 @@ int main() {
 
   List<String>? get _steps {
     final id = _problem?['id'] as String?;
-    return id == null ? null : kProblemSteps[id];
+    return id == null ? null : problemSteps(id);
   }
 
   /// The first unticked step — sent to Koda so it helps with that step.

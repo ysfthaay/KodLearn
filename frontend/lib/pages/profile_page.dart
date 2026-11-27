@@ -10,6 +10,8 @@ import '../widgets/kodlearn_page.dart';
 import '../widgets/notify.dart';
 import '../theme/kod_palette.dart';
 import '../l10n/languages.dart';
+import '../data/course_content.dart';
+import '../data/content_translation.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Profile — same layout as the accessibility page and the dashboard
@@ -40,18 +42,11 @@ class _ProfilePageState extends State<ProfilePage> {
   bool _isLoading = true;
   String? _loadError;
 
-  // Chapter names matching dashboard
-  final List<String> _chapterNames = [
-    'C Diline Giriş',
-    'Akış Kontrolü',
-    'Fonksiyonlar',
-    'Diziler',
-    'İşaretçiler',
-    'Yapı ve Dosya',
-  ];
+  // Chapter names matching the dashboard, in the app's language.
+  List<String> get _chapterNames => [for (final c in kCourseContent) shortChapterTitle(c.title)];
 
   // Shared catalog — same list as the dashboard and command palette.
-  final List<Map<String, dynamic>> problems = kProblemsAsLegacyMap();
+  List<Map<String, dynamic>> get problems => kProblemsAsLegacyMap();
 
   @override
   void initState() {
