@@ -1535,4 +1535,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pageGlossaryHint => 'Kelimeler ve kısa açıklamaları';
+
+  @override
+  String get traceTitle => 'Adım adım izle';
+
+  @override
+  String traceStepOf(int step, int total) {
+    return 'Adım $step / $total';
+  }
+
+  @override
+  String traceStepLabel(int step, int total, int line) {
+    return 'Adım $step / $total: $line. satır çalıştı.';
+  }
+
+  @override
+  String get traceNext => 'İleri';
+
+  @override
+  String get traceBack => 'Geri';
+
+  @override
+  String get traceRestart => 'Başa dön';
+
+  @override
+  String get tracePlay => 'Oynat';
+
+  @override
+  String get tracePause => 'Duraklat';
+
+  @override
+  String get traceVariables => 'Değişkenler';
+
+  @override
+  String get traceNoVars => 'Henüz değişken yok.';
+
+  @override
+  String get traceChanged => 'değişti';
+
+  @override
+  String get traceJump => 'Adıma git';
+
+  @override
+  String get traceIntro =>
+      'İleri\'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir.';
 }

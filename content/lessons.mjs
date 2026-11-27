@@ -21,7 +21,11 @@ const BLOCK_FIELDS = {
   spotBug: ['code', 'bugLine', 'explanation'],
   reflect: ['prompt'],
   simpler: ['text'],
+  trace: ['code', 'steps'],
 };
+
+/** A trace step's call stack: `frames`, or plain `vars` meaning main only. */
+const framesOf = (step) => step.frames || [{ fn: 'main', vars: step.vars || {} }];
 
 const BLANK = '___';
 // Line by line, like the app's output comparison: spaces inside a line are
@@ -56,6 +60,19 @@ function checkBlockDetails(where, b, errors) {
       }
       break;
     }
+    case 'trace': {
+      const lines = b.code.split('\n').length;
+      if (!Array.isArray(b.steps) || b.steps.length < 2) { errors.push(`${where}: trace needs 2+ steps`); break; }
+      b.steps.forEach((st, k) => {
+        if (!Number.isInteger(st.line) || st.line < 1 || st.line > lines) errors.push(`${where}: trace step ${k + 1} line out of range`);
+        for (const f of framesOf(st)) {
+          if (!f.fn) errors.push(`${where}: trace step ${k + 1} frame without a function name`);
+          for (const v of Object.values(f.vars || {})) if (typeof v !== 'string') errors.push(`${where}: trace step ${k + 1} values must be strings`);
+        }
+        if (st.out !== undefined && typeof st.out !== 'string') errors.push(`${where}: trace step ${k + 1} out must be a string`);
+      });
+      break;
+    }
     case 'spotBug': {
       const lines = b.code.split('\n').length;
       if (!Number.isInteger(b.bugLine) || b.bugLine < 1 || b.bugLine > lines) errors.push(`${where}: bugLine out of range`);
@@ -75,6 +92,7 @@ function blockShape(b) {
     case 'predict': return `predict:${b.options ? b.options.length : 'typed'}`;
     case 'fillGap': return `fillGap:${b.answers?.length}`;
     case 'spotBug': return `spotBug:${b.bugLine}:${b.code.split('\n').length}`;
+    case 'trace': return `trace:${(b.steps || []).map((st) => st.line).join('.')}`;
     default: return b.type;
   }
 }
@@ -177,6 +195,10 @@ function dartBlock(b) {
       return `FillGapBlock(code: ${q(b.code)}, answers: [${b.answers.map((a) => `[${a.map(q).join(', ')}]`).join(', ')}]${
         b.hints ? `, hints: [${b.hints.map(q).join(', ')}]` : ''})`;
     case 'reflect': return `ReflectBlock(${q(b.prompt)})`;
+    case 'trace':
+      return `TraceBlock(code: ${q(b.code)}, steps: [${b.steps.map((st) => `TraceStep(line: ${st.line}, frames: [${framesOf(st)
+        .map((f) => `TraceFrame(fn: ${q(f.fn)}, vars: {${Object.entries(f.vars || {}).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')}})`)
+        .join(', ')}]${st.out ? `, out: ${q(st.out)}` : ''}${st.note ? `, note: ${q(st.note)}` : ''})`).join(', ')}])`;
     case 'simpler': return `SimplerBlock(${q(b.text)})`;
     case 'spotBug':
       return `SpotBugBlock(code: ${q(b.code)}, bugLine: ${b.bugLine}, explanation: ${q(b.explanation)}${
@@ -230,6 +252,7 @@ function blockText(b) {
     case 'predict': return `*Predict:* output \`${b.output.trimEnd().replaceAll('\n', '↵')}\`${b.options ? `\n\nOptions: ${b.options.map((o) => '`' + o.replaceAll('\n', '↵') + '`').join(' · ')}` : ' (typed)'}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'reflect': return `*In your own words (Koda gives feedback):* ${b.prompt}`;
     case 'simpler': return `*Simpler explanation:* ${b.text}`;
+    case 'trace': return `*Step through (${b.steps.length} steps):*\n\n${b.steps.map((st, k) => `${k + 1}. line ${st.line} — ${framesOf(st).map((f) => `${f.fn}(${Object.entries(f.vars || {}).map(([n, v]) => `${n}=${v}`).join(', ')})`).join(' › ')}${st.out ? ` · prints \`${st.out.replaceAll('\n', '↵')}\`` : ''}${st.note ? ` · ${st.note}` : ''}`).join('\n')}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'quiz': return `*Quiz:* ${b.question}\n\n${b.options.map((o) => `- ${o.correct ? '✅' : '◻️'} ${o.text} — ${o.why}`).join('\n')}`;
     case 'fillGap': return `*Fill the gap:* answers ${b.answers.map((a) => '`' + a.join(' / ') + '`').join(', ')}${b.hints ? `\n\nHints: ${b.hints.join(' · ')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${b.explanation}${b.lineHints ? `\n\n${Object.entries(b.lineHints).map(([k, v]) => `- line ${k}: ${v}`).join('\n')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
@@ -244,6 +267,7 @@ function blockCell(b) {
     case 'predict': return `*Predict:* \`${cell(b.output.trimEnd())}\`${b.options ? `<br>Options: ${b.options.map((o) => cell(o)).join(' · ')}` : ''}` + pre(b.code);
     case 'reflect': return `*In your own words:* ${cell(b.prompt)}`;
     case 'simpler': return `*Simpler:* ${cell(b.text)}`;
+    case 'trace': return `*Step through:* ${b.steps.map((st, k) => `${k + 1}) ${cell(st.note || `line ${st.line}`)}`).join('<br>')}` + pre(b.code);
     case 'quiz': return `*Quiz:* ${cell(b.question)}<br>${b.options.map((o) => `${o.correct ? '✅' : '◻️'} ${cell(o.text)} — ${cell(o.why)}`).join('<br>')}`;
     case 'fillGap': return `*Fill the gap:* ${b.answers.map((a) => '`' + cell(a.join(' / ')) + '`').join(', ')}${b.hints ? `<br>Hints: ${b.hints.map(cell).join(' · ')}` : ''}` + pre(b.code);
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${cell(b.explanation)}${b.lineHints ? '<br>' + Object.entries(b.lineHints).map(([k, v]) => `line ${k}: ${cell(v)}`).join('<br>') : ''}` + pre(b.code);

@@ -96,6 +96,8 @@ const Map<String, Lesson> kLessonsTr = {
     LessonCard(title: 'Kendisiyle güncellemek', blocks: [
       TextBlock('`sayac = sayac + 2;` önce sağ tarafı hesaplar, sonra sonucu `sayac`\'a yazar. Bu kez tahminini kendin yaz:'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    sayac = sayac + 2;\n    sayac = sayac * 2;\n    printf("%d\\n", sayac);\n    return 0;\n}', output: '10\n'),
+      TextBlock('Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    sayac = sayac + 2;\n    sayac = sayac * 2;\n    printf("%d\\n", sayac);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'sayac': '3'})], note: '`sayac` 3 değeriyle oluşturuldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'sayac': '5'})], note: 'Önce sağ taraf hesaplandı: 3 + 2 = 5. Sonuç `sayac`\'a yazıldı.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'sayac': '10'})], note: '5 * 2 = 10. Eski değer silindi.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'sayac': '10'})], out: '10\n', note: '`printf`, `sayac`\'ın şu anki değerini yazdı.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'sayac': '10'})], note: '`return 0;` ile program bitti.')]),
     ]),
     LessonCard(title: 'Kendin dene', blocks: [
       ChallengeBlock(goal: '`elma` değişkeninin değerini 8 yap; program `Elma: 8` yazsın.', code: '#include <stdio.h>\n\nint main() {\n    int elma = 3;\n    printf("Elma: %d\\n", elma);\n    return 0;\n}', expectedOutput: 'Elma: 8\n'),
@@ -205,6 +207,8 @@ const Map<String, Lesson> kLessonsTr = {
     LessonCard(title: 'Kısaltmalar', blocks: [
       TextBlock('`x += 3` demek `x = x + 3` demektir. `x++` x\'i bir artırır. Tahminini yaz:'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf("%d\\n", x);\n    return 0;\n}', output: '9\n'),
+      TextBlock('Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf("%d\\n", x);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'x': '5'})], note: '`x` 5 ile başladı.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'x': '8'})], note: '`x += 3`, `x = x + 3` demektir: 5 + 3 = 8.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'x': '9'})], note: '`x++` x\'i bir artırdı.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'x': '9'})], out: '9\n', note: '`printf` 9 yazdı.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'x': '9'})], note: 'Program bitti.')]),
     ]),
     LessonCard(title: 'Çift mi?', blocks: [
       FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayi = 14;\n    if (sayi ___ 2 == 0) {\n        printf("Cift\\n");\n    }\n    return 0;\n}', answers: [['%']], hints: ['Bölmeden kalanı veren operatörü düşün.']),
@@ -227,6 +231,8 @@ const Map<String, Lesson> kLessonsTr = {
     LessonCard(title: 'Ortalama (tam sayı)', blocks: [
       TextBlock('İki notun ortalamasını hesaplayan bu program ne yazar?'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf("%d\\n", (a + b) / 2);\n    return 0;\n}', output: '7\n', options: ['7', '7.5', '8']),
+      TextBlock('Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf("%d\\n", (a + b) / 2);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'a': '7'})]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '8'})]), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '8'})], out: '7\n', note: 'Önce parantez: 7 + 8 = 15. Sonra 15 / 2: iki tam sayının bölmesi küsuratı atar, sonuç 7.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '8'})], note: 'Program bitti.')]),
     ]),
     LessonCard(title: 'Neden 7.0?', refreshes: ['4'], blocks: [
       TextBlock('Bu program `7.5` yazmalı, ama `7.0` yazıyor. Sorun hangi satırda?'),

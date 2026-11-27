@@ -101,6 +101,33 @@ class SimplerBlock extends LessonBlock {
   const SimplerBlock(this.text);
 }
 
+/// One function's variables at a trace step (Phase 6).
+class TraceFrame {
+  final String fn;
+
+  /// Name → value as shown (`"3"`, `"'K'"`, `"?"`), in declaration order.
+  final Map<String, String> vars;
+  const TraceFrame({required this.fn, required this.vars});
+}
+
+/// The state right after [line] ran: the call stack (outermost first), what
+/// it printed, and an optional plain-words note.
+class TraceStep {
+  final int line;
+  final List<TraceFrame> frames;
+  final String out;
+  final String? note;
+  const TraceStep({required this.line, required this.frames, this.out = '', this.note});
+}
+
+/// Step-through visualizer (Phase 6): written in the content; a test runs
+/// the code and checks the steps' output is the real output.
+class TraceBlock extends LessonBlock {
+  final String code;
+  final List<TraceStep> steps;
+  const TraceBlock({required this.code, required this.steps});
+}
+
 class LessonCard {
   final String title;
   final List<LessonBlock> blocks;

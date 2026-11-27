@@ -444,5 +444,18 @@
   "glossaryOpen": "Open in the glossary",
   "glossaryTermLabel": "{term}, glossary term",
   "glossaryCount": "{count, plural, =1{1 term} other{{count} terms}}",
-  "pageGlossaryHint": "Words and short explanations"
+  "pageGlossaryHint": "Words and short explanations",
+  "traceTitle": "Step through",
+  "traceStepOf": "Step {step} of {total}",
+  "traceStepLabel": "Step {step} of {total}: line {line} ran.",
+  "traceNext": "Next",
+  "traceBack": "Back",
+  "traceRestart": "Restart",
+  "tracePlay": "Play",
+  "tracePause": "Pause",
+  "traceVariables": "Variables",
+  "traceNoVars": "No variables yet.",
+  "traceChanged": "changed",
+  "traceJump": "Jump to step",
+  "traceIntro": "Press Next: each step runs one line and updates the variables and output."
 }

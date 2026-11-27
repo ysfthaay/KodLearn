@@ -1593,4 +1593,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pageGlossaryHint => 'Words and short explanations';
+
+  @override
+  String get traceTitle => 'Step through';
+
+  @override
+  String traceStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String traceStepLabel(int step, int total, int line) {
+    return 'Step $step of $total: line $line ran.';
+  }
+
+  @override
+  String get traceNext => 'Next';
+
+  @override
+  String get traceBack => 'Back';
+
+  @override
+  String get traceRestart => 'Restart';
+
+  @override
+  String get tracePlay => 'Play';
+
+  @override
+  String get tracePause => 'Pause';
+
+  @override
+  String get traceVariables => 'Variables';
+
+  @override
+  String get traceNoVars => 'No variables yet.';
+
+  @override
+  String get traceChanged => 'changed';
+
+  @override
+  String get traceJump => 'Jump to step';
+
+  @override
+  String get traceIntro =>
+      'Press Next: each step runs one line and updates the variables and output.';
 }

@@ -17,7 +17,7 @@ for (const lang of fs.existsSync(root) ? fs.readdirSync(root) : []) {
     const { topics } = JSON.parse(fs.readFileSync(path.join(root, lang, file), 'utf8'));
     for (const [id, lesson] of Object.entries(topics)) {
       lesson.cards.forEach((card, c) => card.blocks.forEach((b, i) => {
-        if (['code', 'runnable', 'challenge', 'predict', 'fillGap'].includes(b.type)) blocks.push({ where: `${lang} ${id} card ${c + 1} block ${i + 1}`, lang, ...b });
+        if (['code', 'runnable', 'challenge', 'predict', 'fillGap', 'trace'].includes(b.type)) blocks.push({ where: `${lang} ${id} card ${c + 1} block ${i + 1}`, lang, ...b });
       }));
     }
   }
@@ -36,6 +36,12 @@ for (const b of blocks) {
       // The stored output is shown when the runner is unreachable: it must be true.
       const lines = (s) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).join('\n').trimEnd();
       assert.equal(lines(result.output || ''), lines(b.output), `${b.where}: stored output differs from the real one`);
+    }
+    if (b.type === 'trace') {
+      // A trace can never show output the real program doesn't print (Phase 6).
+      const lines = (s) => s.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).join('\n').trimEnd();
+      const traced = b.steps.map((st) => st.out || '').join('');
+      assert.equal(lines(traced), lines(result.output || ''), `${b.where}: the trace's output differs from the real one`);
     }
     if (b.type === 'challenge') {
       const { score } = gradeDetails(b.expectedOutput, result.output || '', b.lang);

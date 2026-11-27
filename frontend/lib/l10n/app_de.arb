@@ -444,5 +444,18 @@
   "glossaryOpen": "Im Glossar öffnen",
   "glossaryTermLabel": "{term}, Glossarbegriff",
   "glossaryCount": "{count, plural, =1{1 Begriff} other{{count} Begriffe}}",
-  "pageGlossaryHint": "Wörter und kurze Erklärungen"
+  "pageGlossaryHint": "Wörter und kurze Erklärungen",
+  "traceTitle": "Schritt für Schritt",
+  "traceStepOf": "Schritt {step} von {total}",
+  "traceStepLabel": "Schritt {step} von {total}: Zeile {line} wurde ausgeführt.",
+  "traceNext": "Weiter",
+  "traceBack": "Zurück",
+  "traceRestart": "Neu starten",
+  "tracePlay": "Abspielen",
+  "tracePause": "Pausieren",
+  "traceVariables": "Variablen",
+  "traceNoVars": "Noch keine Variablen.",
+  "traceChanged": "geändert",
+  "traceJump": "Zu Schritt springen",
+  "traceIntro": "Drück auf Weiter: Jeder Schritt führt eine Zeile aus und aktualisiert Variablen und Ausgabe."
 }

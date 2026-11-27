@@ -338,6 +338,28 @@ int main() {
 }
 ```
 
+Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?
+
+*Step through (5 steps):*
+
+1. line 4 — main(sayac=3) · `sayac` 3 değeriyle oluşturuldu.
+2. line 5 — main(sayac=5) · Önce sağ taraf hesaplandı: 3 + 2 = 5. Sonuç `sayac`'a yazıldı.
+3. line 6 — main(sayac=10) · 5 * 2 = 10. Eski değer silindi.
+4. line 7 — main(sayac=10) · prints `10↵` · `printf`, `sayac`'ın şu anki değerini yazdı.
+5. line 8 — main(sayac=10) · `return 0;` ile program bitti.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayac = 3;
+    sayac = sayac + 2;
+    sayac = sayac * 2;
+    printf("%d\n", sayac);
+    return 0;
+}
+```
+
 ### Kart 5: Kendin dene
 
 *Challenge:* `elma` değişkeninin değerini 8 yap; program `Elma: 8` yazsın.
@@ -792,6 +814,28 @@ int main() {
 }
 ```
 
+Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?
+
+*Step through (5 steps):*
+
+1. line 4 — main(x=5) · `x` 5 ile başladı.
+2. line 5 — main(x=8) · `x += 3`, `x = x + 3` demektir: 5 + 3 = 8.
+3. line 6 — main(x=9) · `x++` x'i bir artırdı.
+4. line 7 — main(x=9) · prints `9↵` · `printf` 9 yazdı.
+5. line 8 — main(x=9) · Program bitti.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    x += 3;
+    x++;
+    printf("%d\n", x);
+    return 0;
+}
+```
+
 ### Kart 8: Çift mi?
 
 *Fill the gap:* answers `%`
@@ -869,6 +913,26 @@ int main() {
 *Predict:* output `7`
 
 Options: `7` · `7.5` · `8`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 7;
+    int b = 8;
+    printf("%d\n", (a + b) / 2);
+    return 0;
+}
+```
+
+Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?
+
+*Step through (4 steps):*
+
+1. line 4 — main(a=7)
+2. line 5 — main(a=7, b=8)
+3. line 6 — main(a=7, b=8) · prints `7↵` · Önce parantez: 7 + 8 = 15. Sonra 15 / 2: iki tam sayının bölmesi küsuratı atar, sonuç 7.
+4. line 7 — main(a=7, b=8) · Program bitti.
 
 ```c
 #include <stdio.h>

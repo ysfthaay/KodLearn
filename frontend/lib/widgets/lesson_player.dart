@@ -11,6 +11,7 @@ import 'lesson_checks.dart';
 import 'lesson_koda.dart';
 import 'lesson_runnable.dart';
 import 'lesson_simpler.dart';
+import 'lesson_trace.dart';
 import 'lesson_text.dart';
 import '../services/speech.dart';
 import 'read_aloud.dart';
@@ -208,6 +209,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
             FillGapBlock(:final code) || SpotBugBlock(:final code) => '```$code```',
             ReflectBlock(:final prompt) => prompt,
             SimplerBlock(:final text) => plainLessonText(text),
+            TraceBlock(:final code) => '```c\n$code\n```',
           },
       ].join('\n\n');
 
@@ -225,6 +227,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
             SpotBugBlock(:final code) => 'Hata bulma: ```c\n$code\n```',
             ReflectBlock(:final prompt) => prompt,
             SimplerBlock(:final text) => plainLessonText(text),
+            TraceBlock(:final code) => '```c\n$code\n```',
           },
       ].join('\n\n');
 
@@ -281,6 +284,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
               final FillGapBlock b => LessonFillGap(b),
               final SpotBugBlock b => LessonSpotBug(b),
               SimplerBlock(:final text) => LessonSimpler(text),
+              final TraceBlock b => LessonTrace(b),
               ReflectBlock(:final prompt) => LessonReflect(
                   topicId: widget.topicId,
                   cardTitle: card.title,
@@ -298,7 +302,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
             topicId: widget.topicId,
             cardTitle: card.title,
             cardText: _contextText(card),
-            hasCode: card.blocks.any((b) => b is! TextBlock && b is! QuizBlock && b is! ReflectBlock),
+            hasCode: card.blocks.any((b) => b is! TextBlock && b is! QuizBlock && b is! ReflectBlock && b is! SimplerBlock),
             thread: _thread('$c'),
           ),
         ),

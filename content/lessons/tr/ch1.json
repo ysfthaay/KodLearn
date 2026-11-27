@@ -392,6 +392,52 @@
               "type": "predict",
               "code": "#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    sayac = sayac + 2;\n    sayac = sayac * 2;\n    printf(\"%d\\n\", sayac);\n    return 0;\n}",
               "output": "10\n"
+            },
+            {
+              "type": "text",
+              "text": "Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    sayac = sayac + 2;\n    sayac = sayac * 2;\n    printf(\"%d\\n\", sayac);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "sayac": "3"
+                  },
+                  "note": "`sayac` 3 değeriyle oluşturuldu."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "sayac": "5"
+                  },
+                  "note": "Önce sağ taraf hesaplandı: 3 + 2 = 5. Sonuç `sayac`'a yazıldı."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "sayac": "10"
+                  },
+                  "note": "5 * 2 = 10. Eski değer silindi."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "sayac": "10"
+                  },
+                  "out": "10\n",
+                  "note": "`printf`, `sayac`'ın şu anki değerini yazdı."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "sayac": "10"
+                  },
+                  "note": "`return 0;` ile program bitti."
+                }
+              ]
             }
           ]
         },
@@ -891,6 +937,52 @@
               "type": "predict",
               "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
               "output": "9\n"
+            },
+            {
+              "type": "text",
+              "text": "Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "x": "5"
+                  },
+                  "note": "`x` 5 ile başladı."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "x": "8"
+                  },
+                  "note": "`x += 3`, `x = x + 3` demektir: 5 + 3 = 8."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "x": "9"
+                  },
+                  "note": "`x++` x'i bir artırdı."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "x": "9"
+                  },
+                  "out": "9\n",
+                  "note": "`printf` 9 yazdı."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "x": "9"
+                  },
+                  "note": "Program bitti."
+                }
+              ]
             }
           ]
         },
@@ -977,6 +1069,46 @@
                 "7",
                 "7.5",
                 "8"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Şimdi adım adım izle: her satırda değişkenler nasıl değişiyor?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf(\"%d\\n\", (a + b) / 2);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "a": "7"
+                  }
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "a": "7",
+                    "b": "8"
+                  }
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "a": "7",
+                    "b": "8"
+                  },
+                  "out": "7\n",
+                  "note": "Önce parantez: 7 + 8 = 15. Sonra 15 / 2: iki tam sayının bölmesi küsuratı atar, sonuç 7."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "a": "7",
+                    "b": "8"
+                  },
+                  "note": "Program bitti."
+                }
               ]
             }
           ]

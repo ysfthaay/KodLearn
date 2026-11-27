@@ -2769,6 +2769,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kelimeler ve kısa açıklamaları'**
   String get pageGlossaryHint;
+
+  /// No description provided for @traceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adım izle'**
+  String get traceTitle;
+
+  /// No description provided for @traceStepOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {step} / {total}'**
+  String traceStepOf(int step, int total);
+
+  /// No description provided for @traceStepLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım {step} / {total}: {line}. satır çalıştı.'**
+  String traceStepLabel(int step, int total, int line);
+
+  /// No description provided for @traceNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri'**
+  String get traceNext;
+
+  /// No description provided for @traceBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get traceBack;
+
+  /// No description provided for @traceRestart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başa dön'**
+  String get traceRestart;
+
+  /// No description provided for @tracePlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynat'**
+  String get tracePlay;
+
+  /// No description provided for @tracePause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get tracePause;
+
+  /// No description provided for @traceVariables.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişkenler'**
+  String get traceVariables;
+
+  /// No description provided for @traceNoVars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz değişken yok.'**
+  String get traceNoVars;
+
+  /// No description provided for @traceChanged.
+  ///
+  /// In tr, this message translates to:
+  /// **'değişti'**
+  String get traceChanged;
+
+  /// No description provided for @traceJump.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adıma git'**
+  String get traceJump;
+
+  /// No description provided for @traceIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri\'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir.'**
+  String get traceIntro;
 }
 
 class _AppLocalizationsDelegate

@@ -947,5 +947,41 @@
       }
     }
   },
-  "pageGlossaryHint": "Kelimeler ve kısa açıklamaları"
+  "pageGlossaryHint": "Kelimeler ve kısa açıklamaları",
+  "traceTitle": "Adım adım izle",
+  "traceStepOf": "Adım {step} / {total}",
+  "@traceStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "traceStepLabel": "Adım {step} / {total}: {line}. satır çalıştı.",
+  "@traceStepLabel": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "traceNext": "İleri",
+  "traceBack": "Geri",
+  "traceRestart": "Başa dön",
+  "tracePlay": "Oynat",
+  "tracePause": "Duraklat",
+  "traceVariables": "Değişkenler",
+  "traceNoVars": "Henüz değişken yok.",
+  "traceChanged": "değişti",
+  "traceJump": "Adıma git",
+  "traceIntro": "İleri'ye bas: her adımda bir satır çalışır, değişkenler ve çıktı güncellenir."
 }

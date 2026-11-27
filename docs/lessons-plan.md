@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phase 4 done; Phase 5 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–6 done (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -120,7 +120,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - A new `reflect` block ("In your own words") gets friendly, ungraded feedback; there are three in Chapter 1.
   - Lesson text now renders ```code``` fences, which Koda's replies use.
 
-### Phase 5: Connections and reading help (built)
+### Phase 5: Connections and reading help ✅
 - **Lessons ↔ problems:**
   - Each lesson ends with "Practice this", which opens the matching problem with its starter template.
   - In the editor, each problem shows "Need a refresher?", which opens the lesson card the problem relies on.
@@ -134,11 +134,18 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - The glossary has 43 terms in `content/glossary/<lang>.json`, linked in text as `[[id|text]]`. Tapping a term (or pressing Enter) opens its definition. The `/glossary` page has search, and the glossary is in the command palette and on topic pages. The review doc is `docs/translations/glossary.md`.
   - Read-aloud reads a card part by part and highlights the paragraph or bullet being read; that's per paragraph, not per sentence, so the highlight stays readable.
 
-### Phase 6: Step-through visualizer
+### Phase 6: Step-through visualizer (done)
 - A `trace` block: the code, with the current line highlighted, a variables table (name, type, value, with a gentle mark when a value changes), and the output so far.
 - Controls: Back, Next, Restart, and a "jump to step" slider. There is no autoplay (principle 4); an optional Play button follows reduced motion.
 - **Traces are written in the content** as a list of steps (line, variables, output). A test compiles and runs every traced example and checks that the trace's final output matches the real output, so a trace can never lie (decision 2).
 - Used first for loops, if/else and functions (call stack shown as nested frames).
+- *Built:*
+  - The `trace` block (`lib/widgets/lesson_trace.dart`) shows the code with the line that just ran highlighted, the variables per function on the call stack (a changed value is marked "değişti"), the output so far and an optional note.
+  - Controls: Restart, Back, Next, a "jump to step" slider, and Play, which reduced motion hides.
+  - Steps are written as `{line, vars | frames, out, note}`. The generator checks line numbers, and the backend test checks that each trace's output is the real output.
+  - Three traces are in the Chapter 1 drafts (variables, `+=`/`++`, integer average).
+  - Loops, if/else and functions come with the Chapter 2–3 lessons (Phase 11); a call-stack example is covered by the app tests.
+  - *Not checked automatically:* variable values in traces. Only the output is compared with a real run.
 
 ### Phase 7: Memory boxes
 - A `memory` view inside a trace:
