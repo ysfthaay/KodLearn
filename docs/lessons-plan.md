@@ -1,0 +1,152 @@
+# KodLearn Interactive Lessons Plan
+
+**Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
+
+**Status:** plan, decisions agreed, not started (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+
+---
+
+## Principles
+
+1. **Small steps.** A lesson is a sequence of cards, with one idea per card. There is no long scrolling page.
+2. **Learn by doing.** Every concept is followed by something to try: run, change, predict, fix or order.
+3. **Never block, never punish.** Checks give gentle, specific feedback (amber, never red). The learner can always continue, retry or skip.
+4. **The learner sets the pace.** Nothing moves on its own: visualizers step only on Next, nothing is timed, and with reduced motion every animation becomes a static diagram.
+5. **Everything has a keyboard path** and a screen-reader label, including drag and drop.
+6. **Lessons are data.** They live in `content/` like the problems, so translation, review docs and checks work the same way for all three languages.
+7. **Same settings as the rest of the app.** Lessons follow Sakin Mod, Odak Modu, Adım Adım, text size, reading font, read-aloud, dark mode and language.
+
+---
+
+## Lesson model
+
+A lesson belongs to one topic id (`ch1-t3` …) and is a list of **cards**. A card is a list of **blocks**:
+
+| Block | What it does | Phase |
+|---|---|---|
+| `text` | A short paragraph (Markdown subset: bold, `code`, lists) | 0 |
+| `simpler` | An optional plainer version of the card's text ("Simpler explanation" toggle) | 5 |
+| `code` | A read-only highlighted example | 0 |
+| `runnable` | An editable example with its own Run button and terminal | 1 |
+| `challenge` | "Change one thing": a goal plus an output check | 1 |
+| `predict` | "What will this print?" as multiple choice or typed, revealed by a real run | 2 |
+| `quiz` | Multiple choice, with feedback for each option | 2 |
+| `fillGap` | Code with one or two blanks | 2 |
+| `spotBug` | Tap the wrong line, with a hint for each wrong tap | 2 |
+| `parsons` | Put shuffled lines in order (drag or keyboard) | 9 |
+| `trace` | Step-through visualizer: current line, variables, output | 6 |
+| `memory` | Boxes, addresses and arrows for arrays, pointers and structs, driven by a trace | 7 |
+| `playground` | A topic widget: `printf` bench, loop sliders, if/else flow, struct layout, file pane | 8 |
+| `practice` | A link to the matching problem, which opens with its starter template | 5 |
+
+Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `content/lessons/{en,de}/<chapter>.json`. The generator (`content/generate.mjs`) checks them: every topic has a lesson, every block is valid, and every language has the same cards and blocks. It writes the app's data and side-by-side review docs to `docs/translations/lessons-*.md`.
+
+---
+
+## Phases
+
+### Phase 0: Lesson player and format
+- A lesson data model in Dart, and an extended generator, with validation and review docs.
+- A new topic page: a card player with progress dots, Back/Next (buttons, ←/→ keys and swipe), and a "lesson finished" card that leads to practice.
+- `text` and `code` blocks, read-aloud for each card, and the reading settings (font, line spacing, text size).
+- Progress per topic saved on `users/{uid}.lessonProgress` (the last card seen). Firestore rules allow only that field, with a size limit.
+- Points (decision 1): `POST /lesson/complete` marks the topic finished and awards 2 points once, in a transaction; the "lesson finished" card shows "+2 points" (Sakin Mod: quiet ✓). Backend tests for awarding once only.
+- A "lesson finished" mark on the dashboard's topic list and the command palette.
+- One sample lesson, `ch1-t1` in Turkish, to prove the format.
+- Tests: the format, generator checks, player navigation by keyboard, layout at the usual sizes and in all three languages.
+
+### Phase 1: Runnable examples
+- A `runnable` block: an editable copy of the example, Run (also Ctrl/⌘+Enter), a small terminal, and stdin when the program asks for input. It uses the existing WebSocket runner, so nothing is graded or recorded.
+- A `challenge` block ("Make it print 5 to 1"): the output is checked in the app with the same comparison as the editor (`output_diff.dart`), with a gentle line-by-line hint.
+- Reset to the original example; edits are kept per card while the lesson is open.
+- Tests: the block states (idle, running, output, error), challenge checks in every language.
+
+### Phase 2: Checks
+- `predict`: the learner picks or types a guess, then the real run reveals the output beside the guess. It is a reflection, not a test: any answer can continue.
+- `quiz`: multiple choice with a short explanation for every option, correct or not.
+- `fillGap`: blanks inside code, checked with the grader's leniency (whitespace, case).
+- `spotBug`: tap a line or move with the arrow keys and press Enter. Each wrong line has its own hint.
+- With "Hints one at a time" on, hints come one by one, as in the editor.
+- No points and no streak; answers are private (decision 3).
+- Tests: every check type, keyboard-only use, screen-reader labels.
+
+### Phase 3: Pilot content: Chapter 1
+- Claude drafts the 7 Chapter 1 lessons in Turkish, using every block type built so far: about 6–10 cards each, short sentences, one idea per card.
+- Yusuf reviews them in `docs/translations/lessons-tr.md` (decision 4).
+- English and German drafts follow, with the same review flow.
+- First user check: two or three learners try Chapter 1 (testing guide updated).
+
+### Phase 4: Koda in lessons
+- **Explain this differently** on any card or code line. Koda gets the card's text and code and answers in the learner's tone, length and language.
+- **Ask about this example:** a small chat that already has the example in context. It reuses the Koda panel's history handling.
+- **Check my answer:** some cards ask for a one-sentence explanation in the learner's own words, and Koda replies with friendly, ungraded feedback.
+- Backend: a `/lesson/explain` endpoint with the lesson context, rate-limited like `/chat`.
+- Tests: the prompts in each language, the rule that Koda never gives a problem's solution.
+
+### Phase 5: Connections and reading help
+- **Lessons ↔ problems:**
+  - Each lesson ends with "Practice this", which opens the matching problem with its starter template.
+  - In the editor, each problem shows "Need a refresher?", which opens the lesson card the problem relies on.
+- **Glossary:** about 40 terms (pointer, null terminator, array index …) in three languages. Terms are underlined in the text; tapping one, or pressing Enter, shows a one-line definition. The glossary also has its own page.
+- **Simpler explanation** toggle per card (the `simpler` block). With Adım Adım on, it is open by default.
+- **Read-aloud highlighting:** the sentence being read is highlighted.
+
+### Phase 6: Step-through visualizer
+- A `trace` block: the code, with the current line highlighted, a variables table (name, type, value, with a gentle mark when a value changes), and the output so far.
+- Controls: Back, Next, Restart, and a "jump to step" slider. There is no autoplay (principle 4); an optional Play button follows reduced motion.
+- **Traces are written in the content** as a list of steps (line, variables, output). A test compiles and runs every traced example and checks that the trace's final output matches the real output, so a trace can never lie (decision 2).
+- Used first for loops, if/else and functions (call stack shown as nested frames).
+
+### Phase 7: Memory boxes
+- A `memory` view inside a trace:
+  - **Variables:** labelled boxes with short addresses (`0x10`, `0x14` …).
+  - **Arrays:** rows of numbered cells.
+  - **Strings:** cells that end in `\0`.
+  - **Structs:** grouped boxes.
+  - **Pointers:** arrows to the box they point at, with a text alternative ("p points to x") for screen readers and Sakin Mod.
+- It covers the Arrays, Pointers and Structs chapters: `&`, `*`, `ptr++`, swap, and `malloc`/`free` shown as a separate heap area.
+
+### Phase 8: Topic playgrounds
+Small widgets placed inside lessons:
+- **printf bench:** pick a format (`%d`, `%5d`, `%.2f`, `%s`, `%c` …) and a value, and the output appears live, formatted in the app with no server round trip. "Check with a real run" uses the runner.
+- **Loop sliders:** start, end, step and condition, listing every iteration and the final value.
+- **if / else flow:** a small flowchart that lights up the path a value takes.
+- **Operator precedence:** an expression shown as a tree, evaluated step by step.
+- **Struct layout:** fields as boxes, with sizes and `sizeof`.
+- **File pane:** a simulated `veri.txt` / `result.txt` that changes as `fopen`/`fprintf`/`fscanf` lines run.
+
+All of them work by keyboard, and none of them move on their own.
+
+### Phase 9: Put the lines in order (Parsons problems)
+- A `parsons` block: shuffled lines, sometimes with one distractor line. Lines can be dragged, or moved with the keyboard (select with Space, move with the arrow keys).
+- Indentation counts for nested blocks. A check runs the assembled program, with hints such as "line 3 should come before line 5".
+
+### Phase 10: Review deck
+- An optional "Review" card on the dashboard ("3 cards to review"), made from quiz, predict and fillGap blocks of finished lessons.
+- Simple spaced repetition: a card comes back after 1, 3, 7 and then 14 days; getting it right moves it along.
+- On by default (decision 5), with a switch under "Lower the pressure" to turn it off. There are no counters, overdue warnings or red; skipping is always fine.
+
+### Phase 11: Content for Chapters 2–6
+- Drafted chapter by chapter, in parallel with Phases 6–10, using the new blocks as they arrive. Traces and memory boxes go to Arrays and Pointers, and playgrounds to their topics.
+- Same review flow as Phase 3: Turkish review first, then English and German.
+- About 29 lessons and roughly 230 cards in total.
+
+### Phase 12: User testing and polish
+- Sessions with 3–5 learners, using the testing guide plus lesson tasks: finish a lesson, use the visualizer, ask Koda to explain, then practise.
+- Adjust defaults and fix what comes up, then do a final check in every language, in light and dark mode, and with large text.
+
+---
+
+## Decisions (agreed 2026-11-27)
+
+1. **Small points for lessons.** Finishing a lesson awards **2 points**, once per topic; a problem gives 10. Lessons don't unlock anything, so problems stay the gate. The server awards the points (`POST /lesson/complete`, in a transaction like problem completion), so a client can't give itself points; the Firestore rules for the score stay closed. "Finished" means reaching the last card, and checks never block it (principle 3).
+2. **Visualizer traces are written in the content** and verified by a test that compiles and runs the code, so a trace's final output always matches the real program.
+3. **Stored answers:** only what the review deck needs (which cards, when they're next due), on the learner's own document, never shown to others.
+4. **Claude drafts, Yusuf reviews:** Chapter 1 first, the same way as the steps, then English and German.
+5. **The review deck is on by default.** It stays pressure-free, with no counters, overdue warnings or red, and it can be turned off under "Lower the pressure".
+6. **The lesson player replaces the old topic page** at the same URL (`/context/:topicId`), so links keep working.
+
+## Not in scope (for now)
+- Video lessons or recorded audio (read-aloud covers listening).
+- Learner-written lessons or comments.
+- Grading lesson answers for points.
