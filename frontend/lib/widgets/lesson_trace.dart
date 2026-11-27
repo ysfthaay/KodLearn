@@ -100,6 +100,7 @@ class _LessonTraceState extends State<LessonTrace> {
         const SizedBox(height: 10),
         if (!memory) ...[_variables(context, step, prev), const SizedBox(height: 10)],
         _output(context, output),
+        if (_steps.any((s) => s.files.isNotEmpty)) ...[const SizedBox(height: 10), _files(context, step, prev)],
       ],
     );
 
@@ -298,6 +299,74 @@ class _LessonTraceState extends State<LessonTrace> {
           ],
         ),
       ),
+    );
+  }
+
+  /// The files the program has written so far (Phase 8's file pane).
+  Widget _files(BuildContext context, TraceStep? step, TraceStep? prev) {
+    final l = context.l10n;
+    final names = {for (final s in _steps) ...s.files.keys}.toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.traceFiles.toUpperCase(),
+          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 1, color: kod.inkMuted),
+        ),
+        const SizedBox(height: 4),
+        for (final name in names)
+          if (step?.files[name] case final text?)
+            Builder(
+              builder: (context) {
+                final changed = _i == 0 || prev?.files[name] != text;
+                return Semantics(
+                  label: '$name: ${text.isEmpty ? l.traceFileEmpty : text}${changed ? ', ${l.traceChanged}' : ''}',
+                  excludeSemantics: true,
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: 6),
+                    decoration: BoxDecoration(
+                      color: kod.surface,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: changed ? kod.accent : kod.ink.withValues(alpha: 0.15), width: changed ? 1.6 : 1),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          color: kod.ink.withValues(alpha: 0.05),
+                          child: Row(
+                            children: [
+                              Icon(Icons.description_outlined, size: 14, color: kod.inkMuted),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  name,
+                                  style: TextStyle(fontFamily: 'monospace', fontSize: 12.5, fontWeight: FontWeight.w700, color: kod.ink),
+                                ),
+                              ),
+                              if (changed)
+                                Text(
+                                  l.traceChanged,
+                                  style: TextStyle(fontSize: 10.5, color: kod.accent, fontWeight: FontWeight.w700),
+                                ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Text(
+                            text.isEmpty ? l.traceFileEmpty : text.trimRight(),
+                            style: TextStyle(fontFamily: 'monospace', fontSize: 13, color: text.isEmpty ? kod.inkMuted : kod.ink),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+      ],
     );
   }
 

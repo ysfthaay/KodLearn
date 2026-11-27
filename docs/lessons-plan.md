@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–6 done; Phase 7 built, check pending (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–8 done (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -147,7 +147,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - Loops, if/else and functions come with the Chapter 2–3 lessons (Phase 11); a call-stack example is covered by the app tests.
   - *Not checked automatically:* variable values in traces. Only the output is compared with a real run.
 
-### Phase 7: Memory boxes (built)
+### Phase 7: Memory boxes (done)
 - A `memory` view inside a trace:
   - **Variables:** labelled boxes with short addresses (`0x10`, `0x14` …).
   - **Arrays:** rows of numbered cells.
@@ -176,7 +176,7 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - Pointers, arrays, structs and the heap are covered by the app tests. Their lessons come with Chapters 4–6 (Phase 11).
   - *Not checked automatically:* box values and addresses. As with Phase 6, only the output is compared with a real run.
 
-### Phase 8: Topic playgrounds
+### Phase 8: Topic playgrounds (done)
 Small widgets placed inside lessons:
 - **printf bench:** pick a format (`%d`, `%5d`, `%.2f`, `%s`, `%c` …) and a value, and the output appears live, formatted in the app with no server round trip. "Check with a real run" uses the runner.
 - **Loop sliders:** start, end, step and condition, listing every iteration and the final value.
@@ -186,6 +186,18 @@ Small widgets placed inside lessons:
 - **File pane:** a simulated `veri.txt` / `result.txt` that changes as `fopen`/`fprintf`/`fscanf` lines run.
 
 All of them work by keyboard, and none of them move on their own.
+- *Built:*
+  - Five playground blocks (`lib/widgets/lesson_playgrounds.dart`), checked by `content/playgrounds.mjs`:
+    - `printfBench`: pick a format and type a value. The output shows cell by cell, with spaces as `·`, plus what the format means ("en az 5 karakter, sağa yaslı") and "Check with a real run". The app's formatter (`lib/logic/c_format.dart`) matches 86 real gcc outputs, including round-half-even.
+    - `loopSlider`: start, end, step and condition steppers. It lists every round and the value after the loop, and says when a loop never runs or doesn't end (capped at 50 rounds).
+    - `ifFlow`: a value stepper and slider light up the chain of conditions, plus the matching line of the `if / else if / else` code. Conditions look like `>= 90` or `% 2 == 0`.
+    - `precedence`: lesson expressions or the learner's own, evaluated one operation at a time with the reason (parentheses, `* / %` before `+ -`, left to right), plus a tree. Division by zero is explained.
+    - `structLayout`: fields as coloured bytes, with padding as `·` and `sizeof`. Fields move up and down to show how the order changes the padding, and "Check with a real run" compiles it.
+  - The file pane: trace steps can carry `files` (name → text), shown under the output with changes marked.
+  - A backend test checks the struct layout rule and the expression evaluator against gcc, for samples and every lesson block.
+  - Playgrounds are for exploring, so they don't count toward finishing a lesson.
+  - In Chapter 1, "Biçimle oyna" (ch1-t5) has the printf bench, and "İşlem önceliği" (ch1-t6) has the precedence playground. Loops, if/else, structs and files get theirs with Chapters 2 and 6 (Phase 11).
+  - *Not checked automatically:* a trace's file contents. The runner's folder is deleted after each run.
 
 ### Phase 9: Put the lines in order (Parsons problems)
 - A `parsons` block: shuffled lines, sometimes with one distractor line. Lines can be dragged, or moved with the keyboard (select with Space, move with the arrow keys).

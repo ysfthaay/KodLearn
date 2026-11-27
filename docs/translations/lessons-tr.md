@@ -612,7 +612,21 @@ int main() {
 }
 ```
 
-### Kart 2: Özel karakterler
+### Kart 2: Biçimle oyna
+
+Format tutucuya bir sayı ekleyerek çıktının genişliğini ve kaç basamak gösterileceğini seçebilirsin:
+
+- `%5d`: en az 5 karakter, sağa yaslı
+- `%-5d`: en az 5 karakter, sola yaslı
+- `%.2f`: noktadan sonra 2 basamak
+
+Bir biçim seç, değeri değiştir ve çıktının nasıl değiştiğine bak.
+
+*printf bench:* `%d` `%5d` `%-5d` `%05d` `%f` `%.2f` `%8.3f` `%c` `%s` `%10s` `%-10s`
+
+*Simpler explanation:* Sayıdan önce yazdığın genişlik, çıktıya ayrılan yer gibidir. Sayı kısa kalırsa boş yerler boşlukla dolar.
+
+### Kart 3: Özel karakterler
 
 Bazı karakterler ters bölüyle yazılır:
 
@@ -636,7 +650,7 @@ int main() {
 }
 ```
 
-### Kart 3: scanf ile okumak
+### Kart 4: scanf ile okumak
 
 `scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin [[address|adresi]]).
 
@@ -656,7 +670,7 @@ int main() {
 }
 ```
 
-### Kart 4: & unutulmasın
+### Kart 5: & unutulmasın
 
 Bu program bir sayı okuyup iki katını yazmalı, ama bir satırda önemli bir şey eksik.
 
@@ -677,7 +691,7 @@ int main() {
 }
 ```
 
-### Kart 5: Ondalıklı bir sayı oku
+### Kart 6: Ondalıklı bir sayı oku
 
 *Fill the gap:* answers `f`, `&`
 
@@ -695,7 +709,7 @@ int main() {
 }
 ```
 
-### Kart 6: Doğru tutucu
+### Kart 7: Doğru tutucu
 
 *Quiz:* `double` tipinde bir değişkeni `scanf` ile okurken hangi format tutucuyu kullanırsın?
 
@@ -703,7 +717,7 @@ int main() {
 - ◻️ `%d` — `%d` tam sayılar içindir.
 - ◻️ `%c` — `%c` tek bir karakter okur.
 
-### Kart 7: Kendin dene
+### Kart 8: Kendin dene
 
 *Challenge:* Programı `4 + 6 = 10` yazacak şekilde değiştir. Sonucu elle yazma; `a + b` kullan.
 
@@ -720,7 +734,7 @@ int main() {
 }
 ```
 
-### Kart 8: Özet
+### Kart 9: Özet
 
 - `printf` yazar, `scanf` okur.
 - Format tutucular değerlerin yerini gösterir: `%d`, `%f`, `%c`, `%lf` (`scanf` ile `double`).
@@ -788,6 +802,10 @@ int main() {
     return 0;
 }
 ```
+
+Şimdi C'nin bir ifadeyi hangi sırayla hesapladığını adım adım izle. Kendi ifadeni de yazabilirsin.
+
+*Operator precedence:* `2 + 3 * 4` · `(2 + 3) * 4` · `10 - 4 - 3` · `7 / 2 * 2` · `10 % 3 + 1` · `1 + 2 < 4`
 
 ### Kart 4: Karşılaştırma
 
@@ -1042,4 +1060,4 @@ int main() {
 
 ---
 
-**Total:** 7 lessons, 60 cards.
+**Total:** 7 lessons, 61 cards.

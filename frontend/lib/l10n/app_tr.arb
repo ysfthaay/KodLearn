@@ -1048,5 +1048,201 @@
   "lessonTaskQuiz": "Soruyu cevapla",
   "lessonTaskFillGap": "Boşlukları doldur",
   "lessonTaskSpotBug": "Hatayı bul",
-  "lessonTaskTrace": "Adım adım izle, sonuna kadar"
+  "lessonTaskTrace": "Adım adım izle, sonuna kadar",
+  "pgPrintfTitle": "printf tezgâhı",
+  "pgFormat": "Biçim",
+  "pgValue": "Değer",
+  "pgSpaces": "· bir boşluk demek; köşeli parantezler çıktının başını ve sonunu gösterir.",
+  "pgRealRun": "Gerçek çalıştırmayla kontrol et",
+  "pgRealSame": "Gerçek program da aynısını yazdı.",
+  "pgRealDiff": "Gerçek program farklı yazdı: {out}",
+  "@pgRealDiff": {
+    "placeholders": {
+      "out": {
+        "type": "String"
+      }
+    }
+  },
+  "pgRealUnavailable": "Şu an kod çalıştırılamıyor; uygulamanın sonucu yine de doğru olmalı.",
+  "pgNeedInt": "Bir tam sayı yaz (örneğin 42).",
+  "pgNeedReal": "Bir sayı yaz (örneğin 3.14).",
+  "pgNeedChar": "Bir karakter yaz.",
+  "pgPartWidth": "en az {n} karakter",
+  "@pgPartWidth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pgPartLeft": "sola yaslı",
+  "pgPartRight": "sağa yaslı",
+  "pgPartZero": "boşluklar yerine 0",
+  "pgPartPlus": "işaret her zaman yazılır",
+  "pgPartDecimals": "noktadan sonra {n} basamak",
+  "@pgPartDecimals": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pgPartMaxChars": "en fazla {n} karakter",
+  "@pgPartMaxChars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pgPartHex": "16'lık tabanda",
+  "pgPartOctal": "8'lik tabanda",
+  "pgPartExp": "üslü gösterim",
+  "pgPartPercent": "% işaretinin kendisi",
+  "pgLoopTitle": "Döngü kaydırıcıları",
+  "pgStart": "Başlangıç",
+  "pgEnd": "Bitiş",
+  "pgStep": "Adım",
+  "pgCondition": "Koşul",
+  "pgLoopRuns": "{n} tur",
+  "@pgLoopRuns": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pgLoopNever": "Koşul en baştan yanlış: döngü hiç çalışmaz.",
+  "pgLoopAfter": "Döngüden sonra {name} = {value}",
+  "@pgLoopAfter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "pgLoopTooLong": "50 turdan sonra durdurduk: bu döngü çok uzun ya da hiç bitmiyor.",
+  "pgDecrease": "{label} azalt",
+  "@pgDecrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "pgIncrease": "{label} artır",
+  "@pgIncrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "pgIfTitle": "if / else akışı",
+  "pgYes": "evet",
+  "pgNo": "hayır",
+  "pgIfValue": "{name} değeri",
+  "@pgIfValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pgIfPrints": "{name} = {value} olduğunda program {result} yazar.",
+  "@pgIfPrints": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "pgPrecTitle": "Öncelik adım adım",
+  "pgPrecOwn": "Kendi ifadeni yaz",
+  "pgPrecInvalid": "Bu ifadeyi okuyamadım. Sayılar, + - * / %, < > <= >= == != ve parantez kullanabilirsin.",
+  "pgPrecDivZero": "Sıfıra bölme: C'de bu bir hata.",
+  "pgPrecDone": "Sonuç: {value}",
+  "@pgPrecDone": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "pgPrecTree": "İfade ağacı",
+  "pgWhyParens": "Parantez içi önce hesaplanır.",
+  "pgWhyUnary": "Önce eksi işareti uygulanır.",
+  "pgWhyMultiply": "* / % işlemleri + ve - işlemlerinden önce yapılır.",
+  "pgWhyAdd": "+ ve - işlemleri karşılaştırmalardan önce yapılır.",
+  "pgWhyCompare": "< > <= >= karşılaştırmaları == ve != işlemlerinden önce yapılır.",
+  "pgWhyLeft": "Aynı seviyedeki işlemler soldan sağa yapılır.",
+  "pgStructTitle": "Yapı düzeni",
+  "pgStructHint": "Alanların sırasını değiştir: boşluk nasıl değişiyor?",
+  "pgStructSize": "sizeof(struct {name}) = {size} bayt",
+  "@pgStructSize": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "pgStructPadding": "{n} bayt boşluk (padding)",
+  "@pgStructPadding": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pgStructPaddingLabel": "boşluk",
+  "pgStructReal": "Gerçek derleyici de aynı düzeni verdi: sizeof = {size}.",
+  "@pgStructReal": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "pgStructRealDiff": "Gerçek derleyici farklı bir düzen verdi.",
+  "pgMoveUp": "{name} alanını yukarı taşı",
+  "@pgMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pgMoveDown": "{name} alanını aşağı taşı",
+  "@pgMoveDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pgStructByte": "bayt {offset}: {owner}",
+  "@pgStructByte": {
+    "placeholders": {
+      "offset": {
+        "type": "int"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "traceFiles": "Dosyalar",
+  "traceFileEmpty": "(boş)"
 }

@@ -157,6 +157,11 @@ const Map<String, Lesson> kLessonsTr = {
       TextBlock('`printf` ekrana yazar. Metnin içine [[format-specifier|format tutucular]] koyarsın; virgülden sonra gelen değerler sırayla onların yerine geçer.'),
       RunnableBlock('#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf("%d ile %d toplami %d\\n", a, b, a + b);\n    return 0;\n}'),
     ]),
+    LessonCard(title: 'Biçimle oyna', blocks: [
+      TextBlock('Format tutucuya bir sayı ekleyerek çıktının genişliğini ve kaç basamak gösterileceğini seçebilirsin:\n\n- `%5d`: en az 5 karakter, sağa yaslı\n- `%-5d`: en az 5 karakter, sola yaslı\n- `%.2f`: noktadan sonra 2 basamak\n\nBir biçim seç, değeri değiştir ve çıktının nasıl değiştiğine bak.'),
+      PrintfBenchBlock(['%d', '%5d', '%-5d', '%05d', '%f', '%.2f', '%8.3f', '%c', '%s', '%10s', '%-10s']),
+      SimplerBlock('Sayıdan önce yazdığın genişlik, çıktıya ayrılan yer gibidir. Sayı kısa kalırsa boş yerler boşlukla dolar.'),
+    ]),
     LessonCard(title: 'Özel karakterler', blocks: [
       TextBlock('Bazı karakterler ters bölüyle yazılır:\n\n- `\\n` yeni satır\n- `\\t` sekme (tab)\n- `\\\\` ters bölü\n- `%%` yüzde işareti (çünkü tek `%` bir format tutucuyu başlatır)\n\nTahmin et:'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("100%%\\n");\n    return 0;\n}', output: '100%\n', options: ['100%%', '100%', '100']),
@@ -195,6 +200,8 @@ const Map<String, Lesson> kLessonsTr = {
     LessonCard(title: 'İşlem önceliği', blocks: [
       TextBlock('C\'de de matematikteki gibi bir [[precedence|işlem önceliği]] vardır: `*`, `/` ve `%`, `+` ve `-`\'den önce yapılır. Önce yapılmasını istediğin işlemi paranteze al. Tahmin et:'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 2 + 3 * 4);\n    return 0;\n}', output: '14\n', options: ['20', '14', '24']),
+      TextBlock('Şimdi C\'nin bir ifadeyi hangi sırayla hesapladığını adım adım izle. Kendi ifadeni de yazabilirsin.'),
+      PrecedenceBlock(['2 + 3 * 4', '(2 + 3) * 4', '10 - 4 - 3', '7 / 2 * 2', '10 % 3 + 1', '1 + 2 < 4']),
     ]),
     LessonCard(title: 'Karşılaştırma', blocks: [
       TextBlock('`==` eşit mi, `!=` eşit değil mi, `<`, `>`, `<=`, `>=`. Sonuç doğruysa `1`, yanlışsa `0` olur. Tahmin et:'),

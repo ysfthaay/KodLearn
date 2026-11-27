@@ -169,9 +169,12 @@ class TraceStep {
 
   /// Blocks from `malloc` (Phase 7), drawn apart from the stack.
   final List<MemBox> heap;
+
+  /// Files as they are after this step (Phase 8's file pane): name → text.
+  final Map<String, String> files;
   final String out;
   final String? note;
-  const TraceStep({required this.line, required this.frames, this.heap = const [], this.out = '', this.note});
+  const TraceStep({required this.line, required this.frames, this.heap = const [], this.files = const {}, this.out = '', this.note});
 
   bool get hasMemory => heap.isNotEmpty || frames.any((f) => f.boxes.isNotEmpty);
 }
@@ -182,6 +185,59 @@ class TraceBlock extends LessonBlock {
   final String code;
   final List<TraceStep> steps;
   const TraceBlock({required this.code, required this.steps});
+}
+
+/// printf bench (Phase 8): pick a format, type a value, see the output.
+class PrintfBenchBlock extends LessonBlock {
+  final List<String> formats;
+  const PrintfBenchBlock(this.formats);
+}
+
+/// Loop sliders (Phase 8): `for (int i = start; i op end; i += step)`.
+class LoopSliderBlock extends LessonBlock {
+  final String variable, op;
+  final int start, end, step;
+  const LoopSliderBlock({required this.variable, required this.start, required this.end, required this.step, required this.op});
+}
+
+/// One `if`: a condition like `>= 90` or `% 2 == 0` and what it prints.
+class IfBranch {
+  final String cond, then;
+  const IfBranch(this.cond, this.then);
+}
+
+/// if / else flow (Phase 8): a value moves along the chain of conditions.
+class IfFlowBlock extends LessonBlock {
+  final String variable;
+  final int min, max, value;
+  final List<IfBranch> branches;
+  final String otherwise;
+  const IfFlowBlock({
+    required this.variable,
+    required this.min,
+    required this.max,
+    required this.value,
+    required this.branches,
+    required this.otherwise,
+  });
+}
+
+/// Operator precedence (Phase 8): an expression evaluated step by step.
+class PrecedenceBlock extends LessonBlock {
+  final List<String> expressions;
+  const PrecedenceBlock(this.expressions);
+}
+
+class StructField {
+  final String type, name;
+  const StructField(this.type, this.name);
+}
+
+/// Struct layout (Phase 8): fields as bytes, with padding and sizeof.
+class StructLayoutBlock extends LessonBlock {
+  final String name;
+  final List<StructField> fields;
+  const StructLayoutBlock({required this.name, required this.fields});
 }
 
 class LessonCard {

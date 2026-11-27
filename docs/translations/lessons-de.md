@@ -81,4 +81,4 @@ Source: `content/lessons/de/*.json`, generated into this file by `node content/g
 
 ---
 
-**Total:** 7 lessons, 60 cards.
+**Total:** 7 lessons, 61 cards.

@@ -6,6 +6,7 @@
 
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { framesOf, checkMemory, boxDart, boxText } from './memory.mjs';
+import { PLAYGROUND_FIELDS, checkPlayground, playgroundDart, playgroundText } from './playgrounds.mjs';
 
 export const LESSON_LANGUAGES = ['tr', 'en', 'de'];
 const NAMES = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
@@ -23,6 +24,7 @@ const BLOCK_FIELDS = {
   reflect: ['prompt'],
   simpler: ['text'],
   trace: ['code', 'steps'],
+  ...PLAYGROUND_FIELDS,
 };
 
 const BLANK = '___';
@@ -69,9 +71,16 @@ function checkBlockDetails(where, b, errors) {
         }
         if (st.out !== undefined && typeof st.out !== 'string') errors.push(`${where}: trace step ${k + 1} out must be a string`);
         checkMemory(`${where}: trace step ${k + 1}`, st, errors);
+        if (st.files !== undefined && (typeof st.files !== 'object' || Array.isArray(st.files)
+            || Object.values(st.files).some((v) => typeof v !== 'string'))) {
+          errors.push(`${where}: trace step ${k + 1} files must map file names to their text`);
+        }
       });
       break;
     }
+    case 'printfBench': case 'loopSlider': case 'ifFlow': case 'precedence': case 'structLayout':
+      checkPlayground(where, b, errors);
+      break;
     case 'spotBug': {
       const lines = b.code.split('\n').length;
       if (!Number.isInteger(b.bugLine) || b.bugLine < 1 || b.bugLine > lines) errors.push(`${where}: bugLine out of range`);
@@ -198,13 +207,18 @@ function dartBlock(b) {
       return `TraceBlock(code: ${q(b.code)}, steps: [${b.steps.map((st) => `TraceStep(line: ${st.line}, frames: [${framesOf(st)
         .map((f) => `TraceFrame(fn: ${q(f.fn)}, vars: {${Object.entries(f.vars || {}).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')}}${
           f.boxes ? `, boxes: [${f.boxes.map((x) => boxDart(x, q)).join(', ')}]` : ''})`)
-        .join(', ')}]${st.heap ? `, heap: [${st.heap.map((x) => boxDart(x, q)).join(', ')}]` : ''}${st.out ? `, out: ${q(st.out)}` : ''}${
+        .join(', ')}]${st.heap ? `, heap: [${st.heap.map((x) => boxDart(x, q)).join(', ')}]` : ''}${
+          st.files ? `, files: {${Object.entries(st.files).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')}}` : ''}${st.out ? `, out: ${q(st.out)}` : ''}${
           st.note ? `, note: ${q(st.note)}` : ''})`).join(', ')}])`;
     case 'simpler': return `SimplerBlock(${q(b.text)})`;
     case 'spotBug':
       return `SpotBugBlock(code: ${q(b.code)}, bugLine: ${b.bugLine}, explanation: ${q(b.explanation)}${
         b.lineHints ? `, lineHints: {${Object.entries(b.lineHints).map(([k, v]) => `${Number(k)}: ${q(v)}`).join(', ')}}` : ''})`;
-    default: throw new Error(`no Dart for block type ${b.type}`);
+    default: {
+      const dart = playgroundDart(b, q);
+      if (!dart) throw new Error(`no Dart for block type ${b.type}`);
+      return dart;
+    }
   }
 }
 
@@ -253,11 +267,11 @@ function blockText(b) {
     case 'predict': return `*Predict:* output \`${b.output.trimEnd().replaceAll('\n', '↵')}\`${b.options ? `\n\nOptions: ${b.options.map((o) => '`' + o.replaceAll('\n', '↵') + '`').join(' · ')}` : ' (typed)'}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'reflect': return `*In your own words (Koda gives feedback):* ${b.prompt}`;
     case 'simpler': return `*Simpler explanation:* ${b.text}`;
-    case 'trace': return `*Step through (${b.steps.length} steps):*\n\n${b.steps.map((st, k) => `${k + 1}. line ${st.line} — ${framesOf(st).map((f) => `${f.fn}(${[...Object.entries(f.vars || {}).map(([n, v]) => `${n}=${v}`), ...(f.boxes || []).map(boxText)].join(', ')})`).join(' › ')}${st.heap ? ` · heap: ${st.heap.map(boxText).join(', ')}` : ''}${st.out ? ` · prints \`${st.out.replaceAll('\n', '↵')}\`` : ''}${st.note ? ` · ${st.note}` : ''}`).join('\n')}\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    case 'trace': return `*Step through (${b.steps.length} steps):*\n\n${b.steps.map((st, k) => `${k + 1}. line ${st.line} — ${framesOf(st).map((f) => `${f.fn}(${[...Object.entries(f.vars || {}).map(([n, v]) => `${n}=${v}`), ...(f.boxes || []).map(boxText)].join(', ')})`).join(' › ')}${st.heap ? ` · heap: ${st.heap.map(boxText).join(', ')}` : ''}${st.files ? ` · files: ${Object.entries(st.files).map(([n, t]) => `${n}=\`${t.replaceAll('\n', '↵')}\``).join(', ')}` : ''}${st.out ? ` · prints \`${st.out.replaceAll('\n', '↵')}\`` : ''}${st.note ? ` · ${st.note}` : ''}`).join('\n')}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'quiz': return `*Quiz:* ${b.question}\n\n${b.options.map((o) => `- ${o.correct ? '✅' : '◻️'} ${o.text} — ${o.why}`).join('\n')}`;
     case 'fillGap': return `*Fill the gap:* answers ${b.answers.map((a) => '`' + a.join(' / ') + '`').join(', ')}${b.hints ? `\n\nHints: ${b.hints.join(' · ')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${b.explanation}${b.lineHints ? `\n\n${Object.entries(b.lineHints).map(([k, v]) => `- line ${k}: ${v}`).join('\n')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
-    default: return b.text;
+    default: return playgroundText(b) ?? b.text;
   }
 }
 function blockCell(b) {
@@ -272,7 +286,7 @@ function blockCell(b) {
     case 'quiz': return `*Quiz:* ${cell(b.question)}<br>${b.options.map((o) => `${o.correct ? '✅' : '◻️'} ${cell(o.text)} — ${cell(o.why)}`).join('<br>')}`;
     case 'fillGap': return `*Fill the gap:* ${b.answers.map((a) => '`' + cell(a.join(' / ')) + '`').join(', ')}${b.hints ? `<br>Hints: ${b.hints.map(cell).join(' · ')}` : ''}` + pre(b.code);
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${cell(b.explanation)}${b.lineHints ? '<br>' + Object.entries(b.lineHints).map(([k, v]) => `line ${k}: ${cell(v)}`).join('<br>') : ''}` + pre(b.code);
-    default: return cell(b.text);
+    default: return cell(playgroundText(b) ?? b.text);
   }
 }
 

@@ -9,6 +9,7 @@ import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
 import 'lesson_checks.dart';
 import 'lesson_koda.dart';
+import 'lesson_playgrounds.dart';
 import 'lesson_runnable.dart';
 import 'lesson_simpler.dart';
 import 'lesson_trace.dart';
@@ -236,6 +237,8 @@ class _LessonPlayerState extends State<LessonPlayer> {
             ReflectBlock(:final prompt) => prompt,
             SimplerBlock(:final text) => plainLessonText(text),
             TraceBlock(:final code) => '```c\n$code\n```',
+            PrintfBenchBlock() || LoopSliderBlock() || IfFlowBlock() || PrecedenceBlock() || StructLayoutBlock() =>
+              playgroundSummary(context.l10n, b),
           },
       ].join('\n\n');
 
@@ -254,6 +257,8 @@ class _LessonPlayerState extends State<LessonPlayer> {
             ReflectBlock(:final prompt) => prompt,
             SimplerBlock(:final text) => plainLessonText(text),
             TraceBlock(:final code) => '```c\n$code\n```',
+            PrintfBenchBlock() || LoopSliderBlock() || IfFlowBlock() || PrecedenceBlock() || StructLayoutBlock() =>
+              playgroundSummary(context.l10n, b),
           },
       ].join('\n\n');
 
@@ -313,6 +318,11 @@ class _LessonPlayerState extends State<LessonPlayer> {
               final SpotBugBlock b => LessonSpotBug(b, onTried: () => _markTried('$c:$i')),
               SimplerBlock(:final text) => LessonSimpler(text),
               final TraceBlock b => LessonTrace(b, onTried: () => _markTried('$c:$i')),
+              final PrintfBenchBlock b => LessonPrintfBench(b),
+              final LoopSliderBlock b => LessonLoopSlider(b),
+              final IfFlowBlock b => LessonIfFlow(b),
+              final PrecedenceBlock b => LessonPrecedence(b),
+              final StructLayoutBlock b => LessonStructLayout(b),
               ReflectBlock(:final prompt) => LessonReflect(
                   topicId: widget.topicId,
                   cardTitle: card.title,

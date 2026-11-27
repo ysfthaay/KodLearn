@@ -1723,4 +1723,232 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lessonTaskTrace => 'Schritt für Schritt bis zum Ende';
+
+  @override
+  String get pgPrintfTitle => 'printf-Werkbank';
+
+  @override
+  String get pgFormat => 'Format';
+
+  @override
+  String get pgValue => 'Wert';
+
+  @override
+  String get pgSpaces =>
+      '· steht für ein Leerzeichen; die eckigen Klammern zeigen Anfang und Ende der Ausgabe.';
+
+  @override
+  String get pgRealRun => 'Mit echtem Lauf prüfen';
+
+  @override
+  String get pgRealSame => 'Das echte Programm gab dasselbe aus.';
+
+  @override
+  String pgRealDiff(String out) {
+    return 'Das echte Programm gab etwas anderes aus: $out';
+  }
+
+  @override
+  String get pgRealUnavailable =>
+      'Code kann gerade nicht laufen; das Ergebnis der App sollte trotzdem stimmen.';
+
+  @override
+  String get pgNeedInt => 'Gib eine ganze Zahl ein (zum Beispiel 42).';
+
+  @override
+  String get pgNeedReal => 'Gib eine Zahl ein (zum Beispiel 3.14).';
+
+  @override
+  String get pgNeedChar => 'Gib ein Zeichen ein.';
+
+  @override
+  String pgPartWidth(int n) {
+    return 'mindestens $n Zeichen';
+  }
+
+  @override
+  String get pgPartLeft => 'linksbündig';
+
+  @override
+  String get pgPartRight => 'rechtsbündig';
+
+  @override
+  String get pgPartZero => '0 statt Leerzeichen';
+
+  @override
+  String get pgPartPlus => 'Vorzeichen immer sichtbar';
+
+  @override
+  String pgPartDecimals(int n) {
+    return '$n Stellen nach dem Punkt';
+  }
+
+  @override
+  String pgPartMaxChars(int n) {
+    return 'höchstens $n Zeichen';
+  }
+
+  @override
+  String get pgPartHex => 'zur Basis 16';
+
+  @override
+  String get pgPartOctal => 'zur Basis 8';
+
+  @override
+  String get pgPartExp => 'Exponentialschreibweise';
+
+  @override
+  String get pgPartPercent => 'das %-Zeichen selbst';
+
+  @override
+  String get pgLoopTitle => 'Schleifen-Regler';
+
+  @override
+  String get pgStart => 'Start';
+
+  @override
+  String get pgEnd => 'Ende';
+
+  @override
+  String get pgStep => 'Schritt';
+
+  @override
+  String get pgCondition => 'Bedingung';
+
+  @override
+  String pgLoopRuns(int n) {
+    return '$n Durchläufe';
+  }
+
+  @override
+  String get pgLoopNever =>
+      'Die Bedingung ist von Anfang an falsch: Die Schleife läuft nie.';
+
+  @override
+  String pgLoopAfter(String name, int value) {
+    return 'Nach der Schleife: $name = $value';
+  }
+
+  @override
+  String get pgLoopTooLong =>
+      'Nach 50 Durchläufen angehalten: Diese Schleife ist sehr lang oder endet nie.';
+
+  @override
+  String pgDecrease(String label) {
+    return '$label verringern';
+  }
+
+  @override
+  String pgIncrease(String label) {
+    return '$label erhöhen';
+  }
+
+  @override
+  String get pgIfTitle => 'if / else-Ablauf';
+
+  @override
+  String get pgYes => 'ja';
+
+  @override
+  String get pgNo => 'nein';
+
+  @override
+  String pgIfValue(String name) {
+    return 'Wert von $name';
+  }
+
+  @override
+  String pgIfPrints(String name, int value, String result) {
+    return 'Wenn $name = $value ist, gibt das Programm $result aus.';
+  }
+
+  @override
+  String get pgPrecTitle => 'Rangfolge Schritt für Schritt';
+
+  @override
+  String get pgPrecOwn => 'Eigenen Ausdruck eingeben';
+
+  @override
+  String get pgPrecInvalid =>
+      'Diesen Ausdruck konnte ich nicht lesen. Erlaubt sind Zahlen, + - * / %, < > <= >= == != und Klammern.';
+
+  @override
+  String get pgPrecDivZero => 'Division durch null: In C ist das ein Fehler.';
+
+  @override
+  String pgPrecDone(int value) {
+    return 'Ergebnis: $value';
+  }
+
+  @override
+  String get pgPrecTree => 'Ausdrucksbaum';
+
+  @override
+  String get pgWhyParens => 'Was in Klammern steht, kommt zuerst.';
+
+  @override
+  String get pgWhyUnary => 'Das Minuszeichen gilt zuerst.';
+
+  @override
+  String get pgWhyMultiply => '* / % kommen vor + und -.';
+
+  @override
+  String get pgWhyAdd => '+ und - kommen vor Vergleichen.';
+
+  @override
+  String get pgWhyCompare => '< > <= >= kommen vor == und !=.';
+
+  @override
+  String get pgWhyLeft =>
+      'Gleichrangige Operationen gehen von links nach rechts.';
+
+  @override
+  String get pgStructTitle => 'Struct-Aufbau';
+
+  @override
+  String get pgStructHint =>
+      'Ändere die Reihenfolge der Felder: Wie ändert sich das Padding?';
+
+  @override
+  String pgStructSize(String name, int size) {
+    return 'sizeof(struct $name) = $size Byte';
+  }
+
+  @override
+  String pgStructPadding(int n) {
+    return '$n Byte Padding';
+  }
+
+  @override
+  String get pgStructPaddingLabel => 'Padding';
+
+  @override
+  String pgStructReal(int size) {
+    return 'Der echte Compiler ergab denselben Aufbau: sizeof = $size.';
+  }
+
+  @override
+  String get pgStructRealDiff =>
+      'Der echte Compiler ergab einen anderen Aufbau.';
+
+  @override
+  String pgMoveUp(String name) {
+    return '$name nach oben';
+  }
+
+  @override
+  String pgMoveDown(String name) {
+    return '$name nach unten';
+  }
+
+  @override
+  String pgStructByte(int offset, String owner) {
+    return 'Byte $offset: $owner';
+  }
+
+  @override
+  String get traceFiles => 'Dateien';
+
+  @override
+  String get traceFileEmpty => '(leer)';
 }

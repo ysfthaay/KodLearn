@@ -1712,4 +1712,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonTaskTrace => 'Step through to the end';
+
+  @override
+  String get pgPrintfTitle => 'printf bench';
+
+  @override
+  String get pgFormat => 'Format';
+
+  @override
+  String get pgValue => 'Value';
+
+  @override
+  String get pgSpaces =>
+      '· means a space; the square brackets show where the output starts and ends.';
+
+  @override
+  String get pgRealRun => 'Check with a real run';
+
+  @override
+  String get pgRealSame => 'The real program printed the same.';
+
+  @override
+  String pgRealDiff(String out) {
+    return 'The real program printed something else: $out';
+  }
+
+  @override
+  String get pgRealUnavailable =>
+      'Code can\'t run right now; the app\'s result should still be right.';
+
+  @override
+  String get pgNeedInt => 'Type a whole number (for example 42).';
+
+  @override
+  String get pgNeedReal => 'Type a number (for example 3.14).';
+
+  @override
+  String get pgNeedChar => 'Type a character.';
+
+  @override
+  String pgPartWidth(int n) {
+    return 'at least $n characters';
+  }
+
+  @override
+  String get pgPartLeft => 'left-aligned';
+
+  @override
+  String get pgPartRight => 'right-aligned';
+
+  @override
+  String get pgPartZero => '0 instead of spaces';
+
+  @override
+  String get pgPartPlus => 'always shows the sign';
+
+  @override
+  String pgPartDecimals(int n) {
+    return '$n digits after the point';
+  }
+
+  @override
+  String pgPartMaxChars(int n) {
+    return 'at most $n characters';
+  }
+
+  @override
+  String get pgPartHex => 'in base 16';
+
+  @override
+  String get pgPartOctal => 'in base 8';
+
+  @override
+  String get pgPartExp => 'scientific notation';
+
+  @override
+  String get pgPartPercent => 'the % sign itself';
+
+  @override
+  String get pgLoopTitle => 'Loop sliders';
+
+  @override
+  String get pgStart => 'Start';
+
+  @override
+  String get pgEnd => 'End';
+
+  @override
+  String get pgStep => 'Step';
+
+  @override
+  String get pgCondition => 'Condition';
+
+  @override
+  String pgLoopRuns(int n) {
+    return '$n rounds';
+  }
+
+  @override
+  String get pgLoopNever =>
+      'The condition is false from the start: the loop never runs.';
+
+  @override
+  String pgLoopAfter(String name, int value) {
+    return 'After the loop, $name = $value';
+  }
+
+  @override
+  String get pgLoopTooLong =>
+      'Stopped after 50 rounds: this loop is very long or never ends.';
+
+  @override
+  String pgDecrease(String label) {
+    return 'Decrease $label';
+  }
+
+  @override
+  String pgIncrease(String label) {
+    return 'Increase $label';
+  }
+
+  @override
+  String get pgIfTitle => 'if / else flow';
+
+  @override
+  String get pgYes => 'yes';
+
+  @override
+  String get pgNo => 'no';
+
+  @override
+  String pgIfValue(String name) {
+    return 'Value of $name';
+  }
+
+  @override
+  String pgIfPrints(String name, int value, String result) {
+    return 'When $name = $value, the program prints $result.';
+  }
+
+  @override
+  String get pgPrecTitle => 'Precedence, step by step';
+
+  @override
+  String get pgPrecOwn => 'Type your own expression';
+
+  @override
+  String get pgPrecInvalid =>
+      'I couldn\'t read that expression. You can use numbers, + - * / %, < > <= >= == != and parentheses.';
+
+  @override
+  String get pgPrecDivZero => 'Division by zero: in C that\'s an error.';
+
+  @override
+  String pgPrecDone(int value) {
+    return 'Result: $value';
+  }
+
+  @override
+  String get pgPrecTree => 'Expression tree';
+
+  @override
+  String get pgWhyParens => 'What\'s in parentheses comes first.';
+
+  @override
+  String get pgWhyUnary => 'The minus sign applies first.';
+
+  @override
+  String get pgWhyMultiply => '* / % come before + and -.';
+
+  @override
+  String get pgWhyAdd => '+ and - come before comparisons.';
+
+  @override
+  String get pgWhyCompare => '< > <= >= come before == and !=.';
+
+  @override
+  String get pgWhyLeft => 'Operations on the same level go left to right.';
+
+  @override
+  String get pgStructTitle => 'Struct layout';
+
+  @override
+  String get pgStructHint =>
+      'Change the order of the fields: how does the padding change?';
+
+  @override
+  String pgStructSize(String name, int size) {
+    return 'sizeof(struct $name) = $size bytes';
+  }
+
+  @override
+  String pgStructPadding(int n) {
+    return '$n bytes of padding';
+  }
+
+  @override
+  String get pgStructPaddingLabel => 'padding';
+
+  @override
+  String pgStructReal(int size) {
+    return 'The real compiler gave the same layout: sizeof = $size.';
+  }
+
+  @override
+  String get pgStructRealDiff => 'The real compiler gave a different layout.';
+
+  @override
+  String pgMoveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String pgMoveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String pgStructByte(int offset, String owner) {
+    return 'byte $offset: $owner';
+  }
+
+  @override
+  String get traceFiles => 'Files';
+
+  @override
+  String get traceFileEmpty => '(empty)';
 }

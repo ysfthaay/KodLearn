@@ -144,4 +144,26 @@ void main() {
     await tester.pump();
     expect(tried, 1);
   });
+
+  testWidgets('a file pane shows what the program wrote, step by step', (tester) async {
+    const files = TraceBlock(
+      code: 'int main() {\n    FILE *f = fopen("sonuc.txt", "w");\n    fprintf(f, "42\\n");\n    fclose(f);\n}',
+      steps: [
+        TraceStep(line: 2, frames: [TraceFrame(fn: 'main')], files: {'sonuc.txt': ''}),
+        TraceStep(line: 3, frames: [TraceFrame(fn: 'main')], files: {'sonuc.txt': '42\n'}),
+        TraceStep(line: 4, frames: [TraceFrame(fn: 'main')], files: {'sonuc.txt': '42\n'}),
+      ],
+    );
+    await pump(tester, files);
+    expect(find.text('DOSYALAR'), findsOneWidget);
+    await tester.tap(find.text('İleri'));
+    await tester.pump();
+    expect(find.bySemanticsLabel('sonuc.txt: (boş), değişti'), findsOneWidget);
+    await tester.tap(find.text('İleri'));
+    await tester.pump();
+    expect(find.bySemanticsLabel('sonuc.txt: 42\n, değişti'), findsOneWidget);
+    await tester.tap(find.text('İleri'));
+    await tester.pump();
+    expect(find.bySemanticsLabel('sonuc.txt: 42\n'), findsOneWidget);
+  });
 }

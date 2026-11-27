@@ -1654,4 +1654,231 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lessonTaskTrace => 'Adım adım izle, sonuna kadar';
+
+  @override
+  String get pgPrintfTitle => 'printf tezgâhı';
+
+  @override
+  String get pgFormat => 'Biçim';
+
+  @override
+  String get pgValue => 'Değer';
+
+  @override
+  String get pgSpaces =>
+      '· bir boşluk demek; köşeli parantezler çıktının başını ve sonunu gösterir.';
+
+  @override
+  String get pgRealRun => 'Gerçek çalıştırmayla kontrol et';
+
+  @override
+  String get pgRealSame => 'Gerçek program da aynısını yazdı.';
+
+  @override
+  String pgRealDiff(String out) {
+    return 'Gerçek program farklı yazdı: $out';
+  }
+
+  @override
+  String get pgRealUnavailable =>
+      'Şu an kod çalıştırılamıyor; uygulamanın sonucu yine de doğru olmalı.';
+
+  @override
+  String get pgNeedInt => 'Bir tam sayı yaz (örneğin 42).';
+
+  @override
+  String get pgNeedReal => 'Bir sayı yaz (örneğin 3.14).';
+
+  @override
+  String get pgNeedChar => 'Bir karakter yaz.';
+
+  @override
+  String pgPartWidth(int n) {
+    return 'en az $n karakter';
+  }
+
+  @override
+  String get pgPartLeft => 'sola yaslı';
+
+  @override
+  String get pgPartRight => 'sağa yaslı';
+
+  @override
+  String get pgPartZero => 'boşluklar yerine 0';
+
+  @override
+  String get pgPartPlus => 'işaret her zaman yazılır';
+
+  @override
+  String pgPartDecimals(int n) {
+    return 'noktadan sonra $n basamak';
+  }
+
+  @override
+  String pgPartMaxChars(int n) {
+    return 'en fazla $n karakter';
+  }
+
+  @override
+  String get pgPartHex => '16\'lık tabanda';
+
+  @override
+  String get pgPartOctal => '8\'lik tabanda';
+
+  @override
+  String get pgPartExp => 'üslü gösterim';
+
+  @override
+  String get pgPartPercent => '% işaretinin kendisi';
+
+  @override
+  String get pgLoopTitle => 'Döngü kaydırıcıları';
+
+  @override
+  String get pgStart => 'Başlangıç';
+
+  @override
+  String get pgEnd => 'Bitiş';
+
+  @override
+  String get pgStep => 'Adım';
+
+  @override
+  String get pgCondition => 'Koşul';
+
+  @override
+  String pgLoopRuns(int n) {
+    return '$n tur';
+  }
+
+  @override
+  String get pgLoopNever => 'Koşul en baştan yanlış: döngü hiç çalışmaz.';
+
+  @override
+  String pgLoopAfter(String name, int value) {
+    return 'Döngüden sonra $name = $value';
+  }
+
+  @override
+  String get pgLoopTooLong =>
+      '50 turdan sonra durdurduk: bu döngü çok uzun ya da hiç bitmiyor.';
+
+  @override
+  String pgDecrease(String label) {
+    return '$label azalt';
+  }
+
+  @override
+  String pgIncrease(String label) {
+    return '$label artır';
+  }
+
+  @override
+  String get pgIfTitle => 'if / else akışı';
+
+  @override
+  String get pgYes => 'evet';
+
+  @override
+  String get pgNo => 'hayır';
+
+  @override
+  String pgIfValue(String name) {
+    return '$name değeri';
+  }
+
+  @override
+  String pgIfPrints(String name, int value, String result) {
+    return '$name = $value olduğunda program $result yazar.';
+  }
+
+  @override
+  String get pgPrecTitle => 'Öncelik adım adım';
+
+  @override
+  String get pgPrecOwn => 'Kendi ifadeni yaz';
+
+  @override
+  String get pgPrecInvalid =>
+      'Bu ifadeyi okuyamadım. Sayılar, + - * / %, < > <= >= == != ve parantez kullanabilirsin.';
+
+  @override
+  String get pgPrecDivZero => 'Sıfıra bölme: C\'de bu bir hata.';
+
+  @override
+  String pgPrecDone(int value) {
+    return 'Sonuç: $value';
+  }
+
+  @override
+  String get pgPrecTree => 'İfade ağacı';
+
+  @override
+  String get pgWhyParens => 'Parantez içi önce hesaplanır.';
+
+  @override
+  String get pgWhyUnary => 'Önce eksi işareti uygulanır.';
+
+  @override
+  String get pgWhyMultiply =>
+      '* / % işlemleri + ve - işlemlerinden önce yapılır.';
+
+  @override
+  String get pgWhyAdd => '+ ve - işlemleri karşılaştırmalardan önce yapılır.';
+
+  @override
+  String get pgWhyCompare =>
+      '< > <= >= karşılaştırmaları == ve != işlemlerinden önce yapılır.';
+
+  @override
+  String get pgWhyLeft => 'Aynı seviyedeki işlemler soldan sağa yapılır.';
+
+  @override
+  String get pgStructTitle => 'Yapı düzeni';
+
+  @override
+  String get pgStructHint =>
+      'Alanların sırasını değiştir: boşluk nasıl değişiyor?';
+
+  @override
+  String pgStructSize(String name, int size) {
+    return 'sizeof(struct $name) = $size bayt';
+  }
+
+  @override
+  String pgStructPadding(int n) {
+    return '$n bayt boşluk (padding)';
+  }
+
+  @override
+  String get pgStructPaddingLabel => 'boşluk';
+
+  @override
+  String pgStructReal(int size) {
+    return 'Gerçek derleyici de aynı düzeni verdi: sizeof = $size.';
+  }
+
+  @override
+  String get pgStructRealDiff => 'Gerçek derleyici farklı bir düzen verdi.';
+
+  @override
+  String pgMoveUp(String name) {
+    return '$name alanını yukarı taşı';
+  }
+
+  @override
+  String pgMoveDown(String name) {
+    return '$name alanını aşağı taşı';
+  }
+
+  @override
+  String pgStructByte(int offset, String owner) {
+    return 'bayt $offset: $owner';
+  }
+
+  @override
+  String get traceFiles => 'Dosyalar';
+
+  @override
+  String get traceFileEmpty => '(boş)';
 }

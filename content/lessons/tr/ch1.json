@@ -832,6 +832,35 @@
           ]
         },
         {
+          "title": "Biçimle oyna",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Format tutucuya bir sayı ekleyerek çıktının genişliğini ve kaç basamak gösterileceğini seçebilirsin:\n\n- `%5d`: en az 5 karakter, sağa yaslı\n- `%-5d`: en az 5 karakter, sola yaslı\n- `%.2f`: noktadan sonra 2 basamak\n\nBir biçim seç, değeri değiştir ve çıktının nasıl değiştiğine bak."
+            },
+            {
+              "type": "printfBench",
+              "formats": [
+                "%d",
+                "%5d",
+                "%-5d",
+                "%05d",
+                "%f",
+                "%.2f",
+                "%8.3f",
+                "%c",
+                "%s",
+                "%10s",
+                "%-10s"
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "Sayıdan önce yazdığın genişlik, çıktıya ayrılan yer gibidir. Sayı kısa kalırsa boş yerler boşlukla dolar."
+            }
+          ]
+        },
+        {
           "title": "Özel karakterler",
           "blocks": [
             {
@@ -1008,6 +1037,21 @@
                 "20",
                 "14",
                 "24"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Şimdi C'nin bir ifadeyi hangi sırayla hesapladığını adım adım izle. Kendi ifadeni de yazabilirsin."
+            },
+            {
+              "type": "precedence",
+              "expressions": [
+                "2 + 3 * 4",
+                "(2 + 3) * 4",
+                "10 - 4 - 3",
+                "7 / 2 * 2",
+                "10 % 3 + 1",
+                "1 + 2 < 4"
               ]
             }
           ]

@@ -2973,6 +2973,378 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Adım adım izle, sonuna kadar'**
   String get lessonTaskTrace;
+
+  /// No description provided for @pgPrintfTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'printf tezgâhı'**
+  String get pgPrintfTitle;
+
+  /// No description provided for @pgFormat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biçim'**
+  String get pgFormat;
+
+  /// No description provided for @pgValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değer'**
+  String get pgValue;
+
+  /// No description provided for @pgSpaces.
+  ///
+  /// In tr, this message translates to:
+  /// **'· bir boşluk demek; köşeli parantezler çıktının başını ve sonunu gösterir.'**
+  String get pgSpaces;
+
+  /// No description provided for @pgRealRun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek çalıştırmayla kontrol et'**
+  String get pgRealRun;
+
+  /// No description provided for @pgRealSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek program da aynısını yazdı.'**
+  String get pgRealSame;
+
+  /// No description provided for @pgRealDiff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek program farklı yazdı: {out}'**
+  String pgRealDiff(String out);
+
+  /// No description provided for @pgRealUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an kod çalıştırılamıyor; uygulamanın sonucu yine de doğru olmalı.'**
+  String get pgRealUnavailable;
+
+  /// No description provided for @pgNeedInt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir tam sayı yaz (örneğin 42).'**
+  String get pgNeedInt;
+
+  /// No description provided for @pgNeedReal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sayı yaz (örneğin 3.14).'**
+  String get pgNeedReal;
+
+  /// No description provided for @pgNeedChar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir karakter yaz.'**
+  String get pgNeedChar;
+
+  /// No description provided for @pgPartWidth.
+  ///
+  /// In tr, this message translates to:
+  /// **'en az {n} karakter'**
+  String pgPartWidth(int n);
+
+  /// No description provided for @pgPartLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'sola yaslı'**
+  String get pgPartLeft;
+
+  /// No description provided for @pgPartRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'sağa yaslı'**
+  String get pgPartRight;
+
+  /// No description provided for @pgPartZero.
+  ///
+  /// In tr, this message translates to:
+  /// **'boşluklar yerine 0'**
+  String get pgPartZero;
+
+  /// No description provided for @pgPartPlus.
+  ///
+  /// In tr, this message translates to:
+  /// **'işaret her zaman yazılır'**
+  String get pgPartPlus;
+
+  /// No description provided for @pgPartDecimals.
+  ///
+  /// In tr, this message translates to:
+  /// **'noktadan sonra {n} basamak'**
+  String pgPartDecimals(int n);
+
+  /// No description provided for @pgPartMaxChars.
+  ///
+  /// In tr, this message translates to:
+  /// **'en fazla {n} karakter'**
+  String pgPartMaxChars(int n);
+
+  /// No description provided for @pgPartHex.
+  ///
+  /// In tr, this message translates to:
+  /// **'16\'lık tabanda'**
+  String get pgPartHex;
+
+  /// No description provided for @pgPartOctal.
+  ///
+  /// In tr, this message translates to:
+  /// **'8\'lik tabanda'**
+  String get pgPartOctal;
+
+  /// No description provided for @pgPartExp.
+  ///
+  /// In tr, this message translates to:
+  /// **'üslü gösterim'**
+  String get pgPartExp;
+
+  /// No description provided for @pgPartPercent.
+  ///
+  /// In tr, this message translates to:
+  /// **'% işaretinin kendisi'**
+  String get pgPartPercent;
+
+  /// No description provided for @pgLoopTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Döngü kaydırıcıları'**
+  String get pgLoopTitle;
+
+  /// No description provided for @pgStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get pgStart;
+
+  /// No description provided for @pgEnd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get pgEnd;
+
+  /// No description provided for @pgStep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım'**
+  String get pgStep;
+
+  /// No description provided for @pgCondition.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşul'**
+  String get pgCondition;
+
+  /// No description provided for @pgLoopRuns.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} tur'**
+  String pgLoopRuns(int n);
+
+  /// No description provided for @pgLoopNever.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşul en baştan yanlış: döngü hiç çalışmaz.'**
+  String get pgLoopNever;
+
+  /// No description provided for @pgLoopAfter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Döngüden sonra {name} = {value}'**
+  String pgLoopAfter(String name, int value);
+
+  /// No description provided for @pgLoopTooLong.
+  ///
+  /// In tr, this message translates to:
+  /// **'50 turdan sonra durdurduk: bu döngü çok uzun ya da hiç bitmiyor.'**
+  String get pgLoopTooLong;
+
+  /// No description provided for @pgDecrease.
+  ///
+  /// In tr, this message translates to:
+  /// **'{label} azalt'**
+  String pgDecrease(String label);
+
+  /// No description provided for @pgIncrease.
+  ///
+  /// In tr, this message translates to:
+  /// **'{label} artır'**
+  String pgIncrease(String label);
+
+  /// No description provided for @pgIfTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'if / else akışı'**
+  String get pgIfTitle;
+
+  /// No description provided for @pgYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'evet'**
+  String get pgYes;
+
+  /// No description provided for @pgNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'hayır'**
+  String get pgNo;
+
+  /// No description provided for @pgIfValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} değeri'**
+  String pgIfValue(String name);
+
+  /// No description provided for @pgIfPrints.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} = {value} olduğunda program {result} yazar.'**
+  String pgIfPrints(String name, int value, String result);
+
+  /// No description provided for @pgPrecTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik adım adım'**
+  String get pgPrecTitle;
+
+  /// No description provided for @pgPrecOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi ifadeni yaz'**
+  String get pgPrecOwn;
+
+  /// No description provided for @pgPrecInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ifadeyi okuyamadım. Sayılar, + - * / %, < > <= >= == != ve parantez kullanabilirsin.'**
+  String get pgPrecInvalid;
+
+  /// No description provided for @pgPrecDivZero.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfıra bölme: C\'de bu bir hata.'**
+  String get pgPrecDivZero;
+
+  /// No description provided for @pgPrecDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç: {value}'**
+  String pgPrecDone(int value);
+
+  /// No description provided for @pgPrecTree.
+  ///
+  /// In tr, this message translates to:
+  /// **'İfade ağacı'**
+  String get pgPrecTree;
+
+  /// No description provided for @pgWhyParens.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parantez içi önce hesaplanır.'**
+  String get pgWhyParens;
+
+  /// No description provided for @pgWhyUnary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce eksi işareti uygulanır.'**
+  String get pgWhyUnary;
+
+  /// No description provided for @pgWhyMultiply.
+  ///
+  /// In tr, this message translates to:
+  /// **'* / % işlemleri + ve - işlemlerinden önce yapılır.'**
+  String get pgWhyMultiply;
+
+  /// No description provided for @pgWhyAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'+ ve - işlemleri karşılaştırmalardan önce yapılır.'**
+  String get pgWhyAdd;
+
+  /// No description provided for @pgWhyCompare.
+  ///
+  /// In tr, this message translates to:
+  /// **'< > <= >= karşılaştırmaları == ve != işlemlerinden önce yapılır.'**
+  String get pgWhyCompare;
+
+  /// No description provided for @pgWhyLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı seviyedeki işlemler soldan sağa yapılır.'**
+  String get pgWhyLeft;
+
+  /// No description provided for @pgStructTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapı düzeni'**
+  String get pgStructTitle;
+
+  /// No description provided for @pgStructHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alanların sırasını değiştir: boşluk nasıl değişiyor?'**
+  String get pgStructHint;
+
+  /// No description provided for @pgStructSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'sizeof(struct {name}) = {size} bayt'**
+  String pgStructSize(String name, int size);
+
+  /// No description provided for @pgStructPadding.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} bayt boşluk (padding)'**
+  String pgStructPadding(int n);
+
+  /// No description provided for @pgStructPaddingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'boşluk'**
+  String get pgStructPaddingLabel;
+
+  /// No description provided for @pgStructReal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek derleyici de aynı düzeni verdi: sizeof = {size}.'**
+  String pgStructReal(int size);
+
+  /// No description provided for @pgStructRealDiff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek derleyici farklı bir düzen verdi.'**
+  String get pgStructRealDiff;
+
+  /// No description provided for @pgMoveUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} alanını yukarı taşı'**
+  String pgMoveUp(String name);
+
+  /// No description provided for @pgMoveDown.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} alanını aşağı taşı'**
+  String pgMoveDown(String name);
+
+  /// No description provided for @pgStructByte.
+  ///
+  /// In tr, this message translates to:
+  /// **'bayt {offset}: {owner}'**
+  String pgStructByte(int offset, String owner);
+
+  /// No description provided for @traceFiles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosyalar'**
+  String get traceFiles;
+
+  /// No description provided for @traceFileEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'(boş)'**
+  String get traceFileEmpty;
 }
 
 class _AppLocalizationsDelegate
