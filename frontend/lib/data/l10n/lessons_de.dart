@@ -40,6 +40,7 @@ const Map<String, Lesson> kLessonsDe = {
     ]),
     LessonCard(title: 'Wie läuft Code?', blocks: [
       TextBlock('Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht.'),
+      ReflectBlock('Was macht ein **Compiler**? Schreib ein, zwei Sätze, als würdest du es einem Freund erklären.'),
     ]),
     LessonCard(title: 'Zusammenfassung', blocks: [
       TextBlock('- C ist eine schnelle Programmiersprache, nah an der Hardware.\n- Jedes C-Programm beginnt in der Funktion `main`.\n- `printf` gibt etwas auf dem Bildschirm aus, `\\n` beginnt eine neue Zeile.\n- Ein Compiler macht aus Code etwas, das laufen kann.\n\nNächster Schritt: Löse die erste Aufgabe und schreib deine eigene `printf`-Zeile.'),

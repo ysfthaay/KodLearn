@@ -1467,4 +1467,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String spotBugLineLabel(int number, String code) {
     return '$number. satır: $code';
   }
+
+  @override
+  String get lessonKodaExplain => 'Farklı anlat';
+
+  @override
+  String get lessonKodaAsk => 'Bu örneği sor';
+
+  @override
+  String get lessonKodaAskHint => 'Koda\'ya bu kartla ilgili bir soru sor…';
+
+  @override
+  String get lessonKodaUnavailable =>
+      'Koda\'ya şu an ulaşılamıyor. Biraz sonra tekrar dene.';
+
+  @override
+  String get reflectTitle => 'Kendi cümlenle';
+
+  @override
+  String get reflectHint => 'Bir iki cümleyle yaz…';
+
+  @override
+  String get reflectSend => 'Koda\'ya göster';
+
+  @override
+  String get lessonKodaHide => 'Koda\'yı kapat';
 }

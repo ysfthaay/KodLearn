@@ -69,6 +69,7 @@ Source: `content/lessons/de/*.json`, generated into this file by `node content/g
 | Türkçe | Deutsch |
 |---|---|
 | Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.<br><br>KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler. | Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.<br><br>KodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht. |
+| *In your own words:* **Derleyici** ne iş yapar? Bir arkadaşına anlatır gibi bir iki cümleyle yaz. | *In your own words:* Was macht ein **Compiler**? Schreib ein, zwei Sätze, als würdest du es einem Freund erklären. |
 
 ### 10. Özet → Zusammenfassung
 

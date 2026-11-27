@@ -1518,4 +1518,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String spotBugLineLabel(int number, String code) {
     return 'Line $number: $code';
   }
+
+  @override
+  String get lessonKodaExplain => 'Explain it differently';
+
+  @override
+  String get lessonKodaAsk => 'Ask about this example';
+
+  @override
+  String get lessonKodaAskHint => 'Ask Koda something about this card…';
+
+  @override
+  String get lessonKodaUnavailable =>
+      'Koda can\'t be reached right now. Try again in a moment.';
+
+  @override
+  String get reflectTitle => 'In your own words';
+
+  @override
+  String get reflectHint => 'Write one or two sentences…';
+
+  @override
+  String get reflectSend => 'Show Koda';
+
+  @override
+  String get lessonKodaHide => 'Close Koda';
 }

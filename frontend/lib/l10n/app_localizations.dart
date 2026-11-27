@@ -2649,6 +2649,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{number}. satır: {code}'**
   String spotBugLineLabel(int number, String code);
+
+  /// No description provided for @lessonKodaExplain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı anlat'**
+  String get lessonKodaExplain;
+
+  /// No description provided for @lessonKodaAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu örneği sor'**
+  String get lessonKodaAsk;
+
+  /// No description provided for @lessonKodaAskHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koda\'ya bu kartla ilgili bir soru sor…'**
+  String get lessonKodaAskHint;
+
+  /// No description provided for @lessonKodaUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koda\'ya şu an ulaşılamıyor. Biraz sonra tekrar dene.'**
+  String get lessonKodaUnavailable;
+
+  /// No description provided for @reflectTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi cümlenle'**
+  String get reflectTitle;
+
+  /// No description provided for @reflectHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir iki cümleyle yaz…'**
+  String get reflectHint;
+
+  /// No description provided for @reflectSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koda\'ya göster'**
+  String get reflectSend;
+
+  /// No description provided for @lessonKodaHide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koda\'yı kapat'**
+  String get lessonKodaHide;
 }
 
 class _AppLocalizationsDelegate

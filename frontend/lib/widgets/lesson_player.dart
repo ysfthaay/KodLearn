@@ -7,6 +7,7 @@ import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
 import 'lesson_checks.dart';
+import 'lesson_koda.dart';
 import 'lesson_runnable.dart';
 import 'lesson_text.dart';
 import 'read_aloud.dart';
@@ -55,6 +56,10 @@ class _LessonPlayerState extends State<LessonPlayer> {
 
   /// Code the learner changed, kept while the lesson is open.
   final LessonEdits _edits = {};
+
+  /// Koda conversations per card (and per "In your own words" block).
+  final Map<String, LessonKodaThread> _threads = {};
+  LessonKodaThread _thread(String key) => _threads.putIfAbsent(key, LessonKodaThread.new);
 
   int get _cardCount => widget.lesson.cards.length;
   bool get _atEnd => _index >= _cardCount;
@@ -174,6 +179,23 @@ class _LessonPlayerState extends State<LessonPlayer> {
             PredictBlock(:final code) => '```$code```',
             QuizBlock(:final question, :final options) => [question, ...options.map((o) => o.text)].join('\n'),
             FillGapBlock(:final code) || SpotBugBlock(:final code) => '```$code```',
+            ReflectBlock(:final prompt) => prompt,
+          },
+      ].join('\n\n');
+
+  /// The card as plain text for Koda: what the learner sees, code
+  /// included, but not quiz answers or fill-the-gap solutions.
+  String _contextText(LessonCard card) => [
+        for (final b in card.blocks)
+          switch (b) {
+            TextBlock(:final text) => plainLessonText(text),
+            CodeBlock(:final code) || RunnableBlock(:final code) => '```c\n$code\n```',
+            ChallengeBlock(:final goal, :final code) => 'Kendin dene: $goal\n```c\n$code\n```',
+            PredictBlock(:final code) => 'Tahmin: ```c\n$code\n```',
+            QuizBlock(:final question, :final options) => 'Soru: $question (${options.map((o) => o.text).join(' / ')})',
+            FillGapBlock(:final code) => 'Boşluk doldurma: ```c\n$code\n```',
+            SpotBugBlock(:final code) => 'Hata bulma: ```c\n$code\n```',
+            ReflectBlock(:final prompt) => prompt,
           },
       ].join('\n\n');
 
@@ -204,8 +226,27 @@ class _LessonPlayerState extends State<LessonPlayer> {
               final QuizBlock b => LessonQuiz(b),
               final FillGapBlock b => LessonFillGap(b),
               final SpotBugBlock b => LessonSpotBug(b),
+              ReflectBlock(:final prompt) => LessonReflect(
+                  topicId: widget.topicId,
+                  cardTitle: card.title,
+                  cardText: _contextText(card),
+                  prompt: prompt,
+                  thread: _thread('$c:$i'),
+                ),
             },
           ),
+        // Koda under every card: explain it differently, ask about the code.
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: LessonKodaPanel(
+            key: ValueKey('koda-$c'),
+            topicId: widget.topicId,
+            cardTitle: card.title,
+            cardText: _contextText(card),
+            hasCode: card.blocks.any((b) => b is! TextBlock && b is! QuizBlock && b is! ReflectBlock),
+            thread: _thread('$c'),
+          ),
+        ),
       ],
     );
   }

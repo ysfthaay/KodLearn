@@ -424,5 +424,13 @@
   "spotBugPrompt": "Tap the wrong line, or move with the arrow keys and press Enter.",
   "spotBugFound": "You found it!",
   "spotBugNotThis": "This line looks fine. Look at another line.",
-  "spotBugLineLabel": "Line {number}: {code}"
+  "spotBugLineLabel": "Line {number}: {code}",
+  "lessonKodaExplain": "Explain it differently",
+  "lessonKodaAsk": "Ask about this example",
+  "lessonKodaAskHint": "Ask Koda something about this card…",
+  "lessonKodaUnavailable": "Koda can't be reached right now. Try again in a moment.",
+  "reflectTitle": "In your own words",
+  "reflectHint": "Write one or two sentences…",
+  "reflectSend": "Show Koda",
+  "lessonKodaHide": "Close Koda"
 }

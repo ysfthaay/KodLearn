@@ -157,6 +157,10 @@
             {
               "type": "text",
               "text": "Ein Computer versteht C-Code nicht direkt. Ein Programm namens **Compiler** (zum Beispiel `gcc`) übersetzt deinen Code in Maschinencode, den der Computer versteht; dann läuft dieser Code.\n\nKodLearn macht das für dich: Wenn du im Editor auf **Ausführen** drückst, wird dein Code kompiliert und ausgeführt. Bei einem Tippfehler sagt dir der Compiler, in welcher Zeile er steht."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Was macht ein **Compiler**? Schreib ein, zwei Sätze, als würdest du es einem Freund erklären."
             }
           ]
         },

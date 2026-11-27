@@ -58,6 +58,16 @@ const MESSAGES = {
     de: 'Ich kann gerade keinen Tipp erstellen, bitte versuch es gleich noch einmal.',
   },
   ranMyCode: { tr: 'Kodumu çalıştırdım.', en: 'I ran my code.', de: 'Ich habe meinen Code ausgeführt.' },
+  lessonExplainRequest: {
+    tr: 'Bu kartı bana farklı bir şekilde anlatır mısın?',
+    en: 'Could you explain this card to me in a different way?',
+    de: 'Kannst du mir diese Karte anders erklären?',
+  },
+  kodaBusy: {
+    tr: "Koda'ya kısa sürede çok soru soruldu. Birkaç dakika sonra tekrar dene.",
+    en: 'Koda got a lot of questions in a short time. Try again in a few minutes.',
+    de: 'Koda hat in kurzer Zeit viele Fragen bekommen. Versuch es in ein paar Minuten noch einmal.',
+  },
 };
 
 /** The message in `lang` (Turkish if missing), with {placeholders} filled in. */

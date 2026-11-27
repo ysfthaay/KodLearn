@@ -19,6 +19,7 @@ const BLOCK_FIELDS = {
   quiz: ['question', 'options'],
   fillGap: ['code', 'answers'],
   spotBug: ['code', 'bugLine', 'explanation'],
+  reflect: ['prompt'],
 };
 
 const BLANK = '___';
@@ -165,6 +166,7 @@ function dartBlock(b) {
     case 'fillGap':
       return `FillGapBlock(code: ${q(b.code)}, answers: [${b.answers.map((a) => `[${a.map(q).join(', ')}]`).join(', ')}]${
         b.hints ? `, hints: [${b.hints.map(q).join(', ')}]` : ''})`;
+    case 'reflect': return `ReflectBlock(${q(b.prompt)})`;
     case 'spotBug':
       return `SpotBugBlock(code: ${q(b.code)}, bugLine: ${b.bugLine}, explanation: ${q(b.explanation)}${
         b.lineHints ? `, lineHints: {${Object.entries(b.lineHints).map(([k, v]) => `${Number(k)}: ${q(v)}`).join(', ')}}` : ''})`;
@@ -211,6 +213,7 @@ function blockText(b) {
     case 'runnable': return '*Runnable:*\n\n```c\n' + b.code + '\n```';
     case 'challenge': return `*Challenge:* ${b.goal}\n\nExpected output: \`${b.expectedOutput.trimEnd().replaceAll('\n', '↵')}\`\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'predict': return `*Predict:* output \`${b.output.trimEnd().replaceAll('\n', '↵')}\`${b.options ? `\n\nOptions: ${b.options.map((o) => '`' + o.replaceAll('\n', '↵') + '`').join(' · ')}` : ' (typed)'}\n\n\`\`\`c\n${b.code}\n\`\`\``;
+    case 'reflect': return `*In your own words (Koda gives feedback):* ${b.prompt}`;
     case 'quiz': return `*Quiz:* ${b.question}\n\n${b.options.map((o) => `- ${o.correct ? '✅' : '◻️'} ${o.text} — ${o.why}`).join('\n')}`;
     case 'fillGap': return `*Fill the gap:* answers ${b.answers.map((a) => '`' + a.join(' / ') + '`').join(', ')}${b.hints ? `\n\nHints: ${b.hints.join(' · ')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${b.explanation}${b.lineHints ? `\n\n${Object.entries(b.lineHints).map(([k, v]) => `- line ${k}: ${v}`).join('\n')}` : ''}\n\n\`\`\`c\n${b.code}\n\`\`\``;
@@ -223,6 +226,7 @@ function blockCell(b) {
     case 'runnable': return '*Runnable:* ' + pre(b.code);
     case 'challenge': return `*Challenge:* ${cell(b.goal)}<br>Expected: \`${cell(b.expectedOutput.trimEnd())}\`` + pre(b.code);
     case 'predict': return `*Predict:* \`${cell(b.output.trimEnd())}\`${b.options ? `<br>Options: ${b.options.map((o) => cell(o)).join(' · ')}` : ''}` + pre(b.code);
+    case 'reflect': return `*In your own words:* ${cell(b.prompt)}`;
     case 'quiz': return `*Quiz:* ${cell(b.question)}<br>${b.options.map((o) => `${o.correct ? '✅' : '◻️'} ${cell(o.text)} — ${cell(o.why)}`).join('<br>')}`;
     case 'fillGap': return `*Fill the gap:* ${b.answers.map((a) => '`' + cell(a.join(' / ')) + '`').join(', ')}${b.hints ? `<br>Hints: ${b.hints.map(cell).join(' · ')}` : ''}` + pre(b.code);
     case 'spotBug': return `*Spot the bug:* line ${b.bugLine} — ${cell(b.explanation)}${b.lineHints ? '<br>' + Object.entries(b.lineHints).map(([k, v]) => `line ${k}: ${cell(v)}`).join('<br>') : ''}` + pre(b.code);

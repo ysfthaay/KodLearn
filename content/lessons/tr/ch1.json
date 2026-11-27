@@ -157,6 +157,10 @@
             {
               "type": "text",
               "text": "Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler."
+            },
+            {
+              "type": "reflect",
+              "prompt": "**Derleyici** ne iş yapar? Bir arkadaşına anlatır gibi bir iki cümleyle yaz."
             }
           ]
         },
@@ -311,6 +315,10 @@
             {
               "type": "text",
               "text": "Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.\n\n`int yas = 20;` → tipi `int`, adı `yas`, değeri `20`."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Değişken nedir? Kendi cümlenle, bir arkadaşına anlatır gibi yaz."
             }
           ]
         },
@@ -806,6 +814,10 @@
                   "why": "Tam tersi: atama tek `=`, karşılaştırma çift `==`."
                 }
               ]
+            },
+            {
+              "type": "reflect",
+              "prompt": "`=` ile `==` arasındaki farkı kendi cümlenle anlat."
             }
           ]
         },

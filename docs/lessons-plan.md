@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phase 4 built, check pending (2026-11-27) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -106,12 +106,19 @@ Source files: `content/lessons/tr/<chapter>.json` (Turkish is the source) and `c
   - The testing guide has a lesson task (task 7).
 - *Next:* Yusuf reviews `docs/translations/lessons-tr.md`, then Claude writes English and German and removes `pendingTranslation`.
 
-### Phase 4: Koda in lessons
+### Phase 4: Koda in lessons (built)
 - **Explain this differently** on any card or code line. Koda gets the card's text and code and answers in the learner's tone, length and language.
 - **Ask about this example:** a small chat that already has the example in context. It reuses the Koda panel's history handling.
 - **Check my answer:** some cards ask for a one-sentence explanation in the learner's own words, and Koda replies with friendly, ungraded feedback.
 - Backend: a `/lesson/explain` endpoint with the lesson context, rate-limited like `/chat`.
 - Tests: the prompts in each language, the rule that Koda never gives a problem's solution.
+- *Built:*
+  - `POST /api/code/lesson/koda` (modes `explain`, `ask` and `check`) answers in the learner's language, tone and length.
+  - The app sends the card as plain text (code included; quiz answers and gap solutions are left out), and the server caps each field.
+  - A per-learner limit allows 20 questions every 10 minutes (`services/rateLimit.js`).
+  - Every card has "Explain it differently"; cards with code also have "Ask about this example". Conversations are kept per card while the lesson is open.
+  - A new `reflect` block ("In your own words") gets friendly, ungraded feedback; there are three in Chapter 1.
+  - Lesson text now renders ```code``` fences, which Koda's replies use.
 
 ### Phase 5: Connections and reading help
 - **Lessons ↔ problems:**

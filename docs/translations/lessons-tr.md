@@ -137,6 +137,8 @@ Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneği
 
 KodLearn bunu senin için yapar: editörde **Çalıştır**'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.
 
+*In your own words (Koda gives feedback):* **Derleyici** ne iş yapar? Bir arkadaşına anlatır gibi bir iki cümleyle yaz.
+
 ### Kart 10: Özet
 
 - C, hızlı ve donanıma yakın bir programlama dilidir.
@@ -274,6 +276,8 @@ Kurallara uyan her isim çalışır, ama iyi bir isim kodu okumayı kolaylaştı
 Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.
 
 `int yas = 20;` → tipi `int`, adı `yas`, değeri `20`.
+
+*In your own words (Koda gives feedback):* Değişken nedir? Kendi cümlenle, bir arkadaşına anlatır gibi yaz.
 
 ### Kart 2: İlk değişkenin
 
@@ -739,6 +743,8 @@ int main() {
 - ✅ `=` atama yapar, `==` karşılaştırır. — `x = 5` x'e 5 yazar; `x == 5` x 5 mi diye sorar ve 1 ya da 0 verir.
 - ◻️ İkisi aynıdır. — Çok sık yapılan bir hata: `if (x = 5)` karşılaştırma değil, atamadır.
 - ◻️ `==` atama yapar, `=` karşılaştırır. — Tam tersi: atama tek `=`, karşılaştırma çift `==`.
+
+*In your own words (Koda gives feedback):* `=` ile `==` arasındaki farkı kendi cümlenle anlat.
 
 ### Kart 6: Mantıksal operatörler
 

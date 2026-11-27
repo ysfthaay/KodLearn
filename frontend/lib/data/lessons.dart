@@ -87,6 +87,13 @@ class SpotBugBlock extends LessonBlock {
   const SpotBugBlock({required this.code, required this.bugLine, required this.explanation, this.lineHints = const {}});
 }
 
+/// "In your own words" (Phase 4): the learner explains something in a
+/// sentence or two and Koda gives friendly, ungraded feedback.
+class ReflectBlock extends LessonBlock {
+  final String prompt;
+  const ReflectBlock(this.prompt);
+}
+
 class LessonCard {
   final String title;
   final List<LessonBlock> blocks;

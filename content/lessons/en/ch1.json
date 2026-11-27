@@ -157,6 +157,10 @@
             {
               "type": "text",
               "text": "A computer doesn't understand C code directly. A program called a **compiler** (for example `gcc`) translates your code into machine code the computer understands; then that code runs.\n\nKodLearn does this for you: when you press **Run** in the editor, your code is compiled and run. If there's a typo, the compiler tells you which line it's on."
+            },
+            {
+              "type": "reflect",
+              "prompt": "What does a **compiler** do? Write one or two sentences, as if explaining it to a friend."
             }
           ]
         },

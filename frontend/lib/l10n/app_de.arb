@@ -424,5 +424,13 @@
   "spotBugPrompt": "Tippe auf die falsche Zeile oder wähle sie mit den Pfeiltasten und drück Enter.",
   "spotBugFound": "Gefunden!",
   "spotBugNotThis": "Diese Zeile sieht gut aus. Schau dir eine andere an.",
-  "spotBugLineLabel": "Zeile {number}: {code}"
+  "spotBugLineLabel": "Zeile {number}: {code}",
+  "lessonKodaExplain": "Anders erklären",
+  "lessonKodaAsk": "Frag zu diesem Beispiel",
+  "lessonKodaAskHint": "Frag Koda etwas zu dieser Karte…",
+  "lessonKodaUnavailable": "Koda ist gerade nicht erreichbar. Versuch es gleich noch einmal.",
+  "reflectTitle": "In deinen Worten",
+  "reflectHint": "Schreib ein, zwei Sätze…",
+  "reflectSend": "Koda zeigen",
+  "lessonKodaHide": "Koda schließen"
 }

@@ -364,6 +364,85 @@ ${code}
   }
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Koda in lessons (docs/lessons-plan.md, Phase 4).
+//
+//   explain: say the card again a different, simpler way
+//   ask:     answer the learner's question about the card's example
+//   check:   friendly, ungraded feedback on a one-sentence explanation
+//
+// The app sends the card it shows (title and plain text, code included), so
+// Koda talks about exactly what's on screen. Lengths are capped here.
+// ─────────────────────────────────────────────────────────────────────────────
+const LESSON_MODES = ['explain', 'ask', 'check'];
+const LIMITS = { title: 200, card: 4000, question: 600, answer: 600, prompt: 400, turns: 8, turn: 1500 };
+
+const clip = (v, n) => (typeof v === 'string' ? v.replace(/\u0000/g, '').slice(0, n) : '');
+
+function normalizeLessonRequest(body = {}) {
+  const mode = LESSON_MODES.includes(body.mode) ? body.mode : 'explain';
+  const history = Array.isArray(body.history)
+    ? body.history
+      .filter((m) => m && typeof m.content === 'string' && m.content.trim() !== '')
+      .slice(-LIMITS.turns)
+      .map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: clip(m.content, LIMITS.turn) }))
+    : [];
+  return {
+    mode,
+    title: clip(body.cardTitle, LIMITS.title),
+    card: clip(body.cardText, LIMITS.card),
+    question: clip(body.question, LIMITS.question).trim(),
+    answer: clip(body.answer, LIMITS.answer).trim(),
+    prompt: clip(body.prompt, LIMITS.prompt).trim(),
+    history,
+  };
+}
+
+const LESSON_MODE_RULES = {
+  explain: `Görev: Bu kartı öğrenciye farklı ve daha basit bir yoldan yeniden anlat.
+Yeni, gündelik bir benzetme ya da küçük bir örnek kullan. Kartta olmayan ileri konulara girme.`,
+  ask: `Görev: Öğrencinin bu karttaki örnekle ilgili sorusunu cevapla.
+Soru kartın konusu dışındaysa kısaca cevapla ve karta geri dön.`,
+  check: `Görev: Öğrenci kartta sorulan şeyi kendi cümlesiyle açıkladı. Ona dostça, not vermeden geri bildirim ver:
+önce doğru olan kısmı söyle, sonra eksik ya da yanlış bir şey varsa nazikçe tamamla.
+Puan, not, yüzde ya da "yanlış" gibi sert kelimeler kullanma. Açıklama hiç ilgisizse, sorunun ne istediğini sakince yeniden açıkla.`,
+};
+
+function buildLessonSystemPrompt(req, { style = null, lang = 'tr' } = {}) {
+  return `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
+${languageRule(lang)}
+Öğrenci KodLearn'de bir ders kartı okuyor.
+Kartın başlığı: «${req.title}»
+Kartın içeriği:
+<<<
+${req.card}
+>>>
+${req.prompt ? `Kartın öğrenciye sorduğu: «${req.prompt}»\n` : ''}${LESSON_MODE_RULES[req.mode]}
+Kartta bir "Kendin dene" görevi, boşluk doldurma ya da hata bulma alıştırması varsa çözümü doğrudan verme; düşündürecek bir ipucu ver.
+KodLearn problemlerinin çözüm kodunu yazma.
+${styleRules(style)}`;
+}
+
+const lessonKoda = async (body, { style = null, lang = 'tr' } = {}) => {
+  const req = normalizeLessonRequest(body);
+  try {
+    const message = req.mode === 'explain'
+      ? t(lang, 'lessonExplainRequest')
+      : req.mode === 'ask' ? req.question : req.answer;
+    if (!message) return t(lang, 'chatUnavailable');
+    const model = genAI().getGenerativeModel({
+      model: TEXT_MODEL,
+      systemInstruction: buildLessonSystemPrompt(req, { style, lang }),
+    });
+    const session = model.startChat({ history: toGeminiHistory(req.history, lang) });
+    const resp = await session.sendMessage(message);
+    return resp.response.text();
+  } catch (error) {
+    console.error('Gemini lesson hatası:', error);
+    return t(lang, 'chatUnavailable');
+  }
+};
+
 module.exports = {
   getFeedback,
   chat,
@@ -377,4 +456,7 @@ module.exports = {
   normalizeStep,
   languageRule,
   hintSchema,
+  lessonKoda,
+  normalizeLessonRequest,
+  buildLessonSystemPrompt,
 };

@@ -4,7 +4,8 @@ const router = express.Router();
 const { db } = require('../config/firebase');
 const { requireAuth } = require('../middleware/auth');
 const { runCode } = require('../services/codeRunner');
-const { getFeedback, chat, getHint } = require('../services/aiTutor');
+const { getFeedback, chat, getHint, lessonKoda } = require('../services/aiTutor');
+const { createLimiter } = require('../services/rateLimit');
 const { gradeDetails, PASS_THRESHOLD } = require('../services/grader');
 const { CHAPTERS, getProblem } = require('../data/problems');
 const { computeStreak } = require('../services/streak');
@@ -230,6 +231,27 @@ router.post('/lesson/complete', requireAuth, async (req, res) => {
     res.json({ newlyCompleted, points: newlyCompleted ? LESSON_POINTS : 0 });
   } catch (error) {
     console.error('Lesson hatası:', error);
+    res.status(500).json({ error: t(req.lang, 'serverError') });
+  }
+});
+
+// Koda inside lessons: explain a card, answer a question about it, or give
+// friendly feedback on the learner's own explanation (lessons plan, Phase 4).
+const lessonKodaAllowed = createLimiter({ max: 20, windowMs: 10 * 60 * 1000 });
+
+router.post('/lesson/koda', requireAuth, async (req, res) => {
+  try {
+    const { topicId, style } = req.body || {};
+    if (!lessonExists(topicId)) {
+      return res.status(404).json({ error: t(req.lang, 'lessonNotFound') });
+    }
+    if (!lessonKodaAllowed(req.user.uid)) {
+      return res.status(429).json({ error: t(req.lang, 'kodaBusy') });
+    }
+    const response = await lessonKoda(req.body, { style, lang: req.lang });
+    res.json({ response });
+  } catch (error) {
+    console.error('Lesson Koda hatası:', error);
     res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });

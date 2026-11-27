@@ -40,6 +40,7 @@ const Map<String, Lesson> kLessonsTr = {
     ]),
     LessonCard(title: 'Kod nasıl çalışır?', blocks: [
       TextBlock('Bilgisayar C kodunu doğrudan anlamaz. **Derleyici** denen bir program (örneğin `gcc`) kodunu bilgisayarın anladığı makine koduna çevirir; sonra bu kod çalışır.\n\nKodLearn bunu senin için yapar: editörde **Çalıştır**\'a bastığında kodun derlenir ve çalıştırılır. Bir yazım hatası varsa derleyici hangi satırda olduğunu söyler.'),
+      ReflectBlock('**Derleyici** ne iş yapar? Bir arkadaşına anlatır gibi bir iki cümleyle yaz.'),
     ]),
     LessonCard(title: 'Özet', blocks: [
       TextBlock('- C, hızlı ve donanıma yakın bir programlama dilidir.\n- Her C programı `main` fonksiyonundan başlar.\n- `printf` ekrana yazar, `\\n` yeni satıra geçer.\n- Derleyici kodu çalıştırılabilir hâle getirir.\n\nSıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.'),
@@ -79,6 +80,7 @@ const Map<String, Lesson> kLessonsTr = {
   'ch1-t3': Lesson(cards: [
     LessonCard(title: 'Değişken nedir?', blocks: [
       TextBlock('Bir **değişken**, bellekte bir değer tutan, adı olan bir kutudur. Bir değişkeni kullanmadan önce tanımlarsın: önce tipini, sonra adını, istersen bir ilk değer yazarsın.\n\n`int yas = 20;` → tipi `int`, adı `yas`, değeri `20`.'),
+      ReflectBlock('Değişken nedir? Kendi cümlenle, bir arkadaşına anlatır gibi yaz.'),
     ]),
     LessonCard(title: 'İlk değişkenin', blocks: [
       RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    printf("Yasim: %d\\n", yas);\n    return 0;\n}'),
@@ -190,6 +192,7 @@ const Map<String, Lesson> kLessonsTr = {
     ]),
     LessonCard(title: '= ile ==', blocks: [
       QuizBlock(question: '`x = 5` ile `x == 5` arasındaki fark nedir?', options: [QuizOption(text: '`=` atama yapar, `==` karşılaştırır.', correct: true, why: '`x = 5` x\'e 5 yazar; `x == 5` x 5 mi diye sorar ve 1 ya da 0 verir.'), QuizOption(text: 'İkisi aynıdır.', correct: false, why: 'Çok sık yapılan bir hata: `if (x = 5)` karşılaştırma değil, atamadır.'), QuizOption(text: '`==` atama yapar, `=` karşılaştırır.', correct: false, why: 'Tam tersi: atama tek `=`, karşılaştırma çift `==`.')]),
+      ReflectBlock('`=` ile `==` arasındaki farkı kendi cümlenle anlat.'),
     ]),
     LessonCard(title: 'Mantıksal operatörler', blocks: [
       TextBlock('- `&&` ve: iki koşul da doğruysa doğru.\n- `||` veya: koşullardan biri doğruysa doğru.\n- `!` değil: doğruyu yanlış, yanlışı doğru yapar.'),

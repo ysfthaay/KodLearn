@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
+import 'lesson_player.dart' show LessonCode;
 
 /// Renders a lesson [TextBlock]'s Markdown subset: paragraphs separated by
 /// blank lines, "- " bullet lists, **bold** and `inline code`.
@@ -14,7 +15,23 @@ class LessonText extends StatelessWidget {
     final height = PreferencesScope.readingHeight(context, 1.6);
     final base = TextStyle(fontSize: 15, color: kod.ink, height: height);
     final parts = <Widget>[];
-    for (final paragraph in text.split(RegExp(r'\n\s*\n'))) {
+    // ```code``` fences (Koda's replies) become code blocks; the rest is
+    // the usual paragraphs and lists.
+    final pieces = text.split('```');
+    for (var p = 0; p < pieces.length; p++) {
+      if (p.isOdd) {
+        final code = pieces[p].replaceFirst(RegExp(r'^[a-zA-Z]*\n'), '').trimRight();
+        if (code.isNotEmpty) parts.add(Padding(padding: const EdgeInsets.only(bottom: 10), child: LessonCode(code)));
+        continue;
+      }
+      _paragraphs(pieces[p], base, parts);
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: parts);
+  }
+
+  void _paragraphs(String text, TextStyle base, List<Widget> parts) {
+    for (final paragraph in text.trim().split(RegExp(r'\n\s*\n'))) {
+      if (paragraph.trim().isEmpty) continue;
       final lines = paragraph.split('\n');
       if (lines.every((l) => l.trimLeft().startsWith('- '))) {
         for (final l in lines) {
@@ -36,7 +53,6 @@ class LessonText extends StatelessWidget {
         ));
       }
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: parts);
   }
 }
 

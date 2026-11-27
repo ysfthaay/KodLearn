@@ -906,5 +906,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "lessonKodaExplain": "Farklı anlat",
+  "lessonKodaAsk": "Bu örneği sor",
+  "lessonKodaAskHint": "Koda'ya bu kartla ilgili bir soru sor…",
+  "lessonKodaUnavailable": "Koda'ya şu an ulaşılamıyor. Biraz sonra tekrar dene.",
+  "reflectTitle": "Kendi cümlenle",
+  "reflectHint": "Bir iki cümleyle yaz…",
+  "reflectSend": "Koda'ya göster",
+  "lessonKodaHide": "Koda'yı kapat"
 }
