@@ -7,6 +7,7 @@ import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
 import 'still_ink_background.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared page building blocks, taken from the dashboard's design and used by
@@ -255,11 +256,11 @@ class _BackToDashboardButtonState extends State<BackToDashboardButton> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Dashboard'a Dön",
+                            context.l10n.backToDashboard,
                             style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: _kText),
                           ),
                           SizedBox(height: 2),
-                          Text('Problemlere ve ilerlemene geri dön', style: TextStyle(fontSize: 12, color: _kSubtitle)),
+                          Text(context.l10n.backToDashboardHint, style: TextStyle(fontSize: 12, color: _kSubtitle)),
                         ],
                       ),
                     ),
@@ -328,7 +329,7 @@ class BannerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (iconOnly || MediaQuery.sizeOf(context).width < 640) {
+    if (iconOnly || MediaQuery.sizeOf(context).width < 640 || !_labelFits(context)) {
       return IconButton(
         tooltip: label,
         onPressed: onPressed,
@@ -350,6 +351,35 @@ class BannerButton extends StatelessWidget {
       ),
     );
   }
+}
+
+extension on BannerButton {
+  /// Whether the labelled button fits in the room the banner gives each
+  /// action. Long labels (German, large text) fall back to the icon button,
+  /// so the page title is never squeezed.
+  bool _labelFits(BuildContext context) {
+    final room = _BannerRoom.of(context);
+    if (room == null) return true;
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: Theme.of(context).textTheme.labelLarge),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    // Icon 16 + gap 8 + horizontal padding 2 × 16 + border.
+    return painter.width + 58 <= room;
+  }
+}
+
+/// The width a [PageBanner] allows each of its actions.
+class _BannerRoom extends InheritedWidget {
+  final double perAction;
+  const _BannerRoom({required this.perAction, required super.child});
+
+  static double? of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_BannerRoom>()?.perAction;
+
+  @override
+  bool updateShouldNotify(_BannerRoom old) => old.perAction != perAction;
 }
 
 /// The dark page header: ink background (always the still frame — these
@@ -405,39 +435,45 @@ class PageBanner extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        leading,
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Semantics(
-                                header: true,
-                                child: Text(
-                                  title,
-                                  style: const TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                    letterSpacing: -0.3,
+                    // Actions share at most 40% of the row; the title keeps the rest.
+                    LayoutBuilder(
+                      builder: (context, c) => _BannerRoom(
+                        perAction: actions.isEmpty ? c.maxWidth : c.maxWidth * 0.4 / actions.length,
+                        child: Row(
+                          children: [
+                            leading,
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Semantics(
+                                    header: true,
+                                    child: Text(
+                                      title,
+                                      style: const TextStyle(
+                                        fontSize: 24,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white,
+                                        letterSpacing: -0.3,
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                  if (subtitle != null) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      subtitle!,
+                                      style: TextStyle(fontSize: 12.5, color: Colors.white.withValues(alpha: 0.75)),
+                                    ),
+                                  ],
+                                  if (badge != null) ...[const SizedBox(height: 8), badge!],
+                                ],
                               ),
-                              if (subtitle != null) ...[
-                                const SizedBox(height: 2),
-                                Text(
-                                  subtitle!,
-                                  style: TextStyle(fontSize: 12.5, color: Colors.white.withValues(alpha: 0.75)),
-                                ),
-                              ],
-                              if (badge != null) ...[const SizedBox(height: 8), badge!],
-                            ],
-                          ),
+                            ),
+                            for (final a in actions) ...[const SizedBox(width: 10), a],
+                          ],
                         ),
-                        for (final a in actions) ...[const SizedBox(width: 10), a],
-                      ],
+                      ),
                     ),
                     if (summary != null) ...[const SizedBox(height: 20), summary!],
                   ],

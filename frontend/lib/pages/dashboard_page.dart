@@ -20,6 +20,7 @@ import '../widgets/staggered_fade_in.dart';
 import '../widgets/still_ink_background.dart';
 import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -63,18 +64,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
   int _quickTipIndex = 0;
   Timer? _quickTipTimer;
-  static const List<String> _quickTips = [
-    'C programlamada pointerlar bellek yönetiminin temelidir. Verinin adresini tutarlar.',
-    '`scanf` kullanırken değişkenin adresini (&) vermeyi unutma.',
-    '`malloc` ile aldığın belleği `free` ile mutlaka geri ver.',
-    'Dizi adı, dizinin ilk elemanına işaret eden bir pointer gibi davranır.',
-    'String\'lerin sonunda \'\\0\' (null terminator) karakteri vardır.',
-    'Fonksiyona pointer geçerek değişkeni doğrudan değiştirebilirsin.',
-    '`const` ile pointer\'ın işaret ettiği değeri salt-okunur yapabilirsin.',
-    '`printf`\'te yanlış format tutucusu kullanmak (örn. %d yerine %f) tanımsız davranıştır.',
-    '`switch-case`\'de her case sonuna `break` koymayı unutma, yoksa fall-through olur.',
-    'Struct\'lar ilişkili verileri tek bir tip altında toplamak için kullanılır.',
-  ];
+  List<String> get _quickTips {
+    final l = context.l10n;
+    return [
+      l.quickTip1, l.quickTip2, l.quickTip3, l.quickTip4, l.quickTip5,
+      l.quickTip6, l.quickTip7, l.quickTip8, l.quickTip9, l.quickTip10,
+    ];
+  }
 
   int _currentTopicIndex = 0;
 
@@ -341,10 +337,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
   String _levelText() {
     switch (_userLevel) {
-      case 'beginner': return 'Başlangıç';
-      case 'intermediate': return 'Orta Seviye';
-      case 'advanced': return 'İleri Seviye';
-      default: return 'Başlangıç';
+      case 'beginner': return context.l10n.levelBeginner;
+      case 'intermediate': return context.l10n.levelIntermediate;
+      case 'advanced': return context.l10n.levelAdvanced;
+      default: return context.l10n.levelBeginner;
     }
   }
 
@@ -484,7 +480,7 @@ class _DashboardPageState extends State<DashboardPage> {
           Expanded(
             child: Text(name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: textColor), overflow: TextOverflow.ellipsis),
           ),
-          Text('$score p', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: subtitleColor)),
+          Text(context.l10n.pointsShort(score), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: subtitleColor)),
         ],
       ),
     );
@@ -545,7 +541,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       children: [
                                         Icon(Icons.menu_book_rounded, color: subtitleColor, size: 18),
                                         const SizedBox(width: 8),
-                                        Text('C Programlama', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: subtitleColor)),
+                                        Text(context.l10n.courseTitle, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: subtitleColor)),
                                       ],
                                     ),
                                   ),
@@ -581,7 +577,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                     children: [
                                       Icon(Icons.filter_alt_rounded, color: textColor, size: 14),
                                       const SizedBox(width: 6),
-                                      Text('Filtreler',
+                                      Text(context.l10n.filters,
                                           style: TextStyle(
                                               fontSize: 12,
                                               fontWeight: FontWeight.bold,
@@ -592,19 +588,19 @@ class _DashboardPageState extends State<DashboardPage> {
                                   Row(
                                     children: [
                                       Expanded(
-                                        child: _buildFilterChip('Kolay', _filterKolay,
+                                        child: _buildFilterChip(context.l10n.difficultyEasy, _filterKolay,
                                             const Color(0xFF10B981),
                                             () => setState(() => _filterKolay = !_filterKolay)),
                                       ),
                                       const SizedBox(width: 6),
                                       Expanded(
-                                        child: _buildFilterChip('Orta', _filterOrta,
+                                        child: _buildFilterChip(context.l10n.difficultyMedium, _filterOrta,
                                             const Color(0xFFF59E0B),
                                             () => setState(() => _filterOrta = !_filterOrta)),
                                       ),
                                       const SizedBox(width: 6),
                                       Expanded(
-                                        child: _buildFilterChip('Zor', _filterZor,
+                                        child: _buildFilterChip(context.l10n.difficultyHard, _filterZor,
                                             const Color(0xFFEF4444),
                                             () => setState(() => _filterZor = !_filterZor)),
                                       ),
@@ -614,7 +610,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                   Row(
                                     children: [
                                       Expanded(
-                                        child: _buildFilterChip('Tamamlandı', _filterCompleted,
+                                        child: _buildFilterChip(context.l10n.filterCompleted, _filterCompleted,
                                             accentColor,
                                             () => setState(() {
                                                   _filterCompleted = !_filterCompleted;
@@ -623,7 +619,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       ),
                                       const SizedBox(width: 6),
                                       Expanded(
-                                        child: _buildFilterChip('Kilitli', _filterLocked,
+                                        child: _buildFilterChip(context.l10n.filterLocked, _filterLocked,
                                             Colors.grey.shade700,
                                             () => setState(() {
                                                   _filterLocked = !_filterLocked;
@@ -749,12 +745,12 @@ class _DashboardPageState extends State<DashboardPage> {
                                           const SizedBox(width: 6),
                                           IconButton(
                                             onPressed: () => context.go('/settings'),
-                                            tooltip: 'Erişilebilirlik',
+                                            tooltip: context.l10n.pageAccessibility,
                                             icon: const Icon(Icons.accessibility_new_rounded, color: Colors.white70, size: 22),
                                           ),
                                           const SizedBox(width: 4),
                                           _HoverNavButton(
-                                            label: 'Çıkış yap',
+                                            label: context.l10n.signOut,
                                             onTap: _logout,
                                             child: const Padding(
                                               padding: EdgeInsets.all(10), 
@@ -764,7 +760,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                         ],
                                       ),
                                       const SizedBox(height: 20),
-                                      _buildGlassCard(enableBlur: false, child: Padding(padding: const EdgeInsets.all(20), child: Row(children: [Container(width: 44, height: 44, decoration: BoxDecoration(gradient: const LinearGradient(colors: [Colors.black, Colors.white]), borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.bar_chart_rounded, color: Colors.white, size: 22)), const SizedBox(width: 14), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Mevcut Seviye', style: TextStyle(fontSize: 12, color: subtitleColor)), Text(_levelText(), style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textColor))]), const Spacer(), Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text('Tamamlanan', style: TextStyle(fontSize: 12, color: subtitleColor)), Text('${_completedProblems.length}/${problems.length}', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textColor))])]))),
+                                      _buildGlassCard(enableBlur: false, child: Padding(padding: const EdgeInsets.all(20), child: Row(children: [Container(width: 44, height: 44, decoration: BoxDecoration(gradient: const LinearGradient(colors: [Colors.black, Colors.white]), borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.bar_chart_rounded, color: Colors.white, size: 22)), const SizedBox(width: 14), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(context.l10n.currentLevel, style: TextStyle(fontSize: 12, color: subtitleColor)), Text(_levelText(), style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textColor))]), const Spacer(), Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text(context.l10n.completedCount, style: TextStyle(fontSize: 12, color: subtitleColor)), Text('${_completedProblems.length}/${problems.length}', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textColor))])]))),
                                     ],
                                   ),
                                 ),
@@ -842,7 +838,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       TextButton.icon(
                                         onPressed: () => setState(() => _showFullList = true),
                                         icon: const Icon(Icons.list_rounded, size: 18),
-                                        label: const Text('Tüm problemleri göster'),
+                                        label: Text(context.l10n.showAllProblems),
                                         style: TextButton.styleFrom(foregroundColor: kod.accent),
                                       ),
                                     ] else ...[
@@ -852,7 +848,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                         child: TextButton.icon(
                                           onPressed: () => setState(() => _showFullList = false),
                                           icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                                          label: const Text('Sıradaki adıma dön'),
+                                          label: Text(context.l10n.backToNextStep),
                                           style: TextButton.styleFrom(foregroundColor: kod.accent),
                                         ),
                                       ),
@@ -863,7 +859,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start, 
                                             children: [
-                                              Text('Problemler', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: kod.ink)), 
+                                              Text(context.l10n.problems, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: kod.ink)), 
                                               const SizedBox(height: 4), 
                                               Text(_courseContent[_currentTopicIndex].title, style: TextStyle(fontSize: 13, color: kod.accent, fontWeight: FontWeight.w600)),
                                             ],
@@ -911,7 +907,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       Center(
                                         child: Padding(
                                           padding: const EdgeInsets.all(20.0),
-                                          child: Text('Bu bölüme ait problem bulunamadı.', style: TextStyle(color: kod.ink.withValues(alpha: 0.4))),
+                                          child: Text(context.l10n.noProblemsInChapter, style: TextStyle(color: kod.ink.withValues(alpha: 0.4))),
                                         )
                                       )
                                     else ListView.builder(
@@ -971,7 +967,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('🔥 $_currentStreak Günlük Seri',
+                                    Text(context.l10n.streakTitle(_currentStreak),
                                         style: TextStyle(
                                             fontSize: 16,
                                             fontWeight: FontWeight.bold,
@@ -980,7 +976,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children:
-                                          ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'].asMap().entries.map((e) {
+                                          context.l10n.weekdayLetters.split(',').asMap().entries.map((e) {
                                         final bool active = activeDays[e.key];
                                         final bool isToday = e.key == todayIdx;
                                         // Rest day: a moon, neither active nor missed.
@@ -1004,7 +1000,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                                     : null),
                                           );
                                         return Column(children: [
-                                          isRest ? Tooltip(message: 'Dinlenme günü', child: dot) : dot,
+                                          isRest ? Tooltip(message: context.l10n.restDay, child: dot) : dot,
                                           const SizedBox(height: 4),
                                           Text(e.value,
                                               style: TextStyle(
@@ -1017,7 +1013,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                     ),
                                     if (_restDayUsed) ...[
                                       const SizedBox(height: 10),
-                                      Text('Dün dinlenme günündü; serin korundu.',
+                                      Text(context.l10n.restDayYesterday,
                                           style: TextStyle(fontSize: 11.5, color: subtitleColor)),
                                     ],
                                   ],
@@ -1039,7 +1035,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                   Row(children: [
                                     Icon(Icons.lightbulb_outline_rounded, color: accentColor, size: 18),
                                     const SizedBox(width: 8),
-                                    Text("Koda'dan İpucu",
+                                    Text(context.l10n.kodaTipTitle,
                                         style: TextStyle(
                                             fontSize: 14, fontWeight: FontWeight.bold, color: textColor)),
                                   ]),
@@ -1070,7 +1066,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                           foregroundColor: accentColor,
                                           padding: const EdgeInsets.symmetric(horizontal: 8),
                                         ),
-                                        child: const Text('Sonraki ipucu', style: TextStyle(fontSize: 12)),
+                                        child: Text(context.l10n.nextTip, style: TextStyle(fontSize: 12)),
                                       ),
                                     ),
                                 ],
@@ -1087,7 +1083,7 @@ class _DashboardPageState extends State<DashboardPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(children: [Icon(Icons.code_rounded, color: textColor, size: 18), const SizedBox(width: 8), Text('Hızlı Hatırlatıcı', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor))]),
+                                  Row(children: [Icon(Icons.code_rounded, color: textColor, size: 18), const SizedBox(width: 8), Text(context.l10n.quickReference, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor))]),
                                   const SizedBox(height: 12),
                                   Wrap(spacing: 6, runSpacing: 6, children: [
                                     _buildSmallTag('%d: int', textColor),
@@ -1116,7 +1112,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                       const Icon(Icons.emoji_events_rounded,
                                           color: Color(0xFFF59E0B), size: 18),
                                       const SizedBox(width: 8),
-                                      Text('Liderlik Tablosu',
+                                      Text(context.l10n.leaderboard,
                                           style: TextStyle(
                                               fontSize: 14, fontWeight: FontWeight.bold, color: textColor)),
                                     ],
@@ -1137,7 +1133,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                   else if (_leaders.isEmpty)
                                     Padding(
                                       padding: const EdgeInsets.symmetric(vertical: 12),
-                                      child: Text('Henüz veri yok.',
+                                      child: Text(context.l10n.noDataYet,
                                           style: TextStyle(fontSize: 12, color: subtitleColor)),
                                     )
                                   else
@@ -1163,7 +1159,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                   if (prefs.hideMeFromLeaderboard)
                                     Padding(
                                       padding: const EdgeInsets.only(top: 4),
-                                      child: Text('Sen sıralamada görünmüyorsun.',
+                                      child: Text(context.l10n.hiddenFromRanking,
                                           style: TextStyle(fontSize: 11.5, color: subtitleColor)),
                                     ),
                                 ],
@@ -1303,7 +1299,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          isInteractable ? widget.problem['topic'] : 'Kilitli Bölüm',
+                          isInteractable ? widget.problem['topic'] : context.l10n.lockedChapter,
                           style: TextStyle(fontSize: 12, color: widget.defaultSubtitleColor),
                         ),
                       ],
@@ -1321,7 +1317,7 @@ class _HoverableProblemCardState extends State<HoverableProblemCard> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      widget.problem['difficulty'],
+                      difficultyLabel(context.l10n, widget.problem['difficulty']),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,

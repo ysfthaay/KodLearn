@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../data/course_content.dart';
 import '../data/problems.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 Color get _kAccent => kod.accent;
 Color get _kAccentLight => kod.accentLight;
@@ -68,7 +69,7 @@ void _openPalette(BuildContext context) {
     context: context,
     barrierColor: Colors.black.withOpacity(0.35),
     barrierDismissible: true,
-    barrierLabel: 'Kapat',
+    barrierLabel: context.l10n.close,
     transitionDuration: const Duration(milliseconds: 180),
     routeSettings: const RouteSettings(name: '_command_palette'),
     pageBuilder: (ctx, _, __) => const _CommandPalette(),
@@ -107,26 +108,26 @@ class _PaletteItem {
   });
 }
 
-List<_PaletteItem> _allItems() {
+List<_PaletteItem> _allItems(AppLocalizations l) {
   final out = <_PaletteItem>[
-    const _PaletteItem(
+    _PaletteItem(
       kind: _ItemKind.page,
-      title: 'Dashboard',
-      subtitle: 'Ana ekran',
+      title: l.pageDashboard,
+      subtitle: l.pageDashboardHint,
       icon: Icons.dashboard_rounded,
       path: '/dashboard',
     ),
-    const _PaletteItem(
+    _PaletteItem(
       kind: _ItemKind.page,
-      title: 'Profil',
-      subtitle: 'İstatistikler ve ilerleme',
+      title: l.pageProfile,
+      subtitle: l.pageProfileHint,
       icon: Icons.person_outline_rounded,
       path: '/profile',
     ),
-    const _PaletteItem(
+    _PaletteItem(
       kind: _ItemKind.page,
-      title: 'Erişilebilirlik',
-      subtitle: 'Sakin Mod, Odak Modu, yazı boyutu ve diğer ayarlar',
+      title: l.pageAccessibility,
+      subtitle: l.pageAccessibilityHint,
       icon: Icons.accessibility_new_rounded,
       path: '/settings',
     ),
@@ -146,7 +147,7 @@ List<_PaletteItem> _allItems() {
     out.add(_PaletteItem(
       kind: _ItemKind.problem,
       title: p.title,
-      subtitle: '${p.topic} · ${p.difficulty}',
+      subtitle: '${p.topic} · ${difficultyLabel(l, p.difficulty)}',
       icon: Icons.code_rounded,
       path: '/editor?id=${p.id}',
     ));
@@ -202,9 +203,18 @@ class _CommandPaletteState extends State<_CommandPalette> {
   void initState() {
     super.initState();
     _focus = FocusNode();
-    _all = _allItems();
-    _results = _filterAndRank(_all, '');
+    _all = const [];
+    _results = const [];
     WidgetsBinding.instance.addPostFrameCallback((_) => _focus.requestFocus());
+  }
+
+  // Items are built here, not in initState: their labels need the
+  // current language from Localizations.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _all = _allItems(context.l10n);
+    _results = _filterAndRank(_all, _controller.text);
   }
 
   @override
@@ -322,7 +332,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                                       fontWeight: FontWeight.w500,
                                     ),
                                     decoration: InputDecoration(
-                                      hintText: 'Konu, problem veya sayfa ara…',
+                                      hintText: context.l10n.paletteSearchHint,
                                       hintStyle: TextStyle(color: _kSubtitle, fontSize: 15),
                                       border: InputBorder.none,
                                       isDense: true,
@@ -360,7 +370,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
                                   padding: EdgeInsets.symmetric(
                                       horizontal: 20, vertical: 28),
                                   child: Text(
-                                    'Sonuç bulunamadı.',
+                                    context.l10n.paletteNoResults,
                                     style: TextStyle(
                                       fontSize: 13,
                                       color: _kSubtitle,
@@ -439,12 +449,12 @@ class _CommandPaletteState extends State<_CommandPalette> {
                           color: kod.ink.withValues(alpha: 0.025),
                           child: Row(
                             children: [
-                              const _KbdHint(label: '↑↓', desc: 'gez'),
+                              _KbdHint(label: '↑↓', desc: context.l10n.paletteKeyMove),
                               const SizedBox(width: 16),
-                              const _KbdHint(label: '↵', desc: 'aç'),
+                              _KbdHint(label: '↵', desc: context.l10n.paletteKeyOpen),
                               const Spacer(),
                               Text(
-                                '${_results.length} sonuç',
+                                context.l10n.paletteResultCount(_results.length),
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: _kSubtitle,
@@ -473,10 +483,11 @@ class _KindBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final (String label, Color bg, Color fg) = switch (kind) {
-      _ItemKind.page    => ('Sayfa',    _kSubtitle.withOpacity(0.10), _kSubtitle),
-      _ItemKind.topic   => ('Konu',     _kAccent.withOpacity(0.10),   _kAccent),
-      _ItemKind.problem => ('Problem',  _kAccentLight.withOpacity(0.12), _kAccentLight),
+      _ItemKind.page    => (l.kindPage,    _kSubtitle.withOpacity(0.10), _kSubtitle),
+      _ItemKind.topic   => (l.kindTopic,     _kAccent.withOpacity(0.10),   _kAccent),
+      _ItemKind.problem => (l.kindProblem,  _kAccentLight.withOpacity(0.12), _kAccentLight),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),

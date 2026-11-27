@@ -4,6 +4,7 @@ import '../logic/output_diff.dart';
 import '../state/preferences.dart';
 import 'read_aloud.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Phase 3 (clarity) pieces of the editor, docs/accessibility-plan.md:
@@ -111,7 +112,7 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = description ?? (loading ? 'Görev yükleniyor…' : fallbackSummary);
+    final text = description ?? (loading ? context.l10n.taskLoading : fallbackSummary);
     if (side && !expanded) {
       return _SideTab(
         progress: steps == null ? null : '${stepsDone.length}/${steps!.length}',
@@ -134,7 +135,7 @@ class TaskCard extends StatelessWidget {
           Semantics(
             button: true,
             expanded: expanded,
-            label: expanded ? 'Görevi gizle' : 'Görevi göster',
+            label: expanded ? context.l10n.taskHide : context.l10n.taskShow,
             excludeSemantics: true,
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
@@ -153,7 +154,7 @@ class TaskCard extends StatelessWidget {
                       child: Icon(Icons.assignment_rounded, size: 16, color: _kAccent),
                     ),
                     const SizedBox(width: 10),
-                    Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
+                    Text(context.l10n.task, style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
                     if (steps != null) ...[
                       const SizedBox(width: 8),
                       Container(
@@ -178,7 +179,7 @@ class TaskCard extends StatelessWidget {
                       )
                     else
                       const Spacer(),
-                    Text(expanded ? 'Gizle' : 'Göster',
+                    Text(expanded ? context.l10n.hide : context.l10n.show,
                         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kAccent)),
                     Icon(expanded ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: _kAccent, size: 20),
                   ],
@@ -208,14 +209,14 @@ class TaskCard extends StatelessWidget {
                           id: 'task',
                           text: expectedOutput == null
                               ? text
-                              : '$text Beklenen çıktı: ${expectedOutput!.trim().split('\n').join(', ')}.',
+                              : context.l10n.taskReadAloud(text, expectedOutput!.trim().split('\n').join(', ')),
                         ),
                       ],
                     ),
                     if (expectedOutput != null) ...[
                       const SizedBox(height: 10),
                       Text(
-                        'Beklenen çıktı',
+                        context.l10n.expectedOutput,
                         style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3),
                       ),
                       const SizedBox(height: 4),
@@ -296,7 +297,7 @@ class _SideTab extends StatelessWidget {
     return Semantics(
       button: true,
       expanded: false,
-      label: progress == null ? 'Görevi göster' : 'Görevi göster, $progress adım',
+      label: progress == null ? context.l10n.taskShow : context.l10n.taskShowWithSteps(progress!),
       excludeSemantics: true,
       child: Material(
         color: kod.surface.withValues(alpha: 0.85),
@@ -329,7 +330,7 @@ class _SideTab extends StatelessWidget {
                 const SizedBox(height: 12),
                 RotatedBox(
                   quarterTurns: 1,
-                  child: Text('Görev', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
+                  child: Text(context.l10n.task, style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText)),
                 ),
               ],
             ),
@@ -359,11 +360,11 @@ class _StepChecklist extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text('Adımlar',
+            Text(context.l10n.steps,
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3)),
             const Spacer(),
             Text(
-              allDone ? 'Tüm adımlar tamam' : '$count/${steps.length} adım',
+              allDone ? context.l10n.stepsAllDone : context.l10n.stepsCount(count, steps.length),
               style: TextStyle(
                   fontSize: 11, fontWeight: FontWeight.w700, color: allDone ? _kSuccess : _kAccent),
             ),
@@ -378,7 +379,7 @@ class _StepChecklist extends StatelessWidget {
             backgroundColor: _kAccent.withValues(alpha: 0.12),
             valueColor: AlwaysStoppedAnimation<Color>(allDone ? _kSuccess : _kAccent),
             // The value must be numeric, so the count goes in the label.
-            semanticsLabel: 'Adım ilerlemesi: $count / ${steps.length}',
+            semanticsLabel: context.l10n.stepsProgressLabel(count, steps.length),
           ),
         ),
         const SizedBox(height: 4),
@@ -516,28 +517,28 @@ class RunStatusBar extends StatelessWidget {
         return (
           Icons.info_outline_rounded,
           _kSubtitle,
-          hasProblem ? "Kodunu yaz ve Çalıştır'a bas. Beklenen çıktı Görev kartında." : "Kodunu yaz ve Çalıştır'a bas.",
+          hasProblem ? context.l10n.statusIdleWithTask : context.l10n.statusIdle,
           null,
           null,
         );
       case RunPhase.running:
-        return (Icons.play_circle_outline_rounded, _kSubtitle, 'Program çalışıyor…', null, null);
+        return (Icons.play_circle_outline_rounded, _kSubtitle, context.l10n.statusRunning, null, null);
       case RunPhase.grading:
-        return (Icons.hourglass_top_rounded, _kSubtitle, 'Çıktın kontrol ediliyor…', null, null);
+        return (Icons.hourglass_top_rounded, _kSubtitle, context.l10n.statusGrading, null, null);
       case RunPhase.gradeFailed:
-        return (Icons.cloud_off_rounded, _kGentle, 'Kodun değerlendirilemedi. Tekrar çalıştırmayı dene.', null, null);
+        return (Icons.cloud_off_rounded, _kGentle, context.l10n.statusGradeFailed, null, null);
       case RunPhase.graded:
         break;
     }
 
     final o = outcome!;
     if (o.status == 'COMPILE_ERROR') {
-      final where = errorLine > 0 ? ' $errorLine. satıra bak.' : '';
+      final where = errorLine > 0 ? context.l10n.statusLookAtLine(errorLine) : '';
       return (
         Icons.build_circle_outlined,
         _kGentle,
-        'Kod henüz derlenmiyor.$where Derleyicinin mesajı terminalde.',
-        'Terminal',
+        context.l10n.statusCompileError(where),
+        context.l10n.terminal,
         onShowTerminal,
       );
     }
@@ -545,37 +546,37 @@ class RunStatusBar extends StatelessWidget {
       return (
         Icons.build_circle_outlined,
         _kGentle,
-        'Program bir hatayla durdu ya da 10 saniyede bitmedi. Ayrıntı terminalde.',
-        'Terminal',
+        context.l10n.statusRuntimeError,
+        context.l10n.terminal,
         onShowTerminal,
       );
     }
     if (!hasProblem || o.expectedOutput == null) {
-      return (Icons.check_circle_outline_rounded, _kSubtitle, 'Program çalıştı.', null, null);
+      return (Icons.check_circle_outline_rounded, _kSubtitle, context.l10n.statusRan, null, null);
     }
     if (o.passed) {
       final note = switch (o.gradeCheck) {
-        'contains' => ' Beklenen çıktı, yazdırdıklarının içinde bulundu.',
-        'case' => ' Büyük/küçük harf farkı önemsenmedi.',
+        'contains' => context.l10n.statusNoteContains,
+        'case' => context.l10n.statusNoteCase,
         _ => '',
       };
-      final points = o.newlyCompleted ? ' +10 puan' : '';
+      final points = o.newlyCompleted ? context.l10n.statusPoints : '';
       switch (PreferencesScope.celebrationOf(context)) {
         case 'full':
-          return (Icons.celebration_rounded, _kSuccess, 'Tebrikler! Problemi tamamladın!$points 🎉$note', null, null);
+          return (Icons.celebration_rounded, _kSuccess, context.l10n.statusSolvedFull(points, note), null, null);
         case 'quiet':
-          return (Icons.check_rounded, _kSuccess, 'Doğru! Problemi tamamladın.$points$note', null, null);
+          return (Icons.check_rounded, _kSuccess, context.l10n.statusSolvedQuiet(points, note), null, null);
         default:
-          return (Icons.check_rounded, _kSubtitle, 'Doğru.$points$note', null, null);
+          return (Icons.check_rounded, _kSubtitle, context.l10n.statusSolvedOff(points, note), null, null);
       }
     }
     final diff = o.diff!;
-    final detail = diff.detail();
+    final detail = diff.detail(context.l10n);
     return (
       Icons.compare_arrows_rounded,
       _kAccent,
-      detail == null ? diff.summary() : '${diff.summary()} $detail',
-      'Farkı göster',
+      detail == null ? diff.summary(context.l10n) : '${diff.summary(context.l10n)} $detail',
+      context.l10n.showDifference,
       onShowComparison,
     );
   }
@@ -597,20 +598,20 @@ class ComparisonView extends StatelessWidget {
   Widget build(BuildContext context) {
     final expected = outcome?.expectedOutput ?? expectedOutput;
     if (expected == null) {
-      return _message('Bu kod için karşılaştırılacak bir beklenen çıktı yok.');
+      return _message(context.l10n.compareNoExpected);
     }
     final o = outcome;
     if (o == null) {
-      return _message('Kodunu çalıştırdığında çıktın burada beklenen çıktıyla satır satır karşılaştırılır.');
+      return _message(context.l10n.compareBeforeRun);
     }
     if (o.status != 'SUCCESS') {
-      return _message('Program çıktı üretemeden durdu. Hata mesajı Terminal sekmesinde.');
+      return _message(context.l10n.compareStopped);
     }
     final diff = o.diff!;
 
     final header = o.passed
-        ? 'Çıktın beklenen çıktıyla eşleşiyor.'
-        : [diff.summary(), if (diff.detail() != null) diff.detail()!].join(' ');
+        ? context.l10n.compareMatches
+        : [diff.summary(context.l10n), if (diff.detail(context.l10n) != null) diff.detail(context.l10n)!].join(' ');
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
@@ -632,10 +633,10 @@ class ComparisonView extends StatelessWidget {
             children: [
               TableRow(children: [
                 const SizedBox(),
-                _headerCell('Beklenen'),
-                _headerCell('Senin çıktın'),
+                _headerCell(context.l10n.compareExpected),
+                _headerCell(context.l10n.compareYours),
               ]),
-              for (final line in diff.lines) _row(line),
+              for (final line in diff.lines) _row(line, context.l10n),
             ],
           ),
         ],
@@ -643,36 +644,36 @@ class ComparisonView extends StatelessWidget {
     );
   }
 
-  TableRow _row(DiffLine line) {
+  TableRow _row(DiffLine line, AppLocalizations l) {
     final same = line.status == LineStatus.same;
     final bg = same ? Colors.transparent : const Color(0xFFF59E0B).withValues(alpha: 0.14);
     return TableRow(
       decoration: BoxDecoration(color: bg),
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          padding: EdgeInsets.symmetric(vertical: 2),
           child: Row(
             children: [
               Icon(same ? Icons.check_rounded : Icons.close_rounded,
-                  size: 12, color: same ? const Color(0xFF6EE7B7) : const Color(0xFFFDBA74)),
-              const SizedBox(width: 2),
+                  size: 12, color: same ? Color(0xFF6EE7B7) : Color(0xFFFDBA74)),
+              SizedBox(width: 2),
               Text('${line.number}', style: _mono.copyWith(fontSize: 11, color: Colors.white38)),
             ],
           ),
         ),
-        _cell(line.expected, missingText: '(fazla satır)', color: same ? Colors.white70 : const Color(0xFF86EFAC)),
-        _cell(line.actual, missingText: '(eksik satır)', color: same ? Colors.white70 : const Color(0xFFFDBA74)),
+        _cell(line.expected, l, missingText: l.compareExtraLine, color: same ? Colors.white70 : Color(0xFF86EFAC)),
+        _cell(line.actual, l, missingText: l.compareMissingLine, color: same ? Colors.white70 : const Color(0xFFFDBA74)),
       ],
     );
   }
 
-  Widget _cell(String? text, {required String missingText, required Color color}) {
+  Widget _cell(String? text, AppLocalizations l, {required String missingText, required Color color}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       child: text == null
           ? Text(missingText, style: _mono.copyWith(color: Colors.white38, fontStyle: FontStyle.italic, fontSize: 12))
           // Spaces shown as · so a missing or extra space is visible.
-          : Text(text.isEmpty ? '(boş satır)' : text.replaceAll(' ', '·'), style: _mono.copyWith(color: color)),
+          : Text(text.isEmpty ? l.compareEmptyLine : text.replaceAll(' ', '·'), style: _mono.copyWith(color: color)),
     );
   }
 

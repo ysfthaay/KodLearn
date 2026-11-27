@@ -9,6 +9,7 @@ import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
 import 'tap_target.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // Design tokens.
 Color get _kAccent => kod.accent;
@@ -66,7 +67,7 @@ class OnboardingTour {
       context: context,
       barrierColor: Colors.black.withOpacity(0.55),
       barrierDismissible: false,
-      barrierLabel: 'Tur',
+      barrierLabel: context.l10n.tourLabel,
       transitionDuration: const Duration(milliseconds: 260),
       transitionBuilder: (ctx, anim, _, child) {
         final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
@@ -109,49 +110,39 @@ class _TourStep {
   });
 }
 
-const _kSteps = <_TourStep>[
+/// The tour, in the current language.
+List<_TourStep> _stepsFor(AppLocalizations l) => [
   _TourStep(
     icon: Icons.menu_book_rounded,
-    title: 'Konuları keşfet',
-    body:
-        "Sol kenardaki 'C Programlama' menüsünden bölümleri açabilir, her "
-        "konunun teori sayfasına gidebilirsin.",
-    highlight: 'Bu menüden konuları keşfet',
+    title: l.tourTopicsTitle,
+    body: l.tourTopicsBody,
+    highlight: l.tourTopicsHighlight,
   ),
   _TourStep(
     icon: Icons.code_rounded,
-    title: 'Problemleri çöz',
-    body:
-        "Merkezdeki problem listesinden seçtiğin soruyu açıp editörde C "
-        "kodunu yaz. Her doğru cevap puan kazandırır.",
-    highlight: 'Problemleri buradan çöz',
+    title: l.tourProblemsTitle,
+    body: l.tourProblemsBody,
+    highlight: l.tourProblemsHighlight,
   ),
   _TourStep(
     icon: Icons.chat_bubble_outline_rounded,
-    title: "Koda'ya sor",
-    body:
-        "Editörde takılırsan sağdaki Koda asistanına soru sorabilir, "
-        "'İpucu Al' butonuyla satır bazında ipucu isteyebilirsin.",
-    highlight: "Koda'ya soru sor",
+    title: l.tourKodaTitle,
+    body: l.tourKodaBody,
+    highlight: l.tourKodaHighlight,
   ),
   _TourStep(
     icon: Icons.local_fire_department_rounded,
-    title: 'Serini koru',
-    body:
-        "Her gün uğradığında günlük seri büyür. Sağ kenardaki ateş simgesi "
-        "kaç gün üst üste çalıştığını gösterir.",
-    highlight: 'Kazandıkça seri büyür',
+    title: l.tourStreakTitle,
+    body: l.tourStreakBody,
+    highlight: l.tourStreakHighlight,
   ),
   // Phase 8: an optional, judgement-free way in to the accessibility
   // presets. Never asks about a diagnosis.
   _TourStep(
     icon: Icons.tune_rounded,
-    title: 'Nasıl çalışmayı seversin?',
-    body:
-        "İstersen bir ya da birkaç mod seç; hemen uygulanır. Bunlar bir tanı ya da etiket değil, "
-        "yalnızca KodLearn'ün görünüşünü ve davranışını değiştirir. Erişilebilirlik sayfasından "
-        "istediğin zaman değiştirebilirsin.",
-    highlight: 'Seçmek tamamen isteğe bağlı',
+    title: l.tourModesTitle,
+    body: l.tourModesBody,
+    highlight: l.tourModesHighlight,
     showsPresets: true,
   ),
 ];
@@ -176,9 +167,9 @@ class _PresetChoices extends StatelessWidget {
               dense: true,
               activeColor: _kAccent,
               secondary: Icon(preset.icon, color: _kAccent),
-              title: Text(preset.title,
+              title: Text(preset.titleIn(context.l10n),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: _kText)),
-              subtitle: Text(preset.description, style: TextStyle(fontSize: 12, color: _kSubtitle)),
+              subtitle: Text(preset.descriptionIn(context.l10n), style: TextStyle(fontSize: 12, color: _kSubtitle)),
             ),
         ],
       ),
@@ -198,7 +189,8 @@ class _TourSheetState extends State<_TourSheet> {
   int _index = 0;
   bool _finishing = false;
 
-  bool get _isLast => _index >= _kSteps.length - 1;
+  List<_TourStep> get steps => _stepsFor(context.l10n);
+  bool get _isLast => _index >= steps.length - 1;
 
   Future<void> _close() async {
     if (_finishing) return;
@@ -218,7 +210,7 @@ class _TourSheetState extends State<_TourSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final step = _kSteps[_index];
+    final step = steps[_index];
     return Stack(
       children: [
         // Extra backdrop blur on top of the showGeneralDialog dim.
@@ -311,7 +303,7 @@ class _TourSheetState extends State<_TourSheet> {
                                         borderRadius: BorderRadius.circular(999),
                                       ),
                                       child: Text(
-                                        '${_index + 1} / ${_kSteps.length}',
+                                        context.l10n.tourStepOf(_index + 1, steps.length),
                                         style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w700,
@@ -373,7 +365,7 @@ class _TourSheetState extends State<_TourSheet> {
                         // Step indicator pills.
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(_kSteps.length, (i) {
+                          children: List.generate(steps.length, (i) {
                             final active = i == _index;
                             return AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
@@ -409,7 +401,7 @@ class _TourSheetState extends State<_TourSheet> {
                               child: Text(
                                 // On the optional last step, skipping is a
                                 // normal answer, so it says so.
-                                _isLast ? 'Şimdilik geç' : 'Atla',
+                                _isLast ? context.l10n.tourSkipForNow : context.l10n.tourSkip,
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
@@ -497,7 +489,7 @@ class _NextButtonState extends State<_NextButton> {
                 )
               else
                 Text(
-                  widget.isLast ? 'Hadi başlayalım' : 'İleri',
+                  widget.isLast ? context.l10n.tourStart : context.l10n.tourNext,
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

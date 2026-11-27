@@ -25,9 +25,9 @@ class _Item {
   final List<(Object, String)>? choiceLabels; // (value, label); null → on/off switch
   const _Item(this.key, this.title, this.description, {this.available = false, this.choiceLabels});
 
-  String labelFor(Object value) {
+  String labelFor(Object value, AppLocalizations l) {
     final labels = choiceLabels;
-    if (labels == null) return value == true ? 'Açık' : 'Kapalı';
+    if (labels == null) return value == true ? l.choiceOn : l.choiceOff;
     for (final (choice, label) in labels) {
       if (choice == value) return label;
     }
@@ -42,166 +42,166 @@ class _Group {
   const _Group(this.title, this.icon, this.items);
 }
 
-const _groups = <_Group>[
-  _Group('Görünüm ve hareket', Icons.visibility_rounded, [
-    // Title, description and "Sistem" come from the translation files
-    // (see _ItemRow); the other rows move there in i18n Phase 1.
+/// All settings rows, in the current language. Language names are never
+/// translated, so a learner can always find their own.
+List<_Group> _groupsFor(AppLocalizations l) => [
+  _Group(l.setGroupLook, Icons.visibility_rounded, [
     _Item(
       'language',
-      'Dil',
-      '',
+      l.languageTitle,
+      l.languageDescription,
       available: true,
-      choiceLabels: [('system', 'Sistem'), ('tr', 'Türkçe'), ('en', 'English'), ('de', 'Deutsch')],
+      choiceLabels: [('system', l.languageSystem), for (final (code, name) in kAppLanguages) (code, name)],
     ),
     _Item(
       'theme',
-      'Tema',
-      'Koyu tema ışığa duyarlı gözleri dinlendirir. "Sistem" cihazının açık/koyu ayarını izler.',
+      l.setTheme,
+      l.setThemeDesc,
       available: true,
-      choiceLabels: [('system', 'Sistem'), ('light', 'Açık'), ('dark', 'Koyu')],
+      choiceLabels: [('system', l.choiceSystem), ('light', l.themeLight), ('dark', l.themeDark)],
     ),
     _Item(
       'textScale',
-      'Yazı boyutu',
-      'Tüm sayfalardaki yazıları büyütür.',
+      l.setTextSize,
+      l.setTextSizeDesc,
       available: true,
-      choiceLabels: [(1.0, 'Normal'), (1.15, 'Büyük'), (1.3, 'Çok büyük')],
+      choiceLabels: [(1.0, l.choiceNormal), (1.15, l.textLarge), (1.3, l.textXLarge)],
     ),
     _Item(
       'reduceMotion',
-      'Hareketi azalt',
-      'Sayfa geçişleri, kayarak gelen kartlar, videolar ve konfeti durur. "Sistem" cihazının ayarını izler.',
+      l.setReduceMotion,
+      l.setReduceMotionDesc,
       available: true,
-      choiceLabels: [('system', 'Sistem'), ('on', 'Açık'), ('off', 'Kapalı')],
+      choiceLabels: [('system', l.choiceSystem), ('on', l.choiceOn), ('off', l.choiceOff)],
     ),
-    _Item('calmVisuals', 'Sade görünüm', 'Arka plan videosu ve parıltılar olmaz, renkler yumuşar.', available: true),
+    _Item('calmVisuals', l.setCalmVisuals, l.setCalmVisualsDesc, available: true),
     _Item(
       'celebration',
-      'Doğru cevapta kutlama',
-      'Konfeti, sade bir ✓ mesajı ya da hiçbiri.',
+      l.setCelebration,
+      l.setCelebrationDesc,
       available: true,
-      choiceLabels: [('full', 'Konfeti'), ('quiet', 'Sade'), ('off', 'Kapalı')],
+      choiceLabels: [('full', l.celebrationConfetti), ('quiet', l.choicePlain), ('off', l.choiceOff)],
     ),
     _Item(
       'lineSpacing',
-      'Satır aralığı',
-      'Okumayı kolaylaştırmak için satırları açar.',
+      l.setLineSpacing,
+      l.setLineSpacingDesc,
       available: true,
-      choiceLabels: [('normal', 'Normal'), ('relaxed', 'Geniş')],
+      choiceLabels: [('normal', l.choiceNormal), ('relaxed', l.spacingRelaxed)],
     ),
     _Item(
       'readingFont',
-      'Okuma dostu yazı tipi',
-      'Lexend: okuma akıcılığı için tasarlanmış, harfleri daha kolay ayırt edilen bir yazı tipi.',
+      l.setReadingFont,
+      l.setReadingFontDesc,
       available: true,
     ),
   ]),
-  _Group('Odak', Icons.center_focus_strong_rounded, [
+  _Group(l.setGroupFocus, Icons.center_focus_strong_rounded, [
     _Item(
       'editorFocus',
-      'Sade editör',
-      "Editör, Koda paneli kapalı açılır; yalnızca görev, kod ve terminal görünür. Koda üst çubukta bir tık uzakta.",
+      l.setEditorFocus,
+      l.setEditorFocusDesc,
       available: true,
     ),
     _Item(
       'simpleDashboard',
-      'Tek kartlık ana ekran',
-      'Ana ekranda yalnızca sıradaki problem büyük bir kartta gösterilir. Tüm liste bir tık uzakta.',
+      l.setSimpleDashboard,
+      l.setSimpleDashboardDesc,
       available: true,
     ),
     _Item(
       'currentLineHighlight',
-      'Bulunduğun satırı vurgula',
-      'Editörde imlecin olduğu satır hafifçe renklenir; yerini kaybetmezsin.',
+      l.setLineHighlight,
+      l.setLineHighlightDesc,
       available: true,
     ),
     _Item(
       'taskCardOpen',
-      'Görev kartı açık başlasın',
-      'Editörde görev metni ve beklenen çıktı en üstte açık durur.',
+      l.setTaskCardOpen,
+      l.setTaskCardOpenDesc,
       available: true,
     ),
     _Item(
       'focusTimer',
-      'Odak zamanlayıcısı',
-      'Editörde üst çubuğa sakin bir sayaç ekler. Sen başlatırsın; dakika dakika ilerler, molada kalkmanı önerir. Durdurmanın cezası yok.',
+      l.setFocusTimer,
+      l.setFocusTimerDesc,
       available: true,
-      choiceLabels: [('off', 'Kapalı'), ('15-5', '15 / 5 dk'), ('25-5', '25 / 5 dk')],
+      choiceLabels: [('off', l.choiceOff), ('15-5', l.timer15), ('25-5', l.timer25)],
     ),
     _Item(
       'movementReminder',
-      'Hareket molası hatırlatıcısı',
-      '40 dakika kesintisiz kod yazınca kısa bir mola önerir. 5 dakikalık ara molayı sıfırlar.',
+      l.setMovementReminder,
+      l.setMovementReminderDesc,
       available: true,
     ),
   ]),
-  _Group('Koda ve ipuçları', Icons.chat_bubble_outline_rounded, [
+  _Group(l.setGroupKoda, Icons.chat_bubble_outline_rounded, [
     _Item(
       'kodaTone',
-      'Koda\'nın üslubu',
-      'Sade: kısa, düz, somut cümleler; emoji, deyim ya da abartılı övgü yok. Sıcak: cesaretlendirici öğretmen.',
+      l.setKodaTone,
+      l.setKodaToneDesc,
       available: true,
-      choiceLabels: [('warm', 'Sıcak'), ('plain', 'Sade')],
+      choiceLabels: [('warm', l.toneWarm), ('plain', l.tonePlain)],
     ),
     _Item(
       'kodaLength',
-      'Cevap uzunluğu',
-      'Kısa: en fazla 2–3 cümle.',
+      l.setKodaLength,
+      l.setKodaLengthDesc,
       available: true,
-      choiceLabels: [('normal', 'Normal'), ('short', 'Kısa')],
+      choiceLabels: [('normal', l.choiceNormal), ('short', l.lengthShort)],
     ),
     _Item(
       'progressiveHints',
-      'İpuçları teker teker',
-      'Önce yönlendirme, sonra satır, sonra neyin yanlış olduğu. Kodu hiç vermez; sonrakini sen istersin.',
+      l.setProgressiveHints,
+      l.setProgressiveHintsDesc,
       available: true,
     ),
     _Item(
       'stepChecklists',
-      'Adım adım problemler',
-      'Görev kartında problem 3-5 küçük adıma bölünür; işaretledikçe ilerleme çubuğu dolar. Koda sıradaki adıma odaklanır.',
+      l.setStepChecklists,
+      l.setStepChecklistsDesc,
       available: true,
     ),
     _Item(
       'showToasts',
-      'Bilgi mesajları',
-      'Örneğin "Son oturum" bildirimi. Hata mesajları her zaman gösterilir.',
+      l.setShowToasts,
+      l.setShowToastsDesc,
       available: true,
     ),
     _Item(
       'rotateTips',
-      'İpucu kartı kendiliğinden değişsin',
-      'Kapalıyken ipucu sen istediğinde değişir.',
+      l.setRotateTips,
+      l.setRotateTipsDesc,
       available: true,
     ),
   ]),
-  _Group('Baskıyı azalt', Icons.spa_rounded, [
-    _Item('showStreak', 'Günlük seriyi göster', 'Kapalıyken seri sayacı ve gün noktaları görünmez.', available: true),
+  _Group(l.setGroupPressure, Icons.spa_rounded, [
+    _Item('showStreak', l.setShowStreak, l.setShowStreakDesc, available: true),
     _Item(
       'restDays',
-      'Dinlenme günü',
-      'Haftada bir gün ara vermek seriyi bozmaz. O gün haftalık satırda ay simgesiyle görünür.',
+      l.setRestDays,
+      l.setRestDaysDesc,
       available: true,
     ),
-    _Item('showLeaderboard', 'Liderlik tablosunu göster', 'Kapalıyken sıralama kartı görünmez.', available: true),
+    _Item('showLeaderboard', l.setShowLeaderboard, l.setShowLeaderboardDesc, available: true),
     _Item(
       'hideMeFromLeaderboard',
-      'Beni sıralamada gösterme',
-      'Adın liderlik tablosunda kimseye görünmez; sıralama senden sonrakilerle devam eder.',
+      l.setHideMe,
+      l.setHideMeDesc,
       available: true,
     ),
   ]),
-  _Group('Okuma', Icons.record_voice_over_rounded, [
+  _Group(l.setGroupReading, Icons.record_voice_over_rounded, [
     _Item(
       'readAloud',
-      'Sesli okuma',
-      "Görev metninin ve Koda'nın cevaplarının yanına bir hoparlör düğmesi ekler; tarayıcının Türkçe sesiyle okur. Metin cihazından çıkmaz. Cihazında Türkçe ses yoksa düğme görünmez.",
+      l.setReadAloud,
+      l.setReadAloudDesc,
       available: true,
     ),
   ]),
 ];
 
-Iterable<_Item> get _allItems => _groups.expand((g) => g.items);
+Iterable<_Item> _allItemsFor(AppLocalizations l) => _groupsFor(l).expand((g) => g.items);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ─────────────────────────────────────────────────────────────────────────────
@@ -216,17 +216,17 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final prefs = PreferencesScope.of(context);
     final changed = prefs.toMap().length;
-    final activePresets = kPreferencePresets.where(prefs.presetActive).map((p) => p.title).toList();
+    final activePresets = kPreferencePresets.where(prefs.presetActive).map((p) => p.titleIn(context.l10n)).toList();
 
     return KodPageLayout(
       banner: PageBanner(
         leading: const BannerIconTile(icon: Icons.accessibility_new_rounded),
-        title: 'Erişilebilirlik',
-        subtitle: "KodLearn'ü sana uygun hâle getir. Değişiklikler hemen uygulanır.",
+        title: context.l10n.pageAccessibility,
+        subtitle: context.l10n.setBannerSubtitle,
         actions: [
           BannerButton(
             icon: Icons.restart_alt_rounded,
-            label: 'Varsayılanlara dön',
+            label: context.l10n.setResetDefaults,
             onPressed: changed == 0 ? null : () => _confirmReset(context),
           ),
         ],
@@ -234,20 +234,20 @@ class SettingsPage extends StatelessWidget {
           stats: [
             BannerStat(
               icon: Icons.tune_rounded,
-              label: 'Açık modlar',
-              value: activePresets.isEmpty ? 'Yok' : activePresets.join(', '),
+              label: context.l10n.setActiveModes,
+              value: activePresets.isEmpty ? context.l10n.none : activePresets.join(', '),
             ),
             BannerStat(
               icon: Icons.edit_note_rounded,
-              label: 'Değişen ayar',
-              value: changed == 0 ? 'Varsayılan' : '$changed',
+              label: context.l10n.setChangedCount,
+              value: changed == 0 ? context.l10n.setDefault : '$changed',
             ),
           ],
         ),
       ),
       panel: (scrollable) => ContentPanel(
-        title: 'Ayarlar',
-        subtitle: 'Hazır modlar ve tüm erişilebilirlik ayarları',
+        title: context.l10n.setSettings,
+        subtitle: context.l10n.setSettingsHint,
         scrollable: scrollable,
         child: _SettingsContent(prefs: prefs),
       ),
@@ -266,14 +266,14 @@ class SettingsPage extends StatelessWidget {
         backgroundColor: kod.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: Text(
-          'Varsayılanlara dön',
+          context.l10n.setResetDefaults,
           style: TextStyle(fontWeight: FontWeight.bold, color: _kText),
         ),
-        content: Text('Tüm erişilebilirlik ayarların ilk hâline döner.', style: TextStyle(color: _kSubtitle)),
+        content: Text(context.l10n.setResetBody, style: TextStyle(color: _kSubtitle)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
+            child: Text(context.l10n.cancel, style: TextStyle(color: _kSubtitle)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -282,7 +282,7 @@ class SettingsPage extends StatelessWidget {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('Sıfırla'),
+            child: Text(context.l10n.setReset),
           ),
         ],
       ),
@@ -298,13 +298,14 @@ class _SettingsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final groups = _groupsFor(context.l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader(Icons.auto_awesome_rounded, 'Hazır Modlar'),
+        SectionHeader(Icons.auto_awesome_rounded, context.l10n.setPresets),
         const SizedBox(height: 4),
         Text(
-          'Bir mod birkaç ayarı birlikte açar. İstediğin kadar modu birleştirebilir, sonra tek tek değiştirebilirsin.',
+          context.l10n.setPresetsDesc,
           style: TextStyle(fontSize: 12, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.45)),
         ),
         const SizedBox(height: 12),
@@ -337,9 +338,9 @@ class _SettingsContent extends StatelessWidget {
           },
         ),
         const SizedBox(height: 24),
-        for (var i = 0; i < _groups.length; i++) ...[
+        for (var i = 0; i < groups.length; i++) ...[
           if (i > 0) const SizedBox(height: 12),
-          _GroupCard(group: _groups[i], prefs: prefs),
+          _GroupCard(group: groups[i], prefs: prefs),
         ],
       ],
     );
@@ -356,7 +357,7 @@ class _PresetChip extends StatelessWidget {
     return Semantics(
       button: true,
       toggled: active,
-      label: '${preset.title}. ${preset.description}',
+      label: '${preset.titleIn(context.l10n)}. ${preset.descriptionIn(context.l10n)}',
       excludeSemantics: true,
       child: GlassCard(
         borderColor: active ? _kAccent : null,
@@ -401,7 +402,7 @@ class _PresetChip extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    active ? 'AÇIK' : 'HAZIR MOD',
+                    active ? context.l10n.presetBadgeOn : context.l10n.presetBadge,
                     style: TextStyle(
                       fontSize: 11,
                       color: active ? _kAccent : _kSubtitle,
@@ -411,11 +412,11 @@ class _PresetChip extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    preset.title,
+                    preset.titleIn(context.l10n),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _kText),
                   ),
                   const SizedBox(height: 6),
-                  Text(preset.description, style: TextStyle(fontSize: 12, color: _kSubtitle, height: 1.45)),
+                  Text(preset.descriptionIn(context.l10n), style: TextStyle(fontSize: 12, color: _kSubtitle, height: 1.45)),
                 ],
               ),
             ),
@@ -452,7 +453,7 @@ class _GroupCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      '$changed değişti',
+                      context.l10n.setGroupChanged(changed),
                       style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kAccent),
                     ),
                   ),
@@ -470,6 +471,25 @@ class _GroupCard extends StatelessWidget {
   }
 }
 
+/// Roughly how wide a row's control is: a switch, or a segmented button
+/// whose segments grow with their labels (long in German, large text).
+double _controlWidth(BuildContext context, List<(Object, String)>? labels) {
+  if (labels == null) return 60;
+  final style = Theme.of(context).textTheme.labelLarge;
+  final scaler = MediaQuery.textScalerOf(context);
+  var width = 0.0;
+  for (final (_, label) in labels) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    width += painter.width + 26; // segment padding and divider
+  }
+  return width;
+}
+
 class _ItemRow extends StatelessWidget {
   final _Item item;
   final Object value;
@@ -477,16 +497,10 @@ class _ItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var labels = item.choiceLabels;
+    final labels = item.choiceLabels;
     final enabled = item.available;
-    var title = item.title;
-    var description = item.description;
-    if (item.key == 'language') {
-      final l = context.l10n;
-      title = l.languageTitle;
-      description = l.languageDescription;
-      labels = [('system', l.languageSystem), for (final (code, name) in kAppLanguages) (code, name)];
-    }
+    final title = item.title;
+    final description = item.description;
 
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -512,7 +526,7 @@ class _ItemRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  'Yakında',
+                  context.l10n.comingSoon,
                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: _kSubtitle),
                 ),
               ),
@@ -561,7 +575,7 @@ class _ItemRow extends StatelessWidget {
         builder: (context, c) {
           // Side by side when there's room; stacked when the row is narrow or
           // the text is scaled up, so nothing gets squeezed.
-          if (c.maxWidth > 520) {
+          if (c.maxWidth > 520 && c.maxWidth - 16 - _controlWidth(context, labels) >= 220) {
             return Row(
               children: [
                 Expanded(child: text),
@@ -595,7 +609,7 @@ class _ChangedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final changed = _allItems.where((i) => prefs.toMap().containsKey(i.key)).toList();
+    final changed = _allItemsFor(context.l10n).where((i) => prefs.toMap().containsKey(i.key)).toList();
     return GlassCard(
       borderColor: _kAccent.withValues(alpha: 0.3),
       child: Padding(
@@ -603,10 +617,10 @@ class _ChangedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(Icons.tune_rounded, 'Değişen Ayarlar'),
+            SectionHeader(Icons.tune_rounded, context.l10n.setChangedTitle),
             const SizedBox(height: 14),
             if (changed.isEmpty)
-              Text('Tüm ayarlar varsayılan.', style: TextStyle(fontSize: 12, color: _kSubtitle))
+              Text(context.l10n.setAllDefault, style: TextStyle(fontSize: 12, color: _kSubtitle))
             else
               for (final item in changed)
                 Padding(
@@ -633,11 +647,11 @@ class _ChangedCard extends StatelessWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: '${item.key == 'language' ? context.l10n.languageTitle : item.title}: ',
+                                text: '${item.title}: ',
                                 style: TextStyle(color: _kSubtitle),
                               ),
                               TextSpan(
-                                text: item.labelFor(prefs.get(item.key)),
+                                text: item.labelFor(prefs.get(item.key), context.l10n),
                                 style: TextStyle(fontWeight: FontWeight.w700, color: _kText),
                               ),
                             ],
@@ -660,31 +674,32 @@ class _ComingSoonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final upcoming = _allItems.where((i) => !i.available).length;
-    final ready = _allItems.length - upcoming;
+    final all = _allItemsFor(context.l10n);
+    final upcoming = all.where((i) => !i.available).length;
+    final ready = all.length - upcoming;
     return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(Icons.schedule_rounded, 'Yakında'),
+            SectionHeader(Icons.schedule_rounded, context.l10n.comingSoon),
             const SizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Hazır',
+                  context.l10n.ready,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
                 ),
-                Text('$ready/${_allItems.length}', style: TextStyle(fontSize: 11, color: _kSubtitle)),
+                Text('$ready/${all.length}', style: TextStyle(fontSize: 11, color: _kSubtitle)),
               ],
             ),
             const SizedBox(height: 6),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
-                value: ready / _allItems.length,
+                value: ready / all.length,
                 minHeight: 6,
                 backgroundColor: _kAccent.withValues(alpha: 0.12),
                 valueColor: AlwaysStoppedAnimation<Color>(_kAccent),
@@ -692,7 +707,7 @@ class _ComingSoonCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              '"Yakında" yazan $upcoming ayar henüz hazır değil. Bir mod seçersen onlar da kaydedilir ve hazır olduklarında kendiliğinden çalışır.',
+              context.l10n.setComingSoonDesc(upcoming),
               style: TextStyle(fontSize: 12, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.5)),
             ),
           ],
@@ -713,7 +728,7 @@ class _ShortcutCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(Icons.keyboard_rounded, 'Kısayol'),
+            SectionHeader(Icons.keyboard_rounded, context.l10n.setShortcut),
             const SizedBox(height: 12),
             Wrap(
               spacing: 6,
@@ -737,7 +752,7 @@ class _ShortcutCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Her sayfadan bu ekrana gelmek için kısayola bas ve "Erişilebilirlik" yaz.',
+              context.l10n.setShortcutDesc,
               style: TextStyle(fontSize: 12, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.5)),
             ),
           ],

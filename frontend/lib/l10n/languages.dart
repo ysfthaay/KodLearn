@@ -31,3 +31,12 @@ String currentLanguage(BuildContext context) => Localizations.localeOf(context).
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
+
+/// Problem difficulty as shown to the learner. The stored value stays the
+/// Turkish word ("Kolay", "Orta", "Zor"), which colours and filters use.
+String difficultyLabel(AppLocalizations l, String difficulty) => switch (difficulty) {
+      'Kolay' => l.difficultyEasy,
+      'Orta' => l.difficultyMedium,
+      'Zor' => l.difficultyHard,
+      _ => difficulty,
+    };

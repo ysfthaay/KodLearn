@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 Color get _kAccent => kod.accent;
 Color get _kText => kod.ink;
@@ -56,7 +58,7 @@ class ActivityHeatmap extends StatelessWidget {
     }
 
     // Months row — show a label above each column where the month changes.
-    final monthLabels = _monthLabels(firstMonday, weeks);
+    final monthLabels = _monthLabels(context, firstMonday, weeks);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +66,7 @@ class ActivityHeatmap extends StatelessWidget {
         Row(
           children: [
             Text(
-              'Aktivite',
+              context.l10n.activity,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
@@ -76,7 +78,7 @@ class ActivityHeatmap extends StatelessWidget {
             // narrow screens or with large text.
             Expanded(
               child: Text(
-                'Son 12 ay · $totalContrib aktivite',
+                context.l10n.activityLastYear(totalContrib),
                 textAlign: TextAlign.end,
                 style: TextStyle(
                   fontSize: 11,
@@ -140,7 +142,7 @@ class ActivityHeatmap extends StatelessWidget {
                                 ? Colors.transparent
                                 : _intensityColor(count, maxCount),
                             tooltip:
-                                '${_friendlyDate(cellDate)} • $count aktivite',
+                                context.l10n.activityOnDay(_friendlyDate(context, cellDate), count),
                             outline: isFuture
                                 ? null
                                 : kod.ink.withValues(alpha: 0.04),
@@ -157,7 +159,7 @@ class ActivityHeatmap extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    'Az',
+                    context.l10n.activityLess,
                     style: TextStyle(fontSize: 10, color: _kSubtitle),
                   ),
                   const SizedBox(width: 6),
@@ -172,7 +174,7 @@ class ActivityHeatmap extends StatelessWidget {
                     ),
                   const SizedBox(width: 2),
                   Text(
-                    'Çok',
+                    context.l10n.activityMore,
                     style: TextStyle(fontSize: 10, color: _kSubtitle),
                   ),
                 ],
@@ -193,25 +195,20 @@ class ActivityHeatmap extends StatelessWidget {
     return '$y-$m-$day';
   }
 
-  String _friendlyDate(DateTime d) {
-    const months = [
-      'Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara',
-    ];
-    return '${d.day} ${months[d.month - 1]} ${d.year}';
-  }
+  /// "26 Kas 2026" / "Nov 26, 2026" / "26. Nov. 2026", in the app's language.
+  String _friendlyDate(BuildContext context, DateTime d) =>
+      DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(d);
 
   /// Returns the month abbreviation for column `i` ONLY if it's the first
   /// column of that month (so labels don't repeat).
-  List<String?> _monthLabels(DateTime firstMonday, int weeks) {
-    const months = [
-      'Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara',
-    ];
+  List<String?> _monthLabels(BuildContext context, DateTime firstMonday, int weeks) {
+    final month = DateFormat.MMM(Localizations.localeOf(context).toLanguageTag());
     final out = List<String?>.filled(weeks, null);
     int? lastMonth;
     for (int w = 0; w < weeks; w++) {
       final colStart = firstMonday.add(Duration(days: w * 7));
       if (lastMonth != colStart.month) {
-        out[w] = months[colStart.month - 1];
+        out[w] = month.format(colStart);
         lastMonth = colStart.month;
       }
     }

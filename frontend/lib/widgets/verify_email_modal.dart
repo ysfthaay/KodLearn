@@ -7,6 +7,7 @@ import 'notify.dart';
 import 'staggered_fade_in.dart';
 import 'tap_target.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // Design tokens — matched to the rest of the app.
 Color get _kAccent => kod.accent;
@@ -89,7 +90,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
     } else {
       showMessage(
         context,
-        'Henüz doğrulanmamış görünüyor — mailindeki linke tıkladığından emin ol.',
+        context.l10n.verifyNotYet,
         kind: MessageKind.error,
       );
     }
@@ -103,12 +104,12 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
     try {
       await FirebaseAuth.instance.currentUser?.sendEmailVerification();
       if (!mounted) return;
-      showMessage(context, 'Doğrulama maili tekrar gönderildi.', kind: MessageKind.success);
+      showMessage(context, context.l10n.verifyResent, kind: MessageKind.success);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = e.code == 'too-many-requests'
-          ? 'Çok sık deneme yapıldı. Birkaç dakika sonra tekrar dene.'
-          : (e.message ?? 'Bir hata oluştu'));
+          ? context.l10n.authTooMany
+          : (e.message ?? context.l10n.errorGeneric));
     } finally {
       if (mounted) setState(() => _isResending = false);
     }
@@ -177,7 +178,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               StaggeredChild(
                 index: 1,
                 child: Text(
-                  'E-postanı Doğrula',
+                  context.l10n.verifyTitle,
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -190,7 +191,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               StaggeredChild(
                 index: 2,
                 child: Text(
-                  'Doğrulama bağlantısını şu adrese gönderdik:',
+                  context.l10n.verifySentTo,
                   style: TextStyle(fontSize: 12, color: _kSubtitle),
                   textAlign: TextAlign.center,
                 ),
@@ -219,8 +220,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               StaggeredChild(
                 index: 4,
                 child: Text(
-                  'Mailindeki linke tıkladıktan sonra "Doğruladım" butonuna bas — '
-                  'doğrulamayı algıladığımızda otomatik devam edeceğiz.',
+                  context.l10n.verifyHowTo,
                   style: TextStyle(fontSize: 12, color: _kSubtitle, height: 1.5),
                   textAlign: TextAlign.center,
                 ),
@@ -256,7 +256,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               StaggeredChild(
                 index: 5,
                 child: _PrimaryButton(
-                  label: _isChecking ? 'Kontrol ediliyor…' : 'Doğruladım, kontrol et',
+                  label: _isChecking ? context.l10n.verifyChecking : context.l10n.verifyDone,
                   icon: Icons.refresh_rounded,
                   isLoading: _isChecking,
                   onTap: _isChecking ? null : _manualCheck,
@@ -281,7 +281,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                               )
                             : Icon(Icons.outgoing_mail, size: 16, color: _kAccent),
                         label: Text(
-                          'Tekrar gönder',
+                          context.l10n.verifyResend,
                           style: TextStyle(
                             color: _kAccent,
                             fontWeight: FontWeight.w600,
@@ -307,7 +307,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                           color: _kSubtitle,
                         ),
                         label: Text(
-                          'Çıkış yap',
+                          context.l10n.signOut,
                           style: TextStyle(
                             color: _kSubtitle,
                             fontWeight: FontWeight.w600,

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../data/course_content.dart';
 import '../data/problems.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Odak Modu pieces for the dashboard (docs/accessibility-plan.md, Phase 2):
@@ -23,12 +25,10 @@ Color _difficultyColor(String d) => switch (d) {
       _ => Colors.grey,
     };
 
-/// "Son düzenleme" style date: 26 Kas, 14:30 (no intl dependency).
-String formatShortDate(DateTime d) {
-  const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
-  final hh = d.hour.toString().padLeft(2, '0');
-  final mm = d.minute.toString().padLeft(2, '0');
-  return '${d.day} ${months[d.month - 1]}, $hh:$mm';
+/// "Last edited" style date in the app's language: 26 Kas 14:30 / Nov 26, 14:30.
+String formatShortDate(BuildContext context, DateTime d) {
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  return '${DateFormat.MMMd(locale).format(d)}, ${DateFormat.Hm(locale).format(d)}';
 }
 
 class NextStepCard extends StatelessWidget {
@@ -71,12 +71,12 @@ class NextStepCard extends StatelessWidget {
         const SizedBox(height: 10),
         Semantics(
           header: true,
-          child: Text('Açık olan tüm problemleri çözdün!',
+          child: Text(context.l10n.allOpenSolved,
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kText)),
         ),
         const SizedBox(height: 6),
         Text(
-          'Yeni problemler, bir bölümün kolay ve orta problemlerini bitirdikçe açılır. Tüm listeye bakabilirsin.',
+          context.l10n.allOpenSolvedBody,
           style: TextStyle(fontSize: 14, color: _kSubtitle, height: PreferencesScope.readingHeight(context, 1.5)),
         ),
       ],
@@ -89,7 +89,7 @@ class NextStepCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('SIRADAKİ ADIM',
+        Text(context.l10n.nextStepBadge,
             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kAccent, letterSpacing: 1)),
         const SizedBox(height: 8),
         Semantics(
@@ -103,7 +103,7 @@ class NextStepCard extends StatelessWidget {
           children: [
             _chip(chapter, _kSubtitle),
             _chip(p.topic, _kSubtitle),
-            _chip(p.difficulty, diffColor),
+            _chip(difficultyLabel(context.l10n, p.difficulty), diffColor),
           ],
         ),
         const SizedBox(height: 14),
@@ -122,7 +122,7 @@ class NextStepCard extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onStart,
               icon: Icon(hasDraft ? Icons.play_circle_rounded : Icons.play_arrow_rounded),
-              label: Text(hasDraft ? 'Devam et' : 'Başla',
+              label: Text(hasDraft ? context.l10n.continueAction : context.l10n.start,
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               style: FilledButton.styleFrom(
                 backgroundColor: Colors.transparent,
@@ -141,7 +141,7 @@ class NextStepCard extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              Text('Bölüm ilerlemesi',
+              Text(context.l10n.chapterProgressShort,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kSubtitle)),
               const Spacer(),
               Text('$chapterDone/$chapterTotal',
@@ -156,7 +156,7 @@ class NextStepCard extends StatelessWidget {
               minHeight: 6,
               backgroundColor: _kAccent.withValues(alpha: 0.12),
               valueColor: AlwaysStoppedAnimation<Color>(_kAccent),
-              semanticsLabel: 'Bölüm ilerlemesi: $chapterDone / $chapterTotal',
+              semanticsLabel: context.l10n.chapterProgressLabel(chapterDone, chapterTotal),
             ),
           ),
         ],
@@ -183,7 +183,7 @@ class ResumeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final when = updatedAt == null ? '' : ' · ${formatShortDate(updatedAt!)}';
+    final when = updatedAt == null ? '' : ' · ${formatShortDate(context, updatedAt!)}';
     return Material(
       color: _kAccent.withValues(alpha: 0.06),
       shape: RoundedRectangleBorder(
@@ -211,7 +211,7 @@ class ResumeCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Kaldığın yerden devam et',
+                    Text(context.l10n.resumeTitle,
                         style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: _kText)),
                     const SizedBox(height: 2),
                     Text('${problem.title}$when', style: TextStyle(fontSize: 12, color: _kSubtitle)),
@@ -219,7 +219,7 @@ class ResumeCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text('Devam et', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _kAccent)),
+              Text(context.l10n.continueAction, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _kAccent)),
               Icon(Icons.chevron_right_rounded, color: _kAccent),
             ],
           ),
@@ -243,24 +243,25 @@ class FocusTimerChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final (String label, IconData icon, bool active) = switch (timer.phase) {
-      'work' when timer.paused => ('Duraklatıldı · ${timer.minutesLeft} dk', Icons.pause_circle_outline_rounded, true),
-      'work' => ('Odak · ${timer.minutesLeft} dk', Icons.timer_outlined, true),
-      'workDone' => ('Mola zamanı', Icons.self_improvement_rounded, true),
-      'rest' => ('Mola · ${timer.minutesLeft} dk', Icons.self_improvement_rounded, true),
-      _ => ('Odak · ${timer.workMinutes} dk', Icons.timer_outlined, false),
+      'work' when timer.paused => (l.timerPaused(timer.minutesLeft), Icons.pause_circle_outline_rounded, true),
+      'work' => (l.timerFocus(timer.minutesLeft), Icons.timer_outlined, true),
+      'workDone' => (l.timerBreakTime, Icons.self_improvement_rounded, true),
+      'rest' => (l.timerBreak(timer.minutesLeft), Icons.self_improvement_rounded, true),
+      _ => (l.timerFocus(timer.workMinutes), Icons.timer_outlined, false),
     };
     final items = <(String, String)>[
-      if (timer.phase == 'idle') ('start', 'Odak süresini başlat (${timer.workMinutes} dk)'),
-      if (timer.phase == 'work' && !timer.paused) ('pause', 'Duraklat'),
-      if (timer.phase == 'work' && timer.paused) ('resume', 'Devam et'),
-      if (timer.phase == 'workDone') ('rest', 'Molaya başla (${timer.restMinutes} dk)'),
-      if (timer.phase == 'work') ('stop', 'Bitir'),
-      if (timer.phase == 'workDone') ('stop', 'Molayı atla'),
-      if (timer.phase == 'rest') ('stop', 'Molayı bitir'),
+      if (timer.phase == 'idle') ('start', l.timerStart(timer.workMinutes)),
+      if (timer.phase == 'work' && !timer.paused) ('pause', l.timerPause),
+      if (timer.phase == 'work' && timer.paused) ('resume', l.continueAction),
+      if (timer.phase == 'workDone') ('rest', l.timerStartBreak(timer.restMinutes)),
+      if (timer.phase == 'work') ('stop', l.timerFinish),
+      if (timer.phase == 'workDone') ('stop', l.timerSkipBreak),
+      if (timer.phase == 'rest') ('stop', l.timerEndBreak),
     ];
     return PopupMenuButton<String>(
-      tooltip: 'Odak zamanlayıcısı',
+      tooltip: l.setFocusTimer,
       onSelected: onAction,
       itemBuilder: (_) => [for (final (value, text) in items) PopupMenuItem(value: value, child: Text(text))],
       child: Container(
@@ -311,7 +312,7 @@ class KodaToggleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: unread ? "Koda panelini göster, yeni mesaj var" : 'Koda panelini göster',
+      label: unread ? context.l10n.kodaShowUnread : context.l10n.kodaShow,
       excludeSemantics: true,
       child: Material(
         color: _kAccent.withValues(alpha: 0.08),

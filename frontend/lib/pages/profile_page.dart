@@ -9,6 +9,7 @@ import '../widgets/activity_heatmap.dart';
 import '../widgets/kodlearn_page.dart';
 import '../widgets/notify.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Profile — same layout as the accessibility page and the dashboard
@@ -87,8 +88,8 @@ class _ProfilePageState extends State<ProfilePage> {
       if (mounted) {
         setState(() {
           _loadError = e is FirebaseException && e.code == 'permission-denied'
-              ? 'Profil verilerine erişim izni yok.'
-              : 'Profil yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+              ? context.l10n.profileNoAccess
+              : context.l10n.profileLoadFailed;
           _isLoading = false;
         });
       }
@@ -113,7 +114,7 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               TextButton(
                 onPressed: () => context.go('/dashboard'),
-                child: Text("Dashboard'a Dön", style: TextStyle(color: _kSubtitle)),
+                child: Text(context.l10n.backToDashboard, style: TextStyle(color: _kSubtitle)),
               ),
               const SizedBox(width: 8),
               ElevatedButton(
@@ -123,7 +124,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                child: const Text('Tekrar Dene'),
+                child: Text(context.l10n.tryAgain),
               ),
             ],
           ),
@@ -170,15 +171,15 @@ class _ProfilePageState extends State<ProfilePage> {
           backgroundColor: _kSurface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: Text(
-            'Profili Düzenle',
+            context.l10n.profileEdit,
             style: TextStyle(fontWeight: FontWeight.bold, color: _kText),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildInput(nameController, 'Ad', Icons.person_outline),
+              _buildInput(nameController, context.l10n.authFirstName, Icons.person_outline),
               const SizedBox(height: 12),
-              _buildInput(surnameController, 'Soyad', Icons.person_outline),
+              _buildInput(surnameController, context.l10n.authLastName, Icons.person_outline),
               const SizedBox(height: 20),
               Divider(color: _kText.withOpacity(0.1)),
               const SizedBox(height: 8),
@@ -190,7 +191,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     await _confirmDeleteAccount();
                   },
                   icon: Icon(Icons.delete_forever, color: _kDanger),
-                  label: Text('Hesabımı Sil', style: TextStyle(color: _kDanger)),
+                  label: Text(context.l10n.profileDeleteMine, style: TextStyle(color: _kDanger)),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(color: _kDanger),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -202,7 +203,7 @@ class _ProfilePageState extends State<ProfilePage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text('İptal', style: TextStyle(color: _kSubtitle)),
+              child: Text(context.l10n.cancel, style: TextStyle(color: _kSubtitle)),
             ),
             ElevatedButton(
               onPressed: isSaving
@@ -233,7 +234,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                     )
-                  : const Text('Kaydet'),
+                  : Text(context.l10n.save),
             ),
           ],
         ),
@@ -251,17 +252,17 @@ class _ProfilePageState extends State<ProfilePage> {
           children: [
             Icon(Icons.warning_rounded, color: _kDanger),
             SizedBox(width: 8),
-            Text('Hesabı Sil', style: TextStyle(color: _kDanger)),
+            Text(context.l10n.profileDeleteTitle, style: TextStyle(color: _kDanger)),
           ],
         ),
         content: Text(
-          'Hesabını silmek istediğine emin misin? Bu işlem geri alınamaz.',
+          context.l10n.profileDeleteBody,
           style: TextStyle(color: _kSubtitle),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Vazgeç', style: TextStyle(color: _kSubtitle)),
+            child: Text(context.l10n.cancel, style: TextStyle(color: _kSubtitle)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -269,7 +270,7 @@ class _ProfilePageState extends State<ProfilePage> {
               await _deleteAccount();
             },
             style: ElevatedButton.styleFrom(backgroundColor: _kDanger, foregroundColor: Colors.white),
-            child: const Text('Evet, Sil'),
+            child: Text(context.l10n.profileDeleteConfirm),
           ),
         ],
       ),
@@ -285,7 +286,7 @@ class _ProfilePageState extends State<ProfilePage> {
       if (mounted) context.go('/');
     } catch (e) {
       if (mounted) {
-        showMessage(context, 'Hesap silinemedi. Çıkış yapıp tekrar giriş yaptıktan sonra dene.', kind: MessageKind.error);
+        showMessage(context, context.l10n.profileDeleteFailed, kind: MessageKind.error);
       }
     }
   }
@@ -293,13 +294,13 @@ class _ProfilePageState extends State<ProfilePage> {
   String _levelText(String? level) {
     switch (level) {
       case 'beginner':
-        return 'Başlangıç';
+        return context.l10n.levelBeginner;
       case 'intermediate':
-        return 'Orta Seviye';
+        return context.l10n.levelIntermediate;
       case 'advanced':
-        return 'İleri Seviye';
+        return context.l10n.levelAdvanced;
       default:
-        return 'Başlangıç';
+        return context.l10n.levelBeginner;
     }
   }
 
@@ -405,7 +406,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _kText),
                     ),
                     const SizedBox(height: 2),
-                    Text('$done / $total problem', style: TextStyle(fontSize: 11, color: _kSubtitle)),
+                    Text(context.l10n.problemsDoneOf(done, total), style: TextStyle(fontSize: 11, color: _kSubtitle)),
                   ],
                 ),
               ),
@@ -414,7 +415,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(color: _kSuccess.withOpacity(0.15), borderRadius: BorderRadius.circular(6)),
                   child: Text(
-                    '✓ Tamam',
+                    context.l10n.chapterDone,
                     style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _kSuccess),
                   ),
                 ),
@@ -450,7 +451,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      p['difficulty'],
+                      difficultyLabel(context.l10n, p['difficulty']),
                       style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: diffColor),
                     ),
                   ),
@@ -474,11 +475,11 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(Icons.donut_large_rounded, 'Genel İlerleme'),
+            SectionHeader(Icons.donut_large_rounded, context.l10n.overallProgress),
             const SizedBox(height: 16),
             Center(
               child: Semantics(
-                label: 'Genel ilerleme yüzde ${(pct * 100).round()}',
+                label: context.l10n.overallProgressLabel((pct * 100).round()),
                 excludeSemantics: true,
                 child: SizedBox(
                   width: 110,
@@ -515,7 +516,7 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(height: 14),
             Center(
               child: Text(
-                '$completedCount / $totalCount problem',
+                context.l10n.problemsDoneOf(completedCount, totalCount),
                 style: TextStyle(fontSize: 12, color: _kSubtitle, fontWeight: FontWeight.w500),
               ),
             ),
@@ -532,7 +533,7 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(Icons.bar_chart_rounded, 'Zorluk Dağılımı'),
+            SectionHeader(Icons.bar_chart_rounded, context.l10n.difficultySplit),
             const SizedBox(height: 16),
             for (final (diff, color) in [('Kolay', _kSuccess), ('Orta', _kWarning), ('Zor', _kDanger)])
               Builder(
@@ -554,7 +555,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                diff,
+                                difficultyLabel(context.l10n, diff),
                                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kText),
                               ),
                             ),
@@ -569,7 +570,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             minHeight: 6,
                             backgroundColor: color.withValues(alpha: 0.12),
                             valueColor: AlwaysStoppedAnimation<Color>(color),
-                            semanticsLabel: '$diff: $done / $total tamamlandı',
+                            semanticsLabel: context.l10n.difficultyDoneLabel(difficultyLabel(context.l10n, diff), done, total),
                           ),
                         ),
                       ],
@@ -592,10 +593,10 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionHeader(Icons.history_rounded, 'Son Tamamlananlar'),
+            SectionHeader(Icons.history_rounded, context.l10n.recentlyCompleted),
             const SizedBox(height: 12),
             if (recent.isEmpty)
-              Text('Henüz tamamlanan problem yok.', style: TextStyle(fontSize: 12, color: _kSubtitle))
+              Text(context.l10n.noCompletedYet, style: TextStyle(fontSize: 12, color: _kSubtitle))
             else
               for (final id in recent)
                 Builder(
@@ -634,7 +635,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               child: Text(
-                                diff,
+                                difficultyLabel(context.l10n, diff),
                                 style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: diffColor),
                               ),
                             ),
@@ -676,35 +677,35 @@ class _ProfilePageState extends State<ProfilePage> {
     return KodPageLayout(
       banner: PageBanner(
         leading: BannerIconTile(letter: name.isNotEmpty ? name[0].toUpperCase() : '?', size: 56, radius: 18),
-        title: fullName.isEmpty ? 'Profilim' : fullName,
+        title: fullName.isEmpty ? context.l10n.myProfile : fullName,
         subtitle: email,
         badge: _LevelBadge(text: _levelText(level), color: _levelColor(level)),
         actions: [
           BannerButton(
             icon: Icons.accessibility_new_rounded,
-            label: 'Erişilebilirlik',
+            label: context.l10n.pageAccessibility,
             iconOnly: true,
             onPressed: () => context.go('/settings'),
           ),
-          BannerButton(icon: Icons.edit_rounded, label: 'Profili Düzenle', onPressed: _showEditDialog),
+          BannerButton(icon: Icons.edit_rounded, label: context.l10n.profileEdit, onPressed: _showEditDialog),
         ],
         summary: BannerSummaryCard(
           stats: [
-            BannerStat(icon: Icons.star_rounded, label: 'Toplam Puan', value: '$totalScore'),
+            BannerStat(icon: Icons.star_rounded, label: context.l10n.totalScore, value: '$totalScore'),
             BannerStat(
               icon: Icons.check_circle_rounded,
-              label: 'Tamamlanan',
+              label: context.l10n.completedCount,
               value: '${completed.length}/${problems.length}',
             ),
             // Hidden with "Günlük seriyi göster" off.
           if (PreferencesScope.of(context).showStreak)
-            BannerStat(icon: Icons.local_fire_department_rounded, label: 'Günlük Seri', value: '$streak gün'),
+            BannerStat(icon: Icons.local_fire_department_rounded, label: context.l10n.dailyStreak, value: context.l10n.daysCount(streak)),
           ],
         ),
       ),
       panel: (scrollable) => ContentPanel(
-        title: 'İlerleme',
-        subtitle: 'Aktiviten ve bölüm bölüm ilerlemen',
+        title: context.l10n.progress,
+        subtitle: context.l10n.progressHint,
         scrollable: scrollable,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -713,7 +714,7 @@ class _ProfilePageState extends State<ProfilePage> {
             // user doc. Scrolls sideways when the panel is narrower.
             ActivityHeatmap(activity: _readActivity()),
             const SizedBox(height: 28),
-            const SectionHeader(Icons.menu_book_rounded, 'Bölüm İlerlemesi'),
+            SectionHeader(Icons.menu_book_rounded, context.l10n.chapterProgress),
             const SizedBox(height: 12),
             for (var i = 0; i < chapterStats.length; i++) ...[
               if (i > 0) const SizedBox(height: 10),

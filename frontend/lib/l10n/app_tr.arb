@@ -1,11 +1,772 @@
 {
   "@@locale": "tr",
   "languageTitle": "Dil",
-  "@languageTitle": { "description": "Settings row title for the app language." },
+  "@languageTitle": {
+    "description": "Settings row title for the app language."
+  },
   "languageDescription": "KodLearn'ün dili. \"Sistem\" tarayıcının dilini izler; desteklenmiyorsa Türkçe açılır.",
-  "@languageDescription": { "description": "Settings row description for the app language." },
+  "@languageDescription": {
+    "description": "Settings row description for the app language."
+  },
   "languageSystem": "Sistem",
-  "@languageSystem": { "description": "Language choice that follows the browser's language." },
+  "@languageSystem": {
+    "description": "Language choice that follows the browser's language."
+  },
   "languageMenuTooltip": "Dili değiştir",
-  "@languageMenuTooltip": { "description": "Tooltip and screen reader label of the language menu on the login page." }
+  "@languageMenuTooltip": {
+    "description": "Tooltip and screen reader label of the language menu on the login page."
+  },
+  "backToDashboard": "Dashboard'a Dön",
+  "backToDashboardHint": "Problemlere ve ilerlemene geri dön",
+  "readAloudStop": "Okumayı durdur",
+  "readAloud": "Sesli oku",
+  "close": "Kapat",
+  "pageDashboard": "Dashboard",
+  "pageDashboardHint": "Ana ekran",
+  "pageProfile": "Profil",
+  "pageProfileHint": "İstatistikler ve ilerleme",
+  "pageAccessibility": "Erişilebilirlik",
+  "pageAccessibilityHint": "Sakin Mod, Odak Modu, yazı boyutu ve diğer ayarlar",
+  "paletteSearchHint": "Konu, problem veya sayfa ara…",
+  "paletteNoResults": "Sonuç bulunamadı.",
+  "paletteKeyMove": "gez",
+  "paletteKeyOpen": "aç",
+  "paletteResultCount": "{count, plural, other{{count} sonuç}}",
+  "@paletteResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kindPage": "Sayfa",
+  "kindTopic": "Konu",
+  "kindProblem": "Problem",
+  "difficultyEasy": "Kolay",
+  "difficultyMedium": "Orta",
+  "difficultyHard": "Zor",
+  "presetCalmTitle": "Sakin Mod",
+  "presetCalmDescription": "Hareket, video ve parıltı yok. Doğru cevapta sade bir ✓ mesajı.",
+  "presetFocusTitle": "Odak Modu",
+  "presetFocusDescription": "Sade editör, tek kartlık ana ekran ve bulunduğun satırın vurgusu.",
+  "presetStepsTitle": "Adım Adım",
+  "presetStepsDescription": "Problemler küçük adımlara bölünür, ipuçları teker teker gelir, Koda kısa ve net konuşur.",
+  "choiceOn": "Açık",
+  "choiceOff": "Kapalı",
+  "setGroupLook": "Görünüm ve hareket",
+  "setTheme": "Tema",
+  "setThemeDesc": "Koyu tema ışığa duyarlı gözleri dinlendirir. \"Sistem\" cihazının açık/koyu ayarını izler.",
+  "choiceSystem": "Sistem",
+  "themeLight": "Açık",
+  "themeDark": "Koyu",
+  "setTextSize": "Yazı boyutu",
+  "setTextSizeDesc": "Tüm sayfalardaki yazıları büyütür.",
+  "choiceNormal": "Normal",
+  "textLarge": "Büyük",
+  "textXLarge": "Çok büyük",
+  "setReduceMotion": "Hareketi azalt",
+  "setReduceMotionDesc": "Sayfa geçişleri, kayarak gelen kartlar, videolar ve konfeti durur. \"Sistem\" cihazının ayarını izler.",
+  "setCalmVisuals": "Sade görünüm",
+  "setCalmVisualsDesc": "Arka plan videosu ve parıltılar olmaz, renkler yumuşar.",
+  "setCelebration": "Doğru cevapta kutlama",
+  "setCelebrationDesc": "Konfeti, sade bir ✓ mesajı ya da hiçbiri.",
+  "celebrationConfetti": "Konfeti",
+  "choicePlain": "Sade",
+  "setLineSpacing": "Satır aralığı",
+  "setLineSpacingDesc": "Okumayı kolaylaştırmak için satırları açar.",
+  "spacingRelaxed": "Geniş",
+  "setReadingFont": "Okuma dostu yazı tipi",
+  "setReadingFontDesc": "Lexend: okuma akıcılığı için tasarlanmış, harfleri daha kolay ayırt edilen bir yazı tipi.",
+  "setGroupFocus": "Odak",
+  "setEditorFocus": "Sade editör",
+  "setEditorFocusDesc": "Editör, Koda paneli kapalı açılır; yalnızca görev, kod ve terminal görünür. Koda üst çubukta bir tık uzakta.",
+  "setSimpleDashboard": "Tek kartlık ana ekran",
+  "setSimpleDashboardDesc": "Ana ekranda yalnızca sıradaki problem büyük bir kartta gösterilir. Tüm liste bir tık uzakta.",
+  "setLineHighlight": "Bulunduğun satırı vurgula",
+  "setLineHighlightDesc": "Editörde imlecin olduğu satır hafifçe renklenir; yerini kaybetmezsin.",
+  "setTaskCardOpen": "Görev kartı açık başlasın",
+  "setTaskCardOpenDesc": "Editörde görev metni ve beklenen çıktı en üstte açık durur.",
+  "setFocusTimer": "Odak zamanlayıcısı",
+  "setFocusTimerDesc": "Editörde üst çubuğa sakin bir sayaç ekler. Sen başlatırsın; dakika dakika ilerler, molada kalkmanı önerir. Durdurmanın cezası yok.",
+  "timer15": "15 / 5 dk",
+  "timer25": "25 / 5 dk",
+  "setMovementReminder": "Hareket molası hatırlatıcısı",
+  "setMovementReminderDesc": "40 dakika kesintisiz kod yazınca kısa bir mola önerir. 5 dakikalık ara molayı sıfırlar.",
+  "setGroupKoda": "Koda ve ipuçları",
+  "setKodaTone": "Koda'nın üslubu",
+  "setKodaToneDesc": "Sade: kısa, düz, somut cümleler; emoji, deyim ya da abartılı övgü yok. Sıcak: cesaretlendirici öğretmen.",
+  "toneWarm": "Sıcak",
+  "tonePlain": "Sade",
+  "setKodaLength": "Cevap uzunluğu",
+  "setKodaLengthDesc": "Kısa: en fazla 2–3 cümle.",
+  "lengthShort": "Kısa",
+  "setProgressiveHints": "İpuçları teker teker",
+  "setProgressiveHintsDesc": "Önce yönlendirme, sonra satır, sonra neyin yanlış olduğu. Kodu hiç vermez; sonrakini sen istersin.",
+  "setStepChecklists": "Adım adım problemler",
+  "setStepChecklistsDesc": "Görev kartında problem 3-5 küçük adıma bölünür; işaretledikçe ilerleme çubuğu dolar. Koda sıradaki adıma odaklanır.",
+  "setShowToasts": "Bilgi mesajları",
+  "setShowToastsDesc": "Örneğin \"Son oturum\" bildirimi. Hata mesajları her zaman gösterilir.",
+  "setRotateTips": "İpucu kartı kendiliğinden değişsin",
+  "setRotateTipsDesc": "Kapalıyken ipucu sen istediğinde değişir.",
+  "setGroupPressure": "Baskıyı azalt",
+  "setShowStreak": "Günlük seriyi göster",
+  "setShowStreakDesc": "Kapalıyken seri sayacı ve gün noktaları görünmez.",
+  "setRestDays": "Dinlenme günü",
+  "setRestDaysDesc": "Haftada bir gün ara vermek seriyi bozmaz. O gün haftalık satırda ay simgesiyle görünür.",
+  "setShowLeaderboard": "Liderlik tablosunu göster",
+  "setShowLeaderboardDesc": "Kapalıyken sıralama kartı görünmez.",
+  "setHideMe": "Beni sıralamada gösterme",
+  "setHideMeDesc": "Adın liderlik tablosunda kimseye görünmez; sıralama senden sonrakilerle devam eder.",
+  "setGroupReading": "Okuma",
+  "setReadAloud": "Sesli okuma",
+  "setReadAloudDesc": "Görev metninin ve Koda'nın cevaplarının yanına bir hoparlör düğmesi ekler; tarayıcının Türkçe sesiyle okur. Metin cihazından çıkmaz. Cihazında Türkçe ses yoksa düğme görünmez.",
+  "setBannerSubtitle": "KodLearn'ü sana uygun hâle getir. Değişiklikler hemen uygulanır.",
+  "setResetDefaults": "Varsayılanlara dön",
+  "setActiveModes": "Açık modlar",
+  "none": "Yok",
+  "setChangedCount": "Değişen ayar",
+  "setDefault": "Varsayılan",
+  "setSettings": "Ayarlar",
+  "setSettingsHint": "Hazır modlar ve tüm erişilebilirlik ayarları",
+  "setResetBody": "Tüm erişilebilirlik ayarların ilk hâline döner.",
+  "cancel": "Vazgeç",
+  "setReset": "Sıfırla",
+  "setPresets": "Hazır Modlar",
+  "setPresetsDesc": "Bir mod birkaç ayarı birlikte açar. İstediğin kadar modu birleştirebilir, sonra tek tek değiştirebilirsin.",
+  "presetBadgeOn": "AÇIK",
+  "presetBadge": "HAZIR MOD",
+  "setGroupChanged": "{count} değişti",
+  "@setGroupChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comingSoon": "Yakında",
+  "setChangedTitle": "Değişen Ayarlar",
+  "setAllDefault": "Tüm ayarlar varsayılan.",
+  "ready": "Hazır",
+  "setComingSoonDesc": "\"Yakında\" yazan {count} ayar henüz hazır değil. Bir mod seçersen onlar da kaydedilir ve hazır olduklarında kendiliğinden çalışır.",
+  "@setComingSoonDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setShortcut": "Kısayol",
+  "setShortcutDesc": "Her sayfadan bu ekrana gelmek için kısayola bas ve \"Erişilebilirlik\" yaz.",
+  "authFillAll": "Lütfen tüm alanları doldurun.",
+  "authEmailPasswordEmpty": "Email ve şifre boş olamaz.",
+  "errorGeneric": "Bir hata oluştu.",
+  "authEnterEmail": "E-posta adresi gir.",
+  "authInvalidEmail": "Geçersiz e-posta adresi.",
+  "authTooMany": "Çok sık deneme yapıldı. Birkaç dakika sonra tekrar dene.",
+  "errorConnection": "Bağlantı hatası.",
+  "authRegisterTitle": "Aramıza Katıl",
+  "authLoginTitle": "Tekrar Hoş Geldin",
+  "authRegisterSubtitle": "KodLearn'de yeni bir hesap oluştur",
+  "authLoginSubtitle": "KodLearn'e giriş yap",
+  "authFirstName": "Ad",
+  "authLastName": "Soyad",
+  "authEmail": "Email",
+  "authPassword": "Şifre",
+  "authForgotLink": "Şifremi unuttum?",
+  "authRegister": "Kayıt Ol",
+  "authLogin": "Giriş Yap",
+  "authHaveAccount": "Zaten hesabın var mı? ",
+  "authNoAccount": "Hesabın yok mu? ",
+  "authForgotTitle": "Şifreni mi Unuttun?",
+  "authForgotBody": "Hesabına bağlı e-posta adresini gir; sıfırlama bağlantısını oraya göndereceğiz.",
+  "authSendLink": "Bağlantı Gönder",
+  "authRemembered": "Hatırladın mı? ",
+  "authSentTitle": "Bağlantıyı Gönderdik",
+  "authBackToLogin": "Giriş Ekranına Dön",
+  "heroBadge": "C ile sıfırdan ileri seviyeye",
+  "heroSubtitle": "Adım adım problemler, anlık geri bildirim ve seninle birlikte büyüyen bir yolculuk.",
+  "back": "Geri",
+  "authShowPassword": "Şifreyi göster",
+  "authHidePassword": "Şifreyi gizle",
+  "verifyNotYet": "Henüz doğrulanmamış görünüyor — mailindeki linke tıkladığından emin ol.",
+  "verifyResent": "Doğrulama maili tekrar gönderildi.",
+  "verifyTitle": "E-postanı Doğrula",
+  "verifySentTo": "Doğrulama bağlantısını şu adrese gönderdik:",
+  "verifyChecking": "Kontrol ediliyor…",
+  "verifyDone": "Doğruladım, kontrol et",
+  "verifyResend": "Tekrar gönder",
+  "signOut": "Çıkış yap",
+  "tourLabel": "Tanıtım turu",
+  "tourStepOf": "{step} / {total}",
+  "@tourStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tourSkipForNow": "Şimdilik geç",
+  "tourSkip": "Atla",
+  "tourStart": "Hadi başlayalım",
+  "tourNext": "İleri",
+  "authSentBefore": "Şifre sıfırlama bağlantısını ",
+  "authSentYourEmail": "e-posta adresine",
+  "authSentAfter": " gönderdik. Mailini kontrol ederek yeni bir şifre belirleyebilirsin.",
+  "heroLine1": "Kodlama dünyasını\nkeşfet, geleceğini\n",
+  "heroLine2": "şekillendir.",
+  "verifyHowTo": "Mailindeki linke tıkladıktan sonra \"Doğruladım\" butonuna bas — doğrulamayı algıladığımızda otomatik devam edeceğiz.",
+  "tourTopicsTitle": "Konuları keşfet",
+  "tourTopicsBody": "Sol kenardaki 'C Programlama' menüsünden bölümleri açabilir, her konunun teori sayfasına gidebilirsin.",
+  "tourTopicsHighlight": "Bu menüden konuları keşfet",
+  "tourProblemsTitle": "Problemleri çöz",
+  "tourProblemsBody": "Merkezdeki problem listesinden seçtiğin soruyu açıp editörde C kodunu yaz. Her doğru cevap puan kazandırır.",
+  "tourProblemsHighlight": "Problemleri buradan çöz",
+  "tourKodaTitle": "Koda'ya sor",
+  "tourKodaBody": "Editörde takılırsan sağdaki Koda asistanına soru sorabilir, 'İpucu Al' butonuyla satır bazında ipucu isteyebilirsin.",
+  "tourKodaHighlight": "Koda'ya soru sor",
+  "tourStreakTitle": "Serini koru",
+  "tourStreakBody": "Her gün uğradığında günlük seri büyür. Sağ kenardaki ateş simgesi kaç gün üst üste çalıştığını gösterir.",
+  "tourStreakHighlight": "Kazandıkça seri büyür",
+  "tourModesTitle": "Nasıl çalışmayı seversin?",
+  "tourModesBody": "İstersen bir ya da birkaç mod seç; hemen uygulanır. Bunlar bir tanı ya da etiket değil, yalnızca KodLearn'ün görünüşünü ve davranışını değiştirir. Erişilebilirlik sayfasından istediğin zaman değiştirebilirsin.",
+  "tourModesHighlight": "Seçmek tamamen isteğe bağlı",
+  "levelBeginner": "Başlangıç",
+  "levelIntermediate": "Orta Seviye",
+  "levelAdvanced": "İleri Seviye",
+  "pointsShort": "{score} p",
+  "@pointsShort": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "courseTitle": "C Programlama",
+  "filters": "Filtreler",
+  "filterCompleted": "Tamamlandı",
+  "filterLocked": "Kilitli",
+  "currentLevel": "Mevcut Seviye",
+  "completedCount": "Tamamlanan",
+  "showAllProblems": "Tüm problemleri göster",
+  "backToNextStep": "Sıradaki adıma dön",
+  "problems": "Problemler",
+  "noProblemsInChapter": "Bu bölüme ait problem bulunamadı.",
+  "streakTitle": "🔥 {days} Günlük Seri",
+  "@streakTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "restDay": "Dinlenme günü",
+  "restDayYesterday": "Dün dinlenme günündü; serin korundu.",
+  "kodaTipTitle": "Koda'dan İpucu",
+  "nextTip": "Sonraki ipucu",
+  "quickReference": "Hızlı Hatırlatıcı",
+  "leaderboard": "Liderlik Tablosu",
+  "noDataYet": "Henüz veri yok.",
+  "hiddenFromRanking": "Sen sıralamada görünmüyorsun.",
+  "lockedChapter": "Kilitli Bölüm",
+  "quickTip1": "C programlamada pointerlar bellek yönetiminin temelidir. Verinin adresini tutarlar.",
+  "quickTip2": "`scanf` kullanırken değişkenin adresini (&) vermeyi unutma.",
+  "quickTip3": "`malloc` ile aldığın belleği `free` ile mutlaka geri ver.",
+  "quickTip4": "Dizi adı, dizinin ilk elemanına işaret eden bir pointer gibi davranır.",
+  "quickTip5": "String'lerin sonunda '\\0' (null terminator) karakteri vardır.",
+  "quickTip6": "Fonksiyona pointer geçerek değişkeni doğrudan değiştirebilirsin.",
+  "quickTip7": "`const` ile pointer'ın işaret ettiği değeri salt-okunur yapabilirsin.",
+  "quickTip8": "`printf`'te yanlış format tutucusu kullanmak (örn. %d yerine %f) tanımsız davranıştır.",
+  "quickTip9": "`switch-case`'de her case sonuna `break` koymayı unutma, yoksa fall-through olur.",
+  "quickTip10": "Struct'lar ilişkili verileri tek bir tip altında toplamak için kullanılır.",
+  "weekdayLetters": "P,S,Ç,P,C,C,P",
+  "@weekdayLetters": {
+    "description": "One letter per weekday, Monday first, comma-separated (exactly 7)."
+  },
+  "topicExplanationSoon": "Bu konunun ayrıntılı açıklaması yakında burada olacak. Temel kavramlar, sentaks ve C dilindeki kullanımı adım adım anlatılacak.",
+  "topicWalkthroughSoon": "Bu bölüme yakında çoklu adımlı, görsel destekli bir anlatım eklenecek. Şimdilik bir yer tutucu.",
+  "topicCodeSoon": "Örnek kod bloğu yakında buraya eklenecek.",
+  "topicExplanation": "Konu Açıklaması",
+  "topicExampleCode": "Örnek Kod",
+  "topicWalkthrough": "Detaylı Anlatım",
+  "topicId": "Konu Kimliği",
+  "topicPracticeTitle": "Pratik yapmaya hazır mısın?",
+  "topicPracticeBody": "Dashboard'daki problemlerle bu konuyu pekiştir.",
+  "topicNotFound": "Konu bulunamadı",
+  "topicNotFoundBody": "Bu kimlikte bir konu yok: \"{id}\".",
+  "@topicNotFoundBody": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNoAccess": "Profil verilerine erişim izni yok.",
+  "profileLoadFailed": "Profil yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "tryAgain": "Tekrar Dene",
+  "profileEdit": "Profili Düzenle",
+  "profileDeleteMine": "Hesabımı Sil",
+  "save": "Kaydet",
+  "profileDeleteTitle": "Hesabı Sil",
+  "profileDeleteBody": "Hesabını silmek istediğine emin misin? Bu işlem geri alınamaz.",
+  "profileDeleteConfirm": "Evet, Sil",
+  "profileDeleteFailed": "Hesap silinemedi. Çıkış yapıp tekrar giriş yaptıktan sonra dene.",
+  "problemsDoneOf": "{done} / {total} problem",
+  "@problemsDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chapterDone": "✓ Tamam",
+  "overallProgress": "Genel İlerleme",
+  "overallProgressLabel": "Genel ilerleme yüzde {percent}",
+  "@overallProgressLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "difficultySplit": "Zorluk Dağılımı",
+  "difficultyDoneLabel": "{difficulty}: {done} / {total} tamamlandı",
+  "@difficultyDoneLabel": {
+    "placeholders": {
+      "difficulty": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recentlyCompleted": "Son Tamamlananlar",
+  "noCompletedYet": "Henüz tamamlanan problem yok.",
+  "myProfile": "Profilim",
+  "totalScore": "Toplam Puan",
+  "dailyStreak": "Günlük Seri",
+  "daysCount": "{days} gün",
+  "@daysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progress": "İlerleme",
+  "progressHint": "Aktiviten ve bölüm bölüm ilerlemen",
+  "chapterProgress": "Bölüm İlerlemesi",
+  "activity": "Aktivite",
+  "activityLastYear": "Son 12 ay · {count} aktivite",
+  "@activityLastYear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityOnDay": "{date} • {count} aktivite",
+  "@activityOnDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityLess": "Az",
+  "activityMore": "Çok",
+  "diffNoOutput": "Programın hiçbir şey yazdırmadı.",
+  "diffSlightly": "Çıktın beklenenden biraz farklı.",
+  "diffOneLine": "{line}. satırda fark var.",
+  "@diffOneLine": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "diffManyLines": "{count} satırda fark var, ilki {line}. satırda.",
+  "@diffManyLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "diffMissing": "Çıktında {count} satır eksik.",
+  "@diffMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diffExtra": "Çıktında fazladan {count} satır var.",
+  "@diffExtra": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "diffAlmost": "Neredeyse! ",
+  "diffExtraAtEnd": "Satırın sonunda fazladan {text} var.",
+  "@diffExtraAtEnd": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "diffMissingAtEnd": "Satırın sonunda {text} eksik.",
+  "@diffMissingAtEnd": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "diffMissingSpace": "{col}. karakterde boşluk eksik.",
+  "@diffMissingSpace": {
+    "placeholders": {
+      "col": {
+        "type": "int"
+      }
+    }
+  },
+  "diffExtraSpace": "{col}. karakterde fazladan boşluk var.",
+  "@diffExtraSpace": {
+    "placeholders": {
+      "col": {
+        "type": "int"
+      }
+    }
+  },
+  "diffWrongChar": "{col}. karakterde {expected} yerine {actual} var.",
+  "@diffWrongChar": {
+    "placeholders": {
+      "col": {
+        "type": "int"
+      },
+      "expected": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "diffSpaceWord": "boşluk",
+  "taskLoading": "Görev yükleniyor…",
+  "taskHide": "Görevi gizle",
+  "taskShow": "Görevi göster",
+  "task": "Görev",
+  "hide": "Gizle",
+  "show": "Göster",
+  "taskReadAloud": "{task} Beklenen çıktı: {output}.",
+  "@taskReadAloud": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "expectedOutput": "Beklenen çıktı",
+  "taskShowWithSteps": "Görevi göster, {progress} adım",
+  "@taskShowWithSteps": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "steps": "Adımlar",
+  "stepsAllDone": "Tüm adımlar tamam",
+  "stepsCount": "{done}/{total} adım",
+  "@stepsCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepsProgressLabel": "Adım ilerlemesi: {done} / {total}",
+  "@stepsProgressLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statusIdleWithTask": "Kodunu yaz ve Çalıştır'a bas. Beklenen çıktı Görev kartında.",
+  "statusIdle": "Kodunu yaz ve Çalıştır'a bas.",
+  "statusRunning": "Program çalışıyor…",
+  "statusGrading": "Çıktın kontrol ediliyor…",
+  "statusGradeFailed": "Kodun değerlendirilemedi. Tekrar çalıştırmayı dene.",
+  "statusLookAtLine": " {line}. satıra bak.",
+  "@statusLookAtLine": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "statusCompileError": "Kod henüz derlenmiyor.{where} Derleyicinin mesajı terminalde.",
+  "@statusCompileError": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "terminal": "Terminal",
+  "statusRuntimeError": "Program bir hatayla durdu ya da 10 saniyede bitmedi. Ayrıntı terminalde.",
+  "statusRan": "Program çalıştı.",
+  "statusNoteContains": " Beklenen çıktı, yazdırdıklarının içinde bulundu.",
+  "statusNoteCase": " Büyük/küçük harf farkı önemsenmedi.",
+  "statusPoints": " +10 puan",
+  "statusSolvedFull": "Tebrikler! Problemi tamamladın!{points} 🎉{note}",
+  "@statusSolvedFull": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "statusSolvedQuiet": "Doğru! Problemi tamamladın.{points}{note}",
+  "@statusSolvedQuiet": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "statusSolvedOff": "Doğru.{points}{note}",
+  "@statusSolvedOff": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "showDifference": "Farkı göster",
+  "compareNoExpected": "Bu kod için karşılaştırılacak bir beklenen çıktı yok.",
+  "compareBeforeRun": "Kodunu çalıştırdığında çıktın burada beklenen çıktıyla satır satır karşılaştırılır.",
+  "compareStopped": "Program çıktı üretemeden durdu. Hata mesajı Terminal sekmesinde.",
+  "compareMatches": "Çıktın beklenen çıktıyla eşleşiyor.",
+  "compareExpected": "Beklenen",
+  "compareYours": "Senin çıktın",
+  "compareExtraLine": "(fazla satır)",
+  "compareMissingLine": "(eksik satır)",
+  "compareEmptyLine": "(boş satır)",
+  "allOpenSolved": "Açık olan tüm problemleri çözdün!",
+  "allOpenSolvedBody": "Yeni problemler, bir bölümün kolay ve orta problemlerini bitirdikçe açılır. Tüm listeye bakabilirsin.",
+  "nextStepBadge": "SIRADAKİ ADIM",
+  "continueAction": "Devam et",
+  "start": "Başla",
+  "chapterProgressShort": "Bölüm ilerlemesi",
+  "chapterProgressLabel": "Bölüm ilerlemesi: {done} / {total}",
+  "@chapterProgressLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resumeTitle": "Kaldığın yerden devam et",
+  "kodaShowUnread": "Koda panelini göster, yeni mesaj var",
+  "kodaShow": "Koda panelini göster",
+  "timerPaused": "Duraklatıldı · {minutes} dk",
+  "@timerPaused": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timerFocus": "Odak · {minutes} dk",
+  "@timerFocus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timerBreakTime": "Mola zamanı",
+  "timerBreak": "Mola · {minutes} dk",
+  "@timerBreak": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timerStart": "Odak süresini başlat ({minutes} dk)",
+  "@timerStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timerPause": "Duraklat",
+  "timerStartBreak": "Molaya başla ({minutes} dk)",
+  "@timerStartBreak": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timerFinish": "Bitir",
+  "timerSkipBreak": "Molayı atla",
+  "timerEndBreak": "Molayı bitir",
+  "breakOver": "Mola bitti. Hazır olduğunda devam edebilirsin.",
+  "movementReminder": "{minutes} dakikadır çalışıyorsun. Kısa bir mola? Kalk, biraz hareket et.",
+  "@movementReminder": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notNow": "Şimdi değil",
+  "startBreak": "Molaya başla",
+  "sessionRestored": "Son oturumundaki kod geri yüklendi ({when}).",
+  "@sessionRestored": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionErrorDetail": "Bağlantı hatası: {error}",
+  "@connectionErrorDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hintFailed": "İpucu alınamadı. Tekrar dene.",
+  "codeEditorTitle": "Kod Editörü",
+  "percent": "%{value}",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "hintTooltip": "İpucu al ({key} + Shift + Enter)",
+  "@hintTooltip": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "nextHintButton": "Sonraki İpucu ({level}/{max})",
+  "@nextHintButton": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "getHint": "İpucu Al",
+  "runTooltip": "Çalıştır ({key} + Enter)",
+  "@runTooltip": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "running": "Çalışıyor…",
+  "run": "Çalıştır",
+  "codeEditorLabel": "Kod editörü",
+  "codeEditorHint": "Girinti için Tab, editörden çıkmak için Esc. Çalıştırmak için {key} + Enter.",
+  "@codeEditorHint": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "codeEditorPlaceholder": "// C kodunu buraya yaz...",
+  "tabTerminal": "TERMINAL",
+  "tabCompare": "KARŞILAŞTIRMA",
+  "clear": "Temizle",
+  "terminalIdle": "Çalıştır butonuna bas...",
+  "kodaSubtitle": "C Programlama Eğitmeni",
+  "online": "Çevrimiçi",
+  "kodaHide": "Koda panelini gizle",
+  "kodaEmpty": "Kodu çalıştır veya\nbana bir şey sor!",
+  "kodaThinking": "Koda düşünüyor…",
+  "hintLevel": "İpucu {level}/{max}",
+  "@hintLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "nextHint": "Bir sonraki ipucu",
+  "kodaInputHint": "Koda'ya bir şey sor…",
+  "send": "Gönder",
+  "runningShort": "Çalışıyor",
+  "breakDialogBody": "{work} dakika odaklandın. {rest} dakika kalk, biraz hareket et, su iç. Kodun burada seni bekliyor.",
+  "@breakDialogBody": {
+    "placeholders": {
+      "work": {
+        "type": "int"
+      },
+      "rest": {
+        "type": "int"
+      }
+    }
+  }
 }

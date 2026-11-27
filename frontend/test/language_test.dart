@@ -61,7 +61,7 @@ void main() {
     Map<String, dynamic> read(String code) =>
         jsonDecode(File('lib/l10n/app_$code.arb').readAsStringSync()) as Map<String, dynamic>;
     Set<String> keys(Map<String, dynamic> m) => m.keys.where((k) => !k.startsWith('@')).toSet();
-    Set<String> placeholders(String s) => RegExp(r'\{(\w+)').allMatches(s).map((m) => m[1]!).toSet();
+    Set<String> placeholders(String s) => RegExp(r'\{(\w+)[,}]').allMatches(s).map((m) => m[1]!).toSet();
 
     final tr = read('tr');
     for (final (code, _) in kAppLanguages.where((l) => l.$1 != 'tr')) {

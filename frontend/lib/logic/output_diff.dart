@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Expected vs actual output, line by line, explained in plain Turkish.
 //
@@ -61,29 +63,29 @@ class OutputDiff {
   }
 
   /// One short sentence: where the output is wrong.
-  String summary() {
-    if (noOutput) return 'Programın hiçbir şey yazdırmadı.';
+  String summary(AppLocalizations l) {
+    if (noOutput) return l.diffNoOutput;
     final first = firstDifference;
-    if (first == null) return 'Çıktın beklenenden biraz farklı.';
+    if (first == null) return l.diffSlightly;
 
     final total = changedCount + missingCount + extraCount;
     final parts = <String>[];
     if (changedCount == 1) {
-      parts.add('${_lineOf(LineStatus.changed)}. satırda fark var.');
+      parts.add(l.diffOneLine(_lineOf(LineStatus.changed)));
     } else if (changedCount > 1) {
-      parts.add('$changedCount satırda fark var, ilki ${_lineOf(LineStatus.changed)}. satırda.');
+      parts.add(l.diffManyLines(changedCount, _lineOf(LineStatus.changed)));
     }
-    if (missingCount > 0) parts.add('Çıktında $missingCount satır eksik.');
-    if (extraCount > 0) parts.add('Çıktında fazladan $extraCount satır var.');
-    return (total == 1 ? 'Neredeyse! ' : '') + parts.join(' ');
+    if (missingCount > 0) parts.add(l.diffMissing(missingCount));
+    if (extraCount > 0) parts.add(l.diffExtra(extraCount));
+    return (total == 1 ? l.diffAlmost : '') + parts.join(' ');
   }
 
   /// For the first changed line: what exactly differs, e.g.
   /// `7. karakterde boşluk eksik.` Null when there's nothing to add.
-  String? detail() {
+  String? detail(AppLocalizations l) {
     final first = firstDifference;
     if (first == null || first.status != LineStatus.changed) return null;
-    return describeLineDifference(first.expected!, first.actual!);
+    return describeLineDifference(first.expected!, first.actual!, l);
   }
 
   int _lineOf(LineStatus s) => lines.firstWhere((l) => l.status == s).number;
@@ -91,7 +93,7 @@ class OutputDiff {
 
 /// Explains the first difference between two lines in plain words.
 /// Compares with whitespace collapsed and case ignored, like the grader.
-String describeLineDifference(String expected, String actual) {
+String describeLineDifference(String expected, String actual, AppLocalizations l) {
   final e = _collapse(expected);
   final a = _collapse(actual);
   final el = _lower(e);
@@ -101,20 +103,15 @@ String describeLineDifference(String expected, String actual) {
     i++;
   }
   final col = i + 1;
-  if (i >= el.length) {
-    return 'Satırın sonunda fazladan ${_quote(a.substring(i))} var.';
-  }
-  if (i >= al.length) {
-    return 'Satırın sonunda ${_quote(e.substring(i))} eksik.';
-  }
+  String quote(String s) => s == ' ' ? l.diffSpaceWord : '"$s"';
+  if (i >= el.length) return l.diffExtraAtEnd(quote(a.substring(i)));
+  if (i >= al.length) return l.diffMissingAtEnd(quote(e.substring(i)));
   final ec = e[i];
   final ac = a[i];
-  if (ec == ' ') return '$col. karakterde boşluk eksik.';
-  if (ac == ' ') return '$col. karakterde fazladan boşluk var.';
-  return '$col. karakterde ${_quote(ec)} yerine ${_quote(ac)} var.';
+  if (ec == ' ') return l.diffMissingSpace(col);
+  if (ac == ' ') return l.diffExtraSpace(col);
+  return l.diffWrongChar(col, quote(ec), quote(ac));
 }
-
-String _quote(String s) => s == ' ' ? 'boşluk' : '"$s"';
 
 List<String> _splitLines(String s) {
   final lines = s.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');

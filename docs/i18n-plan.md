@@ -2,7 +2,7 @@
 
 **Goal:** KodLearn in **Turkish, English and German**: the interface, the course content, the server messages and Koda. A learner who picks English or German sees no Turkish.
 
-**Status:** Phase 0 done (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
+**Status:** Phases 0–1 done (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
 
 ---
 
@@ -37,11 +37,14 @@
 - Add the Dil setting on the Erişilebilirlik page and the language menu on the login page.
 - Tests: the preference, locale resolution, and switching at runtime.
 
-### Phase 1: Interface
+### Phase 1: Interface ✅
 - Move about 300 interface texts into the ARB files, including plurals and placeholders (for example "{count} gün seri").
 - Draft English and German translations.
 - Run the existing layout tests in all three languages. German words are long, so this is where overflows will show up.
 - Format dates and numbers with `intl` for each locale (heatmap month names, "78.50").
+- *Done:* about 330 texts are in `frontend/lib/l10n/app_*.arb`, with plurals in English and German. Dates (heatmap, last session, resume card) use `intl`. Weekday letters and Koda's quick tips are translated too. Long German labels made two layouts adapt: banner buttons become icon buttons when their label doesn't fit, and a setting's choices move below its text. `test/i18n_layout_test.dart` checks the accessibility and profile pages in English and German at six sizes, and fails if a Turkish-only letter appears.
+- *Left for Phase 2 (content):* the chapter names on the profile page, the starter code (`printf("Merhaba Dunya!")`), and problem titles and topics.
+- *Left for Phase 3 (server):* the read-aloud voice and its "(kod örneği)" label, and messages and hints that come from the server.
 
 ### Phase 2: Content
 - Problems, course chapters and steps move to one file per language (`lib/data/l10n/…`). They share IDs, and the Turkish file stays the source.

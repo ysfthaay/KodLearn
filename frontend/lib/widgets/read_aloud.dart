@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/speech.dart';
 import '../state/preferences.dart';
+import '../l10n/languages.dart';
 
 /// Speaker button that reads [text] aloud with the browser's Turkish voice.
 /// Shown only when "Sesli okuma" is on AND the device has a Turkish voice
@@ -25,7 +26,7 @@ class ReadAloudButton extends StatelessWidget {
           builder: (context, speaking, _) {
             final active = speaking == id;
             return IconButton(
-              tooltip: active ? 'Okumayı durdur' : 'Sesli oku',
+              tooltip: active ? context.l10n.readAloudStop : context.l10n.readAloud,
               onPressed: () => active ? TurkishSpeech.stop() : TurkishSpeech.speak(id, text),
               icon: Icon(active ? Icons.stop_circle_outlined : Icons.volume_up_rounded, size: 18),
               color: color,

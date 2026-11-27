@@ -6,6 +6,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/app_localizations.dart';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Accessibility preferences (docs/accessibility-plan.md).
 //
@@ -71,10 +73,24 @@ const Map<String, PreferenceSpec> kPreferenceSpecs = {
 /// it off puts the same keys back to their defaults.
 class PreferencePreset {
   final String id;
-  final String title;
-  final String description;
+  final String title; // Turkish source; shown via [titleIn]
+  final String description; // Turkish source; shown via [descriptionIn]
   final IconData icon;
   final Map<String, Object> values;
+  String titleIn(AppLocalizations l) => switch (id) {
+        'calm' => l.presetCalmTitle,
+        'focus' => l.presetFocusTitle,
+        'steps' => l.presetStepsTitle,
+        _ => title,
+      };
+
+  String descriptionIn(AppLocalizations l) => switch (id) {
+        'calm' => l.presetCalmDescription,
+        'focus' => l.presetFocusDescription,
+        'steps' => l.presetStepsDescription,
+        _ => description,
+      };
+
   const PreferencePreset({
     required this.id,
     required this.title,

@@ -6,6 +6,7 @@ import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // Design tokens — kept in sync with the rest of the app.
 Color get _kAccent => kod.accent;
@@ -49,11 +50,11 @@ class _TopicView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
+        padding: EdgeInsets.symmetric(horizontal: 32, vertical: 28),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 880),
+          constraints: BoxConstraints(maxWidth: 880),
           child: StaggeredGroup(
-            interval: const Duration(milliseconds: 75),
+            interval: Duration(milliseconds: 75),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -63,7 +64,7 @@ class _TopicView extends StatelessWidget {
                   child: Row(
                     children: [
                       _BackTile(onTap: () => context.go('/dashboard')),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           chapter.title,
@@ -79,51 +80,44 @@ class _TopicView extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
                 // ── Hero card with topic title ──
                 StaggeredChild(
                   index: 1,
                   child: _HeroCard(topic: topic, chapter: chapter),
                 ),
-                const SizedBox(height: 22),
+                SizedBox(height: 22),
 
                 // ── Theory / explanation placeholder ──
                 StaggeredChild(
                   index: 2,
                   child: _Section(
                     icon: Icons.menu_book_rounded,
-                    title: 'Konu Açıklaması',
-                    body: const _PlaceholderText(
-                      'Bu konunun ayrıntılı açıklaması yakında burada olacak. '
-                      'Temel kavramlar, sentaks ve C dilindeki kullanımı '
-                      'adım adım anlatılacak.',
-                    ),
+                    title: context.l10n.topicExplanation,
+                    body: _PlaceholderText(context.l10n.topicExplanationSoon),
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
 
                 // ── Code example placeholder ──
                 StaggeredChild(
                   index: 3,
                   child: _Section(
                     icon: Icons.code_rounded,
-                    title: 'Örnek Kod',
-                    body: const _CodePlaceholder(),
+                    title: context.l10n.topicExampleCode,
+                    body: _CodePlaceholder(),
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
 
                 // ── Detailed walkthrough placeholder ──
                 StaggeredChild(
                   index: 4,
                   child: _Section(
                     icon: Icons.school_rounded,
-                    title: 'Detaylı Anlatım',
-                    body: const _PlaceholderText(
-                      'Bu bölüme yakında çoklu adımlı, görsel destekli '
-                      'bir anlatım eklenecek. Şimdilik bir yer tutucu.',
-                    ),
+                    title: context.l10n.topicWalkthrough,
+                    body: _PlaceholderText(context.l10n.topicWalkthroughSoon),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -196,7 +190,7 @@ class _BackTileState extends State<_BackTile> {
               ),
               const SizedBox(width: 10),
               Text(
-                "Dashboard'a Dön",
+                context.l10n.backToDashboard,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -288,13 +282,13 @@ class _HeroCard extends StatelessWidget {
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       Icon(Icons.tag_rounded, size: 12, color: Colors.white),
                       SizedBox(width: 6),
                       Text(
                         // Visible to the user, also matches the route segment.
                         // Useful while content is sparse.
-                        'Konu Kimliği',
+                        context.l10n.topicId,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 11,
@@ -431,13 +425,13 @@ class _CodePlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Text(
-        '// Örnek kod bloğu yakında buraya eklenecek.\n'
+      child: Text(
+        '// ${context.l10n.topicCodeSoon}\n'
         '// printf("Hello, KodLearn!\\n");',
         style: TextStyle(
           fontFamily: 'monospace',
@@ -510,7 +504,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Pratik yapmaya hazır mısın?',
+                      context.l10n.topicPracticeTitle,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -519,7 +513,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
                     ),
                     SizedBox(height: 2),
                     Text(
-                      "Dashboard'daki problemlerle bu konuyu pekiştir.",
+                      context.l10n.topicPracticeBody,
                       style: TextStyle(fontSize: 12, color: _kSubtitle),
                     ),
                   ],
@@ -559,7 +553,7 @@ class _NotFound extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Konu bulunamadı',
+                context.l10n.topicNotFound,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -568,7 +562,7 @@ class _NotFound extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                "Bu kimlikte bir konu yok: \"$topicId\".",
+                context.l10n.topicNotFoundBody(topicId),
                 style: TextStyle(color: _kSubtitle, fontSize: 13),
                 textAlign: TextAlign.center,
               ),

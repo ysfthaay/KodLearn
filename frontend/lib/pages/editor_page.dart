@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +25,7 @@ import '../widgets/read_aloud.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -358,7 +360,7 @@ int main() {
     if (finished == FocusPhase.work) {
       _showBreakDialog();
     } else if (finished == FocusPhase.rest) {
-      showMessage(context, 'Mola bitti. Hazır olduğunda devam edebilirsin.', kind: MessageKind.success);
+      showMessage(context, context.l10n.breakOver, kind: MessageKind.success);
     }
   }
 
@@ -375,7 +377,7 @@ int main() {
       // messages are muted.
       showMessage(
         context,
-        '${_activity.remindAfterMinutes} dakikadır çalışıyorsun. Kısa bir mola? Kalk, biraz hareket et.',
+        context.l10n.movementReminder(_activity.remindAfterMinutes),
         kind: MessageKind.success,
       );
     }
@@ -404,17 +406,16 @@ int main() {
         backgroundColor: kod.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         icon: Icon(Icons.self_improvement_rounded, color: accentColor, size: 36),
-        title: const Text('Mola zamanı'),
+        title: Text(context.l10n.timerBreakTime),
         content: Text(
-          '${_focusTimer.workMinutes} dakika odaklandın. ${_focusTimer.restMinutes} dakika kalk, '
-          'biraz hareket et, su iç. Kodun burada seni bekliyor.',
+          context.l10n.breakDialogBody(_focusTimer.workMinutes, _focusTimer.restMinutes),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Şimdi değil')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.l10n.notNow)),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(backgroundColor: accentColor),
-            child: const Text('Molaya başla'),
+            child: Text(context.l10n.startBreak),
           ),
         ],
       ),
@@ -511,19 +512,14 @@ int main() {
     }
   }
 
-  // "12 May 2026, 14:30" — no intl dependency, just hand-rolled Turkish.
-  String _formatTr(DateTime d) {
-    const months = [
-      'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz',
-      'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara',
-    ];
-    final hh = d.hour.toString().padLeft(2, '0');
-    final mm = d.minute.toString().padLeft(2, '0');
-    return '${d.day} ${months[d.month - 1]} ${d.year}, $hh:$mm';
+  // "26 Kas 2026 14:30" / "Nov 26, 2026 14:30", in the app's language.
+  String _formatDate(DateTime d) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return '${DateFormat.yMMMd(locale).format(d)}, ${DateFormat.Hm(locale).format(d)}';
   }
 
   void _showWelcomeBack(DateTime when) {
-    showMessage(context, 'Son oturumundaki kod geri yüklendi (${_formatTr(when)}).');
+    showMessage(context, context.l10n.sessionRestored(_formatDate(when)));
   }
 
   String _problemDescription() => (_problem?['summary'] as String?) ?? '';
@@ -590,7 +586,7 @@ int main() {
       },
       onError: (e) {
         setState(() {
-          _terminalOutput += '\nBağlantı hatası: $e';
+          _terminalOutput += '\n${context.l10n.connectionErrorDetail('$e')}';
           _isRunning = false;
           _phase = RunPhase.gradeFailed;
         });
@@ -672,7 +668,7 @@ int main() {
         _phase = RunPhase.gradeFailed;
         _chatHistory.add({
           'role': 'assistant',
-          'content': 'Kodun değerlendirilemedi, lütfen tekrar çalıştır.',
+          'content': context.l10n.statusGradeFailed,
         });
       });
       _scrollChatToBottom();
@@ -733,7 +729,7 @@ int main() {
     } catch (e) {
       debugPrint('Hint hatası: $e');
       if (!mounted) return;
-      showMessage(context, 'İpucu alınamadı. Tekrar dene.', kind: MessageKind.error);
+      showMessage(context, context.l10n.hintFailed, kind: MessageKind.error);
     } finally {
       if (mounted) setState(() => _isHintLoading = false);
     }
@@ -776,7 +772,7 @@ int main() {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _chatHistory.add({'role': 'assistant', 'content': 'Bağlantı hatası: $e'});
+        _chatHistory.add({'role': 'assistant', 'content': context.l10n.connectionErrorDetail('$e')});
       });
     } finally {
       if (mounted) setState(() => _isChatLoading = false);
@@ -851,7 +847,7 @@ int main() {
                 StaggeredChild(
                   index: 0,
                   child: KodTapTarget(
-                  label: "Dashboard'a dön",
+                  label: context.l10n.backToDashboard,
                   onTap: () {
                     _channel?.sink.add(jsonEncode({'type': 'kill'}));
                     context.go('/dashboard');
@@ -891,7 +887,7 @@ int main() {
                     child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_problem?['title'] ?? 'Kod Editörü',
+                      Text(_problem?['title'] ?? context.l10n.codeEditorTitle,
                           style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: textColor)),
                       if (_problemDescription().isNotEmpty)
                         Text(_problemDescription(),
@@ -915,7 +911,7 @@ int main() {
                       children: [
                         if (_completed) const Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF10B981)),
                         if (_completed) const SizedBox(width: 4),
-                        Text('%$_accuracy',
+                        Text(context.l10n.percent(_accuracy),
                             style: TextStyle(color: _accuracyColor(), fontWeight: FontWeight.bold, fontSize: 13)),
                       ],
                     ),
@@ -949,7 +945,7 @@ int main() {
                 StaggeredChild(
                   index: 4,
                   child: Tooltip(
-                  message: 'İpucu al ($_shortcutModifier + Shift + Enter)',
+                  message: context.l10n.hintTooltip(_shortcutModifier),
                   child: KodTapTarget(
                   onTap: _isHintLoading ? null : _fetchHint,
                   child: AnimatedContainer(
@@ -978,8 +974,8 @@ int main() {
                         Text(
                           // Continuing a sequence says so, with the level.
                           _hintButtonContinues
-                              ? 'Sonraki İpucu (${_hints.level + 1}/${HintSequence.maxLevel})'
-                              : 'İpucu Al',
+                              ? context.l10n.nextHintButton(_hints.level + 1, HintSequence.maxLevel)
+                              : context.l10n.getHint,
                           style: TextStyle(
                             color: accentColor,
                             fontWeight: FontWeight.w700,
@@ -995,7 +991,7 @@ int main() {
                 StaggeredChild(
                   index: 5,
                   child: Tooltip(
-                  message: 'Çalıştır ($_shortcutModifier + Enter)',
+                  message: context.l10n.runTooltip(_shortcutModifier),
                   child: KodTapTarget(
                   onTap: _isRunning ? null : _connectAndRun,
                   child: Container(
@@ -1020,7 +1016,7 @@ int main() {
                             ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
                             : const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 16),
                         const SizedBox(width: 6),
-                        Text(_isRunning ? 'Çalışıyor...' : 'Çalıştır',
+                        Text(_isRunning ? context.l10n.running : context.l10n.run,
                             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13)),
                       ],
                     ),
@@ -1149,8 +1145,8 @@ int main() {
                                       ),
                                     ),
                                   Semantics(
-                                    label: 'Kod editörü',
-                                    hint: 'Girinti için Tab, editörden çıkmak için Esc. Çalıştırmak için $_shortcutModifier + Enter.',
+                                    label: context.l10n.codeEditorLabel,
+                                    hint: context.l10n.codeEditorHint(_shortcutModifier),
                                     child: CallbackShortcuts(
                                     bindings: {
                                       ..._pageShortcuts,
@@ -1180,9 +1176,9 @@ int main() {
                                         fontSize: _kCodeFontSize,
                                         height: _kCodeLineHeightFactor,
                                       ),
-                                      decoration: const InputDecoration(
+                                      decoration: InputDecoration(
                                         border: InputBorder.none,
-                                        hintText: '// C kodunu buraya yaz...',
+                                        hintText: context.l10n.codeEditorPlaceholder,
                                         hintStyle: TextStyle(color: Color(0xFF555555)),
                                       ),
                                     ),
@@ -1212,14 +1208,14 @@ int main() {
                                     children: [
                                       PanelTab(
                                         icon: Icons.terminal_rounded,
-                                        label: 'TERMINAL',
+                                        label: context.l10n.tabTerminal,
                                         selected: _bottomTab == 0,
                                         onTap: () => setState(() => _bottomTab = 0),
                                       ),
                                       const SizedBox(width: 4),
                                       PanelTab(
                                         icon: Icons.compare_arrows_rounded,
-                                        label: 'KARŞILAŞTIRMA',
+                                        label: context.l10n.tabCompare,
                                         selected: _bottomTab == 1,
                                         attention: _bottomTab != 1 &&
                                             _outcome != null &&
@@ -1252,7 +1248,7 @@ int main() {
                                             padding: const EdgeInsets.symmetric(horizontal: 6),
                                             minimumSize: Size.zero,
                                           ),
-                                          child: const Text('Temizle', style: TextStyle(fontSize: 11)),
+                                          child: Text(context.l10n.clear, style: TextStyle(fontSize: 11)),
                                         ),
                                       ),
                                     ],
@@ -1281,7 +1277,7 @@ int main() {
                                                   style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
                                                   children: [
                                                     TextSpan(text: '➜  ', style: TextStyle(color: const Color(0xFF10B981).withOpacity(0.7))),
-                                                    const TextSpan(text: 'Çalıştır butonuna bas...', style: TextStyle(color: Color(0xFF555555))),
+                                                    TextSpan(text: context.l10n.terminalIdle, style: TextStyle(color: Color(0xFF555555))),
                                                   ],
                                                 ),
                                               )
@@ -1407,7 +1403,7 @@ int main() {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('Koda', style: TextStyle(fontWeight: FontWeight.bold, color: textColor, fontSize: 14)),
-                                  Text('C Programlama Eğitmeni', style: TextStyle(color: subtitleColor, fontSize: 11)),
+                                  Text(context.l10n.kodaSubtitle, style: TextStyle(color: subtitleColor, fontSize: 11)),
                                 ],
                               ),
                               const Spacer(),
@@ -1417,11 +1413,11 @@ int main() {
                                   color: const Color(0xFF10B981).withOpacity(0.12),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
-                                child: const Text('Çevrimiçi',
+                                child: Text(context.l10n.online,
                                     style: TextStyle(color: Color(0xFF10B981), fontSize: 10, fontWeight: FontWeight.w600)),
                               ),
                               IconButton(
-                                tooltip: 'Koda panelini gizle',
+                                tooltip: context.l10n.kodaHide,
                                 onPressed: () => _setKodaHidden(true),
                                 icon: const Icon(Icons.keyboard_double_arrow_right_rounded, size: 20),
                                 color: subtitleColor,
@@ -1443,7 +1439,7 @@ int main() {
                                         child: Icon(Icons.chat_bubble_outline_rounded, color: accentColor, size: 22),
                                       ),
                                       const SizedBox(height: 12),
-                                      Text('Kodu çalıştır veya\nbana bir şey sor!',
+                                      Text(context.l10n.kodaEmpty,
                                           textAlign: TextAlign.center,
                                           style: TextStyle(color: subtitleColor, fontSize: 13)),
                                     ],
@@ -1461,7 +1457,7 @@ int main() {
                                           children: [
                                             Container(width: 6, height: 6, decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle)),
                                             const SizedBox(width: 6),
-                                            Text('Koda düşünüyor...', style: TextStyle(color: subtitleColor, fontSize: 12)),
+                                            Text(context.l10n.kodaThinking, style: TextStyle(color: subtitleColor, fontSize: 12)),
                                           ],
                                         ),
                                       );
@@ -1482,9 +1478,9 @@ int main() {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Container(
-                                        margin: const EdgeInsets.only(bottom: 10),
-                                        padding: const EdgeInsets.all(12),
-                                        constraints: const BoxConstraints(maxWidth: 240),
+                                        margin: EdgeInsets.only(bottom: 10),
+                                        padding: EdgeInsets.all(12),
+                                        constraints: BoxConstraints(maxWidth: 240),
                                         decoration: BoxDecoration(
                                           color: isUser
                                               ? accentColor
@@ -1492,8 +1488,8 @@ int main() {
                                                   ? kod.surfaceTint // warm hint cream
                                                   : kod.surface),
                                           borderRadius: BorderRadius.circular(14).copyWith(
-                                            bottomRight: isUser ? const Radius.circular(4) : null,
-                                            bottomLeft: !isUser ? const Radius.circular(4) : null,
+                                            bottomRight: isUser ? Radius.circular(4) : null,
+                                            bottomLeft: !isUser ? Radius.circular(4) : null,
                                           ),
                                           border: isUser
                                               ? null
@@ -1506,7 +1502,7 @@ int main() {
                                             BoxShadow(
                                               color: kod.ink.withValues(alpha: 0.05),
                                               blurRadius: 8,
-                                              offset: const Offset(0, 2),
+                                              offset: Offset(0, 2),
                                             ),
                                           ],
                                         ),
@@ -1520,7 +1516,7 @@ int main() {
                                                     color: accentColor,
                                                     size: 15,
                                                   ),
-                                                  const SizedBox(width: 8),
+                                                  SizedBox(width: 8),
                                                   Flexible(
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1528,9 +1524,9 @@ int main() {
                                                       children: [
                                                         if (hintLevel != null)
                                                           Padding(
-                                                            padding: const EdgeInsets.only(bottom: 4),
+                                                            padding: EdgeInsets.only(bottom: 4),
                                                             child: Text(
-                                                              'İpucu $hintLevel/${HintSequence.maxLevel}',
+                                                              context.l10n.hintLevel(int.tryParse(hintLevel) ?? 0, HintSequence.maxLevel),
                                                               style: TextStyle(
                                                                 color: accentColor,
                                                                 fontSize: 11,
@@ -1552,7 +1548,7 @@ int main() {
                                                             child: TextButton.icon(
                                                               onPressed: _isHintLoading ? null : _fetchHint,
                                                               icon: const Icon(Icons.lightbulb_outline_rounded, size: 16),
-                                                              label: const Text('Bir sonraki ipucu'),
+                                                              label: Text(context.l10n.nextHint),
                                                               style: TextButton.styleFrom(
                                                                 foregroundColor: accentColor,
                                                                 visualDensity: VisualDensity.compact,
@@ -1601,7 +1597,7 @@ int main() {
                                   controller: _chatController,
                                   style: TextStyle(fontSize: 13, color: textColor),
                                   decoration: InputDecoration(
-                                    hintText: 'Koda\'ya bir şey sor...',
+                                    hintText: context.l10n.kodaInputHint,
                                     hintStyle: TextStyle(color: subtitleColor, fontSize: 13),
                                     filled: true,
                                     fillColor: bg,
@@ -1624,7 +1620,7 @@ int main() {
                               ),
                               const SizedBox(width: 8),
                               KodTapTarget(
-                                label: 'Gönder',
+                                label: context.l10n.send,
                                 onTap: _isChatLoading ? null : _sendMessage,
                                 child: Container(
                                   width: 40,
@@ -1729,7 +1725,7 @@ class _TerminalRunButtonState extends State<_TerminalRunButton> {
                   : const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 13),
               const SizedBox(width: 5),
               Text(
-                widget.isRunning ? 'Çalışıyor' : 'Çalıştır',
+                widget.isRunning ? context.l10n.runningShort : context.l10n.run,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 10,
