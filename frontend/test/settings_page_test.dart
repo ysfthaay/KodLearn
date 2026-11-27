@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/pages/settings_page.dart';
 import 'package:frontend/state/preferences.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 /// Pumps the settings page at a screen size and text scale, with two
 /// presets switched on so the "changed settings" card has content. Any
@@ -18,6 +19,9 @@ Future<void> pumpSettings(WidgetTester tester, Size size, double textScale) asyn
       .withValues({...calm.values, ...steps.values, 'textScale': textScale}));
 
   await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: PreferencesScope(
       controller: controller,
       child: Builder(builder: (context) {

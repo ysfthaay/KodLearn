@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "languageTitle": "Language",
+  "languageDescription": "The language KodLearn uses. \"System\" follows your browser's language, or Turkish if it isn't supported.",
+  "languageSystem": "System",
+  "languageMenuTooltip": "Change language"
+}

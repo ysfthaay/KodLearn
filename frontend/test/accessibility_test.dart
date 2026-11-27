@@ -6,12 +6,16 @@ import 'package:frontend/services/speech.dart';
 import 'package:frontend/state/preferences.dart';
 import 'package:frontend/widgets/read_aloud.dart';
 import 'package:frontend/widgets/tap_target.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 void main() {
   group('KodTapTarget', () {
     testWidgets('reachable with Tab and activated with Enter or Space', (tester) async {
       var taps = 0;
       await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Column(children: [
             const TextField(), // something to Tab away from
@@ -29,6 +33,9 @@ void main() {
 
     testWidgets('shows a focus ring only for keyboard focus', (tester) async {
       await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: KodTapTarget(onTap: () {}, child: const Text('Koda'))),
       ));
       Decoration? ring() => tester
@@ -45,6 +52,9 @@ void main() {
     testWidgets('announced as a button; icon-only buttons get their label', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Column(children: [
             KodTapTarget(label: 'Çıkış yap', onTap: () {}, child: const Icon(Icons.logout)),
@@ -82,6 +92,9 @@ void main() {
     testWidgets('hidden when the setting is off', (tester) async {
       final controller = PreferencesController()..setForTest(AppPreferences.defaults);
       await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
         home: PreferencesScope(
           controller: controller,
           child: const Scaffold(body: ReadAloudButton(id: 'x', text: 'Merhaba')),
@@ -94,6 +107,9 @@ void main() {
       final controller = PreferencesController()
         ..setForTest(AppPreferences.defaults.withValue('readAloud', true));
       await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
         home: PreferencesScope(
           controller: controller,
           child: const Scaffold(body: ReadAloudButton(id: 'x', text: 'Merhaba')),

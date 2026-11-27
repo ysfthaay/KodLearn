@@ -1,0 +1,68 @@
+# KodLearn Multi-language Plan
+
+**Goal:** KodLearn in **Turkish, English and German**: the interface, the course content, the server messages and Koda. A learner who picks English or German sees no Turkish.
+
+**Status:** Phase 0 done (2026-11-27) · **Branch:** `feature/i18n`, based on `feature/dark-mode`
+
+---
+
+## Decisions (agreed 2026-11-27)
+
+1. **Languages:** Turkish (default and fallback), English, German. The system makes another language a matter of adding files.
+2. **Scope:** everything: the interface, problems, course chapters, problem steps, server messages and Koda's replies.
+3. **Translations:** Claude drafts them, Yusuf reviews them. The content goes into review documents first, the same way the steps did in Phase 5.
+4. **Choosing a language:** it starts in the browser's language, or in Turkish if that language isn't supported. A **Dil** setting sits on the Erişilebilirlik page, and a small language menu sits on the login page.
+5. **Program output follows the language.** 14 problems expect words in their output, such as `Cift`, `Gecti` and `Cevre: 22`. Each language gets its own expected output, so it reads `Even` / `Gerade` and `Passed` / `Bestanden`, and the grader is told the learner's language. Output words stay ASCII, as the Turkish ones are today (`Cift`, not `Çift`), so terminal encoding never matters.
+6. **Progress carries over.** Problem IDs don't change, so switching language keeps solved problems, drafts, streaks and the leaderboard.
+
+---
+
+## Size
+
+| Where | Turkish texts | Notes |
+|---|---:|---|
+| Pages (`lib/pages`) | ~220 | login, dashboard, editor, profile, settings, context |
+| Widgets (`lib/widgets`) | ~90 | focus, clarity, onboarding, command palette, toasts |
+| Content (`lib/data`) | ~215 | 30 problems, course chapters, 110 steps |
+| Backend | — | error messages, grader negation words, Koda's prompts |
+
+---
+
+## Phases
+
+### Phase 0: Foundation ✅
+- Add `flutter_localizations` and `gen-l10n`, with ARB files `app_tr.arb`, `app_en.arb` and `app_de.arb`, and typed access through `context.l10n`.
+- Add a `language` preference: `'system' | 'tr' | 'en' | 'de'`, default `'system'`. It is stored with the other preferences and cached, so the login page uses it too.
+- Add `MaterialApp.locale` and `supportedLocales`. The system language resolves to tr, en or de, and falls back to tr.
+- Add the Dil setting on the Erişilebilirlik page and the language menu on the login page.
+- Tests: the preference, locale resolution, and switching at runtime.
+
+### Phase 1: Interface
+- Move about 300 interface texts into the ARB files, including plurals and placeholders (for example "{count} gün seri").
+- Draft English and German translations.
+- Run the existing layout tests in all three languages. German words are long, so this is where overflows will show up.
+- Format dates and numbers with `intl` for each locale (heatmap month names, "78.50").
+
+### Phase 2: Content
+- Problems, course chapters and steps move to one file per language (`lib/data/l10n/…`). They share IDs, and the Turkish file stays the source.
+- Review documents for Yusuf: `docs/translations/content-en.md` and `content-de.md`. Each one puts the Turkish and the translation side by side for every problem, chapter and step.
+- A test checks that every language has every problem, step and chapter.
+
+### Phase 3: Server and Koda
+- The app sends the learner's language with every request (`Accept-Language`).
+- Server error messages are translated.
+- Each language gets its own expected output (decision 5). The grader's "not" words get English and German versions, for example "not passed" and "nicht bestanden".
+- Koda's prompts are written per language: Koda answers in the learner's language and keeps the tone, length and hint settings.
+- Read-aloud picks the matching voice: tr-TR, en-US or de-DE.
+- Tests: the backend grader and Koda prompts for each language.
+
+### Phase 4: Review and polish
+- Yusuf reviews the drafts, and Claude applies the fixes.
+- Check every page in each language in the browser, in light and dark mode, including large text.
+- Add English and German notes to the user-testing guide.
+
+---
+
+## Not in scope
+- Right-to-left languages (Arabic, Hebrew). The structure allows them later, but the layout would need mirroring.
+- Translating C itself: keywords and `printf` stay as they are. Only the comments in starter code get translated.

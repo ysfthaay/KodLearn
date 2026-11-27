@@ -6,6 +6,7 @@ import 'package:frontend/pages/profile_page.dart';
 import 'package:frontend/pages/settings_page.dart';
 import 'package:frontend/state/preferences.dart';
 import 'package:frontend/theme/kod_palette.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 double contrast(Color fg, Color bg) {
   final a = Color.alphaBlend(fg, bg).computeLuminance();
@@ -23,6 +24,9 @@ Future<void> pumpDark(WidgetTester tester, Widget page, Size size) async {
   final controller = PreferencesController();
   controller.setForTest(AppPreferences.defaults.withValue('theme', 'dark'));
   await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: kod.accent, brightness: Brightness.dark)),
     home: PreferencesScope(
       controller: controller,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/state/preferences.dart';
 import 'package:frontend/widgets/onboarding_tour.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('last tour step offers the presets, optionally, without diagnosis wording', (tester) async {
@@ -13,6 +14,9 @@ void main() {
 
     var finished = false;
     await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
       home: PreferencesScope(
         controller: appPreferences,
         child: MediaQuery(

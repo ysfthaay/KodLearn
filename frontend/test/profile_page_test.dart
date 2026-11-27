@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/pages/profile_page.dart';
 import 'package:frontend/state/preferences.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 final _user = <String, dynamic>{
   'name': 'Ayşe',
@@ -20,6 +21,9 @@ Future<void> pumpProfile(WidgetTester tester, Size size, double textScale) async
   addTearDown(tester.view.reset);
   final controller = PreferencesController()..setForTest(AppPreferences.defaults.withValue('textScale', textScale));
   await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: PreferencesScope(
       controller: controller,
       child: Builder(builder: (context) {

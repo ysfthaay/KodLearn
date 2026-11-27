@@ -12,6 +12,7 @@ import '../widgets/still_ink_background.dart';
 import '../widgets/verify_email_modal.dart';
 import '../widgets/tap_target.dart';
 import '../theme/kod_palette.dart';
+import '../widgets/language_menu.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Design tokens — kept in sync with profile_page.dart / dashboard_page.dart
@@ -785,6 +786,14 @@ class _LoginPageState extends State<LoginPage> {
             )
           else
             rightPanel,
+
+          // Language menu, top right: the language can be picked before
+          // signing in (stored in the browser, then on the account).
+          const Positioned(
+            top: 12,
+            right: 12,
+            child: SafeArea(child: LanguageMenu()),
+          ),
 
           // Verify-email overlay — sits on top of the rest of the page,
           // blurs everything behind it, centres the modal. We use

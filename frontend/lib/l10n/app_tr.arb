@@ -1,0 +1,11 @@
+{
+  "@@locale": "tr",
+  "languageTitle": "Dil",
+  "@languageTitle": { "description": "Settings row title for the app language." },
+  "languageDescription": "KodLearn'ün dili. \"Sistem\" tarayıcının dilini izler; desteklenmiyorsa Türkçe açılır.",
+  "@languageDescription": { "description": "Settings row description for the app language." },
+  "languageSystem": "Sistem",
+  "@languageSystem": { "description": "Language choice that follows the browser's language." },
+  "languageMenuTooltip": "Dili değiştir",
+  "@languageMenuTooltip": { "description": "Tooltip and screen reader label of the language menu on the login page." }
+}

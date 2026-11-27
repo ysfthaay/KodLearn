@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -9,6 +10,7 @@ import 'pages/editor_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
 import 'pages/settings_page.dart';
+import 'l10n/languages.dart';
 import 'state/preferences.dart';
 import 'state/reading_font.dart';
 import 'theme/kod_palette.dart';
@@ -126,6 +128,16 @@ class KodLearnApp extends StatelessWidget {
       theme: _theme(prefs, KodPalette.light),
       darkTheme: _theme(prefs, KodPalette.dark),
       themeMode: _themeMode(prefs),
+      // Language: the learner's choice, or the browser's language when it is
+      // one of ours, else Turkish (the first supported locale).
+      locale: localeForPreference(prefs.language),
+      supportedLocales: kSupportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       routerConfig: _router,
       // Wraps every routed page:
       //  - PreferencesScope: accessibility settings for the whole tree.

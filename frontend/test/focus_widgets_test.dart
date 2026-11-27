@@ -3,10 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/data/problems.dart';
 import 'package:frontend/state/preferences.dart';
 import 'package:frontend/widgets/focus_widgets.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 Widget _host(Widget child) {
   final controller = PreferencesController()..setForTest(AppPreferences.defaults);
-  return MaterialApp(home: PreferencesScope(controller: controller, child: Scaffold(body: Center(child: child))));
+  return MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,home: PreferencesScope(controller: controller, child: Scaffold(body: Center(child: child))));
 }
 
 void main() {
@@ -65,6 +69,9 @@ void main() {
   testWidgets('next step fills its panel (no floating card) and shows chapter progress', (tester) async {
     final controller = PreferencesController()..setForTest(AppPreferences.defaults);
     await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
       home: PreferencesScope(
         controller: controller,
         child: Scaffold(

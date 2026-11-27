@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../state/preferences.dart';
 import '../widgets/kodlearn_page.dart';
 import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Palette — matches dashboard_page.dart.
@@ -43,6 +44,15 @@ class _Group {
 
 const _groups = <_Group>[
   _Group('Görünüm ve hareket', Icons.visibility_rounded, [
+    // Title, description and "Sistem" come from the translation files
+    // (see _ItemRow); the other rows move there in i18n Phase 1.
+    _Item(
+      'language',
+      'Dil',
+      '',
+      available: true,
+      choiceLabels: [('system', 'Sistem'), ('tr', 'Türkçe'), ('en', 'English'), ('de', 'Deutsch')],
+    ),
     _Item(
       'theme',
       'Tema',
@@ -467,8 +477,16 @@ class _ItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = item.choiceLabels;
+    var labels = item.choiceLabels;
     final enabled = item.available;
+    var title = item.title;
+    var description = item.description;
+    if (item.key == 'language') {
+      final l = context.l10n;
+      title = l.languageTitle;
+      description = l.languageDescription;
+      labels = [('system', l.languageSystem), for (final (code, name) in kAppLanguages) (code, name)];
+    }
 
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,7 +497,7 @@ class _ItemRow extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              item.title,
+              title,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -502,7 +520,7 @@ class _ItemRow extends StatelessWidget {
         ),
         const SizedBox(height: 3),
         Text(
-          item.description,
+          description,
           style: TextStyle(
             fontSize: 12,
             height: PreferencesScope.readingHeight(context, 1.45),
@@ -615,7 +633,7 @@ class _ChangedCard extends StatelessWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: '${item.title}: ',
+                                text: '${item.key == 'language' ? context.l10n.languageTitle : item.title}: ',
                                 style: TextStyle(color: _kSubtitle),
                               ),
                               TextSpan(

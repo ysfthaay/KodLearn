@@ -4,10 +4,14 @@ import 'package:frontend/data/problem_steps.dart';
 import 'package:frontend/data/problems.dart';
 import 'package:frontend/state/preferences.dart';
 import 'package:frontend/widgets/editor_clarity.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 
 Widget _host(Widget child, {AppPreferences prefs = AppPreferences.defaults}) {
   final controller = PreferencesController()..setForTest(prefs);
   return MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: PreferencesScope(
       controller: controller,
       child: Scaffold(body: Column(children: [child])),
@@ -178,6 +182,9 @@ void main() {
     addTearDown(tester.view.reset);
     final controller = PreferencesController()..setForTest(AppPreferences.defaults);
     await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
       home: PreferencesScope(
         controller: controller,
         child: Scaffold(
@@ -224,6 +231,9 @@ void main() {
     final controller = PreferencesController()..setForTest(AppPreferences.defaults);
     var toggled = false;
     await tester.pumpWidget(MaterialApp(
+    locale: const Locale('tr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
       home: PreferencesScope(
         controller: controller,
         child: Scaffold(

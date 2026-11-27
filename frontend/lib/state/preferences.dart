@@ -27,6 +27,9 @@ class PreferenceSpec {
 }
 
 const Map<String, PreferenceSpec> kPreferenceSpecs = {
+  // Language (docs/i18n-plan.md): "system" follows the browser's language.
+  'language': PreferenceSpec('system', ['system', 'tr', 'en', 'de']),
+
   // Appearance: "system" follows the device's light/dark setting.
   'theme': PreferenceSpec('system', ['system', 'light', 'dark']),
 
@@ -194,6 +197,7 @@ class AppPreferences {
   bool get stepChecklists => get('stepChecklists') as bool;
   bool get readAloud => get('readAloud') as bool;
   String get theme => get('theme') as String;
+  String get language => get('language') as String;
   bool get showStreak => get('showStreak') as bool;
   bool get showLeaderboard => get('showLeaderboard') as bool;
   bool get hideMeFromLeaderboard => get('hideMeFromLeaderboard') as bool;
