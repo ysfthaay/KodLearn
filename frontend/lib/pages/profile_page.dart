@@ -703,6 +703,12 @@ class _ProfilePageState extends State<ProfilePage> {
             iconOnly: true,
             onPressed: () => context.go('/mistakes'),
           ),
+          BannerButton(
+            icon: Icons.groups_rounded,
+            label: context.l10n.classesLink,
+            iconOnly: true,
+            onPressed: () => context.go('/classes'),
+          ),
           BannerButton(icon: Icons.edit_rounded, label: context.l10n.profileEdit, onPressed: _showEditDialog),
         ],
         summary: BannerSummaryCard(

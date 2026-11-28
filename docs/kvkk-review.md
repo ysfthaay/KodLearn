@@ -94,6 +94,13 @@
 - Standard contracts with Google (Firebase, Gemini) and notifying the Board; where the backend will be hosted.
 - Consent for under-18 learners.
 - VERBİS.
+- **Classroom mode (Phase 7, built 2026-11-28, on for everyone by decision):**
+  - The notice has a draft "Classes" section (tr/en/de). It lists what a teacher sees (name, which assignments were finished, how far each lesson got, whether a problem was opened) and what they don't, gives Art. 5/2-c as the basis (joining is the learner's choice), and explains leaving.
+  - To check:
+    - Is 5/2-c right when a school asks pupils to join, or is consent or the school's own basis needed?
+    - Who is the controller for class data: KodLearn, or the school, with KodLearn as processor? A processor agreement with schools may be needed.
+    - Minors in high-school classes: guardian consent.
+  - Only accounts marked by `backend/scripts/teacher.js` can create classes, so who becomes a teacher stays under your control.
 
 ## Sources
 - [KVKK, Madde ve gerekçesi ile Kanun ve terimler sözlüğü](https://www.kvkk.gov.tr/Icerik/5388/Madde-ve-Gerekcesi-ile-Kisisel-Verilerin-Korunmasi-Kanunu-Bilgi-Notu-ve-Kisisel-Verilerin-Korunmasina-Iliskin-Terimler-Sozlugu)

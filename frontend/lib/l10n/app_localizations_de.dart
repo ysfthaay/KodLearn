@@ -2305,4 +2305,190 @@ class AppLocalizationsDe extends AppLocalizations {
   String traceUsesInput(String input) {
     return 'Als Eingabe dient, was du beim letzten Ausführen getippt hast: $input';
   }
+
+  @override
+  String get classesTitle => 'Klassen';
+
+  @override
+  String get classesSubtitle =>
+      'Tritt mit dem Code deiner Lehrkraft einer Klasse bei und sieh hier deine Aufgaben.';
+
+  @override
+  String get classesLink => 'Meine Klassen';
+
+  @override
+  String get classesJoinTitle => 'Einer Klasse beitreten';
+
+  @override
+  String get classesJoinHint => 'Klassencode (z. B. K7M2QX)';
+
+  @override
+  String get classesJoin => 'Beitreten';
+
+  @override
+  String classesJoinedNow(String name) {
+    return 'Du bist $name beigetreten.';
+  }
+
+  @override
+  String get classesNone =>
+      'Du bist noch in keiner Klasse. Wenn deine Lehrkraft dir einen Code gegeben hat, gib ihn oben ein.';
+
+  @override
+  String classesTeacher(String name) {
+    return 'Lehrkraft: $name';
+  }
+
+  @override
+  String get classesAssignments => 'Aufgaben';
+
+  @override
+  String get classesNoAssignments => 'Noch keine Aufgaben.';
+
+  @override
+  String get classesDone => 'Erledigt';
+
+  @override
+  String get classesLeave => 'Klasse verlassen';
+
+  @override
+  String classesLeaveConfirm(String name) {
+    return 'Diese Klasse verlassen ($name)? Deine Lehrkraft sieht deinen Fortschritt dann nicht mehr.';
+  }
+
+  @override
+  String get classesLeaveYes => 'Verlassen';
+
+  @override
+  String get classesWhatTeacherSees =>
+      'Deine Lehrkraft sieht deinen Namen, welche Aufgaben du erledigt hast und wie weit du in jeder Lektion gekommen bist. Nicht deine Punkte, deine Antworten oder dein Fehlerheft. Deine Mitschüler sehen deinen Namen nicht.';
+
+  @override
+  String get classesTeaching => 'Deine Klassen als Lehrkraft';
+
+  @override
+  String get classesCreateHint => 'Name der neuen Klasse (z. B. 9a)';
+
+  @override
+  String get classesCreate => 'Klasse anlegen';
+
+  @override
+  String classesCode(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String classesCounts(int members, int assignments) {
+    return 'Lernende: $members · Aufgaben: $assignments';
+  }
+
+  @override
+  String classShareCode(String code) {
+    return 'Gib deinen Lernenden diesen Code: $code';
+  }
+
+  @override
+  String get classCopy => 'Code kopieren';
+
+  @override
+  String get classCopied => 'Code kopiert.';
+
+  @override
+  String get classEditAssignments => 'Aufgaben bearbeiten';
+
+  @override
+  String get classSave => 'Speichern';
+
+  @override
+  String get classSaved => 'Aufgaben gespeichert.';
+
+  @override
+  String get classLessons => 'Lektionen';
+
+  @override
+  String get classProblems => 'Aufgaben zum Programmieren';
+
+  @override
+  String get classStudents => 'Lernende';
+
+  @override
+  String get classNoStudents =>
+      'Noch ist niemand beigetreten. Teile den Code mit deinen Lernenden.';
+
+  @override
+  String get classUnnamed => '(ohne Namen)';
+
+  @override
+  String get classRemove => 'Aus der Klasse nehmen';
+
+  @override
+  String classRemoveConfirm(String name) {
+    return 'Diese Person aus der Klasse nehmen? ($name)';
+  }
+
+  @override
+  String get classRemoveYes => 'Entfernen';
+
+  @override
+  String get classHowFar => 'Wie weit sie in den Lektionen gekommen sind';
+
+  @override
+  String classCardReached(int card, int n, int total) {
+    return 'Karte $card: $n/$total';
+  }
+
+  @override
+  String classFinished(int n, int total) {
+    return 'Fertig: $n/$total';
+  }
+
+  @override
+  String classProblemStats(int done, int started, int total) {
+    return 'Fertig $done · daran gearbeitet $started · von $total';
+  }
+
+  @override
+  String get classNothingAssigned =>
+      'Du hast noch nichts aufgegeben. Wähle Lektionen und Aufgaben mit „Aufgaben bearbeiten“.';
+
+  @override
+  String get classDelete => 'Klasse löschen';
+
+  @override
+  String get classDeleteConfirm =>
+      'Die Klasse löschen? Die Lernenden verlassen sie; ihr Fortschritt bleibt in ihren eigenen Konten.';
+
+  @override
+  String get classDeleteYes => 'Löschen';
+
+  @override
+  String get classErrBadCode => 'Keine Klasse hat diesen Code.';
+
+  @override
+  String get classErrNotTeacher =>
+      'Zum Anlegen von Klassen brauchst du ein Lehrkraft-Konto.';
+
+  @override
+  String get classErrOwn =>
+      'Du kannst deiner eigenen Klasse nicht als Lernende(r) beitreten.';
+
+  @override
+  String get classErrFull => 'Diese Klasse ist voll.';
+
+  @override
+  String get classErrTooManyJoined => 'Du kannst in höchstens 10 Klassen sein.';
+
+  @override
+  String get classErrTooManyClasses =>
+      'Du kannst höchstens 20 Klassen anlegen.';
+
+  @override
+  String get classErrBadName => 'Gib der Klasse einen Namen mit 1–60 Zeichen.';
+
+  @override
+  String get classErrTooMany => 'Warte kurz und versuch es noch einmal.';
+
+  @override
+  String get classErrGeneric =>
+      'Etwas ist schiefgelaufen. Versuch es noch einmal.';
 }

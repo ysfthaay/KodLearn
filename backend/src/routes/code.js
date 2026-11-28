@@ -16,6 +16,9 @@ const { cleanItems, recordInsights } = require('../services/insights');
 
 const POINTS_PER_PROBLEM = 10;
 
+// Classroom mode (docs/next-steps-plan.md, Phase 7).
+router.use('/classes', require('./classes'));
+
 // ── Daily activity helpers ──
 // Records per-day engagement on the user doc as a map `dailyActivity.{YYYY-MM-DD} = count`.
 // The map is pruned to the last 365 days on each write so the doc never grows

@@ -3903,6 +3903,318 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Girdi olarak son çalıştırmada yazdıkların kullanılıyor: {input}'**
   String traceUsesInput(String input);
+
+  /// No description provided for @classesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıflar'**
+  String get classesTitle;
+
+  /// No description provided for @classesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmeninin verdiği kodla bir sınıfa katıl ve ödevlerini burada gör.'**
+  String get classesSubtitle;
+
+  /// No description provided for @classesLink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıflarım'**
+  String get classesLink;
+
+  /// No description provided for @classesJoinTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıfa katıl'**
+  String get classesJoinTitle;
+
+  /// No description provided for @classesJoinHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf kodu (ör. K7M2QX)'**
+  String get classesJoinHint;
+
+  /// No description provided for @classesJoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katıl'**
+  String get classesJoin;
+
+  /// No description provided for @classesJoinedNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıfa katıldın: {name}'**
+  String classesJoinedNow(String name);
+
+  /// No description provided for @classesNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bir sınıfta değilsin. Öğretmenin sana bir kod verdiyse yukarıya yaz.'**
+  String get classesNone;
+
+  /// No description provided for @classesTeacher.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen: {name}'**
+  String classesTeacher(String name);
+
+  /// No description provided for @classesAssignments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevler'**
+  String get classesAssignments;
+
+  /// No description provided for @classesNoAssignments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ödev yok.'**
+  String get classesNoAssignments;
+
+  /// No description provided for @classesDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get classesDone;
+
+  /// No description provided for @classesLeave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıftan ayrıl'**
+  String get classesLeave;
+
+  /// No description provided for @classesLeaveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sınıftan ayrılmak istiyor musun? ({name}) Öğretmenin artık ilerlemeni göremez.'**
+  String classesLeaveConfirm(String name);
+
+  /// No description provided for @classesLeaveYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıl'**
+  String get classesLeaveYes;
+
+  /// No description provided for @classesWhatTeacherSees.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmenin adını, hangi ödevleri bitirdiğini ve derslerde hangi karta kadar geldiğini görür. Puanını, cevaplarını ve Hata defterini görmez. Sınıf arkadaşların adını görmez.'**
+  String get classesWhatTeacherSees;
+
+  /// No description provided for @classesTeaching.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrettiğin sınıflar'**
+  String get classesTeaching;
+
+  /// No description provided for @classesCreateHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sınıfın adı (ör. 9-A)'**
+  String get classesCreateHint;
+
+  /// No description provided for @classesCreate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf oluştur'**
+  String get classesCreate;
+
+  /// No description provided for @classesCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod: {code}'**
+  String classesCode(String code);
+
+  /// No description provided for @classesCounts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci: {members} · Ödev: {assignments}'**
+  String classesCounts(int members, int assignments);
+
+  /// No description provided for @classShareCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrencilerine bu kodu ver: {code}'**
+  String classShareCode(String code);
+
+  /// No description provided for @classCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu kopyala'**
+  String get classCopy;
+
+  /// No description provided for @classCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kopyalandı.'**
+  String get classCopied;
+
+  /// No description provided for @classEditAssignments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevleri düzenle'**
+  String get classEditAssignments;
+
+  /// No description provided for @classSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get classSave;
+
+  /// No description provided for @classSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevler kaydedildi.'**
+  String get classSaved;
+
+  /// No description provided for @classLessons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersler'**
+  String get classLessons;
+
+  /// No description provided for @classProblems.
+  ///
+  /// In tr, this message translates to:
+  /// **'Problemler'**
+  String get classProblems;
+
+  /// No description provided for @classStudents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenciler'**
+  String get classStudents;
+
+  /// No description provided for @classNoStudents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz katılan yok. Kodu öğrencilerinle paylaş.'**
+  String get classNoStudents;
+
+  /// No description provided for @classUnnamed.
+  ///
+  /// In tr, this message translates to:
+  /// **'(adsız)'**
+  String get classUnnamed;
+
+  /// No description provided for @classRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıftan çıkar'**
+  String get classRemove;
+
+  /// No description provided for @classRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu öğrenci sınıftan çıkarılsın mı? ({name})'**
+  String classRemoveConfirm(String name);
+
+  /// No description provided for @classRemoveYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkar'**
+  String get classRemoveYes;
+
+  /// No description provided for @classHowFar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derslerde nereye kadar geldiler'**
+  String get classHowFar;
+
+  /// No description provided for @classCardReached.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart {card}: {n}/{total}'**
+  String classCardReached(int card, int n, int total);
+
+  /// No description provided for @classFinished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiren: {n}/{total}'**
+  String classFinished(int n, int total);
+
+  /// No description provided for @classProblemStats.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiren {done} · üzerinde çalışan {started} · toplam {total}'**
+  String classProblemStats(int done, int started, int total);
+
+  /// No description provided for @classNothingAssigned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ödev vermedin. \"Ödevleri düzenle\" ile ders ve problem seç.'**
+  String get classNothingAssigned;
+
+  /// No description provided for @classDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıfı sil'**
+  String get classDelete;
+
+  /// No description provided for @classDeleteConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf silinsin mi? Öğrenciler sınıftan çıkar; ilerlemeleri kendi hesaplarında kalır.'**
+  String get classDeleteConfirm;
+
+  /// No description provided for @classDeleteYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get classDeleteYes;
+
+  /// No description provided for @classErrBadCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodla bir sınıf bulunamadı.'**
+  String get classErrBadCode;
+
+  /// No description provided for @classErrNotTeacher.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf açmak için öğretmen hesabı gerekiyor.'**
+  String get classErrNotTeacher;
+
+  /// No description provided for @classErrOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi sınıfına öğrenci olarak katılamazsın.'**
+  String get classErrOwn;
+
+  /// No description provided for @classErrFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sınıf dolu.'**
+  String get classErrFull;
+
+  /// No description provided for @classErrTooManyJoined.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla 10 sınıfta olabilirsin.'**
+  String get classErrTooManyJoined;
+
+  /// No description provided for @classErrTooManyClasses.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla 20 sınıf açabilirsin.'**
+  String get classErrTooManyClasses;
+
+  /// No description provided for @classErrBadName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıfa 1–60 karakterlik bir ad ver.'**
+  String get classErrBadName;
+
+  /// No description provided for @classErrTooMany.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biraz bekleyip tekrar dene.'**
+  String get classErrTooMany;
+
+  /// No description provided for @classErrGeneric.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir şeyler ters gitti. Tekrar dene.'**
+  String get classErrGeneric;
 }
 
 class _AppLocalizationsDelegate

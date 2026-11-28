@@ -2223,4 +2223,187 @@ class AppLocalizationsTr extends AppLocalizations {
   String traceUsesInput(String input) {
     return 'Girdi olarak son çalıştırmada yazdıkların kullanılıyor: $input';
   }
+
+  @override
+  String get classesTitle => 'Sınıflar';
+
+  @override
+  String get classesSubtitle =>
+      'Öğretmeninin verdiği kodla bir sınıfa katıl ve ödevlerini burada gör.';
+
+  @override
+  String get classesLink => 'Sınıflarım';
+
+  @override
+  String get classesJoinTitle => 'Sınıfa katıl';
+
+  @override
+  String get classesJoinHint => 'Sınıf kodu (ör. K7M2QX)';
+
+  @override
+  String get classesJoin => 'Katıl';
+
+  @override
+  String classesJoinedNow(String name) {
+    return 'Sınıfa katıldın: $name';
+  }
+
+  @override
+  String get classesNone =>
+      'Henüz bir sınıfta değilsin. Öğretmenin sana bir kod verdiyse yukarıya yaz.';
+
+  @override
+  String classesTeacher(String name) {
+    return 'Öğretmen: $name';
+  }
+
+  @override
+  String get classesAssignments => 'Ödevler';
+
+  @override
+  String get classesNoAssignments => 'Henüz ödev yok.';
+
+  @override
+  String get classesDone => 'Bitti';
+
+  @override
+  String get classesLeave => 'Sınıftan ayrıl';
+
+  @override
+  String classesLeaveConfirm(String name) {
+    return 'Bu sınıftan ayrılmak istiyor musun? ($name) Öğretmenin artık ilerlemeni göremez.';
+  }
+
+  @override
+  String get classesLeaveYes => 'Ayrıl';
+
+  @override
+  String get classesWhatTeacherSees =>
+      'Öğretmenin adını, hangi ödevleri bitirdiğini ve derslerde hangi karta kadar geldiğini görür. Puanını, cevaplarını ve Hata defterini görmez. Sınıf arkadaşların adını görmez.';
+
+  @override
+  String get classesTeaching => 'Öğrettiğin sınıflar';
+
+  @override
+  String get classesCreateHint => 'Yeni sınıfın adı (ör. 9-A)';
+
+  @override
+  String get classesCreate => 'Sınıf oluştur';
+
+  @override
+  String classesCode(String code) {
+    return 'Kod: $code';
+  }
+
+  @override
+  String classesCounts(int members, int assignments) {
+    return 'Öğrenci: $members · Ödev: $assignments';
+  }
+
+  @override
+  String classShareCode(String code) {
+    return 'Öğrencilerine bu kodu ver: $code';
+  }
+
+  @override
+  String get classCopy => 'Kodu kopyala';
+
+  @override
+  String get classCopied => 'Kod kopyalandı.';
+
+  @override
+  String get classEditAssignments => 'Ödevleri düzenle';
+
+  @override
+  String get classSave => 'Kaydet';
+
+  @override
+  String get classSaved => 'Ödevler kaydedildi.';
+
+  @override
+  String get classLessons => 'Dersler';
+
+  @override
+  String get classProblems => 'Problemler';
+
+  @override
+  String get classStudents => 'Öğrenciler';
+
+  @override
+  String get classNoStudents =>
+      'Henüz katılan yok. Kodu öğrencilerinle paylaş.';
+
+  @override
+  String get classUnnamed => '(adsız)';
+
+  @override
+  String get classRemove => 'Sınıftan çıkar';
+
+  @override
+  String classRemoveConfirm(String name) {
+    return 'Bu öğrenci sınıftan çıkarılsın mı? ($name)';
+  }
+
+  @override
+  String get classRemoveYes => 'Çıkar';
+
+  @override
+  String get classHowFar => 'Derslerde nereye kadar geldiler';
+
+  @override
+  String classCardReached(int card, int n, int total) {
+    return 'Kart $card: $n/$total';
+  }
+
+  @override
+  String classFinished(int n, int total) {
+    return 'Bitiren: $n/$total';
+  }
+
+  @override
+  String classProblemStats(int done, int started, int total) {
+    return 'Bitiren $done · üzerinde çalışan $started · toplam $total';
+  }
+
+  @override
+  String get classNothingAssigned =>
+      'Henüz ödev vermedin. \"Ödevleri düzenle\" ile ders ve problem seç.';
+
+  @override
+  String get classDelete => 'Sınıfı sil';
+
+  @override
+  String get classDeleteConfirm =>
+      'Sınıf silinsin mi? Öğrenciler sınıftan çıkar; ilerlemeleri kendi hesaplarında kalır.';
+
+  @override
+  String get classDeleteYes => 'Sil';
+
+  @override
+  String get classErrBadCode => 'Bu kodla bir sınıf bulunamadı.';
+
+  @override
+  String get classErrNotTeacher =>
+      'Sınıf açmak için öğretmen hesabı gerekiyor.';
+
+  @override
+  String get classErrOwn => 'Kendi sınıfına öğrenci olarak katılamazsın.';
+
+  @override
+  String get classErrFull => 'Bu sınıf dolu.';
+
+  @override
+  String get classErrTooManyJoined => 'En fazla 10 sınıfta olabilirsin.';
+
+  @override
+  String get classErrTooManyClasses => 'En fazla 20 sınıf açabilirsin.';
+
+  @override
+  String get classErrBadName => 'Sınıfa 1–60 karakterlik bir ad ver.';
+
+  @override
+  String get classErrTooMany => 'Biraz bekleyip tekrar dene.';
+
+  @override
+  String get classErrGeneric => 'Bir şeyler ters gitti. Tekrar dene.';
 }

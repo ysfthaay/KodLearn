@@ -271,7 +271,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - **Content fix:** `ch6-t7`'s trace now shows `"elma\n"` (tr/en/de).
   - **Not yet:** globals aren't drawn; `union` and backward `goto` aren't supported.
 
-### Phase 7: Classroom mode
+### Phase 7: Classroom mode ✅ (pilot next)
 - A teacher creates a class, shares a code, and assigns lessons and problems. The teacher sees, per card and per problem, how the class is doing (struggling, skipped, done), without grades or rankings, and can see who has finished an assignment.
 - **How:**
   - A `classes/{classId}` collection with the teacher's uid, a join code and assignments; learners join with the code, and can leave.
@@ -283,6 +283,33 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - Classes with under-18 learners (high schools) follow the consent decision below.
 - **Pilot:** one teacher and one class, using the testing guide.
 - *Size:* L.
+- *Built (2026-11-28):*
+  - **Decisions:**
+    - Only accounts marked as teachers create classes: `cd backend && node scripts/teacher.js add <email>` (also `remove`, `list`).
+    - It's on for everyone, with a draft "Classes" section in the privacy notice (tr/en/de). The points for the lawyer are in `docs/kvkk-review.md`.
+  - **Server only:** `backend/src/services/classes.js` and `routes/classes.js` (`/api/code/classes`).
+    - The Firestore rules don't open `teachers` or `classes` to clients (default deny), so there's nothing new to deploy, and no client can read a classmate's name.
+    - Data: `teachers/{uid}`, `classes/{id}` (teacher, name, 6-letter code without 0/O/1/I/L, assignments) with `members/{uid}` (name, joined), and `users/{uid}.classIds`.
+    - Limits: 10 classes joined, 20 taught, 200 learners, 40 assignments. Joining is rate-limited (10 per 10 minutes) against guessing codes.
+  - **What the teacher sees:** it is all built from what the server already records, so learners' clients write nothing new.
+    - Per assignment: who finished it (`completedLessons` / `completedProblems`).
+    - Per lesson card: how many learners reached it (`lessonProgress`).
+    - Per problem: how many are working on it (an editor draft exists).
+    - No points, answers, code or mistakes.
+    - Learners whose account is gone are dropped from the class, name included.
+  - **App:** `/classes` (Profile → "My classes"): join with a code, see each class's teacher and assignments (done or not, opening the lesson or problem), and leave (asks first). A note says what the teacher sees.
+    - Teachers also see "Classes you teach", create a class, and open `/classes/<id>`, which shows:
+      - the code (with Copy) and "Edit assignments" (lessons by chapter, problems);
+      - each assignment with its finishers, a bar per lesson card and the problem counts;
+      - the learners (remove asks first) and "Delete the class" (asks first).
+  - **Checks:**
+    - `backend/test/classes.test.js` (in-memory Firestore): only teachers create; joining by code with any case or spaces, once; never one's own class; a learner sees the teacher and their own progress but no classmates; assignments must exist; the report; leaving, removal, deleted accounts and deleting the class.
+    - `frontend/test/classes_test.dart`: joining (wrong code message), leaving, the teacher's list, the report, picking assignments, remove and delete confirmations, both pages in three languages on a phone with large text.
+    - **In the app with the live server:** the page loaded this account's classes (none, not a teacher), and a made-up code got "No class has this code." Nothing was written: creating a class needs a teacher mark in the real Firestore, so that path is covered by the tests only.
+  - **Not yet:**
+    - Per-card "struggling" and "skipped" counts for a class (Phase 3's events don't carry the learner's class).
+    - Renaming a class in the app (the server supports it).
+    - A pilot with a real teacher.
 
 ---
 

@@ -2289,4 +2289,186 @@ class AppLocalizationsEn extends AppLocalizations {
   String traceUsesInput(String input) {
     return 'Using what you typed in the last run as input: $input';
   }
+
+  @override
+  String get classesTitle => 'Classes';
+
+  @override
+  String get classesSubtitle =>
+      'Join a class with the code your teacher gave you and see your assignments here.';
+
+  @override
+  String get classesLink => 'My classes';
+
+  @override
+  String get classesJoinTitle => 'Join a class';
+
+  @override
+  String get classesJoinHint => 'Class code (e.g. K7M2QX)';
+
+  @override
+  String get classesJoin => 'Join';
+
+  @override
+  String classesJoinedNow(String name) {
+    return 'You joined $name.';
+  }
+
+  @override
+  String get classesNone =>
+      'You\'re not in a class yet. If your teacher gave you a code, type it above.';
+
+  @override
+  String classesTeacher(String name) {
+    return 'Teacher: $name';
+  }
+
+  @override
+  String get classesAssignments => 'Assignments';
+
+  @override
+  String get classesNoAssignments => 'No assignments yet.';
+
+  @override
+  String get classesDone => 'Done';
+
+  @override
+  String get classesLeave => 'Leave the class';
+
+  @override
+  String classesLeaveConfirm(String name) {
+    return 'Leave this class ($name)? Your teacher won\'t see your progress any more.';
+  }
+
+  @override
+  String get classesLeaveYes => 'Leave';
+
+  @override
+  String get classesWhatTeacherSees =>
+      'Your teacher sees your name, which assignments you finished and how far you got in each lesson. Not your points, your answers or your mistakes notebook. Your classmates don\'t see your name.';
+
+  @override
+  String get classesTeaching => 'Classes you teach';
+
+  @override
+  String get classesCreateHint => 'Name of the new class (e.g. 9A)';
+
+  @override
+  String get classesCreate => 'Create a class';
+
+  @override
+  String classesCode(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String classesCounts(int members, int assignments) {
+    return 'Learners: $members · Assignments: $assignments';
+  }
+
+  @override
+  String classShareCode(String code) {
+    return 'Give your learners this code: $code';
+  }
+
+  @override
+  String get classCopy => 'Copy the code';
+
+  @override
+  String get classCopied => 'Code copied.';
+
+  @override
+  String get classEditAssignments => 'Edit assignments';
+
+  @override
+  String get classSave => 'Save';
+
+  @override
+  String get classSaved => 'Assignments saved.';
+
+  @override
+  String get classLessons => 'Lessons';
+
+  @override
+  String get classProblems => 'Problems';
+
+  @override
+  String get classStudents => 'Learners';
+
+  @override
+  String get classNoStudents =>
+      'Nobody has joined yet. Share the code with your learners.';
+
+  @override
+  String get classUnnamed => '(no name)';
+
+  @override
+  String get classRemove => 'Remove from the class';
+
+  @override
+  String classRemoveConfirm(String name) {
+    return 'Remove this learner from the class? ($name)';
+  }
+
+  @override
+  String get classRemoveYes => 'Remove';
+
+  @override
+  String get classHowFar => 'How far they got in the lessons';
+
+  @override
+  String classCardReached(int card, int n, int total) {
+    return 'Card $card: $n/$total';
+  }
+
+  @override
+  String classFinished(int n, int total) {
+    return 'Finished: $n/$total';
+  }
+
+  @override
+  String classProblemStats(int done, int started, int total) {
+    return 'Finished $done · working on it $started · of $total';
+  }
+
+  @override
+  String get classNothingAssigned =>
+      'You haven\'t assigned anything yet. Pick lessons and problems with \"Edit assignments\".';
+
+  @override
+  String get classDelete => 'Delete the class';
+
+  @override
+  String get classDeleteConfirm =>
+      'Delete the class? Learners leave it; their progress stays in their own accounts.';
+
+  @override
+  String get classDeleteYes => 'Delete';
+
+  @override
+  String get classErrBadCode => 'No class has this code.';
+
+  @override
+  String get classErrNotTeacher => 'Creating classes needs a teacher account.';
+
+  @override
+  String get classErrOwn => 'You can\'t join your own class as a learner.';
+
+  @override
+  String get classErrFull => 'This class is full.';
+
+  @override
+  String get classErrTooManyJoined => 'You can be in at most 10 classes.';
+
+  @override
+  String get classErrTooManyClasses => 'You can create at most 20 classes.';
+
+  @override
+  String get classErrBadName => 'Give the class a name of 1–60 characters.';
+
+  @override
+  String get classErrTooMany => 'Wait a little and try again.';
+
+  @override
+  String get classErrGeneric => 'Something went wrong. Try again.';
 }
