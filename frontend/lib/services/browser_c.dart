@@ -3,7 +3,7 @@
 // Worker (web/wcc/). The server is the fallback: for compile errors (so gcc's
 // messages and KodLearn's error help still show), for code xcc handles
 // differently (sizeof, long, goto), and when there's no browser compiler.
-// Points are never given for these runs; the editor still uses the server.
+// Points are never given for these runs: grading always runs on the server.
 
 import 'dart:async';
 

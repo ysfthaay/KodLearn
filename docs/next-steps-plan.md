@@ -177,7 +177,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - **What gcc can't check:** wording and explanations. An early draft said "always true" for `if (x = 0)`, which is always false; the prompt now asks for explanations that fit the new code. That's why every variation goes through `practice-<lang>.md` review. ASCII-only printed text can also read oddly ("Besin katidir" for "Beşin katıdır").
   - *Not yet:* English and German variations, and lessons beyond ch1-t6 and ch2-t1. Run the script per lesson and language, then review.
 
-### Phase 5: C in the browser (lessons ✅, editor next)
+### Phase 5: C in the browser ✅
 - Compile and run learners' code on their own device: no server cost or 10-second limit for practice runs, and it works offline. The server keeps checking submissions for points (Phase 0).
 - **Spike (decides go or no-go):**
   - Try TCC compiled to WebAssembly (small, fast, less complete) and clang/wasi-sdk in the browser (complete, large download).
@@ -223,9 +223,9 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
     - `backend/test/wcc.test.js`: every lesson and practice program the browser runs prints the same as gcc (542 pass, 33 left to the server), plus input replay, files, endless output and compile errors.
     - `frontend/test/browser_c_test.dart`: 5 tests.
     - In the app: the `scanf` lesson ran in the worker with no server connection, and a missing `;` fell back to gcc's error and the help panel.
-  - **Not yet:** the editor still runs on the server.
+  - **Editor (2026-11-28):** the editor now uses `CodeRunnerScope` too, so it runs in the browser with the same fallbacks. Grading still sends the code and the typed input to the server (`/run`), as before. Checked in the app: a program that compiles ran without contacting the server, and a missing `;` fell back to gcc's error, the error line and the help panel.
 
-### Phase 6: Trace your own code
+### Phase 6: Trace your own code ✅
 - The step-through visualizer and memory boxes, for the learner's own small programs: "Adım adım izle" (step through) in the editor.
 - **How:**
   - A C-subset interpreter (TypeScript or Dart) that produces the same `TraceStep` / `MemBox` data the lessons use, so `LessonTrace` and `LessonMemory` are reused unchanged.
@@ -236,6 +236,40 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - Every hand-written trace in `content/lessons` becomes a test: the interpreter must reproduce its steps and output.
   - Every lesson and problem program the interpreter accepts must print exactly what gcc prints.
 - *Size:* L.
+- *Spike (2026-11-28): **go.***
+  - **What was built:** a C-subset interpreter in Dart, `frontend/lib/logic/ctrace/` (lexer, parser, interpreter, printf). It outputs the lessons' own `TraceStep`/`TraceFrame`/`MemBox`, so `LessonTrace` and `LessonMemory` can draw it unchanged.
+    - **Memory model:** boxes of scalar slots, not bytes. A pointer knows its box and slot, so it is drawn as an arrow (`a[2]`, `o.yas`, `#1`, `main:x`).
+    - **Covered:** sizes as with 64-bit gcc; `printf` rounded on exact values like glibc; `scanf`/`getchar`; `malloc`/`calloc`/`free`; strings and `ctype`/`math`; files in memory (`veri.txt` seeded, as on the server).
+    - **Stops with a clear reason instead of guessing:** reading memory as another type, running off an array, using memory after `free`, reading a variable before it has a value, dividing by zero.
+  - **Step conventions** (taken from the hand-written traces):
+    - the state after each statement and after each loop or `if` condition;
+    - one step before a line calls the program's own function, and one when the call starts, with its parameters;
+    - `return` shows its frame before it goes.
+    - Plain variables when the program has no pointers, arrays or structs; memory boxes otherwise.
+  - **Results** (harness `frontend/test/ctrace_spike_test.dart`, against a fixture of all lesson programs with gcc's output):
+    - **Coverage:** of the 423 different lesson programs (three languages), **405 are traced, and all 405 print exactly what gcc prints**. The other 18 are `union` (12) and `goto` (6), which give a clear "not supported yet".
+    - **Hand-written traces:** **31 of 32 appear step for step inside the automatic trace**, 5 of them exactly. The authors chose a subset of the steps, and in one trace hid an array to keep the focus.
+    - The 32nd is a mistake in the content: `ch6-t7`'s trace shows `fgets` reading `"elma"`, but the array really holds `"elma\n"`.
+    - **Memory boxes:** all 4,968 steps pass the content's own checks (`content/memory.mjs` `checkMemory`): unique addresses, and every pointer points at a box. A pointer one past an array's end is shown as an address.
+    - **Size:** median 7 steps per program, at most 300.
+    - **Speed:** all 405 programs together take about 0.2 s on the Dart VM.
+  - **Before building:**
+    1. The interpreter's messages ("used before it gets a value", "outside the array a"…) need tr/en/de texts.
+    2. Input: tracing a program that reads input needs the input first. Use the lines the learner typed in the last run, or ask before tracing.
+    3. Globals are traced but not shown yet (no lesson uses them); decide how to draw them.
+    4. Turn the harness into a real test with a checked-in fixture (or the backend's gcc), plus unit tests for printf rounding and the runtime errors.
+    5. Fix `ch6-t7`'s trace (`"elma\n"`).
+- *Built (2026-11-28):* **"Step through" in the editor** (beside Run). It opens the learner's program in the lessons' step-through view (`lib/widgets/own_trace.dart`).
+  - **Input:** it uses what the learner typed in the last run, and says so above the trace.
+  - **When the trace ends early,** its last step explains why, in the app's language: a variable used before it got a value, going outside an array, using memory after `free`, a NULL pointer, dividing by zero, endless recursion, a loop that never ends (500 steps), or input running out.
+  - **No trace at all,** only a message: code that doesn't compile (press Run to see gcc's error), or code using something not supported yet (named as C, e.g. `union`, `goto`).
+  - **Tests:** `frontend/test/ctrace_test.dart`.
+    - Every lesson program prints what gcc prints. The fixture is `test/fixtures/ctrace_gcc.json`, written by `backend/scripts/ctrace-fixture.js`, and a test fails if a lesson program is missing from it.
+    - Every hand-written trace appears in the automatic one, and the memory rules hold.
+    - Plus printf rounding, the step conventions, every stop reason, and the editor's messages.
+    - The tracer's own tests also run in Chrome (`flutter test --platform chrome test/ctrace_test.dart`). On the web 5.0 is an int, so the tracer reads numbers by their declared C type; this was found in the app check and fixed.
+  - **Content fix:** `ch6-t7`'s trace now shows `"elma\n"` (tr/en/de).
+  - **Not yet:** globals aren't drawn; `union` and backward `goto` aren't supported.
 
 ### Phase 7: Classroom mode
 - A teacher creates a class, shares a code, and assigns lessons and problems. The teacher sees, per card and per problem, how the class is doing (struggling, skipped, done), without grades or rankings, and can see who has finished an assignment.

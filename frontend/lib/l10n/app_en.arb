@@ -616,5 +616,22 @@
   "practiceOneMore": "One more",
   "practiceVariant": "A similar exercise · {n}/{total}",
   "runTimeout": "Time limit reached (10s)",
-  "runOutputTooLong": "Output too long (1 MB limit)"
+  "runOutputTooLong": "Output too long (1 MB limit)",
+  "traceCantCompile": "The code doesn't compile, so it can't be stepped through. Press Run first to see the error.",
+  "traceNotSupported": "Step-through doesn't support `{what}` (line {line}) yet. You can still run the program.",
+  "traceStopped": "The program stopped here: {why}",
+  "traceWhyUninitialized": "`{name}` was used before it got a value.",
+  "traceWhyOutOfBounds": "It went outside the array `{name}`.",
+  "traceWhyAfterFree": "It used memory that was already given back with `free`.",
+  "traceWhyGone": "`{name}` no longer exists: the block or function it belonged to has ended.",
+  "traceWhyNull": "It used a NULL pointer, which points nowhere.",
+  "traceWhyDivZero": "Division by zero.",
+  "traceWhyTooDeep": "Too many calls inside each other; the recursion may never stop.",
+  "traceWhyNoReturn": "`{name}` ended without returning a value.",
+  "traceWhyNoTerminator": "The text in `{name}` has no `\\0` at its end.",
+  "traceWhyOther": "Something C doesn't allow happened ({detail}).",
+  "traceStepLimit": "The trace went on too long and stopped here; the program may be in a loop that never ends.",
+  "traceNeedsInput": "The program wanted more keyboard input. Step-through uses what you typed in the terminal in the last run: press Run first and type the input.",
+  "traceNothing": "There's nothing to step through in this program.",
+  "traceUsesInput": "Using what you typed in the last run as input: {input}"
 }

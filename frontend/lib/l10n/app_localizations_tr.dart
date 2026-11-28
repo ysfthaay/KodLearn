@@ -2149,4 +2149,78 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get runOutputTooLong => 'Çıktı çok uzun (1 MB sınırı)';
+
+  @override
+  String get traceCantCompile =>
+      'Kod derlenmiyor, bu yüzden adım adım izlenemiyor. Önce Çalıştır\'a bas ve hatayı bul.';
+
+  @override
+  String traceNotSupported(String what, int line) {
+    return 'Adım adım izleme $line. satırdaki `$what` kısmını henüz desteklemiyor. Programı Çalıştır ile yine çalıştırabilirsin.';
+  }
+
+  @override
+  String traceStopped(String why) {
+    return 'Program burada durdu: $why';
+  }
+
+  @override
+  String traceWhyUninitialized(String name) {
+    return '`$name` henüz bir değer almadan kullanıldı.';
+  }
+
+  @override
+  String traceWhyOutOfBounds(String name) {
+    return '`$name` dizisinin dışına çıkıldı.';
+  }
+
+  @override
+  String get traceWhyAfterFree => '`free` ile geri verilmiş bellek kullanıldı.';
+
+  @override
+  String traceWhyGone(String name) {
+    return '`$name` artık yok: ait olduğu blok ya da fonksiyon bitti.';
+  }
+
+  @override
+  String get traceWhyNull =>
+      'NULL bir işaretçi kullanıldı; hiçbir yeri göstermiyor.';
+
+  @override
+  String get traceWhyDivZero => 'Sıfıra bölme.';
+
+  @override
+  String get traceWhyTooDeep =>
+      'Çok fazla iç içe fonksiyon çağrısı var; özyineleme hiç durmuyor olabilir.';
+
+  @override
+  String traceWhyNoReturn(String name) {
+    return '`$name` bir değer döndürmeden bitti.';
+  }
+
+  @override
+  String traceWhyNoTerminator(String name) {
+    return '`$name` içindeki metnin sonunda `\\0` yok.';
+  }
+
+  @override
+  String traceWhyOther(String detail) {
+    return 'C\'nin izin vermediği bir şey oldu ($detail).';
+  }
+
+  @override
+  String get traceStepLimit =>
+      'İzleme çok uzun sürdü ve burada durdu; program bitmeyen bir döngüde olabilir.';
+
+  @override
+  String get traceNeedsInput =>
+      'Program klavyeden daha fazla girdi istedi. İzleme, son çalıştırmada terminale yazdıklarını kullanır: önce Çalıştır\'a bas ve girdileri yaz.';
+
+  @override
+  String get traceNothing => 'Bu programda izlenecek bir adım yok.';
+
+  @override
+  String traceUsesInput(String input) {
+    return 'Girdi olarak son çalıştırmada yazdıkların kullanılıyor: $input';
+  }
 }

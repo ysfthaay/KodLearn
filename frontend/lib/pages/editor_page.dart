@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
-import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../data/problems.dart';
 import '../services/api.dart';
@@ -20,6 +19,7 @@ import '../widgets/confetti_burst.dart';
 import '../widgets/focus_widgets.dart';
 import '../widgets/editor_clarity.dart';
 import '../widgets/notify.dart';
+import '../widgets/own_trace.dart';
 import '../widgets/read_aloud.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
@@ -30,6 +30,7 @@ import '../widgets/c_syntax.dart';
 import '../data/lessons.dart';
 import '../data/error_help.dart';
 import '../widgets/error_help_panel.dart';
+import '../services/code_runner.dart';
 import '../services/mistake_store.dart';
 
 class EditorPage extends StatefulWidget {
@@ -141,8 +142,10 @@ class _EditorPageState extends State<EditorPage> {
   // graded on the same input the user actually gave them.
   final List<String> _stdinLog = [];
 
-  WebSocketChannel? _channel;
-  StreamSubscription? _subscription;
+  // Runs in the browser when it can, on the server otherwise
+  // (docs/next-steps-plan.md, Phase 5). Grading always goes to the server.
+  CodeRunner? _runner;
+  StreamSubscription<RunEvent>? _subscription;
 
   // ── Session persistence ──
   // Per-problem document at users/{uid}/editorSessions/{problemId}.
@@ -466,7 +469,7 @@ class _EditorPageState extends State<EditorPage> {
     // await because dispose is sync. The Firestore client batches and ships.
     _saveSession();
     _subscription?.cancel();
-    _channel?.sink.close();
+    _runner?.dispose();
     _terminalFocusNode.dispose();
     super.dispose();
   }
@@ -553,7 +556,7 @@ class _EditorPageState extends State<EditorPage> {
 
   Future<void> _connectAndRun() async {
     _subscription?.cancel();
-    _channel?.sink.close();
+    final runner = _runner ??= CodeRunnerScope.createFor(context);
 
     // Snapshot the code at run-time so the user's progress is persisted even
     // if they close the tab before the autosave timer fires.
@@ -572,24 +575,17 @@ class _EditorPageState extends State<EditorPage> {
     });
     _stdinLog.clear();
 
-    _channel = WebSocketChannel.connect(kRunSocketUri);
-
-    _subscription = _channel!.stream.listen(
-      (message) {
-        final data = jsonDecode(message);
-        final type = data['type'];
-
-        if (type == 'output') {
-          setState(() {
-            _terminalOutput += data['data'];
-          });
+    _subscription = runner.run(_codeController.text).listen((event) {
+      if (!mounted) return;
+      switch (event) {
+        case RunOutput(:final text):
+          setState(() => _terminalOutput += text);
           _scrollTerminalToBottom();
-          // Çıktı geldiğinde terminale odaklan ki kullanıcı hemen yazabilsin
+          // Focus the terminal when output arrives so the user can type at once.
           _terminalFocusNode.requestFocus();
-        } else if (type == 'error') {
-          final chunk = data['data'] as String;
+        case RunError(:final text):
           setState(() {
-            _terminalOutput += chunk;
+            _terminalOutput += text;
             // Compile errors look like `.../foo.c:7:13: error: ...`. Pull the
             // first :LINE:COL: triple we see and pin _errorLine. Now that the
             // backend's setvbuf shim stays on one line, this number matches
@@ -601,10 +597,9 @@ class _EditorPageState extends State<EditorPage> {
             }
           });
           _scrollTerminalToBottom();
-        } else if (type == 'warning') {
-          setState(() => _warnings = '${data['data']}');
-        } else if (type == 'help') {
-          final items = ErrorHelp.listFromJson(data['items']);
+        case RunWarning(:final text):
+          setState(() => _warnings = text);
+        case RunHelp(:final items):
           MistakeStoreScope.recorderOf(context)?.errors(items);
           setState(() {
             _help = items;
@@ -613,9 +608,9 @@ class _EditorPageState extends State<EditorPage> {
             final first = items.where((h) => !h.warning && h.line != null).firstOrNull;
             if (first != null) _errorLine = first.line!;
           });
-        } else if (type == 'started') {
+        case RunStarted():
           setState(() => _terminalOutput = '');
-        } else if (type == 'done') {
+        case RunDone():
           setState(() {
             _isRunning = false;
             _phase = RunPhase.grading;
@@ -623,40 +618,18 @@ class _EditorPageState extends State<EditorPage> {
           _scrollTerminalToBottom();
           // Always grade — "your program printed nothing" is an answer too.
           _getAiFeedback();
-        }
-      },
-      onError: (e) {
-        setState(() {
-          _terminalOutput += '\n${context.l10n.connectionErrorDetail('$e')}';
-          _isRunning = false;
-          _phase = RunPhase.gradeFailed;
-        });
-      },
-      onDone: () {
-        setState(() => _isRunning = false);
-      },
-    );
-
-    final token = await FirebaseAuth.instance.currentUser?.getIdToken();
-    _channel?.sink.add(jsonEncode({
-      'type': 'run',
-      'code': _codeController.text,
-      'token': token,
-      'lang': contentLanguage,
-    }));
+      }
+    });
   }
 
   void _sendTerminalInput(String input) {
-    if (_channel != null && _isRunning) {
+    if (_runner != null && _isRunning) {
       setState(() {
         // Kullanıcının yazdığını terminale kendimiz ekliyoruz ki ekranda kalsın
         _terminalOutput += '$input\n';
       });
       _stdinLog.add('$input\n');
-      _channel!.sink.add(jsonEncode({
-        'type': 'input',
-        'data': '$input\n', // Backend genelde enter (\n) karakterini bekler
-      }));
+      _runner!.sendInput(input);
       _terminalInputController.clear();
       _scrollTerminalToBottom();
       
@@ -891,7 +864,7 @@ class _EditorPageState extends State<EditorPage> {
                   child: KodTapTarget(
                   label: context.l10n.backToDashboard,
                   onTap: () {
-                    _channel?.sink.add(jsonEncode({'type': 'kill'}));
+                    _runner?.stop();
                     context.go('/dashboard');
                   },
                   child: Container(
@@ -1266,6 +1239,15 @@ class _EditorPageState extends State<EditorPage> {
                                         onTap: () => setState(() => _bottomTab = 1),
                                       ),
                                       const Spacer(),
+                                      // Step through the learner's own code
+                                      // (docs/next-steps-plan.md, Phase 6),
+                                      // with what they typed in the last run.
+                                      _StepThroughButton(
+                                        onTap: _isRunning
+                                            ? null
+                                            : () => showOwnTrace(context, code: _codeController.text, input: _stdinLog.join()),
+                                      ),
+                                      const SizedBox(width: 6),
                                       // Secondary "Çalıştır" — same action as
                                       // the navbar button, placed here so the
                                       // user doesn't have to scroll back up
@@ -1725,6 +1707,40 @@ class _TerminalRunButton extends StatefulWidget {
 
   @override
   State<_TerminalRunButton> createState() => _TerminalRunButtonState();
+}
+
+/// "Step through" beside the terminal's run button; just the icon when the
+/// header is narrow.
+class _StepThroughButton extends StatelessWidget {
+  final VoidCallback? onTap;
+  const _StepThroughButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.l10n.traceTitle;
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    const color = Color(0xFFFDBA74);
+    final style = TextButton.styleFrom(
+      foregroundColor: color,
+      disabledForegroundColor: const Color(0xFF555555),
+      visualDensity: VisualDensity.compact,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      minimumSize: Size.zero,
+    );
+    const icon = Icon(Icons.slow_motion_video_rounded, size: 14);
+    if (!wide) {
+      return Tooltip(
+        message: label,
+        child: TextButton(onPressed: onTap, style: style, child: Semantics(label: label, child: icon)),
+      );
+    }
+    return TextButton.icon(
+      onPressed: onTap,
+      style: style,
+      icon: icon,
+      label: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+    );
+  }
 }
 
 class _TerminalRunButtonState extends State<_TerminalRunButton> {

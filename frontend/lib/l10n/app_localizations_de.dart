@@ -2229,4 +2229,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get runOutputTooLong => 'Ausgabe zu lang (Grenze 1 MB)';
+
+  @override
+  String get traceCantCompile =>
+      'Der Code lässt sich nicht kompilieren und kann deshalb nicht Schritt für Schritt verfolgt werden. Drück zuerst auf Ausführen, um den Fehler zu sehen.';
+
+  @override
+  String traceNotSupported(String what, int line) {
+    return 'Die Schritt-für-Schritt-Ansicht unterstützt `$what` (Zeile $line) noch nicht. Ausführen kannst du das Programm trotzdem.';
+  }
+
+  @override
+  String traceStopped(String why) {
+    return 'Das Programm hat hier angehalten: $why';
+  }
+
+  @override
+  String traceWhyUninitialized(String name) {
+    return '`$name` wurde benutzt, bevor es einen Wert bekommen hat.';
+  }
+
+  @override
+  String traceWhyOutOfBounds(String name) {
+    return 'Es wurde außerhalb des Arrays `$name` zugegriffen.';
+  }
+
+  @override
+  String get traceWhyAfterFree =>
+      'Es wurde Speicher benutzt, der mit `free` schon zurückgegeben war.';
+
+  @override
+  String traceWhyGone(String name) {
+    return '`$name` gibt es nicht mehr: Der Block oder die Funktion, zu der es gehörte, ist zu Ende.';
+  }
+
+  @override
+  String get traceWhyNull =>
+      'Es wurde ein NULL-Zeiger benutzt, der nirgendwohin zeigt.';
+
+  @override
+  String get traceWhyDivZero => 'Division durch null.';
+
+  @override
+  String get traceWhyTooDeep =>
+      'Zu viele verschachtelte Aufrufe; die Rekursion hört vielleicht nie auf.';
+
+  @override
+  String traceWhyNoReturn(String name) {
+    return '`$name` endete, ohne einen Wert zurückzugeben.';
+  }
+
+  @override
+  String traceWhyNoTerminator(String name) {
+    return 'Der Text in `$name` hat kein `\\0` am Ende.';
+  }
+
+  @override
+  String traceWhyOther(String detail) {
+    return 'Etwas, das C nicht erlaubt, ist passiert ($detail).';
+  }
+
+  @override
+  String get traceStepLimit =>
+      'Die Verfolgung dauerte zu lange und hat hier angehalten; das Programm steckt vielleicht in einer Schleife, die nie endet.';
+
+  @override
+  String get traceNeedsInput =>
+      'Das Programm wollte mehr Eingaben. Die Schritt-für-Schritt-Ansicht nimmt, was du beim letzten Ausführen im Terminal eingegeben hast: Drück zuerst auf Ausführen und gib die Eingaben ein.';
+
+  @override
+  String get traceNothing =>
+      'In diesem Programm gibt es keine Schritte zum Verfolgen.';
+
+  @override
+  String traceUsesInput(String input) {
+    return 'Als Eingabe dient, was du beim letzten Ausführen getippt hast: $input';
+  }
 }

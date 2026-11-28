@@ -2214,4 +2214,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runOutputTooLong => 'Output too long (1 MB limit)';
+
+  @override
+  String get traceCantCompile =>
+      'The code doesn\'t compile, so it can\'t be stepped through. Press Run first to see the error.';
+
+  @override
+  String traceNotSupported(String what, int line) {
+    return 'Step-through doesn\'t support `$what` (line $line) yet. You can still run the program.';
+  }
+
+  @override
+  String traceStopped(String why) {
+    return 'The program stopped here: $why';
+  }
+
+  @override
+  String traceWhyUninitialized(String name) {
+    return '`$name` was used before it got a value.';
+  }
+
+  @override
+  String traceWhyOutOfBounds(String name) {
+    return 'It went outside the array `$name`.';
+  }
+
+  @override
+  String get traceWhyAfterFree =>
+      'It used memory that was already given back with `free`.';
+
+  @override
+  String traceWhyGone(String name) {
+    return '`$name` no longer exists: the block or function it belonged to has ended.';
+  }
+
+  @override
+  String get traceWhyNull => 'It used a NULL pointer, which points nowhere.';
+
+  @override
+  String get traceWhyDivZero => 'Division by zero.';
+
+  @override
+  String get traceWhyTooDeep =>
+      'Too many calls inside each other; the recursion may never stop.';
+
+  @override
+  String traceWhyNoReturn(String name) {
+    return '`$name` ended without returning a value.';
+  }
+
+  @override
+  String traceWhyNoTerminator(String name) {
+    return 'The text in `$name` has no `\\0` at its end.';
+  }
+
+  @override
+  String traceWhyOther(String detail) {
+    return 'Something C doesn\'t allow happened ($detail).';
+  }
+
+  @override
+  String get traceStepLimit =>
+      'The trace went on too long and stopped here; the program may be in a loop that never ends.';
+
+  @override
+  String get traceNeedsInput =>
+      'The program wanted more keyboard input. Step-through uses what you typed in the terminal in the last run: press Run first and type the input.';
+
+  @override
+  String get traceNothing =>
+      'There\'s nothing to step through in this program.';
+
+  @override
+  String traceUsesInput(String input) {
+    return 'Using what you typed in the last run as input: $input';
+  }
 }

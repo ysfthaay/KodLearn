@@ -3801,6 +3801,108 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Çıktı çok uzun (1 MB sınırı)'**
   String get runOutputTooLong;
+
+  /// No description provided for @traceCantCompile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod derlenmiyor, bu yüzden adım adım izlenemiyor. Önce Çalıştır\'a bas ve hatayı bul.'**
+  String get traceCantCompile;
+
+  /// No description provided for @traceNotSupported.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım adım izleme {line}. satırdaki `{what}` kısmını henüz desteklemiyor. Programı Çalıştır ile yine çalıştırabilirsin.'**
+  String traceNotSupported(String what, int line);
+
+  /// No description provided for @traceStopped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Program burada durdu: {why}'**
+  String traceStopped(String why);
+
+  /// No description provided for @traceWhyUninitialized.
+  ///
+  /// In tr, this message translates to:
+  /// **'`{name}` henüz bir değer almadan kullanıldı.'**
+  String traceWhyUninitialized(String name);
+
+  /// No description provided for @traceWhyOutOfBounds.
+  ///
+  /// In tr, this message translates to:
+  /// **'`{name}` dizisinin dışına çıkıldı.'**
+  String traceWhyOutOfBounds(String name);
+
+  /// No description provided for @traceWhyAfterFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'`free` ile geri verilmiş bellek kullanıldı.'**
+  String get traceWhyAfterFree;
+
+  /// No description provided for @traceWhyGone.
+  ///
+  /// In tr, this message translates to:
+  /// **'`{name}` artık yok: ait olduğu blok ya da fonksiyon bitti.'**
+  String traceWhyGone(String name);
+
+  /// No description provided for @traceWhyNull.
+  ///
+  /// In tr, this message translates to:
+  /// **'NULL bir işaretçi kullanıldı; hiçbir yeri göstermiyor.'**
+  String get traceWhyNull;
+
+  /// No description provided for @traceWhyDivZero.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfıra bölme.'**
+  String get traceWhyDivZero;
+
+  /// No description provided for @traceWhyTooDeep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok fazla iç içe fonksiyon çağrısı var; özyineleme hiç durmuyor olabilir.'**
+  String get traceWhyTooDeep;
+
+  /// No description provided for @traceWhyNoReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'`{name}` bir değer döndürmeden bitti.'**
+  String traceWhyNoReturn(String name);
+
+  /// No description provided for @traceWhyNoTerminator.
+  ///
+  /// In tr, this message translates to:
+  /// **'`{name}` içindeki metnin sonunda `\\0` yok.'**
+  String traceWhyNoTerminator(String name);
+
+  /// No description provided for @traceWhyOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'C\'nin izin vermediği bir şey oldu ({detail}).'**
+  String traceWhyOther(String detail);
+
+  /// No description provided for @traceStepLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzleme çok uzun sürdü ve burada durdu; program bitmeyen bir döngüde olabilir.'**
+  String get traceStepLimit;
+
+  /// No description provided for @traceNeedsInput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Program klavyeden daha fazla girdi istedi. İzleme, son çalıştırmada terminale yazdıklarını kullanır: önce Çalıştır\'a bas ve girdileri yaz.'**
+  String get traceNeedsInput;
+
+  /// No description provided for @traceNothing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu programda izlenecek bir adım yok.'**
+  String get traceNothing;
+
+  /// No description provided for @traceUsesInput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Girdi olarak son çalıştırmada yazdıkların kullanılıyor: {input}'**
+  String traceUsesInput(String input);
 }
 
 class _AppLocalizationsDelegate

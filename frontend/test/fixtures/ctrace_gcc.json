@@ -1,0 +1,1697 @@
+{
+ "input": "7\n3\n2.5\nKodLearn\n",
+ "programs": [
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Merhaba Dunya!\\n\");\n    return 0;\n}",
+   "output": "Merhaba Dunya!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"C \");\n    printf(\"ogreniyorum\\n\");\n    return 0;\n}",
+   "output": "C ogreniyorum\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Merhaba!\\n\");\n    return 0;\n}",
+   "output": "Merhaba!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 7;\n    if (sayi > 5) {\n        printf(\"Buyuk\\n\");\n    } else {\n        printf(\"Kucuk\\n\");\n    }\n    return 0;\n}",
+   "output": "Buyuk\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    float boy = 1.75;\n    printf(\"%d %.2f\\n\", yas, boy);\n    return 0;\n}",
+   "output": "20 1.75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 1;\n    int Sayi = 2;\n    printf(\"%d %d\\n\", sayi, Sayi);\n    return 0;\n}",
+   "output": "1 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    yas = 21;\n    printf(\"%d\\n\", yas);\n    return 0;\n}",
+   "output": "21\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    printf(\"Yasim: %d\\n\", yas);\n    return 0;\n}",
+   "output": "Yasim: 20\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int puan = 10;\n    puan = 25;\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+   "output": "25\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    sayac = sayac + 2;\n    sayac = sayac * 2;\n    printf(\"%d\\n\", sayac);\n    return 0;\n}",
+   "output": "10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int elma = 3;\n    printf(\"Elma: %d\\n\", elma);\n    return 0;\n}",
+   "output": "Elma: 3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#define PI 3.14\n\nint main() {\n    const int HAFTA = 7;\n    printf(\"Bir haftada %d gun var.\\n\", HAFTA);\n    printf(\"Pi yaklasik %.2f\\n\", PI);\n    return 0;\n}",
+   "output": "Bir haftada 7 gun var.\nPi yaklasik 3.14\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    float boy = 1.75;\n    char harf = 'K';\n    printf(\"Yas: %d\\n\", yas);\n    printf(\"Boy: %.2f\\n\", boy);\n    printf(\"Harf: %c\\n\", harf);\n    return 0;\n}",
+   "output": "Yas: 20\nBoy: 1.75\nHarf: K\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 7 / 2);\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%.1f\\n\", 7.0 / 2);\n    return 0;\n}",
+   "output": "3.5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"char:   %zu bayt\\n\", sizeof(char));\n    printf(\"int:    %zu bayt\\n\", sizeof(int));\n    printf(\"float:  %zu bayt\\n\", sizeof(float));\n    printf(\"double: %zu bayt\\n\", sizeof(double));\n    return 0;\n}",
+   "output": "char:   1 bayt\nint:    4 bayt\nfloat:  4 bayt\ndouble: 8 bayt\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char harf = 'K';\n    int yas = 20;\n    double boy = 1.75;\n    printf(\"%zu %zu %zu\\n\", sizeof harf, sizeof yas, sizeof boy);\n    return 0;\n}",
+   "output": "1 4 8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int adet = 3;\n    float fiyat = 2.5;\n    printf(\"%d adet\\n\", adet);\n    printf(\"%.2f TL\\n\", fiyat);\n    return 0;\n}",
+   "output": "3 adet\n2.50 TL\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf(\"%d ile %d toplami %d\\n\", a, b, a + b);\n    return 0;\n}",
+   "output": "4 ile 6 toplami 10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"100%%\\n\");\n    return 0;\n}",
+   "output": "100%\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 0;\n    printf(\"Yasini gir: \");\n    scanf(\"%d\", &yas);\n    printf(\"Gelecek yil %d olacaksin.\\n\", yas + 1);\n    return 0;\n}",
+   "output": "Yasini gir: Gelecek yil 8 olacaksin.\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    float boy = 0;\n    printf(\"Boyunu gir: \");\n    scanf(\"%f\", &boy);\n    printf(\"Boyun %.2f\\n\", boy);\n    return 0;\n}",
+   "output": "Boyunu gir: Boyun 7.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 17;\n    int b = 5;\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%d - %d = %d\\n\", a, b, a - b);\n    printf(\"%d * %d = %d\\n\", a, b, a * b);\n    printf(\"%d / %d = %d\\n\", a, b, a / b);\n    printf(\"%d %% %d = %d\\n\", a, b, a % b);\n    return 0;\n}",
+   "output": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n17 / 5 = 3\n17 % 5 = 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 17 % 5);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 2 + 3 * 4);\n    return 0;\n}",
+   "output": "14\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 5 > 3);\n    return 0;\n}",
+   "output": "1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    int bilet = 1;\n    printf(\"Girebilir mi? %d\\n\", yas >= 18 && bilet == 1);\n    printf(\"Indirim var mi? %d\\n\", yas < 12 || yas > 65);\n    return 0;\n}",
+   "output": "Girebilir mi? 1\nIndirim var mi? 0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 14;\n    if (sayi % 2 == 0) {\n        printf(\"Cift\\n\");\n    }\n    return 0;\n}",
+   "output": "Cift\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int en = 8;\n    int boy = 5;\n    int alan = en * boy;\n    printf(\"Alan: %d\\n\", alan);\n    return 0;\n}",
+   "output": "Alan: 40\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int saniye = 150;\n    int dakika = 0;\n    int kalan = 0;\n    printf(\"%d dakika %d saniye\\n\", dakika, kalan);\n    return 0;\n}",
+   "output": "0 dakika 0 saniye\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf(\"%d\\n\", (a + b) / 2);\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int gun = 0;\n    printf(\"Kac gun? \");\n    scanf(\"%d\", &gun);\n    printf(\"%d hafta %d gun\\n\", gun / 7, gun % 7);\n    return 0;\n}",
+   "output": "Kac gun? 1 hafta 0 gun\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    int en = 4;\n    int boy = en + 2;\n    int alan = en * boy;\n    printf(\"Alan: %d\\n\", alan);\n    return 0;\n}",
+   "output": "Alan: 24\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sicaklik = 30;\n    if (sicaklik > 25) {\n        printf(\"Hava sicak\\n\");\n    }\n    printf(\"Bitti\\n\");\n    return 0;\n}",
+   "output": "Hava sicak\nBitti\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int yas = 16;\n    if (yas >= 18) {\n        printf(\"Oy verebilir\\n\");\n    } else {\n        printf(\"Henuz degil\\n\");\n    }\n    return 0;\n}",
+   "output": "Henuz degil\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        printf(\"cift\\n\");\n    } else {\n        printf(\"tek\\n\");\n    }\n    return 0;\n}",
+   "output": "tek\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayi = -3;\n    if (sayi > 0) {\n        printf(\"pozitif\\n\");\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+   "output": "1\n2\n3\n4\n5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Bitti\\n\");\n    return 0;\n}",
+   "output": "0\n1\n2\nBitti\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 10; i > 0; i -= 3) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "10 7 4 1 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int toplam = 0;\n    for (int i = 1; i <= 10; i++) {\n        toplam += i;\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+   "output": "55\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d. tur\\n\", i);\n    }\n    printf(\"Bitti\\n\");\n    return 0;\n}",
+   "output": "1. tur\n2. tur\n3. tur\nBitti\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n--;\n    }\n    printf(\"Kalkis!\\n\");\n    return 0;\n}",
+   "output": "3\n2\n1\nKalkis!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 10;\n    do {\n        printf(\"%d\\n\", n);\n        n++;\n    } while (n < 5);\n    return 0;\n}",
+   "output": "10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 5;\n    while (a < 3) {\n        printf(\"while\\n\");\n        a++;\n    }\n    do {\n        printf(\"do\\n\");\n    } while (a < 3);\n    return 0;\n}",
+   "output": "do\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 1;\n    while (x < 100) {\n        printf(\"%d\\n\", x);\n        x = x + 1;\n    }\n    return 0;\n}",
+   "output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i == 4) {\n            break;\n        }\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+   "output": "1\n2\n3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+   "output": "1\n3\n5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) {\n            break;\n        }\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Bitti\\n\");\n    return 0;\n}",
+   "output": "1\n2\nBitti\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 2 || i == 4) {\n            continue;\n        }\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "135\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 50; i <= 100; i++) {\n        if (i % 7 == 0) {\n            printf(\"%d\\n\", i);\n            break;\n        }\n    }\n    return 0;\n}",
+   "output": "56\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+   "output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int gun = 3;\n    switch (gun) {\n        case 1:\n            printf(\"Pazartesi\\n\");\n            break;\n        case 2:\n            printf(\"Sali\\n\");\n            break;\n        case 3:\n            printf(\"Carsamba\\n\");\n            break;\n        default:\n            printf(\"Bilinmeyen gun\\n\");\n    }\n    return 0;\n}",
+   "output": "Carsamba\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char not = 'B';\n    switch (not) {\n        case 'A':\n            printf(\"Harika\\n\");\n            break;\n        case 'B':\n            printf(\"Iyi\\n\");\n            break;\n        default:\n            printf(\"Calis\\n\");\n    }\n    return 0;\n}",
+   "output": "Iyi\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1:\n            printf(\"bir\\n\");\n        case 2:\n            printf(\"iki\\n\");\n        case 3:\n            printf(\"uc\\n\");\n        default:\n            printf(\"diger\\n\");\n    }\n    return 0;\n}",
+   "output": "iki\nuc\ndiger\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    char islem = '*';\n    switch (islem) {\n        case '+':\n            printf(\"%d\\n\", a + b);\n            break;\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int i = 1;\nbasa:\n    printf(\"%d\\n\", i);\n    i++;\n    if (i <= 3) {\n        goto basa;\n    }\n    printf(\"Bitti\\n\");\n    return 0;\n}",
+   "output": "1\n2\n3\nBitti\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Bitti\\n\");\n    return 0;\n}",
+   "output": "1\n2\n3\nBitti\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"A\\n\");\n    goto son;\n    printf(\"B\\n\");\nson:\n    printf(\"C\\n\");\n    return 0;\n}",
+   "output": "A\nC\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int i = 1;\n    while (i < 3) {\n        printf(\"%d\\n\", i);\n        i++;\n    }\n    return 0;\n}",
+   "output": "1\n2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayac = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            sayac++;\n        }\n    }\n    printf(\"%d cift sayi var\\n\", sayac);\n    return 0;\n}",
+   "output": "5 cift sayi var\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 7, b = 12, c = 9;\n    int enBuyuk = a;\n    if (b > enBuyuk) {\n        enBuyuk = b;\n    }\n    if (c > enBuyuk) {\n        enBuyuk = c;\n    }\n    printf(\"%d\\n\", enBuyuk);\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 3 == 0) {\n            printf(\"Fizz\\n\");\n        } else {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+   "output": "1\n2\nFizz\n4\n5\nFizz\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i > 2) {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+   "output": "3\n4\n5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 20; i++) {\n        if (i % 2 == 0) {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+   "output": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid selamla() {\n    printf(\"Merhaba!\\n\");\n}\n\nint main() {\n    selamla();\n    selamla();\n    return 0;\n}",
+   "output": "Merhaba!\nMerhaba!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint kare(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = kare(4);\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+   "output": "16\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint ikiKati(int x) {\n    return x * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", ikiKati(ikiKati(3)));\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint kup(int n) {\n    return n * n;\n}\n\nint main() {\n    printf(\"%d\\n\", kup(3));\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint topla(int a, int b);\n\nint main() {\n    printf(\"%d\\n\", topla(2, 3));\n    return 0;\n}\n\nint topla(int a, int b) {\n    return a + b;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint kucuk(int a, int b) {\n    if (a < b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    printf(\"%d\\n\", kucuk(8, 3));\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid artir(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    artir(a);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint mutlak(int n) {\n    return n;\n}\n\nint main() {\n    printf(\"%d\\n\", mutlak(-7));\n    return 0;\n}",
+   "output": "-7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid cizgi() {\n    printf(\"----------\\n\");\n}\n\nvoid yaz(int n) {\n    printf(\"Sayi: %d\\n\", n);\n}\n\nint sansliSayi() {\n    return 7;\n}\n\nint main() {\n    cizgi();\n    yaz(sansliSayi());\n    cizgi();\n    return 0;\n}",
+   "output": "----------\nSayi: 7\n----------\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint us(int taban, int kuvvet) {\n    int sonuc = 1;\n    for (int i = 0; i < kuvvet; i++) {\n        sonuc *= taban;\n    }\n    return sonuc;\n}\n\nint main() {\n    printf(\"%d\\n\", us(3, 2));\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint yariyaBol(int n) {\n    return n / 2;\n}\n\nvoid yaz(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    yaz(yariyaBol(7));\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint topla(int a, int b) {\n    return a + b;\n}\n\nvoid yazdir(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    yazdir(topla(2, 5));\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\ndouble ortalama(int a, int b) {\n    return (a + b) / 2;\n}\n\nint main() {\n    printf(\"%.2f\\n\", ortalama(4, 7));\n    return 0;\n}",
+   "output": "5.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid geriSay(int n) {\n    if (n == 0) {\n        printf(\"Kalkis!\\n\");\n        return;\n    }\n    printf(\"%d\\n\", n);\n    geriSay(n - 1);\n}\n\nint main() {\n    geriSay(3);\n    return 0;\n}",
+   "output": "3\n2\n1\nKalkis!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint topla(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + topla(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", topla(3));\n    return 0;\n}",
+   "output": "6\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid yaz(int n) {\n    if (n == 0) {\n        return;\n    }\n    yaz(n - 1);\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    yaz(3);\n    return 0;\n}",
+   "output": "1\n2\n3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint us(int taban, int kuvvet) {\n    if (kuvvet == 0) {\n        return 1;\n    }\n    return taban + us(taban, kuvvet - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", us(2, 10));\n    return 0;\n}",
+   "output": "21\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint sayac = 0;\n\nvoid artir() {\n    sayac++;\n}\n\nint main() {\n    artir();\n    artir();\n    printf(\"%d\\n\", sayac);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid say() {\n    static int kez = 0;\n    kez++;\n    printf(\"%d. kez\\n\", kez);\n}\n\nint main() {\n    say();\n    say();\n    return 0;\n}",
+   "output": "1. kez\n2. kez\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid a() {\n    int x = 0;\n    x++;\n    printf(\"%d \", x);\n}\n\nvoid b() {\n    static int y = 0;\n    y++;\n    printf(\"%d \", y);\n}\n\nint main() {\n    a();\n    a();\n    a();\n    b();\n    b();\n    b();\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "1 1 1 1 2 3 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint bilet() {\n    int no = 0;\n    no++;\n    return no;\n}\n\nint main() {\n    printf(\"%d\\n\", bilet());\n    printf(\"%d\\n\", bilet());\n    printf(\"%d\\n\", bilet());\n    return 0;\n}",
+   "output": "1\n1\n1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint asalMi(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    for (int n = 2; n <= 20; n++) {\n        if (asalMi(n)) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "2 3 5 7 11 13 17 19 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint asalMi(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    printf(\"%d\\n\", asalMi(9));\n    return 0;\n}",
+   "output": "0\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint buyuk(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\nint main() {\n    printf(\"%d\\n\", buyuk(3, 8));\n    return 0;\n}",
+   "output": "8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\ndouble suIhtiyaci(double kilo) {\n    return kilo * 0.035;\n}\n\nint main() {\n    printf(\"%.2f\\n\", suIhtiyaci(60));\n    return 0;\n}",
+   "output": "2.10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint basamakSayisi(int n) {\n    int sayac = 0;\n    while (n > 0) {\n        n = n / 10;\n    }\n    return sayac;\n}\n\nint main() {\n    printf(\"%d\\n\", basamakSayisi(4721));\n    return 0;\n}",
+   "output": "0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int notlar[5] = {70, 85, 90, 60, 75};\n    for (int i = 0; i < 5; i++) {\n        printf(\"%d. not: %d\\n\", i, notlar[i]);\n    }\n    return 0;\n}",
+   "output": "0. not: 70\n1. not: 85\n2. not: 90\n3. not: 60\n4. not: 75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {10, 20, 30};\n    a[1] = 25;\n    printf(\"%d\\n\", a[0] + a[1]);\n    return 0;\n}",
+   "output": "35\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    printf(\"%d\\n\", a[2]);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[6] = {3, 1, 3, 7, 3, 2};\n    int kez = 0;\n    for (int i = 0; i < 6; i++) {\n        if (sayilar[i] == 3) {\n            kez++;\n        }\n    }\n    printf(\"%d kez\\n\", kez);\n    return 0;\n}",
+   "output": "3 kez\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[5] = {1, 2, 3, 4, 5};\n    int toplam = 0;\n    for (int i = 0; i < 5; i++) {\n        toplam += sayilar[i];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+   "output": "15\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    for (int i = 0; i < 4; i++) {\n        printf(\"%d\\n\", a[i]);\n    }\n    return 0;\n}",
+   "output": "5\n8\n2\n9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 3; j++) {\n            printf(\"%d \", t[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+   "output": "1 2 3 \n4 5 6 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    t[1][0] = 9;\n    printf(\"%d\\n\", t[1][0] + t[0][2]);\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        toplam += m[i][i];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+   "output": "15\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+   "output": "***\n***\n***\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char tahta[4][4];\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            tahta[i][j] = '.';\n        }\n    }\n    tahta[1][2] = 'P';\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            printf(\"%c\", tahta[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+   "output": "....\n..P.\n....\n....\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            toplam += m[i][j];\n        }\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+   "output": "45\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint toplam(int dizi[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        t += dizi[i];\n    }\n    return t;\n}\n\nint main() {\n    int notlar[4] = {70, 80, 90, 60};\n    printf(\"%d\\n\", toplam(notlar, 4));\n    return 0;\n}",
+   "output": "300\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid ikiyeKatla(int dizi[], int n) {\n    for (int i = 0; i < n; i++) {\n        dizi[i] = dizi[i] * 2;\n    }\n}\n\nint main() {\n    int a[3] = {1, 2, 3};\n    ikiyeKatla(a, 3);\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+   "output": "2 4 6\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid sifirla(int d[]) {\n    d[0] = 0;\n}\n\nint main() {\n    int x[2] = {7, 8};\n    sifirla(x);\n    printf(\"%d %d\\n\", x[0], x[1]);\n    return 0;\n}",
+   "output": "0 8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {7, 3, 5};\n    if (a[0] > a[1]) {\n        int gecici = a[0];\n        a[0] = a[1];\n        a[1] = gecici;\n    }\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+   "output": "3 7 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint enKucuk(int dizi[], int n) {\n    int k = dizi[0];\n    return k;\n}\n\nint main() {\n    int a[4] = {4, 9, 1, 7};\n    printf(\"%d\\n\", enKucuk(a, 4));\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char ad[4] = \"Ali\";\n    ad[0] = 'V';\n    printf(\"%s\\n\", ad);\n    return 0;\n}",
+   "output": "Vli\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Merhaba\";\n    int n = 0;\n    while (s[n] != '\\0') {\n        n++;\n    }\n    printf(\"%d\\n\", n);\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"kod\";\n    printf(\"%c%c\\n\", s[2], s[0]);\n    return 0;\n}",
+   "output": "dk\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"merhaba\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') {\n            s[i] = s[i] - 32;\n        }\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}",
+   "output": "MERHABA\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    char s[] = \"abc\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        printf(\"%c\\n\", s[i]);\n    }\n    return 0;\n}",
+   "output": "a\nb\nc\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 8, 6, 1, 4};\n    int sayac = 0;\n    for (int i = 0; i < 5; i++) {\n        sayac++;\n    }\n    printf(\"%d\\n\", sayac);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    *p = 8;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "output": "8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    printf(\"x'in adresi: %p\\n\", (void *)&x);\n    printf(\"p'nin tuttugu: %p\\n\", (void *)p);\n    printf(\"*p: %d\\n\", *p);\n    return 0;\n}",
+   "output": "x'in adresi: 0x16b15b388\np'nin tuttugu: 0x16b15b388\n*p: 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int *p = &a;\n    *p = *p + 4;\n    printf(\"%d %d\\n\", a, *p);\n    return 0;\n}",
+   "output": "7 7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 12;\n    int *p = &x;\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 7;\n    int *p = &x;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {4, 7, 9};\n    int *p = a;\n    p++;\n    printf(\"%d\\n\", *p);\n    p++;\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+   "output": "7\n9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"kod\";\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c-\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "k-o-d-\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a + 1;\n    printf(\"%d %d\\n\", *p, *(p + 2));\n    return 0;\n}",
+   "output": "20 40\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    int a[3] = {1, 2, 3};\n    for (int i = 2; i >= 0; i--) {\n        printf(\"%d\\n\", *(a + i));\n    }\n    return 0;\n}",
+   "output": "3\n2\n1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {2, 3, 4};\n    int *p = a;\n    int sonuc = 0;\n    for (int i = 0; i < 3; i++) {\n        sonuc += *p;\n        p++;\n    }\n    printf(\"%d\\n\", sonuc);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid degistir(int *a, int *b) {\n    int gecici = *a;\n    *a = *b;\n    *b = gecici;\n}\n\nint main() {\n    int x = 3, y = 8;\n    degistir(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+   "output": "8 3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid a(int x) {\n    x = 0;\n}\n\nvoid b(int *x) {\n    *x = 0;\n}\n\nint main() {\n    int m = 5, n = 5;\n    a(m);\n    b(&n);\n    printf(\"%d %d\\n\", m, n);\n    return 0;\n}",
+   "output": "5 0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid bol(int a, int b, int *bolum, int *kalan) {\n    *bolum = a / b;\n    *kalan = a % b;\n}\n\nint main() {\n    int q, r;\n    bol(17, 5, &q, &r);\n    printf(\"Bolum: %d, Kalan: %d\\n\", q, r);\n    return 0;\n}",
+   "output": "Bolum: 3, Kalan: 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid sifirla(int *p) {\n    p = 0;\n}\n\nint main() {\n    int x = 42;\n    sifirla(&x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "output": "42\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(3 * sizeof(int));\n    p[0] = 10;\n    p[1] = 20;\n    p[2] = 30;\n    printf(\"%d\\n\", p[0] + p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}",
+   "output": "40\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 5;\n    int *kareler = malloc(n * sizeof(int));\n    if (kareler == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        kareler[i] = i * i;\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", kareler[i]);\n    }\n    printf(\"\\n\");\n    free(kareler);\n    return 0;\n}",
+   "output": "0 1 4 9 16 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 7;\n    int *q = p;\n    *q = 9;\n    printf(\"%d\\n\", *p);\n    free(p);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    for (int i = 0; i < 4; i++) {\n        d[i] = i * i;\n    }\n    printf(\"%d\\n\", d[3]);\n    free(d);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    int toplam = 0;\n    for (int i = 0; i < 4; i++) {\n        d[i] = i + 1;\n        toplam += 1;\n    }\n    printf(\"%d\\n\", toplam);\n    free(d);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"programlama\";\n    int sesli = 0;\n    for (char *p = s; *p != '\\0'; p++) {\n        if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u') {\n            sesli++;\n        }\n    }\n    printf(\"%d\\n\", sesli);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {5, 6, 7};\n    int *p = a;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+   "output": "5\n6\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    int a[4] = {3, 6, 9, 0};\n    int *p = a;\n    while (*p != 0) {\n        printf(\"%d\\n\", *p);\n        p++;\n    }\n    return 0;\n}",
+   "output": "3\n6\n9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {4, 11, 7, 2};\n    int *p = a;\n    int enBuyuk = *p;\n    printf(\"%d\\n\", enBuyuk);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[20];\n    int yas;\n    double ortalama;\n};\n\nint main() {\n    struct ogrenci s = {\"Deniz\", 19, 3.4};\n    printf(\"%s, %d yasinda, ortalama %.1f\\n\", s.ad, s.yas, s.ortalama);\n    return 0;\n}",
+   "output": "Deniz, 19 yasinda, ortalama 3.4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta p = {3, 4};\n    p.x = 7;\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}",
+   "output": "7 4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct sayac {\n    int n;\n};\n\nint main() {\n    struct sayac a = {5};\n    struct sayac b = a;\n    b.n = 9;\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+   "output": "5 9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct kitap {\n    int sayfa;\n    int yil;\n};\n\nint main() {\n    struct kitap k = {320, 2020};\n    printf(\"%d\\n\", k.sayfa);\n    return 0;\n}",
+   "output": "320\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct dikdortgen {\n    int en;\n    int boy;\n};\n\nint main() {\n    struct dikdortgen d = {4, 5};\n    printf(\"%d\\n\", d.en + d.boy);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {1, 2};\n    struct nokta *p = &a;\n    p->y = 10;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+   "output": "1 10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint uzaklikKare(struct nokta *a, struct nokta *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct nokta p = {1, 1};\n    struct nokta q = {7, 9};\n    printf(\"%d\\n\", uzaklikKare(&p, &q));\n    return 0;\n}",
+   "output": "100\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {3, 4};\n    struct nokta *p = &a;\n    printf(\"%d\\n\", (*p).x + p->y);\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct urun {\n    int stok;\n    double fiyat;\n};\n\nint main() {\n    struct urun *u = malloc(sizeof(struct urun));\n    if (u == NULL) {\n        return 1;\n    }\n    u->stok = 12;\n    u->fiyat = 4.5;\n    printf(\"%d adet, toplam %.2f\\n\", u->stok, u->stok * u->fiyat);\n    free(u);\n    return 0;\n}",
+   "output": "12 adet, toplam 54.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {3, 4};\n    struct nokta *p = &a;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+   "output": "3 4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct hesap {\n    int bakiye;\n};\n\nvoid yatir(struct hesap h) {\n    h.bakiye += 50;\n}\n\nvoid yatirGercek(struct hesap *h) {\n    h->bakiye += 50;\n}\n\nint main() {\n    struct hesap a = {100};\n    yatir(a);\n    yatirGercek(&a);\n    printf(\"%d\\n\", a.bakiye);\n    return 0;\n}",
+   "output": "150\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nstruct nokta orta(struct nokta a, struct nokta b) {\n    struct nokta m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct nokta p = {0, 0};\n    struct nokta q = {8, 6};\n    struct nokta m = orta(p, q);\n    printf(\"(%d, %d)\\n\", m.x, m.y);\n    return 0;\n}",
+   "output": "(4, 3)\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct s {\n    int n;\n};\n\nvoid f(struct s x) {\n    x.n = 0;\n}\n\nvoid g(struct s *x) {\n    x->n = 0;\n}\n\nint main() {\n    struct s a = {4}, b = {4};\n    f(a);\n    g(&b);\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+   "output": "4 0\n"
+  },
+  {
+   "code": "#include <stdio.h>\nstruct nokta {\n    int x;\n    int y;\n};\nvoid yaz(struct nokta *p) {\n    printf(\"(%d, %d)\\n\", p->x, p->y);\n}\nint main() {\n    struct nokta a = {2, 5};\n    yaz(&a);\n    return 0;\n}",
+   "output": "(2, 5)\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct dikdortgen {\n    int en;\n    int boy;\n};\n\nvoid buyut(struct dikdortgen d) {\n    d.en = d.en * 2;\n    d.boy = d.boy * 2;\n}\n\nint main() {\n    struct dikdortgen r = {4, 5};\n    buyut(r);\n    printf(\"%d %d\\n\", r.en, r.boy);\n    return 0;\n}",
+   "output": "4 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf(\"struct: %zu bayt\\n\", sizeof(struct s));\n    printf(\"union: %zu bayt\\n\", sizeof(union u));\n    return 0;\n}",
+   "output": "struct: 16 bayt\nunion: 8 bayt\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nunion kutu {\n    int i;\n    double d;\n};\n\nint main() {\n    union kutu k;\n    k.i = 3;\n    k.d = 2.5;\n    printf(\"%.1f\\n\", k.d);\n    return 0;\n}",
+   "output": "2.5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct deger {\n    char tur;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid yaz(struct deger x) {\n    if (x.tur == 'i') {\n        printf(\"%d\\n\", x.v.i);\n    } else {\n        printf(\"%.2f\\n\", x.v.d);\n    }\n}\n\nint main() {\n    struct deger a = {'i', {.i = 42}};\n    struct deger b = {'d', {.d = 3.75}};\n    yaz(a);\n    yaz(b);\n    return 0;\n}",
+   "output": "42\n3.75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char tur = 'd';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (tur == 'i') {\n        printf(\"%d\\n\", v.i);\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%s: %d\\n\", s[i].ad, s[i].puan);\n        toplam += s[i].puan;\n    }\n    printf(\"Ortalama: %.1f\\n\", toplam / 3.0);\n    return 0;\n}",
+   "output": "Ece: 70\nCan: 90\nAda: 80\nOrtalama: 80.0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int enIyi = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].puan > s[enIyi].puan) {\n            enIyi = i;\n        }\n    }\n    printf(\"%s\\n\", s[enIyi].ad);\n    return 0;\n}",
+   "output": "Can\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    printf(\"%c %d\\n\", s[1].ad[0], s[0].puan);\n    return 0;\n}",
+   "output": "C 70\n"
+  },
+  {
+   "code": "#include <stdio.h>\nstruct urun {\n    char ad[10];\n    int fiyat;\n};\nint main() {\n    struct urun u[2] = {{\"Kalem\", 5}, {\"Defter\", 12}};\n    for (int i = 0; i < 2; i++) {\n        printf(\"%s: %d\\n\", u[i].ad, u[i].fiyat);\n    }\n    return 0;\n}",
+   "output": "Kalem: 5\nDefter: 12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct urun {\n    char ad[10];\n    int fiyat;\n};\n\nint main() {\n    struct urun u[2] = {{\"Kalem\", 5}, {\"Defter\", 12}};\n    int toplam = 0;\n    for (int i = 0; i < 2; i++) {\n        toplam++;\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"notlar.txt\", \"w\");\n    fprintf(f, \"Ali 85\\n\");\n    fprintf(f, \"Ece 92\\n\");\n    fclose(f);\n    f = fopen(\"notlar.txt\", \"r\");\n    char ad[10];\n    int puan;\n    fscanf(f, \"%s %d\", ad, &puan);\n    printf(\"%s: %d\\n\", ad, puan);\n    fclose(f);\n    return 0;\n}",
+   "output": "Ali: 85\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"gunluk.txt\", \"w\");\n    fprintf(f, \"Pazartesi: 2 saat\\n\");\n    fclose(f);\n\n    f = fopen(\"gunluk.txt\", \"a\");\n    fprintf(f, \"Sali: 1 saat\\n\");\n    fclose(f);\n\n    f = fopen(\"gunluk.txt\", \"r\");\n    char satir[50];\n    while (fgets(satir, 50, f) != NULL) {\n        printf(\"%s\", satir);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "Pazartesi: 2 saat\nSali: 1 saat\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"bir\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"iki\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+   "output": "iki\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"sayilar.txt\", \"w\");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, \"%d\\n\", i);\n    }\n    fclose(f);\n    printf(\"Yazildi\\n\");\n    return 0;\n}",
+   "output": "Yazildi\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"s.txt\", \"w\");\n    fprintf(f, \"1 2 3\\n\");\n    fclose(f);\n    f = fopen(\"s.txt\", \"r\");\n    int x, toplam = 0;\n    fscanf(f, \"%d\", &x);\n    toplam += x;\n    fclose(f);\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+   "output": "1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"puanlar.txt\", \"w\");\n    fprintf(f, \"70 85 90 60\\n\");\n    fclose(f);\n\n    f = fopen(\"puanlar.txt\", \"r\");\n    int x, toplam = 0, adet = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        toplam += x;\n        adet++;\n    }\n    fclose(f);\n    printf(\"%d puan, ortalama %.2f\\n\", adet, (double)toplam / adet);\n    return 0;\n}",
+   "output": "4 puan, ortalama 76.25\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"liste.txt\", \"w\");\n    fprintf(f, \"elma\\narmut\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"r\");\n    char satir[20];\n    int n = 0;\n    while (fgets(satir, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf(\"%d satir\\n\", n);\n    return 0;\n}",
+   "output": "2 satir\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"g.txt\", \"w\");\n    fprintf(f, \"A\\n\");\n    fclose(f);\n    f = fopen(\"g.txt\", \"a\");\n    fprintf(f, \"B\\n\");\n    fclose(f);\n    f = fopen(\"g.txt\", \"r\");\n    char s[5];\n    while (fgets(s, 5, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "A\nB\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    FILE *f = fopen(\"sinif.txt\", \"w\");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, \"%s %d\\n\", s[i].ad, s[i].puan);\n    }\n    fclose(f);\n\n    f = fopen(\"sinif.txt\", \"r\");\n    struct ogrenci o;\n    while (fscanf(f, \"%s %d\", o.ad, &o.puan) == 2) {\n        printf(\"%s -> %d\\n\", o.ad, o.puan);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "Ece -> 70\nCan -> 90\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"n.txt\", \"w\");\n    fprintf(f, \"4 9 2\\n\");\n    fclose(f);\n    f = fopen(\"n.txt\", \"r\");\n    int x, enBuyuk = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        enBuyuk = x;\n    }\n    fclose(f);\n    printf(\"%d\\n\", enBuyuk);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\\n\");\n    return 0;\n}",
+   "output": "Hello World!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"C \");\n    printf(\"is fun\\n\");\n    return 0;\n}",
+   "output": "C is fun\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello!\\n\");\n    return 0;\n}",
+   "output": "Hello!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int number = 7;\n    if (number > 5) {\n        printf(\"Big\\n\");\n    } else {\n        printf(\"Small\\n\");\n    }\n    return 0;\n}",
+   "output": "Big\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    float height = 1.75;\n    printf(\"%d %.2f\\n\", age, height);\n    return 0;\n}",
+   "output": "20 1.75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int number = 1;\n    int Number = 2;\n    printf(\"%d %d\\n\", number, Number);\n    return 0;\n}",
+   "output": "1 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    age = 21;\n    printf(\"%d\\n\", age);\n    return 0;\n}",
+   "output": "21\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    printf(\"My age: %d\\n\", age);\n    return 0;\n}",
+   "output": "My age: 20\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int points = 10;\n    points = 25;\n    printf(\"%d\\n\", points);\n    return 0;\n}",
+   "output": "25\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int counter = 3;\n    counter = counter + 2;\n    counter = counter * 2;\n    printf(\"%d\\n\", counter);\n    return 0;\n}",
+   "output": "10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int apples = 3;\n    printf(\"Apples: %d\\n\", apples);\n    return 0;\n}",
+   "output": "Apples: 3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#define PI 3.14\n\nint main() {\n    const int WEEK_DAYS = 7;\n    printf(\"A week has %d days.\\n\", WEEK_DAYS);\n    printf(\"Pi is about %.2f\\n\", PI);\n    return 0;\n}",
+   "output": "A week has 7 days.\nPi is about 3.14\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    float height = 1.75;\n    char letter = 'K';\n    printf(\"Age: %d\\n\", age);\n    printf(\"Height: %.2f\\n\", height);\n    printf(\"Letter: %c\\n\", letter);\n    return 0;\n}",
+   "output": "Age: 20\nHeight: 1.75\nLetter: K\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"char:   %zu bytes\\n\", sizeof(char));\n    printf(\"int:    %zu bytes\\n\", sizeof(int));\n    printf(\"float:  %zu bytes\\n\", sizeof(float));\n    printf(\"double: %zu bytes\\n\", sizeof(double));\n    return 0;\n}",
+   "output": "char:   1 bytes\nint:    4 bytes\nfloat:  4 bytes\ndouble: 8 bytes\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char letter = 'K';\n    int age = 20;\n    double height = 1.75;\n    printf(\"%zu %zu %zu\\n\", sizeof letter, sizeof age, sizeof height);\n    return 0;\n}",
+   "output": "1 4 8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int count = 3;\n    float price = 2.5;\n    printf(\"%d items\\n\", count);\n    printf(\"%.2f dollars\\n\", price);\n    return 0;\n}",
+   "output": "3 items\n2.50 dollars\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf(\"%d plus %d is %d\\n\", a, b, a + b);\n    return 0;\n}",
+   "output": "4 plus 6 is 10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 0;\n    printf(\"Enter your age: \");\n    scanf(\"%d\", &age);\n    printf(\"Next year you will be %d.\\n\", age + 1);\n    return 0;\n}",
+   "output": "Enter your age: Next year you will be 8.\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    float height = 0;\n    printf(\"Enter your height: \");\n    scanf(\"%f\", &height);\n    printf(\"Your height: %.2f\\n\", height);\n    return 0;\n}",
+   "output": "Enter your height: Your height: 7.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    int ticket = 1;\n    printf(\"Can enter? %d\\n\", age >= 18 && ticket == 1);\n    printf(\"Discount? %d\\n\", age < 12 || age > 65);\n    return 0;\n}",
+   "output": "Can enter? 1\nDiscount? 0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int number = 14;\n    if (number % 2 == 0) {\n        printf(\"Even\\n\");\n    }\n    return 0;\n}",
+   "output": "Even\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int width = 8;\n    int height = 5;\n    int area = width * height;\n    printf(\"Area: %d\\n\", area);\n    return 0;\n}",
+   "output": "Area: 40\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int seconds = 150;\n    int minutes = 0;\n    int rest = 0;\n    printf(\"%d minutes %d seconds\\n\", minutes, rest);\n    return 0;\n}",
+   "output": "0 minutes 0 seconds\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int days = 0;\n    printf(\"How many days? \");\n    scanf(\"%d\", &days);\n    printf(\"%d weeks %d days\\n\", days / 7, days % 7);\n    return 0;\n}",
+   "output": "How many days? 1 weeks 0 days\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    int width = 4;\n    int height = width + 2;\n    int area = width * height;\n    printf(\"Area: %d\\n\", area);\n    return 0;\n}",
+   "output": "Area: 24\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int temperature = 30;\n    if (temperature > 25) {\n        printf(\"It's hot\\n\");\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+   "output": "It's hot\nDone\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int age = 16;\n    if (age >= 18) {\n        printf(\"Can vote\\n\");\n    } else {\n        printf(\"Not yet\\n\");\n    }\n    return 0;\n}",
+   "output": "Not yet\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}",
+   "output": "odd\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int number = -3;\n    if (number > 0) {\n        printf(\"positive\\n\");\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+   "output": "0\n1\n2\nDone\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 10; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+   "output": "55\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"Round %d\\n\", i);\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+   "output": "Round 1\nRound 2\nRound 3\nDone\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n--;\n    }\n    printf(\"Liftoff!\\n\");\n    return 0;\n}",
+   "output": "3\n2\n1\nLiftoff!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) {\n            break;\n        }\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+   "output": "1\n2\nDone\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int day = 3;\n    switch (day) {\n        case 1:\n            printf(\"Monday\\n\");\n            break;\n        case 2:\n            printf(\"Tuesday\\n\");\n            break;\n        case 3:\n            printf(\"Wednesday\\n\");\n            break;\n        default:\n            printf(\"Unknown day\\n\");\n    }\n    return 0;\n}",
+   "output": "Wednesday\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char grade = 'B';\n    switch (grade) {\n        case 'A':\n            printf(\"Great\\n\");\n            break;\n        case 'B':\n            printf(\"Good\\n\");\n            break;\n        default:\n            printf(\"Keep at it\\n\");\n    }\n    return 0;\n}",
+   "output": "Good\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1:\n            printf(\"one\\n\");\n        case 2:\n            printf(\"two\\n\");\n        case 3:\n            printf(\"three\\n\");\n        default:\n            printf(\"other\\n\");\n    }\n    return 0;\n}",
+   "output": "two\nthree\nother\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    char op = '*';\n    switch (op) {\n        case '+':\n            printf(\"%d\\n\", a + b);\n            break;\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int i = 1;\nstart:\n    printf(\"%d\\n\", i);\n    i++;\n    if (i <= 3) {\n        goto start;\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+   "output": "1\n2\n3\nDone\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Done\\n\");\n    return 0;\n}",
+   "output": "1\n2\n3\nDone\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"A\\n\");\n    goto end;\n    printf(\"B\\n\");\nend:\n    printf(\"C\\n\");\n    return 0;\n}",
+   "output": "A\nC\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            count++;\n        }\n    }\n    printf(\"%d even numbers\\n\", count);\n    return 0;\n}",
+   "output": "5 even numbers\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 7, b = 12, c = 9;\n    int largest = a;\n    if (b > largest) {\n        largest = b;\n    }\n    if (c > largest) {\n        largest = c;\n    }\n    printf(\"%d\\n\", largest);\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid greet() {\n    printf(\"Hello!\\n\");\n}\n\nint main() {\n    greet();\n    greet();\n    return 0;\n}",
+   "output": "Hello!\nHello!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = square(4);\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+   "output": "16\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", twice(twice(3)));\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint cube(int n) {\n    return n * n;\n}\n\nint main() {\n    printf(\"%d\\n\", cube(3));\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint sum(int a, int b);\n\nint main() {\n    printf(\"%d\\n\", sum(2, 3));\n    return 0;\n}\n\nint sum(int a, int b) {\n    return a + b;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint smaller(int a, int b) {\n    if (a < b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    printf(\"%d\\n\", smaller(8, 3));\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid increase(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    increase(a);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint absolute(int n) {\n    return n;\n}\n\nint main() {\n    printf(\"%d\\n\", absolute(-7));\n    return 0;\n}",
+   "output": "-7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid line() {\n    printf(\"----------\\n\");\n}\n\nvoid show(int n) {\n    printf(\"Number: %d\\n\", n);\n}\n\nint luckyNumber() {\n    return 7;\n}\n\nint main() {\n    line();\n    show(luckyNumber());\n    line();\n    return 0;\n}",
+   "output": "----------\nNumber: 7\n----------\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint power(int base, int exponent) {\n    int result = 1;\n    for (int i = 0; i < exponent; i++) {\n        result *= base;\n    }\n    return result;\n}\n\nint main() {\n    printf(\"%d\\n\", power(3, 2));\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint half(int n) {\n    return n / 2;\n}\n\nvoid show(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    show(half(7));\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint sum(int a, int b) {\n    return a + b;\n}\n\nvoid printNumber(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    printNumber(sum(2, 5));\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\ndouble average(int a, int b) {\n    return (a + b) / 2;\n}\n\nint main() {\n    printf(\"%.2f\\n\", average(4, 7));\n    return 0;\n}",
+   "output": "5.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid countdown(int n) {\n    if (n == 0) {\n        printf(\"Liftoff!\\n\");\n        return;\n    }\n    printf(\"%d\\n\", n);\n    countdown(n - 1);\n}\n\nint main() {\n    countdown(3);\n    return 0;\n}",
+   "output": "3\n2\n1\nLiftoff!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint sum(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + sum(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", sum(3));\n    return 0;\n}",
+   "output": "6\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid show(int n) {\n    if (n == 0) {\n        return;\n    }\n    show(n - 1);\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    show(3);\n    return 0;\n}",
+   "output": "1\n2\n3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint power(int base, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    return base + power(base, exponent - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", power(2, 10));\n    return 0;\n}",
+   "output": "21\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint counter = 0;\n\nvoid increase() {\n    counter++;\n}\n\nint main() {\n    increase();\n    increase();\n    printf(\"%d\\n\", counter);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid count() {\n    static int times = 0;\n    times++;\n    printf(\"call %d\\n\", times);\n}\n\nint main() {\n    count();\n    count();\n    return 0;\n}",
+   "output": "call 1\ncall 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint ticket() {\n    int no = 0;\n    no++;\n    return no;\n}\n\nint main() {\n    printf(\"%d\\n\", ticket());\n    printf(\"%d\\n\", ticket());\n    printf(\"%d\\n\", ticket());\n    return 0;\n}",
+   "output": "1\n1\n1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    for (int n = 2; n <= 20; n++) {\n        if (isPrime(n)) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "2 3 5 7 11 13 17 19 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    printf(\"%d\\n\", isPrime(9));\n    return 0;\n}",
+   "output": "0\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint larger(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\nint main() {\n    printf(\"%d\\n\", larger(3, 8));\n    return 0;\n}",
+   "output": "8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\ndouble waterNeeded(double kg) {\n    return kg * 0.035;\n}\n\nint main() {\n    printf(\"%.2f\\n\", waterNeeded(60));\n    return 0;\n}",
+   "output": "2.10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint digitCount(int n) {\n    int counter = 0;\n    while (n > 0) {\n        n = n / 10;\n    }\n    return counter;\n}\n\nint main() {\n    printf(\"%d\\n\", digitCount(4721));\n    return 0;\n}",
+   "output": "0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int grades[5] = {70, 85, 90, 60, 75};\n    for (int i = 0; i < 5; i++) {\n        printf(\"Grade %d: %d\\n\", i, grades[i]);\n    }\n    return 0;\n}",
+   "output": "Grade 0: 70\nGrade 1: 85\nGrade 2: 90\nGrade 3: 60\nGrade 4: 75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int numbers[6] = {3, 1, 3, 7, 3, 2};\n    int times = 0;\n    for (int i = 0; i < 6; i++) {\n        if (numbers[i] == 3) {\n            times++;\n        }\n    }\n    printf(\"%d times\\n\", times);\n    return 0;\n}",
+   "output": "3 times\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int numbers[5] = {1, 2, 3, 4, 5};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        sum += numbers[i];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+   "output": "15\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        sum += m[i][i];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+   "output": "15\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char board[4][4];\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            board[i][j] = '.';\n        }\n    }\n    board[1][2] = 'P';\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            printf(\"%c\", board[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+   "output": "....\n..P.\n....\n....\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            sum += m[i][j];\n        }\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+   "output": "45\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint sum(int arr[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        t += arr[i];\n    }\n    return t;\n}\n\nint main() {\n    int grades[4] = {70, 80, 90, 60};\n    printf(\"%d\\n\", sum(grades, 4));\n    return 0;\n}",
+   "output": "300\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid doubleAll(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        arr[i] = arr[i] * 2;\n    }\n}\n\nint main() {\n    int a[3] = {1, 2, 3};\n    doubleAll(a, 3);\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+   "output": "2 4 6\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid reset(int d[]) {\n    d[0] = 0;\n}\n\nint main() {\n    int x[2] = {7, 8};\n    reset(x);\n    printf(\"%d %d\\n\", x[0], x[1]);\n    return 0;\n}",
+   "output": "0 8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {7, 3, 5};\n    if (a[0] > a[1]) {\n        int temp = a[0];\n        a[0] = a[1];\n        a[1] = temp;\n    }\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+   "output": "3 7 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint smallest(int arr[], int n) {\n    int k = arr[0];\n    return k;\n}\n\nint main() {\n    int a[4] = {4, 9, 1, 7};\n    printf(\"%d\\n\", smallest(a, 4));\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char name[4] = \"Ali\";\n    name[0] = 'V';\n    printf(\"%s\\n\", name);\n    return 0;\n}",
+   "output": "Vli\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hello\";\n    int n = 0;\n    while (s[n] != '\\0') {\n        n++;\n    }\n    printf(\"%d\\n\", n);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"cat\";\n    printf(\"%c%c\\n\", s[2], s[0]);\n    return 0;\n}",
+   "output": "tc\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"hello\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') {\n            s[i] = s[i] - 32;\n        }\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}",
+   "output": "HELLO\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 8, 6, 1, 4};\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    printf(\"address of x: %p\\n\", (void *)&x);\n    printf(\"p holds: %p\\n\", (void *)p);\n    printf(\"*p: %d\\n\", *p);\n    return 0;\n}",
+   "output": "address of x: 0x16bbc7388\np holds: 0x16bbc7388\n*p: 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"cat\";\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c-\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "c-a-t-\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {2, 3, 4};\n    int *p = a;\n    int result = 0;\n    for (int i = 0; i < 3; i++) {\n        result += *p;\n        p++;\n    }\n    printf(\"%d\\n\", result);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x = 3, y = 8;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+   "output": "8 3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid divide(int a, int b, int *quot, int *rem) {\n    *quot = a / b;\n    *rem = a % b;\n}\n\nint main() {\n    int q, r;\n    divide(17, 5, &q, &r);\n    printf(\"Quotient: %d, Remainder: %d\\n\", q, r);\n    return 0;\n}",
+   "output": "Quotient: 3, Remainder: 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid reset(int *p) {\n    p = 0;\n}\n\nint main() {\n    int x = 42;\n    reset(&x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "output": "42\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 5;\n    int *squares = malloc(n * sizeof(int));\n    if (squares == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        squares[i] = i * i;\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", squares[i]);\n    }\n    printf(\"\\n\");\n    free(squares);\n    return 0;\n}",
+   "output": "0 1 4 9 16 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n        d[i] = i + 1;\n        total += 1;\n    }\n    printf(\"%d\\n\", total);\n    free(d);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"programming\";\n    int vowels = 0;\n    for (char *p = s; *p != '\\0'; p++) {\n        if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u') {\n            vowels++;\n        }\n    }\n    printf(\"%d\\n\", vowels);\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {4, 11, 7, 2};\n    int *p = a;\n    int largest = *p;\n    printf(\"%d\\n\", largest);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct student {\n    char name[20];\n    int age;\n    double average;\n};\n\nint main() {\n    struct student s = {\"Deniz\", 19, 3.4};\n    printf(\"%s, %d years old, average %.1f\\n\", s.name, s.age, s.average);\n    return 0;\n}",
+   "output": "Deniz, 19 years old, average 3.4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point p = {3, 4};\n    p.x = 7;\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}",
+   "output": "7 4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct counter {\n    int n;\n};\n\nint main() {\n    struct counter a = {5};\n    struct counter b = a;\n    b.n = 9;\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+   "output": "5 9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct book {\n    int pages;\n    int year;\n};\n\nint main() {\n    struct book k = {320, 2020};\n    printf(\"%d\\n\", k.pages);\n    return 0;\n}",
+   "output": "320\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct rect {\n    int width;\n    int height;\n};\n\nint main() {\n    struct rect d = {4, 5};\n    printf(\"%d\\n\", d.width + d.height);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {1, 2};\n    struct point *p = &a;\n    p->y = 10;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+   "output": "1 10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint distSquared(struct point *a, struct point *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct point p = {1, 1};\n    struct point q = {7, 9};\n    printf(\"%d\\n\", distSquared(&p, &q));\n    return 0;\n}",
+   "output": "100\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {3, 4};\n    struct point *p = &a;\n    printf(\"%d\\n\", (*p).x + p->y);\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct product {\n    int stock;\n    double price;\n};\n\nint main() {\n    struct product *u = malloc(sizeof(struct product));\n    if (u == NULL) {\n        return 1;\n    }\n    u->stock = 12;\n    u->price = 4.5;\n    printf(\"%d items, total %.2f\\n\", u->stock, u->stock * u->price);\n    free(u);\n    return 0;\n}",
+   "output": "12 items, total 54.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {3, 4};\n    struct point *p = &a;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+   "output": "3 4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct account {\n    int balance;\n};\n\nvoid deposit(struct account h) {\n    h.balance += 50;\n}\n\nvoid depositReal(struct account *h) {\n    h->balance += 50;\n}\n\nint main() {\n    struct account a = {100};\n    deposit(a);\n    depositReal(&a);\n    printf(\"%d\\n\", a.balance);\n    return 0;\n}",
+   "output": "150\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nstruct point middle(struct point a, struct point b) {\n    struct point m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct point p = {0, 0};\n    struct point q = {8, 6};\n    struct point m = middle(p, q);\n    printf(\"(%d, %d)\\n\", m.x, m.y);\n    return 0;\n}",
+   "output": "(4, 3)\n"
+  },
+  {
+   "code": "#include <stdio.h>\nstruct point {\n    int x;\n    int y;\n};\nvoid show(struct point *p) {\n    printf(\"(%d, %d)\\n\", p->x, p->y);\n}\nint main() {\n    struct point a = {2, 5};\n    show(&a);\n    return 0;\n}",
+   "output": "(2, 5)\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct rect {\n    int width;\n    int height;\n};\n\nvoid enlarge(struct rect d) {\n    d.width = d.width * 2;\n    d.height = d.height * 2;\n}\n\nint main() {\n    struct rect r = {4, 5};\n    enlarge(r);\n    printf(\"%d %d\\n\", r.width, r.height);\n    return 0;\n}",
+   "output": "4 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf(\"struct: %zu bytes\\n\", sizeof(struct s));\n    printf(\"union: %zu bytes\\n\", sizeof(union u));\n    return 0;\n}",
+   "output": "struct: 16 bytes\nunion: 8 bytes\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nunion box {\n    int i;\n    double d;\n};\n\nint main() {\n    union box k;\n    k.i = 3;\n    k.d = 2.5;\n    printf(\"%.1f\\n\", k.d);\n    return 0;\n}",
+   "output": "2.5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct value {\n    char kind;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid show(struct value x) {\n    if (x.kind == 'i') {\n        printf(\"%d\\n\", x.v.i);\n    } else {\n        printf(\"%.2f\\n\", x.v.d);\n    }\n}\n\nint main() {\n    struct value a = {'i', {.i = 42}};\n    struct value b = {'d', {.d = 3.75}};\n    show(a);\n    show(b);\n    return 0;\n}",
+   "output": "42\n3.75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char kind = 'd';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (kind == 'i') {\n        printf(\"%d\\n\", v.i);\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%s: %d\\n\", s[i].name, s[i].score);\n        total += s[i].score;\n    }\n    printf(\"Average: %.1f\\n\", total / 3.0);\n    return 0;\n}",
+   "output": "Ece: 70\nCan: 90\nAda: 80\nAverage: 80.0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int best = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].score > s[best].score) {\n            best = i;\n        }\n    }\n    printf(\"%s\\n\", s[best].name);\n    return 0;\n}",
+   "output": "Can\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    printf(\"%c %d\\n\", s[1].name[0], s[0].score);\n    return 0;\n}",
+   "output": "C 70\n"
+  },
+  {
+   "code": "#include <stdio.h>\nstruct product {\n    char name[10];\n    int price;\n};\nint main() {\n    struct product u[2] = {{\"Pen\", 5}, {\"Notebook\", 12}};\n    for (int i = 0; i < 2; i++) {\n        printf(\"%s: %d\\n\", u[i].name, u[i].price);\n    }\n    return 0;\n}",
+   "output": "Pen: 5\nNotebook: 12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct product {\n    char name[10];\n    int price;\n};\n\nint main() {\n    struct product u[2] = {{\"Pen\", 5}, {\"Notebook\", 12}};\n    int total = 0;\n    for (int i = 0; i < 2; i++) {\n        total++;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"grades.txt\", \"w\");\n    fprintf(f, \"Ali 85\\n\");\n    fprintf(f, \"Ece 92\\n\");\n    fclose(f);\n    f = fopen(\"grades.txt\", \"r\");\n    char name[10];\n    int score;\n    fscanf(f, \"%s %d\", name, &score);\n    printf(\"%s: %d\\n\", name, score);\n    fclose(f);\n    return 0;\n}",
+   "output": "Ali: 85\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"diary.txt\", \"w\");\n    fprintf(f, \"Monday: 2 hours\\n\");\n    fclose(f);\n\n    f = fopen(\"diary.txt\", \"a\");\n    fprintf(f, \"Tuesday: 1 hour\\n\");\n    fclose(f);\n\n    f = fopen(\"diary.txt\", \"r\");\n    char line[50];\n    while (fgets(line, 50, f) != NULL) {\n        printf(\"%s\", line);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "Monday: 2 hours\nTuesday: 1 hour\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"one\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"two\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+   "output": "two\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"numbers.txt\", \"w\");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, \"%d\\n\", i);\n    }\n    fclose(f);\n    printf(\"Written\\n\");\n    return 0;\n}",
+   "output": "Written\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"s.txt\", \"w\");\n    fprintf(f, \"1 2 3\\n\");\n    fclose(f);\n    f = fopen(\"s.txt\", \"r\");\n    int x, total = 0;\n    fscanf(f, \"%d\", &x);\n    total += x;\n    fclose(f);\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+   "output": "1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"scores.txt\", \"w\");\n    fprintf(f, \"70 85 90 60\\n\");\n    fclose(f);\n\n    f = fopen(\"scores.txt\", \"r\");\n    int x, total = 0, count = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        total += x;\n        count++;\n    }\n    fclose(f);\n    printf(\"%d scores, average %.2f\\n\", count, (double)total / count);\n    return 0;\n}",
+   "output": "4 scores, average 76.25\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"list.txt\", \"w\");\n    fprintf(f, \"apple\\narmut\\n\");\n    fclose(f);\n    f = fopen(\"list.txt\", \"r\");\n    char line[20];\n    int n = 0;\n    while (fgets(line, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf(\"%d lines\\n\", n);\n    return 0;\n}",
+   "output": "2 lines\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    FILE *f = fopen(\"group.txt\", \"w\");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, \"%s %d\\n\", s[i].name, s[i].score);\n    }\n    fclose(f);\n\n    f = fopen(\"group.txt\", \"r\");\n    struct student o;\n    while (fscanf(f, \"%s %d\", o.name, &o.score) == 2) {\n        printf(\"%s -> %d\\n\", o.name, o.score);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "Ece -> 70\nCan -> 90\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"n.txt\", \"w\");\n    fprintf(f, \"4 9 2\\n\");\n    fclose(f);\n    f = fopen(\"n.txt\", \"r\");\n    int x, largest = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        largest = x;\n    }\n    fclose(f);\n    printf(\"%d\\n\", largest);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo Welt!\\n\");\n    return 0;\n}",
+   "output": "Hallo Welt!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"C \");\n    printf(\"macht Spass\\n\");\n    return 0;\n}",
+   "output": "C macht Spass\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo!\\n\");\n    return 0;\n}",
+   "output": "Hallo!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 7;\n    if (zahl > 5) {\n        printf(\"Gross\\n\");\n    } else {\n        printf(\"Klein\\n\");\n    }\n    return 0;\n}",
+   "output": "Gross\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    float groesse = 1.75;\n    printf(\"%d %.2f\\n\", alter, groesse);\n    return 0;\n}",
+   "output": "20 1.75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 1;\n    int Zahl = 2;\n    printf(\"%d %d\\n\", zahl, Zahl);\n    return 0;\n}",
+   "output": "1 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    alter = 21;\n    printf(\"%d\\n\", alter);\n    return 0;\n}",
+   "output": "21\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    printf(\"Mein Alter: %d\\n\", alter);\n    return 0;\n}",
+   "output": "Mein Alter: 20\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 10;\n    punkte = 25;\n    printf(\"%d\\n\", punkte);\n    return 0;\n}",
+   "output": "25\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zaehler = 3;\n    zaehler = zaehler + 2;\n    zaehler = zaehler * 2;\n    printf(\"%d\\n\", zaehler);\n    return 0;\n}",
+   "output": "10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int kekse = 3;\n    printf(\"Kekse: %d\\n\", kekse);\n    return 0;\n}",
+   "output": "Kekse: 3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#define PI 3.14\n\nint main() {\n    const int WOCHENTAGE = 7;\n    printf(\"Eine Woche hat %d Tage.\\n\", WOCHENTAGE);\n    printf(\"Pi ist etwa %.2f\\n\", PI);\n    return 0;\n}",
+   "output": "Eine Woche hat 7 Tage.\nPi ist etwa 3.14\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    float groesse = 1.75;\n    char buchstabe = 'K';\n    printf(\"Alter: %d\\n\", alter);\n    printf(\"Groesse: %.2f\\n\", groesse);\n    printf(\"Buchstabe: %c\\n\", buchstabe);\n    return 0;\n}",
+   "output": "Alter: 20\nGroesse: 1.75\nBuchstabe: K\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"char:   %zu Bytes\\n\", sizeof(char));\n    printf(\"int:    %zu Bytes\\n\", sizeof(int));\n    printf(\"float:  %zu Bytes\\n\", sizeof(float));\n    printf(\"double: %zu Bytes\\n\", sizeof(double));\n    return 0;\n}",
+   "output": "char:   1 Bytes\nint:    4 Bytes\nfloat:  4 Bytes\ndouble: 8 Bytes\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char buchstabe = 'K';\n    int alter = 20;\n    double groesse = 1.75;\n    printf(\"%zu %zu %zu\\n\", sizeof buchstabe, sizeof alter, sizeof groesse);\n    return 0;\n}",
+   "output": "1 4 8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int anzahl = 3;\n    float preis = 2.5;\n    printf(\"%d Stueck\\n\", anzahl);\n    printf(\"%.2f Euro\\n\", preis);\n    return 0;\n}",
+   "output": "3 Stueck\n2.50 Euro\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf(\"%d plus %d ist %d\\n\", a, b, a + b);\n    return 0;\n}",
+   "output": "4 plus 6 ist 10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 0;\n    printf(\"Wie alt bist du? \");\n    scanf(\"%d\", &alter);\n    printf(\"In einem Jahr bist du %d.\\n\", alter + 1);\n    return 0;\n}",
+   "output": "Wie alt bist du? In einem Jahr bist du 8.\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    float groesse = 0;\n    printf(\"Wie gross bist du (in m)? \");\n    scanf(\"%f\", &groesse);\n    printf(\"Du bist %.2f m gross\\n\", groesse);\n    return 0;\n}",
+   "output": "Wie gross bist du (in m)? Du bist 7.00 m gross\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    int ticket = 1;\n    printf(\"Darf rein? %d\\n\", alter >= 18 && ticket == 1);\n    printf(\"Rabatt? %d\\n\", alter < 12 || alter > 65);\n    return 0;\n}",
+   "output": "Darf rein? 1\nRabatt? 0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 14;\n    if (zahl % 2 == 0) {\n        printf(\"Gerade\\n\");\n    }\n    return 0;\n}",
+   "output": "Gerade\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int breite = 8;\n    int groesse = 5;\n    int flaeche = breite * groesse;\n    printf(\"Flaeche: %d\\n\", flaeche);\n    return 0;\n}",
+   "output": "Flaeche: 40\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int sekunden = 150;\n    int minuten = 0;\n    int rest = 0;\n    printf(\"%d Minuten %d Sekunden\\n\", minuten, rest);\n    return 0;\n}",
+   "output": "0 Minuten 0 Sekunden\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int tage = 0;\n    printf(\"Wie viele Tage? \");\n    scanf(\"%d\", &tage);\n    printf(\"%d Wochen %d Tage\\n\", tage / 7, tage % 7);\n    return 0;\n}",
+   "output": "Wie viele Tage? 1 Wochen 0 Tage\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    int breite = 4;\n    int groesse = breite + 2;\n    int flaeche = breite * groesse;\n    printf(\"Flaeche: %d\\n\", flaeche);\n    return 0;\n}",
+   "output": "Flaeche: 24\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int temperatur = 30;\n    if (temperatur > 25) {\n        printf(\"Es ist heiss\\n\");\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+   "output": "Es ist heiss\nFertig\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int alter = 16;\n    if (alter >= 18) {\n        printf(\"Wahlberechtigt\\n\");\n    } else {\n        printf(\"Noch nicht\\n\");\n    }\n    return 0;\n}",
+   "output": "Noch nicht\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        printf(\"gerade\\n\");\n    } else {\n        printf(\"ungerade\\n\");\n    }\n    return 0;\n}",
+   "output": "ungerade\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zahl = -3;\n    if (zahl > 0) {\n        printf(\"positiv\\n\");\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+   "output": "0\n1\n2\nFertig\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int summe = 0;\n    for (int i = 1; i <= 10; i++) {\n        summe += i;\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+   "output": "55\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"Runde %d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+   "output": "Runde 1\nRunde 2\nRunde 3\nFertig\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n--;\n    }\n    printf(\"Start!\\n\");\n    return 0;\n}",
+   "output": "3\n2\n1\nStart!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) {\n            break;\n        }\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+   "output": "1\n2\nFertig\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int tag = 3;\n    switch (tag) {\n        case 1:\n            printf(\"Montag\\n\");\n            break;\n        case 2:\n            printf(\"Dienstag\\n\");\n            break;\n        case 3:\n            printf(\"Mittwoch\\n\");\n            break;\n        default:\n            printf(\"Unbekannter Tag\\n\");\n    }\n    return 0;\n}",
+   "output": "Mittwoch\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char note = 'B';\n    switch (note) {\n        case 'A':\n            printf(\"Super\\n\");\n            break;\n        case 'B':\n            printf(\"Gut\\n\");\n            break;\n        default:\n            printf(\"Dranbleiben\\n\");\n    }\n    return 0;\n}",
+   "output": "Gut\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1:\n            printf(\"eins\\n\");\n        case 2:\n            printf(\"zwei\\n\");\n        case 3:\n            printf(\"drei\\n\");\n        default:\n            printf(\"andere\\n\");\n    }\n    return 0;\n}",
+   "output": "zwei\ndrei\nandere\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    char rechenart = '*';\n    switch (rechenart) {\n        case '+':\n            printf(\"%d\\n\", a + b);\n            break;\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int i = 1;\nanfang:\n    printf(\"%d\\n\", i);\n    i++;\n    if (i <= 3) {\n        goto anfang;\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+   "output": "1\n2\n3\nFertig\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+   "output": "1\n2\n3\nFertig\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    printf(\"A\\n\");\n    goto ende;\n    printf(\"B\\n\");\nende:\n    printf(\"C\\n\");\n    return 0;\n}",
+   "output": "A\nC\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int anzahl = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            anzahl++;\n        }\n    }\n    printf(\"%d gerade Zahlen\\n\", anzahl);\n    return 0;\n}",
+   "output": "5 gerade Zahlen\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 7, b = 12, c = 9;\n    int groesste = a;\n    if (b > groesste) {\n        groesste = b;\n    }\n    if (c > groesste) {\n        groesste = c;\n    }\n    printf(\"%d\\n\", groesste);\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid gruesse() {\n    printf(\"Hallo!\\n\");\n}\n\nint main() {\n    gruesse();\n    gruesse();\n    return 0;\n}",
+   "output": "Hallo!\nHallo!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint quadrat(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = quadrat(4);\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+   "output": "16\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint doppelt(int x) {\n    return x * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", doppelt(doppelt(3)));\n    return 0;\n}",
+   "output": "12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint kubik(int n) {\n    return n * n;\n}\n\nint main() {\n    printf(\"%d\\n\", kubik(3));\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint summe(int a, int b);\n\nint main() {\n    printf(\"%d\\n\", summe(2, 3));\n    return 0;\n}\n\nint summe(int a, int b) {\n    return a + b;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint kleiner(int a, int b) {\n    if (a < b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    printf(\"%d\\n\", kleiner(8, 3));\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid erhoehe(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    erhoehe(a);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint betrag(int n) {\n    return n;\n}\n\nint main() {\n    printf(\"%d\\n\", betrag(-7));\n    return 0;\n}",
+   "output": "-7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid linie() {\n    printf(\"----------\\n\");\n}\n\nvoid zeige(int n) {\n    printf(\"Zahl: %d\\n\", n);\n}\n\nint glueckszahl() {\n    return 7;\n}\n\nint main() {\n    linie();\n    zeige(glueckszahl());\n    linie();\n    return 0;\n}",
+   "output": "----------\nZahl: 7\n----------\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint potenz(int basis, int exponent) {\n    int ergebnis = 1;\n    for (int i = 0; i < exponent; i++) {\n        ergebnis *= basis;\n    }\n    return ergebnis;\n}\n\nint main() {\n    printf(\"%d\\n\", potenz(3, 2));\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint haelfte(int n) {\n    return n / 2;\n}\n\nvoid zeige(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    zeige(haelfte(7));\n    return 0;\n}",
+   "output": "3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint summe(int a, int b) {\n    return a + b;\n}\n\nvoid gibAus(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    gibAus(summe(2, 5));\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\ndouble schnitt(int a, int b) {\n    return (a + b) / 2;\n}\n\nint main() {\n    printf(\"%.2f\\n\", schnitt(4, 7));\n    return 0;\n}",
+   "output": "5.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid countdown(int n) {\n    if (n == 0) {\n        printf(\"Start!\\n\");\n        return;\n    }\n    printf(\"%d\\n\", n);\n    countdown(n - 1);\n}\n\nint main() {\n    countdown(3);\n    return 0;\n}",
+   "output": "3\n2\n1\nStart!\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint summe(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + summe(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", summe(3));\n    return 0;\n}",
+   "output": "6\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid zeige(int n) {\n    if (n == 0) {\n        return;\n    }\n    zeige(n - 1);\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    zeige(3);\n    return 0;\n}",
+   "output": "1\n2\n3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint potenz(int basis, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    return basis + potenz(basis, exponent - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", potenz(2, 10));\n    return 0;\n}",
+   "output": "21\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint zaehler = 0;\n\nvoid erhoehe() {\n    zaehler++;\n}\n\nint main() {\n    erhoehe();\n    erhoehe();\n    printf(\"%d\\n\", zaehler);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid zaehle() {\n    static int mal = 0;\n    mal++;\n    printf(\"Aufruf %d\\n\", mal);\n}\n\nint main() {\n    zaehle();\n    zaehle();\n    return 0;\n}",
+   "output": "Aufruf 1\nAufruf 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint ticket() {\n    int nr = 0;\n    nr++;\n    return nr;\n}\n\nint main() {\n    printf(\"%d\\n\", ticket());\n    printf(\"%d\\n\", ticket());\n    printf(\"%d\\n\", ticket());\n    return 0;\n}",
+   "output": "1\n1\n1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint istPrim(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    for (int n = 2; n <= 20; n++) {\n        if (istPrim(n)) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "2 3 5 7 11 13 17 19 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint istPrim(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    printf(\"%d\\n\", istPrim(9));\n    return 0;\n}",
+   "output": "0\n"
+  },
+  {
+   "code": "#include <stdio.h>\nint groesser(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\nint main() {\n    printf(\"%d\\n\", groesser(3, 8));\n    return 0;\n}",
+   "output": "8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\ndouble wasserbedarf(double kg) {\n    return kg * 0.035;\n}\n\nint main() {\n    printf(\"%.2f\\n\", wasserbedarf(60));\n    return 0;\n}",
+   "output": "2.10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint stellen(int n) {\n    int zaehler = 0;\n    while (n > 0) {\n        n = n / 10;\n    }\n    return zaehler;\n}\n\nint main() {\n    printf(\"%d\\n\", stellen(4721));\n    return 0;\n}",
+   "output": "0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int noten[5] = {70, 85, 90, 60, 75};\n    for (int i = 0; i < 5; i++) {\n        printf(\"Note %d: %d\\n\", i, noten[i]);\n    }\n    return 0;\n}",
+   "output": "Note 0: 70\nNote 1: 85\nNote 2: 90\nNote 3: 60\nNote 4: 75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zahlen[6] = {3, 1, 3, 7, 3, 2};\n    int mal = 0;\n    for (int i = 0; i < 6; i++) {\n        if (zahlen[i] == 3) {\n            mal++;\n        }\n    }\n    printf(\"%d mal\\n\", mal);\n    return 0;\n}",
+   "output": "3 mal\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int zahlen[5] = {1, 2, 3, 4, 5};\n    int summe = 0;\n    for (int i = 0; i < 5; i++) {\n        summe += zahlen[i];\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+   "output": "15\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int summe = 0;\n    for (int i = 0; i < 3; i++) {\n        summe += m[i][i];\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+   "output": "15\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char brett[4][4];\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            brett[i][j] = '.';\n        }\n    }\n    brett[1][2] = 'P';\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            printf(\"%c\", brett[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+   "output": "....\n..P.\n....\n....\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int summe = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            summe += m[i][j];\n        }\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+   "output": "45\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint summe(int feld[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        t += feld[i];\n    }\n    return t;\n}\n\nint main() {\n    int noten[4] = {70, 80, 90, 60};\n    printf(\"%d\\n\", summe(noten, 4));\n    return 0;\n}",
+   "output": "300\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid verdopple(int feld[], int n) {\n    for (int i = 0; i < n; i++) {\n        feld[i] = feld[i] * 2;\n    }\n}\n\nint main() {\n    int a[3] = {1, 2, 3};\n    verdopple(a, 3);\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+   "output": "2 4 6\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid nullsetzen(int d[]) {\n    d[0] = 0;\n}\n\nint main() {\n    int x[2] = {7, 8};\n    nullsetzen(x);\n    printf(\"%d %d\\n\", x[0], x[1]);\n    return 0;\n}",
+   "output": "0 8\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint kleinste(int feld[], int n) {\n    int k = feld[0];\n    return k;\n}\n\nint main() {\n    int a[4] = {4, 9, 1, 7};\n    printf(\"%d\\n\", kleinste(a, 4));\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hallo\";\n    int n = 0;\n    while (s[n] != '\\0') {\n        n++;\n    }\n    printf(\"%d\\n\", n);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hut\";\n    printf(\"%c%c\\n\", s[2], s[0]);\n    return 0;\n}",
+   "output": "tH\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"hallo\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') {\n            s[i] = s[i] - 32;\n        }\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}",
+   "output": "HALLO\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 8, 6, 1, 4};\n    int anzahl = 0;\n    for (int i = 0; i < 5; i++) {\n        anzahl++;\n    }\n    printf(\"%d\\n\", anzahl);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    printf(\"Adresse von x: %p\\n\", (void *)&x);\n    printf(\"p enthaelt: %p\\n\", (void *)p);\n    printf(\"*p: %d\\n\", *p);\n    return 0;\n}",
+   "output": "Adresse von x: 0x16d1a7388\np enthaelt: 0x16d1a7388\n*p: 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hut\";\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c-\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+   "output": "H-u-t-\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {2, 3, 4};\n    int *p = a;\n    int ergebnis = 0;\n    for (int i = 0; i < 3; i++) {\n        ergebnis += *p;\n        p++;\n    }\n    printf(\"%d\\n\", ergebnis);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid tausche(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x = 3, y = 8;\n    tausche(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+   "output": "8 3\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid teile(int a, int b, int *quot, int *rest) {\n    *quot = a / b;\n    *rest = a % b;\n}\n\nint main() {\n    int q, r;\n    teile(17, 5, &q, &r);\n    printf(\"Quotient: %d, Rest: %d\\n\", q, r);\n    return 0;\n}",
+   "output": "Quotient: 3, Rest: 2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nvoid nullsetzen(int *p) {\n    p = 0;\n}\n\nint main() {\n    int x = 42;\n    nullsetzen(&x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "output": "42\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 5;\n    int *quadrate = malloc(n * sizeof(int));\n    if (quadrate == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        quadrate[i] = i * i;\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", quadrate[i]);\n    }\n    printf(\"\\n\");\n    free(quadrate);\n    return 0;\n}",
+   "output": "0 1 4 9 16 \n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    int summe = 0;\n    for (int i = 0; i < 4; i++) {\n        d[i] = i + 1;\n        summe += 1;\n    }\n    printf(\"%d\\n\", summe);\n    free(d);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"programmieren\";\n    int vokale = 0;\n    for (char *p = s; *p != '\\0'; p++) {\n        if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u') {\n            vokale++;\n        }\n    }\n    printf(\"%d\\n\", vokale);\n    return 0;\n}",
+   "output": "5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {4, 11, 7, 2};\n    int *p = a;\n    int groesste = *p;\n    printf(\"%d\\n\", groesste);\n    return 0;\n}",
+   "output": "4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct schueler {\n    char name[20];\n    int alter;\n    double schnitt;\n};\n\nint main() {\n    struct schueler s = {\"Deniz\", 19, 3.4};\n    printf(\"%s, %d Jahre alt, Schnitt %.1f\\n\", s.name, s.alter, s.schnitt);\n    return 0;\n}",
+   "output": "Deniz, 19 Jahre alt, Schnitt 3.4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct punkt {\n    int x;\n    int y;\n};\n\nint main() {\n    struct punkt p = {3, 4};\n    p.x = 7;\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}",
+   "output": "7 4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct zaehler {\n    int n;\n};\n\nint main() {\n    struct zaehler a = {5};\n    struct zaehler b = a;\n    b.n = 9;\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+   "output": "5 9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct buch {\n    int seiten;\n    int jahr;\n};\n\nint main() {\n    struct buch k = {320, 2020};\n    printf(\"%d\\n\", k.seiten);\n    return 0;\n}",
+   "output": "320\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct rechteck {\n    int breite;\n    int hoehe;\n};\n\nint main() {\n    struct rechteck d = {4, 5};\n    printf(\"%d\\n\", d.breite + d.hoehe);\n    return 0;\n}",
+   "output": "9\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct punkt {\n    int x;\n    int y;\n};\n\nint main() {\n    struct punkt a = {1, 2};\n    struct punkt *p = &a;\n    p->y = 10;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+   "output": "1 10\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct punkt {\n    int x;\n    int y;\n};\n\nint abstandQuadrat(struct punkt *a, struct punkt *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct punkt p = {1, 1};\n    struct punkt q = {7, 9};\n    printf(\"%d\\n\", abstandQuadrat(&p, &q));\n    return 0;\n}",
+   "output": "100\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct punkt {\n    int x;\n    int y;\n};\n\nint main() {\n    struct punkt a = {3, 4};\n    struct punkt *p = &a;\n    printf(\"%d\\n\", (*p).x + p->y);\n    return 0;\n}",
+   "output": "7\n"
+  },
+  {
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct produkt {\n    int bestand;\n    double preis;\n};\n\nint main() {\n    struct produkt *u = malloc(sizeof(struct produkt));\n    if (u == NULL) {\n        return 1;\n    }\n    u->bestand = 12;\n    u->preis = 4.5;\n    printf(\"%d Stueck, gesamt %.2f\\n\", u->bestand, u->bestand * u->preis);\n    free(u);\n    return 0;\n}",
+   "output": "12 Stueck, gesamt 54.00\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct punkt {\n    int x;\n    int y;\n};\n\nint main() {\n    struct punkt a = {3, 4};\n    struct punkt *p = &a;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+   "output": "3 4\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct konto {\n    int saldo;\n};\n\nvoid einzahlen(struct konto h) {\n    h.saldo += 50;\n}\n\nvoid einzahlenEcht(struct konto *h) {\n    h->saldo += 50;\n}\n\nint main() {\n    struct konto a = {100};\n    einzahlen(a);\n    einzahlenEcht(&a);\n    printf(\"%d\\n\", a.saldo);\n    return 0;\n}",
+   "output": "150\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct punkt {\n    int x;\n    int y;\n};\n\nstruct punkt mitte(struct punkt a, struct punkt b) {\n    struct punkt m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct punkt p = {0, 0};\n    struct punkt q = {8, 6};\n    struct punkt m = mitte(p, q);\n    printf(\"(%d, %d)\\n\", m.x, m.y);\n    return 0;\n}",
+   "output": "(4, 3)\n"
+  },
+  {
+   "code": "#include <stdio.h>\nstruct punkt {\n    int x;\n    int y;\n};\nvoid zeige(struct punkt *p) {\n    printf(\"(%d, %d)\\n\", p->x, p->y);\n}\nint main() {\n    struct punkt a = {2, 5};\n    zeige(&a);\n    return 0;\n}",
+   "output": "(2, 5)\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct rechteck {\n    int breite;\n    int hoehe;\n};\n\nvoid vergroessere(struct rechteck d) {\n    d.breite = d.breite * 2;\n    d.hoehe = d.hoehe * 2;\n}\n\nint main() {\n    struct rechteck r = {4, 5};\n    vergroessere(r);\n    printf(\"%d %d\\n\", r.breite, r.hoehe);\n    return 0;\n}",
+   "output": "4 5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf(\"struct: %zu Bytes\\n\", sizeof(struct s));\n    printf(\"union: %zu Bytes\\n\", sizeof(union u));\n    return 0;\n}",
+   "output": "struct: 16 Bytes\nunion: 8 Bytes\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nunion kiste {\n    int i;\n    double d;\n};\n\nint main() {\n    union kiste k;\n    k.i = 3;\n    k.d = 2.5;\n    printf(\"%.1f\\n\", k.d);\n    return 0;\n}",
+   "output": "2.5\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct wert {\n    char art;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid zeige(struct wert x) {\n    if (x.art == 'i') {\n        printf(\"%d\\n\", x.v.i);\n    } else {\n        printf(\"%.2f\\n\", x.v.d);\n    }\n}\n\nint main() {\n    struct wert a = {'i', {.i = 42}};\n    struct wert b = {'d', {.d = 3.75}};\n    zeige(a);\n    zeige(b);\n    return 0;\n}",
+   "output": "42\n3.75\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    char art = 'd';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (art == 'i') {\n        printf(\"%d\\n\", v.i);\n    }\n    return 0;\n}",
+   "output": ""
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct schueler {\n    char name[10];\n    int punkte;\n};\n\nint main() {\n    struct schueler s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int summe = 0;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%s: %d\\n\", s[i].name, s[i].punkte);\n        summe += s[i].punkte;\n    }\n    printf(\"Schnitt: %.1f\\n\", summe / 3.0);\n    return 0;\n}",
+   "output": "Ece: 70\nCan: 90\nAda: 80\nSchnitt: 80.0\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct schueler {\n    char name[10];\n    int punkte;\n};\n\nint main() {\n    struct schueler s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int beste = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].punkte > s[beste].punkte) {\n            beste = i;\n        }\n    }\n    printf(\"%s\\n\", s[beste].name);\n    return 0;\n}",
+   "output": "Can\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct schueler {\n    char name[10];\n    int punkte;\n};\n\nint main() {\n    struct schueler s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    printf(\"%c %d\\n\", s[1].name[0], s[0].punkte);\n    return 0;\n}",
+   "output": "C 70\n"
+  },
+  {
+   "code": "#include <stdio.h>\nstruct produkt {\n    char name[10];\n    int preis;\n};\nint main() {\n    struct produkt u[2] = {{\"Stift\", 5}, {\"Heft\", 12}};\n    for (int i = 0; i < 2; i++) {\n        printf(\"%s: %d\\n\", u[i].name, u[i].preis);\n    }\n    return 0;\n}",
+   "output": "Stift: 5\nHeft: 12\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct produkt {\n    char name[10];\n    int preis;\n};\n\nint main() {\n    struct produkt u[2] = {{\"Stift\", 5}, {\"Heft\", 12}};\n    int summe = 0;\n    for (int i = 0; i < 2; i++) {\n        summe++;\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+   "output": "2\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"noten.txt\", \"w\");\n    fprintf(f, \"Ali 85\\n\");\n    fprintf(f, \"Ece 92\\n\");\n    fclose(f);\n    f = fopen(\"noten.txt\", \"r\");\n    char name[10];\n    int punkte;\n    fscanf(f, \"%s %d\", name, &punkte);\n    printf(\"%s: %d\\n\", name, punkte);\n    fclose(f);\n    return 0;\n}",
+   "output": "Ali: 85\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"tagebuch.txt\", \"w\");\n    fprintf(f, \"Montag: 2 Stunden\\n\");\n    fclose(f);\n\n    f = fopen(\"tagebuch.txt\", \"a\");\n    fprintf(f, \"Dienstag: 1 Stunde\\n\");\n    fclose(f);\n\n    f = fopen(\"tagebuch.txt\", \"r\");\n    char zeile[50];\n    while (fgets(zeile, 50, f) != NULL) {\n        printf(\"%s\", zeile);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "Montag: 2 Stunden\nDienstag: 1 Stunde\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"eins\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"zwei\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+   "output": "zwei\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"zahlen.txt\", \"w\");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, \"%d\\n\", i);\n    }\n    fclose(f);\n    printf(\"Geschrieben\\n\");\n    return 0;\n}",
+   "output": "Geschrieben\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"s.txt\", \"w\");\n    fprintf(f, \"1 2 3\\n\");\n    fclose(f);\n    f = fopen(\"s.txt\", \"r\");\n    int x, summe = 0;\n    fscanf(f, \"%d\", &x);\n    summe += x;\n    fclose(f);\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+   "output": "1\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"punkte.txt\", \"w\");\n    fprintf(f, \"70 85 90 60\\n\");\n    fclose(f);\n\n    f = fopen(\"punkte.txt\", \"r\");\n    int x, summe = 0, anzahl = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        summe += x;\n        anzahl++;\n    }\n    fclose(f);\n    printf(\"%d Punkte, Schnitt %.2f\\n\", anzahl, (double)summe / anzahl);\n    return 0;\n}",
+   "output": "4 Punkte, Schnitt 76.25\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"liste.txt\", \"w\");\n    fprintf(f, \"Apfel\\narmut\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"r\");\n    char zeile[20];\n    int n = 0;\n    while (fgets(zeile, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf(\"%d Zeilen\\n\", n);\n    return 0;\n}",
+   "output": "2 Zeilen\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nstruct schueler {\n    char name[10];\n    int punkte;\n};\n\nint main() {\n    struct schueler s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    FILE *f = fopen(\"klasse.txt\", \"w\");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, \"%s %d\\n\", s[i].name, s[i].punkte);\n    }\n    fclose(f);\n\n    f = fopen(\"klasse.txt\", \"r\");\n    struct schueler o;\n    while (fscanf(f, \"%s %d\", o.name, &o.punkte) == 2) {\n        printf(\"%s -> %d\\n\", o.name, o.punkte);\n    }\n    fclose(f);\n    return 0;\n}",
+   "output": "Ece -> 70\nCan -> 90\n"
+  },
+  {
+   "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"n.txt\", \"w\");\n    fprintf(f, \"4 9 2\\n\");\n    fclose(f);\n    f = fopen(\"n.txt\", \"r\");\n    int x, groesste = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        groesste = x;\n    }\n    fclose(f);\n    printf(\"%d\\n\", groesste);\n    return 0;\n}",
+   "output": "2\n"
+  }
+ ]
+}

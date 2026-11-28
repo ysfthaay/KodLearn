@@ -616,5 +616,22 @@
   "practiceOneMore": "Noch eine",
   "practiceVariant": "Eine ähnliche Übung · {n}/{total}",
   "runTimeout": "Zeitlimit erreicht (10 s)",
-  "runOutputTooLong": "Ausgabe zu lang (Grenze 1 MB)"
+  "runOutputTooLong": "Ausgabe zu lang (Grenze 1 MB)",
+  "traceCantCompile": "Der Code lässt sich nicht kompilieren und kann deshalb nicht Schritt für Schritt verfolgt werden. Drück zuerst auf Ausführen, um den Fehler zu sehen.",
+  "traceNotSupported": "Die Schritt-für-Schritt-Ansicht unterstützt `{what}` (Zeile {line}) noch nicht. Ausführen kannst du das Programm trotzdem.",
+  "traceStopped": "Das Programm hat hier angehalten: {why}",
+  "traceWhyUninitialized": "`{name}` wurde benutzt, bevor es einen Wert bekommen hat.",
+  "traceWhyOutOfBounds": "Es wurde außerhalb des Arrays `{name}` zugegriffen.",
+  "traceWhyAfterFree": "Es wurde Speicher benutzt, der mit `free` schon zurückgegeben war.",
+  "traceWhyGone": "`{name}` gibt es nicht mehr: Der Block oder die Funktion, zu der es gehörte, ist zu Ende.",
+  "traceWhyNull": "Es wurde ein NULL-Zeiger benutzt, der nirgendwohin zeigt.",
+  "traceWhyDivZero": "Division durch null.",
+  "traceWhyTooDeep": "Zu viele verschachtelte Aufrufe; die Rekursion hört vielleicht nie auf.",
+  "traceWhyNoReturn": "`{name}` endete, ohne einen Wert zurückzugeben.",
+  "traceWhyNoTerminator": "Der Text in `{name}` hat kein `\\0` am Ende.",
+  "traceWhyOther": "Etwas, das C nicht erlaubt, ist passiert ({detail}).",
+  "traceStepLimit": "Die Verfolgung dauerte zu lange und hat hier angehalten; das Programm steckt vielleicht in einer Schleife, die nie endet.",
+  "traceNeedsInput": "Das Programm wollte mehr Eingaben. Die Schritt-für-Schritt-Ansicht nimmt, was du beim letzten Ausführen im Terminal eingegeben hast: Drück zuerst auf Ausführen und gib die Eingaben ein.",
+  "traceNothing": "In diesem Programm gibt es keine Schritte zum Verfolgen.",
+  "traceUsesInput": "Als Eingabe dient, was du beim letzten Ausführen getippt hast: {input}"
 }

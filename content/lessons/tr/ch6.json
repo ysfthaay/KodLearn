@@ -1271,7 +1271,7 @@
                   "line": 10,
                   "vars": {
                     "f": "liste.txt (r)",
-                    "satir": "\"elma\"",
+                    "satir": "\"elma\\n\"",
                     "n": "0"
                   },
                   "files": {
@@ -1283,7 +1283,7 @@
                   "line": 11,
                   "vars": {
                     "f": "liste.txt (r)",
-                    "satir": "\"elma\"",
+                    "satir": "\"elma\\n\"",
                     "n": "1"
                   },
                   "files": {
@@ -1294,7 +1294,7 @@
                   "line": 10,
                   "vars": {
                     "f": "liste.txt (r)",
-                    "satir": "\"armut\"",
+                    "satir": "\"armut\\n\"",
                     "n": "1"
                   },
                   "files": {
@@ -1305,7 +1305,7 @@
                   "line": 11,
                   "vars": {
                     "f": "liste.txt (r)",
-                    "satir": "\"armut\"",
+                    "satir": "\"armut\\n\"",
                     "n": "2"
                   },
                   "files": {
@@ -1316,7 +1316,7 @@
                   "line": 10,
                   "vars": {
                     "f": "liste.txt (r)",
-                    "satir": "\"armut\"",
+                    "satir": "\"armut\\n\"",
                     "n": "2"
                   },
                   "files": {
@@ -1328,7 +1328,7 @@
                   "line": 14,
                   "vars": {
                     "f": "liste.txt (r)",
-                    "satir": "\"armut\"",
+                    "satir": "\"armut\\n\"",
                     "n": "2"
                   },
                   "files": {
