@@ -74,8 +74,8 @@ void main() {
       }
     });
 
-    test('topics without a lesson have none; the language follows the app', () {
-      expect(lessonFor('ch6-t7'), isNull);
+    test('unknown topics have no lesson; the language follows the app', () {
+      expect(lessonFor('ch9-t1'), isNull);
       contentLanguage = 'en';
       addTearDown(() => contentLanguage = 'tr');
       expect(lessonFor('ch1-t1')!.cards.first.title, 'What is C?');

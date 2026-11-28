@@ -4353,4 +4353,1146 @@ int main() {
 
 ---
 
-**Total:** 29 lessons, 239 cards.
+## ch6-t1 · C Yapılar — *draft, waiting for review; English and German follow*
+
+### Kart 1: Farklı tipleri bir arada tutmak
+
+Bir [[struct|yapı]], birbiriyle ilgili ama farklı tipteki değerleri tek bir adla toplar:
+
+```c
+struct ogrenci {
+    char ad[20];
+    int yas;
+    double ortalama;
+};
+```
+
+Bu, yeni bir tip tanımlar. Alanlara nokta ile ulaşırsın: `s.yas`.
+
+*Simpler explanation:* Yapı bir kimlik kartı gibidir: ad, yaş ve fotoğraf farklı türde bilgiler ama hepsi aynı kartta durur.
+
+### Kart 2: İlk yapın
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct ogrenci {
+    char ad[20];
+    int yas;
+    double ortalama;
+};
+
+int main() {
+    struct ogrenci s = {"Deniz", 19, 3.4};
+    printf("%s, %d yasinda, ortalama %.1f\n", s.ad, s.yas, s.ortalama);
+    return 0;
+}
+```
+
+### Kart 3: Bellekte bir yapı
+
+Bir yapı değişkeni, alanlarını içinde taşıyan tek bir kutudur.
+
+*Step through (3 steps):*
+
+1. line 9 — main(p={x: 3, y: 4}) · `p` iki alanıyla birlikte oluşturuldu: `x` 3, `y` 4.
+2. line 10 — main(p={x: 7, y: 4}) · `p.x = 7`: yalnızca `x` alanı değişti.
+3. line 11 — main(p={x: 7, y: 4}) · prints `7 4↵`
+
+```c
+#include <stdio.h>
+
+struct nokta {
+    int x;
+    int y;
+};
+
+int main() {
+    struct nokta p = {3, 4};
+    p.x = 7;
+    printf("%d %d\n", p.x, p.y);
+    return 0;
+}
+```
+
+### Kart 4: Alanların yeri
+
+Derleyici her alanı, tipinin sevdiği bir adrese koyar; aralarda **boşluk** (padding) kalabilir. Alanların sırasını değiştir ve `sizeof`'un nasıl değiştiğine bak.
+
+*Struct layout:* `struct kayit { char harf; int yas; char sinif; }`
+
+### Kart 5: Yapı kopyalanır
+
+Bir yapıyı başka bir yapıya atadığında tüm alanları kopyalanır. Bu program ne yazar?
+
+*Predict:* output `5 9`
+
+Options: `5 9` · `9 9` · `5 5`
+
+```c
+#include <stdio.h>
+
+struct sayac {
+    int n;
+};
+
+int main() {
+    struct sayac a = {5};
+    struct sayac b = a;
+    b.n = 9;
+    printf("%d %d\n", a.n, b.n);
+    return 0;
+}
+```
+
+### Kart 6: Noktalı virgül
+
+Bu program derlenmiyor. Hatalı satırı bul.
+
+*Spot the bug:* line 5 — Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.
+
+- line 8: Değişken doğru tanımlanmış.
+
+```c
+#include <stdio.h>
+
+struct kitap {
+    int sayfa;
+}
+
+int main() {
+    struct kitap k = {320};
+    printf("%d\n", k.sayfa);
+    return 0;
+}
+```
+
+### Kart 7: Yapıyı kullan
+
+Boşlukları doldur. Doğru olunca program 320 yazar.
+
+*Fill the gap:* answers `struct`, `sayfa`
+
+Hints: Yapı tipinin adı iki kelimedir. · Hangi alanda 320 var?
+
+```c
+#include <stdio.h>
+
+struct kitap {
+    int sayfa;
+    int yil;
+};
+
+int main() {
+    ___ kitap k = {320, 2020};
+    printf("%d\n", k.___);
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* Dikdörtgenin alanını (`en` × `boy`) yazdır. Çıktı 20 olmalı.
+
+Expected output: `20`
+
+```c
+#include <stdio.h>
+
+struct dikdortgen {
+    int en;
+    int boy;
+};
+
+int main() {
+    struct dikdortgen d = {4, 5};
+    printf("%d\n", d.en + d.boy);
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `struct ad { alanlar };` yeni bir tip tanımlar; sonunda `;` var.
+- `struct ad degisken = {...};` ve `degisken.alan`.
+- Atama tüm alanları kopyalar.
+- Alanların arasında boşluk olabilir; `sizeof` toplamdan büyük çıkabilir.
+
+---
+
+## ch6-t2 · C Yapılar ve İşaretçiler — *draft, waiting for review; English and German follow*
+
+### Kart 1: Yapıyı gösteren işaretçi
+
+Bir yapının adresini bir işaretçide tutabilirsin: `struct nokta *p = &a;`
+
+Alanlara işaretçi üzerinden ulaşmak için `->` kullanılır: `p->x`, `(*p).x`'in kısa yazılışıdır.
+
+### Kart 2: Ok ile alan
+
+*Step through (4 steps):*
+
+1. line 9 — main(a={x: 1, y: 2})
+2. line 10 — main(a={x: 1, y: 2}, p→a) · `p`, `a`'nın adresini tutuyor.
+3. line 11 — main(a={x: 1, y: 10}, p→a) · `p->y = 10`: `p`'nin gösterdiği yapının `y` alanı değişti.
+4. line 12 — main(a={x: 1, y: 10}, p→a) · prints `1 10↵`
+
+```c
+#include <stdio.h>
+
+struct nokta {
+    int x;
+    int y;
+};
+
+int main() {
+    struct nokta a = {1, 2};
+    struct nokta *p = &a;
+    p->y = 10;
+    printf("%d %d\n", a.x, a.y);
+    return 0;
+}
+```
+
+### Kart 3: İki nokta
+
+İki noktanın x ve y farkları, aralarındaki uzaklığın temelidir. Bu program uzaklığın **karesini** hesaplıyor:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct nokta {
+    int x;
+    int y;
+};
+
+int uzaklikKare(struct nokta *a, struct nokta *b) {
+    int dx = b->x - a->x;
+    int dy = b->y - a->y;
+    return dx * dx + dy * dy;
+}
+
+int main() {
+    struct nokta p = {1, 1};
+    struct nokta q = {7, 9};
+    printf("%d\n", uzaklikKare(&p, &q));
+    return 0;
+}
+```
+
+### Kart 4: İki yazılış
+
+*Predict:* output `7`
+
+Options: `7` · `3` · `34`
+
+```c
+#include <stdio.h>
+
+struct nokta {
+    int x;
+    int y;
+};
+
+int main() {
+    struct nokta a = {3, 4};
+    struct nokta *p = &a;
+    printf("%d\n", (*p).x + p->y);
+    return 0;
+}
+```
+
+### Kart 5: Parantez neden?
+
+*Quiz:* `*p.x` neden çalışmaz?
+
+- ✅ `.` önce uygulanır: `*(p.x)` olur, ama `p` bir yapı değil, işaretçi. — Evet: `.`'nın önceliği `*`'tan yüksek. Bu yüzden `(*p).x` ya da kısaca `p->x` yazılır.
+- ◻️ `*` yapılarla hiç kullanılamaz. — Kullanılır: `(*p).x` geçerlidir.
+- ◻️ Çalışır; `p->x` ile aynıdır. — Parantez olmadan anlamı değişir ve derlenmez.
+
+### Kart 6: Heap'te bir yapı
+
+`malloc` ile bir yapı için de yer ayırabilirsin:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct urun {
+    int stok;
+    double fiyat;
+};
+
+int main() {
+    struct urun *u = malloc(sizeof(struct urun));
+    if (u == NULL) {
+        return 1;
+    }
+    u->stok = 12;
+    u->fiyat = 4.5;
+    printf("%d adet, toplam %.2f\n", u->stok, u->stok * u->fiyat);
+    free(u);
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `p` üzerinden noktayı x'te 2, y'de 3 kaydır. Çıktı "5 7" olmalı.
+
+Expected output: `5 7`
+
+```c
+#include <stdio.h>
+
+struct nokta {
+    int x;
+    int y;
+};
+
+int main() {
+    struct nokta a = {3, 4};
+    struct nokta *p = &a;
+    printf("%d %d\n", a.x, a.y);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `struct tip *p = &degisken;`
+- `p->alan` ile `(*p).alan` aynıdır.
+- `*p.alan` yanlıştır: `.` önce uygulanır.
+- Heap'te yapı: `malloc(sizeof(struct tip))`, sonra `free`.
+
+---
+
+## ch6-t3 · C Yapılar ve Fonksiyonlar — *draft, waiting for review; English and German follow*
+
+### Kart 1: Kopya ya da adres
+
+Bir yapıyı fonksiyona doğrudan verirsen **kopyası** gider; fonksiyon asıl yapıyı değiştiremez. Adresini verirsen değiştirebilir. Büyük yapılarda adres vermek, kopyalamaktan da hızlıdır.
+
+### Kart 2: İki fonksiyon, iki sonuç
+
+`yatir` kopyaya, `yatirGercek` asıl hesaba para yatırıyor. Adım adım izle.
+
+*Step through (4 steps):*
+
+1. line 16 — main(a={bakiye: 100})
+2. line 8 — main(a={bakiye: 100}) › yatir(h={bakiye: 150}) · `h`, `a`'nın kopyası; 50 kopyaya eklendi. `a` hâlâ 100.
+3. line 12 — main(a={bakiye: 150}) › yatirGercek(h→a) · Bu kez `h`, `a`'nın adresini tutuyor: 50 asıl hesaba eklendi.
+4. line 19 — main(a={bakiye: 150}) · prints `150↵`
+
+```c
+#include <stdio.h>
+
+struct hesap {
+    int bakiye;
+};
+
+void yatir(struct hesap h) {
+    h.bakiye += 50;
+}
+
+void yatirGercek(struct hesap *h) {
+    h->bakiye += 50;
+}
+
+int main() {
+    struct hesap a = {100};
+    yatir(a);
+    yatirGercek(&a);
+    printf("%d\n", a.bakiye);
+    return 0;
+}
+```
+
+### Kart 3: Yapı döndürmek
+
+Bir fonksiyon bir yapı da döndürebilir:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct nokta {
+    int x;
+    int y;
+};
+
+struct nokta orta(struct nokta a, struct nokta b) {
+    struct nokta m = {(a.x + b.x) / 2, (a.y + b.y) / 2};
+    return m;
+}
+
+int main() {
+    struct nokta p = {0, 0};
+    struct nokta q = {8, 6};
+    struct nokta m = orta(p, q);
+    printf("(%d, %d)\n", m.x, m.y);
+    return 0;
+}
+```
+
+### Kart 4: Hangisi değişti?
+
+*Predict:* output `4 0`
+
+Options: `4 0` · `0 0` · `4 4`
+
+```c
+#include <stdio.h>
+
+struct s {
+    int n;
+};
+
+void f(struct s x) {
+    x.n = 0;
+}
+
+void g(struct s *x) {
+    x->n = 0;
+}
+
+int main() {
+    struct s a = {4}, b = {4};
+    f(a);
+    g(&b);
+    printf("%d %d\n", a.n, b.n);
+    return 0;
+}
+```
+
+### Kart 5: Noktayı yazdır
+
+Bir noktayı işaretçiyle alıp yazdıran fonksiyonu ve `main`'i kur.
+
+*Put the lines in order (indentation counts):*
+
+```c
+#include <stdio.h>
+struct nokta {
+    int x;
+    int y;
+};
+void yaz(struct nokta *p) {
+    printf("(%d, %d)\n", p->x, p->y);
+}
+int main() {
+    struct nokta a = {2, 5};
+    yaz(&a);
+    return 0;
+}
+```
+
+### Kart 6: Neden adres?
+
+*Quiz:* 100 alanlı büyük bir yapıyı yalnızca okuyacak bir fonksiyona neden adresini vermek iyi bir fikir?
+
+- ✅ Tüm alanları kopyalamak yerine yalnızca bir adres gider; daha hızlıdır. — Evet. Değiştirmeyecekse `const struct tip *p` yazarak bunu açıkça söyleyebilirsin.
+- ◻️ Yapılar fonksiyona başka türlü verilemez. — Verilebilir; kopya olarak gider.
+- ◻️ Adres verince yapı küçülür. — Yapı aynı kalır; yalnızca kopyalanmaz.
+
+### Kart 7: Kendin dene
+
+*Challenge:* `buyut` dikdörtgenin enini ve boyunu iki katına çıkarsın. Çıktı "8 10" olmalı.
+
+Expected output: `8 10`
+
+```c
+#include <stdio.h>
+
+struct dikdortgen {
+    int en;
+    int boy;
+};
+
+void buyut(struct dikdortgen d) {
+    d.en = d.en * 2;
+    d.boy = d.boy * 2;
+}
+
+int main() {
+    struct dikdortgen r = {4, 5};
+    buyut(r);
+    printf("%d %d\n", r.en, r.boy);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Yapıyı doğrudan vermek: kopya gider, asıl değişmez.
+- Adresini vermek (`&a`, `struct tip *p`): fonksiyon asıl yapıyı değiştirebilir.
+- Fonksiyonlar yapı döndürebilir.
+
+---
+
+## ch6-t4 · C Unions — *draft, waiting for review; English and German follow*
+
+### Kart 1: Aynı yeri paylaşan alanlar
+
+`union` bir yapıya benzer ama tüm alanları **aynı belleği** paylaşır. Boyutu en büyük alanınki kadardır ve bir anda yalnızca bir alan anlamlıdır: en son yazdığın.
+
+```c
+union kutu {
+    int i;
+    double d;
+};
+```
+
+*Simpler explanation:* Tek kişilik bir dolap düşün: içine ya ceket ya da şemsiye koyabilirsin; ikisini birden değil.
+
+### Kart 2: Boyutları karşılaştır
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct s {
+    int i;
+    double d;
+};
+
+union u {
+    int i;
+    double d;
+};
+
+int main() {
+    printf("struct: %zu bayt\n", sizeof(struct s));
+    printf("union: %zu bayt\n", sizeof(union u));
+    return 0;
+}
+```
+
+`struct` iki alanı yan yana tutar; `union` ise yalnızca en büyüğü kadar yer kaplar.
+
+### Kart 3: Son yazılan kazanır
+
+*Predict:* output `2.5`
+
+Options: `3` · `2.5` · `5.5`
+
+```c
+#include <stdio.h>
+
+union kutu {
+    int i;
+    double d;
+};
+
+int main() {
+    union kutu k;
+    k.i = 3;
+    k.d = 2.5;
+    printf("%.1f\n", k.d);
+    return 0;
+}
+```
+
+`k.d = 2.5` yazılınca `k.i`'deki 3'ün üzerine yazıldı. Artık `k.i` anlamsız bir değer tutuyor.
+
+### Kart 4: Kaç bayt?
+
+*Quiz:* `union { char c; int i; double d; }` kaç bayt kaplar?
+
+- ✅ En büyük alan kadar: 8 — Evet: alanlar aynı yeri paylaşır; en büyüğü `double` (8 bayt).
+- ◻️ Hepsinin toplamı: 13 — Toplam bir `struct` için geçerli olurdu (boşluklarla birlikte daha da büyük).
+- ◻️ En küçüğü kadar: 1 — En büyük alan sığmalı.
+
+### Kart 5: Etiketli union
+
+Hangi alanın geçerli olduğunu hatırlamak için union genellikle bir **etiketle** birlikte kullanılır:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct deger {
+    char tur;
+    union {
+        int i;
+        double d;
+    } v;
+};
+
+void yaz(struct deger x) {
+    if (x.tur == 'i') {
+        printf("%d\n", x.v.i);
+    } else {
+        printf("%.2f\n", x.v.d);
+    }
+}
+
+int main() {
+    struct deger a = {'i', {.i = 42}};
+    struct deger b = {'d', {.d = 3.75}};
+    yaz(a);
+    yaz(b);
+    return 0;
+}
+```
+
+### Kart 6: Yanlış alan
+
+Bu program anlamsız bir sayı yazıyor. Hatalı satırı bul.
+
+*Spot the bug:* line 11 — En son `d`'ye yazıldı; `i` aynı baytları bir tam sayı gibi okur ve anlamsız bir değer verir. `printf("%.1f\n", k.d);` olmalı.
+
+- line 10: `d`'ye yazmak doğru; sorun sonra hangi alanın okunduğu.
+
+```c
+#include <stdio.h>
+
+union kutu {
+    int i;
+    double d;
+};
+
+int main() {
+    union kutu k;
+    k.d = 1.5;
+    printf("%d\n", k.i);
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `tur` 'd' iken `d` alanını iki basamakla yazdır. Çıktı 2.50 olmalı.
+
+Expected output: `2.50`
+
+```c
+#include <stdio.h>
+
+int main() {
+    char tur = 'd';
+    union {
+        int i;
+        double d;
+    } v;
+    v.d = 2.5;
+    if (tur == 'i') {
+        printf("%d\n", v.i);
+    }
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `union`'ın alanları aynı belleği paylaşır; boyutu en büyük alan kadardır.
+- Yalnızca en son yazılan alan anlamlıdır.
+- Hangi alanın geçerli olduğunu bir etiketle (`tur`) takip et.
+
+---
+
+## ch6-t5 · C Yapı (Struct) Örnekleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Yapı dizileri
+
+Bir sınıfın öğrencileri, bir mağazanın ürünleri… Aynı türden birçok kaydı bir **yapı dizisinde** tutarsın: `s[i].puan`, `i`'nci kaydın puanıdır.
+
+### Kart 2: Sınıf ortalaması
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct ogrenci {
+    char ad[10];
+    int puan;
+};
+
+int main() {
+    struct ogrenci s[3] = {{"Ece", 70}, {"Can", 90}, {"Ada", 80}};
+    int toplam = 0;
+    for (int i = 0; i < 3; i++) {
+        printf("%s: %d\n", s[i].ad, s[i].puan);
+        toplam += s[i].puan;
+    }
+    printf("Ortalama: %.1f\n", toplam / 3.0);
+    return 0;
+}
+```
+
+### Kart 3: En iyisini bul
+
+Şimdiye kadarki en iyinin **indisini** tutup her kaydı onunla karşılaştırıyoruz.
+
+*Step through (7 steps):*
+
+1. line 10 — main(enIyi=0) · Şimdilik en iyi 0. kayıt: Ece (70).
+2. line 11 — main(enIyi=0, i=1)
+3. line 12 — main(enIyi=0, i=1) · Can'ın 90'ı > Ece'nin 70'i: doğru.
+4. line 13 — main(enIyi=1, i=1)
+5. line 11 — main(enIyi=1, i=2)
+6. line 12 — main(enIyi=1, i=2) · Ada'nın 80'i > Can'ın 90'ı: yanlış.
+7. line 16 — main(enIyi=1) · prints `Can↵`
+
+```c
+#include <stdio.h>
+
+struct ogrenci {
+    char ad[10];
+    int puan;
+};
+
+int main() {
+    struct ogrenci s[3] = {{"Ece", 70}, {"Can", 90}, {"Ada", 80}};
+    int enIyi = 0;
+    for (int i = 1; i < 3; i++) {
+        if (s[i].puan > s[enIyi].puan) {
+            enIyi = i;
+        }
+    }
+    printf("%s\n", s[enIyi].ad);
+    return 0;
+}
+```
+
+### Kart 4: Sırayı düzenle
+
+Bir kayıttaki alanları büyükten küçüğe sıralamak boşluğu azaltır. Dene: `sizeof` kaça kadar iniyor?
+
+*Struct layout:* `struct kayit { char harf; double ortalama; char sinif; int yas; }`
+
+### Kart 5: İlk harf
+
+*Predict:* output `C 70`
+
+Options: `C 70` · `E 90` · `Can 70`
+
+```c
+#include <stdio.h>
+
+struct ogrenci {
+    char ad[10];
+    int puan;
+};
+
+int main() {
+    struct ogrenci s[2] = {{"Ece", 70}, {"Can", 90}};
+    printf("%c %d\n", s[1].ad[0], s[0].puan);
+    return 0;
+}
+```
+
+### Kart 6: Ürünleri yazdır
+
+Bir yapı dizisindeki ürünleri yazdıran programı kur.
+
+*Put the lines in order (indentation counts):*
+
+```c
+#include <stdio.h>
+struct urun {
+    char ad[10];
+    int fiyat;
+};
+int main() {
+    struct urun u[2] = {{"Kalem", 5}, {"Defter", 12}};
+    for (int i = 0; i < 2; i++) {
+        printf("%s: %d\n", u[i].ad, u[i].fiyat);
+    }
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* Ürünlerin toplam fiyatını yazdır. Çıktı 17 olmalı.
+
+Expected output: `17`
+
+```c
+#include <stdio.h>
+
+struct urun {
+    char ad[10];
+    int fiyat;
+};
+
+int main() {
+    struct urun u[2] = {{"Kalem", 5}, {"Defter", 12}};
+    int toplam = 0;
+    for (int i = 0; i < 2; i++) {
+        toplam++;
+    }
+    printf("%d\n", toplam);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Yapı dizisi: `struct tip ad[n]`, eleman `ad[i].alan`.
+- "En iyi" gibi aramalarda değeri değil, indisi tutmak işe yarar.
+- Alanları büyükten küçüğe sıralamak boşluğu azaltır.
+
+---
+
+## ch6-t6 · C Dosya İşleme — *draft, waiting for review; English and German follow*
+
+### Kart 1: Dosyalar
+
+Program bitince değişkenler kaybolur; kalıcı bir şey için [[file|dosyaya]] yazarsın.
+
+- `FILE *f = fopen("ad.txt", "w");` açar. Modlar: `"w"` yaz (siler, yoksa oluşturur), `"r"` oku, `"a"` sona ekle.
+- `fprintf(f, ...)` yazar, `fscanf(f, ...)` ya da `fgets` okur.
+- `fclose(f);` kapatır.
+
+Açılamazsa `fopen` `NULL` döndürür.
+
+### Kart 2: Yaz, sonra oku
+
+Dosya paneli, program ilerledikçe dosyanın içinde ne olduğunu gösteriyor.
+
+*Step through (8 steps):*
+
+1. line 4 — main(f=notlar.txt (w)) · files: notlar.txt=`` · `"w"`: dosya boş olarak açıldı (yoksa oluşturuldu).
+2. line 5 — main(f=notlar.txt (w)) · files: notlar.txt=`Ali 85↵`
+3. line 6 — main(f=notlar.txt (w)) · files: notlar.txt=`Ali 85↵Ece 92↵`
+4. line 7 — main(f=notlar.txt (w)) · files: notlar.txt=`Ali 85↵Ece 92↵` · `fclose`: yazılanlar kaydedildi.
+5. line 8 — main(f=notlar.txt (r)) · files: notlar.txt=`Ali 85↵Ece 92↵` · Şimdi okumak için açıldı; okuma dosyanın başından başlar.
+6. line 11 — main(f=notlar.txt (r), ad="Ali", puan=85) · files: notlar.txt=`Ali 85↵Ece 92↵` · `fscanf` bir kelime ve bir sayı okudu: ilk satır.
+7. line 12 — main(f=notlar.txt (r), ad="Ali", puan=85) · files: notlar.txt=`Ali 85↵Ece 92↵` · prints `Ali: 85↵`
+8. line 13 — main(f=notlar.txt (r), ad="Ali", puan=85) · files: notlar.txt=`Ali 85↵Ece 92↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("notlar.txt", "w");
+    fprintf(f, "Ali 85\n");
+    fprintf(f, "Ece 92\n");
+    fclose(f);
+    f = fopen("notlar.txt", "r");
+    char ad[10];
+    int puan;
+    fscanf(f, "%s %d", ad, &puan);
+    printf("%s: %d\n", ad, puan);
+    fclose(f);
+    return 0;
+}
+```
+
+### Kart 3: Sona ekle
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("gunluk.txt", "w");
+    fprintf(f, "Pazartesi: 2 saat\n");
+    fclose(f);
+
+    f = fopen("gunluk.txt", "a");
+    fprintf(f, "Sali: 1 saat\n");
+    fclose(f);
+
+    f = fopen("gunluk.txt", "r");
+    char satir[50];
+    while (fgets(satir, 50, f) != NULL) {
+        printf("%s", satir);
+    }
+    fclose(f);
+    return 0;
+}
+```
+
+`"a"` yerine `"w"` yazıp çalıştır: Pazartesi satırı kaybolur.
+
+### Kart 4: Yeniden w
+
+*Predict:* output `iki`
+
+Options: `bir` · `iki` · `bir↵iki`
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("a.txt", "w");
+    fprintf(f, "bir\n");
+    fclose(f);
+    f = fopen("a.txt", "w");
+    fprintf(f, "iki\n");
+    fclose(f);
+    f = fopen("a.txt", "r");
+    char s[10];
+    fgets(s, 10, f);
+    printf("%s", s);
+    fclose(f);
+    return 0;
+}
+```
+
+### Kart 5: Hangi mod?
+
+*Quiz:* Bir kayıt dosyasının sonuna, eskileri silmeden yeni bir satır eklemek istiyorsun. Hangi mod?
+
+- ✅ `"a"` — Evet: "append", yani sona ekle.
+- ◻️ `"w"` — `"w"` dosyayı açarken içini siler.
+- ◻️ `"r"` — `"r"` yalnızca okur; yazamazsın.
+
+### Kart 6: Olmayan dosya
+
+`yok.txt` diye bir dosya yoksa bu program çöker. Hatalı satırı bul.
+
+*Spot the bug:* line 6 — Dosya açılamazsa `f` `NULL` olur ve `fgets` olmayan bir dosyadan okumaya çalışır. Önce `if (f == NULL) { ... }` ile denetle.
+
+- line 4: `fopen` doğru; ama başarısız olabilir. Sonucu ne zaman denetliyorsun?
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("yok.txt", "r");
+    char s[20];
+    fgets(s, 20, f);
+    printf("%s", s);
+    fclose(f);
+    return 0;
+}
+```
+
+### Kart 7: Aç ve kapat
+
+Boşlukları doldur. Doğru olunca program "Yazildi" yazar.
+
+*Fill the gap:* answers `w`, `fclose`
+
+Hints: Yazmak için açıyorsun. · İşin bitince dosyayı kapat.
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("sayilar.txt", "___");
+    for (int i = 1; i <= 3; i++) {
+        fprintf(f, "%d\n", i);
+    }
+    ___(f);
+    printf("Yazildi\n");
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* Dosyaya yazılan üç sayıyı okuyup toplamını yazdır. Çıktı 6 olmalı.
+
+Expected output: `6`
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("s.txt", "w");
+    fprintf(f, "1 2 3\n");
+    fclose(f);
+    f = fopen("s.txt", "r");
+    int x, toplam = 0;
+    fscanf(f, "%d", &x);
+    toplam += x;
+    fclose(f);
+    printf("%d\n", toplam);
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `fopen(ad, mod)` → `FILE *`; başarısızsa `NULL`.
+- `"w"` siler ve yazar, `"a"` sona ekler, `"r"` okur.
+- `fprintf` yazar; `fscanf` ve `fgets` okur.
+- Her `fopen`'ın bir `fclose`'u olsun.
+
+---
+
+## ch6-t7 · C Dosya Örnekleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Dosyayı sonuna kadar oku
+
+Bir dosyada kaç satır olduğunu çoğu zaman bilmezsin. İki yaygın kalıp:
+
+- `while (fgets(satir, boyut, f) != NULL)`: satır satır, dosya bitince `NULL`.
+- `while (fscanf(f, "%d", &x) == 1)`: `fscanf` okuyabildiği öğe sayısını döndürür; dosya bitince 1 olmaz.
+
+### Kart 2: Ortalamayı bul
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("puanlar.txt", "w");
+    fprintf(f, "70 85 90 60\n");
+    fclose(f);
+
+    f = fopen("puanlar.txt", "r");
+    int x, toplam = 0, adet = 0;
+    while (fscanf(f, "%d", &x) == 1) {
+        toplam += x;
+        adet++;
+    }
+    fclose(f);
+    printf("%d puan, ortalama %.2f\n", adet, (double)toplam / adet);
+    return 0;
+}
+```
+
+### Kart 3: Satırları say
+
+`fgets` her turda bir satır okuyor; dosya bitince `NULL` döndürüyor.
+
+*Step through (9 steps):*
+
+1. line 4 — main(f=liste.txt (w)) · files: liste.txt=``
+2. line 5 — main(f=liste.txt (w)) · files: liste.txt=`elma↵armut↵`
+3. line 7 — main(f=liste.txt (r)) · files: liste.txt=`elma↵armut↵` · Okumak için yeniden açıldı.
+4. line 10 — main(f=liste.txt (r), satir="elma", n=0) · files: liste.txt=`elma↵armut↵` · `fgets` ilk satırı okudu (sonundaki satır sonuyla birlikte).
+5. line 11 — main(f=liste.txt (r), satir="elma", n=1) · files: liste.txt=`elma↵armut↵`
+6. line 10 — main(f=liste.txt (r), satir="armut", n=1) · files: liste.txt=`elma↵armut↵`
+7. line 11 — main(f=liste.txt (r), satir="armut", n=2) · files: liste.txt=`elma↵armut↵`
+8. line 10 — main(f=liste.txt (r), satir="armut", n=2) · files: liste.txt=`elma↵armut↵` · Okunacak satır kalmadı: `fgets` `NULL` döndürdü, döngü bitti.
+9. line 14 — main(f=liste.txt (r), satir="armut", n=2) · files: liste.txt=`elma↵armut↵` · prints `2 satir↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("liste.txt", "w");
+    fprintf(f, "elma\narmut\n");
+    fclose(f);
+    f = fopen("liste.txt", "r");
+    char satir[20];
+    int n = 0;
+    while (fgets(satir, 20, f) != NULL) {
+        n++;
+    }
+    fclose(f);
+    printf("%d satir\n", n);
+    return 0;
+}
+```
+
+### Kart 4: w sonra a
+
+*Predict:* output `A↵B`
+
+Options: `A↵B` · `B` · `A`
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("g.txt", "w");
+    fprintf(f, "A\n");
+    fclose(f);
+    f = fopen("g.txt", "a");
+    fprintf(f, "B\n");
+    fclose(f);
+    f = fopen("g.txt", "r");
+    char s[5];
+    while (fgets(s, 5, f) != NULL) {
+        printf("%s", s);
+    }
+    fclose(f);
+    return 0;
+}
+```
+
+### Kart 5: fscanf ne döndürür?
+
+*Quiz:* `fscanf(f, "%d %d", &a, &b)` dosyanın sonunda çağrılırsa ne döndürür?
+
+- ✅ Okuyabildiği öğe sayısından azını (dosya bitince `EOF`) — Evet: başarılı okumada 2 döndürür. Bu yüzden döngüde `== 2` diye denetlersin.
+- ◻️ Her zaman 0 — Başarılı okumada okunan öğe sayısını döndürür.
+- ◻️ Okuduğu sayıların toplamını — Sayıları değişkenlere yazar; döndürdüğü şey kaç tane okuduğudur.
+
+### Kart 6: Kayıtları sakla
+
+Yapılar ve dosyalar birlikte: kayıtları dosyaya yaz, sonra geri oku.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+struct ogrenci {
+    char ad[10];
+    int puan;
+};
+
+int main() {
+    struct ogrenci s[2] = {{"Ece", 70}, {"Can", 90}};
+    FILE *f = fopen("sinif.txt", "w");
+    for (int i = 0; i < 2; i++) {
+        fprintf(f, "%s %d\n", s[i].ad, s[i].puan);
+    }
+    fclose(f);
+
+    f = fopen("sinif.txt", "r");
+    struct ogrenci o;
+    while (fscanf(f, "%s %d", o.ad, &o.puan) == 2) {
+        printf("%s -> %d\n", o.ad, o.puan);
+    }
+    fclose(f);
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* Dosyadaki sayıların en büyüğünü yazdır. Çıktı 9 olmalı.
+
+Expected output: `9`
+
+```c
+#include <stdio.h>
+
+int main() {
+    FILE *f = fopen("n.txt", "w");
+    fprintf(f, "4 9 2\n");
+    fclose(f);
+    f = fopen("n.txt", "r");
+    int x, enBuyuk = 0;
+    while (fscanf(f, "%d", &x) == 1) {
+        enBuyuk = x;
+    }
+    fclose(f);
+    printf("%d\n", enBuyuk);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Satır satır: `while (fgets(...) != NULL)`.
+- Değer değer: `while (fscanf(...) == okunacak_sayi)`.
+- Yapıları `fprintf` ile satır satır yazıp `fscanf` ile geri okuyabilirsin.
+
+*In your own words (Koda gives feedback):* Bir programın verilerini dosyaya yazması neden önemli? Kendi hayatından bir örnek ver.
+
+---
+
+**Total:** 36 lessons, 297 cards.

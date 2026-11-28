@@ -37,7 +37,8 @@ void main() {
       expect(refresherFor('3', 'tr'), (topicId: 'ch1-t4', card: 1, title: 'Temel tipler'));
       expect(refresherFor('1', 'en'), (topicId: 'ch1-t1', card: 2, title: 'Your first program'));
       expect(refresherFor('3', 'en'), isNull, reason: 'that lesson is not translated yet');
-      expect(refresherFor('30', 'tr'), isNull, reason: 'no lesson for chapter 6 yet');
+      expect(refresherFor('30', 'tr')?.topicId, 'ch6-t6');
+      expect(refresherFor('30', 'en'), isNull, reason: 'chapter 6 is not translated yet');
     });
 
     testWidgets('the finished card offers the lesson\'s practice problems', (tester) async {

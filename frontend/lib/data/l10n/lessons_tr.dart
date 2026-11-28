@@ -951,4 +951,218 @@ const Map<String, Lesson> kLessonsTr = {
       ReflectBlock('`*p++` ile `(*p)++` arasındaki farkı bir örnekle anlat.'),
     ]),
   ]),
+  'ch6-t1': Lesson(practice: ['26', '27'], cards: [
+    LessonCard(title: 'Farklı tipleri bir arada tutmak', blocks: [
+      TextBlock('Bir [[struct|yapı]], birbiriyle ilgili ama farklı tipteki değerleri tek bir adla toplar:\n\n```c\nstruct ogrenci {\n    char ad[20];\n    int yas;\n    double ortalama;\n};\n```\n\nBu, yeni bir tip tanımlar. Alanlara nokta ile ulaşırsın: `s.yas`.'),
+      SimplerBlock('Yapı bir kimlik kartı gibidir: ad, yaş ve fotoğraf farklı türde bilgiler ama hepsi aynı kartta durur.'),
+    ]),
+    LessonCard(title: 'İlk yapın', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nstruct ogrenci {\n    char ad[20];\n    int yas;\n    double ortalama;\n};\n\nint main() {\n    struct ogrenci s = {"Deniz", 19, 3.4};\n    printf("%s, %d yasinda, ortalama %.1f\\n", s.ad, s.yas, s.ortalama);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Bellekte bir yapı', refreshes: ['26'], blocks: [
+      TextBlock('Bir yapı değişkeni, alanlarını içinde taşıyan tek bir kutudur.'),
+      TraceBlock(code: '#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta p = {3, 4};\n    p.x = 7;\n    printf("%d %d\\n", p.x, p.y);\n    return 0;\n}', steps: [TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '3', 'y': '4'})])], note: '`p` iki alanıyla birlikte oluşturuldu: `x` 3, `y` 4.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '7', 'y': '4'})])], note: '`p.x = 7`: yalnızca `x` alanı değişti.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '7', 'y': '4'})])], out: '7 4\n')]),
+    ]),
+    LessonCard(title: 'Alanların yeri', blocks: [
+      TextBlock('Derleyici her alanı, tipinin sevdiği bir adrese koyar; aralarda **boşluk** (padding) kalabilir. Alanların sırasını değiştir ve `sizeof`\'un nasıl değiştiğine bak.'),
+      StructLayoutBlock(name: 'kayit', fields: [StructField('char', 'harf'), StructField('int', 'yas'), StructField('char', 'sinif')]),
+    ]),
+    LessonCard(title: 'Yapı kopyalanır', blocks: [
+      TextBlock('Bir yapıyı başka bir yapıya atadığında tüm alanları kopyalanır. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nstruct sayac {\n    int n;\n};\n\nint main() {\n    struct sayac a = {5};\n    struct sayac b = a;\n    b.n = 9;\n    printf("%d %d\\n", a.n, b.n);\n    return 0;\n}', output: '5 9\n', options: ['5 9', '9 9', '5 5']),
+    ]),
+    LessonCard(title: 'Noktalı virgül', blocks: [
+      TextBlock('Bu program derlenmiyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nstruct kitap {\n    int sayfa;\n}\n\nint main() {\n    struct kitap k = {320};\n    printf("%d\\n", k.sayfa);\n    return 0;\n}', bugLine: 5, explanation: 'Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.', lineHints: {8: 'Değişken doğru tanımlanmış.'}),
+    ]),
+    LessonCard(title: 'Yapıyı kullan', blocks: [
+      TextBlock('Boşlukları doldur. Doğru olunca program 320 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nstruct kitap {\n    int sayfa;\n    int yil;\n};\n\nint main() {\n    ___ kitap k = {320, 2020};\n    printf("%d\\n", k.___);\n    return 0;\n}', answers: [['struct'], ['sayfa']], hints: ['Yapı tipinin adı iki kelimedir.', 'Hangi alanda 320 var?']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Dikdörtgenin alanını (`en` × `boy`) yazdır. Çıktı 20 olmalı.', code: '#include <stdio.h>\n\nstruct dikdortgen {\n    int en;\n    int boy;\n};\n\nint main() {\n    struct dikdortgen d = {4, 5};\n    printf("%d\\n", d.en + d.boy);\n    return 0;\n}', expectedOutput: '20\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `struct ad { alanlar };` yeni bir tip tanımlar; sonunda `;` var.\n- `struct ad degisken = {...};` ve `degisken.alan`.\n- Atama tüm alanları kopyalar.\n- Alanların arasında boşluk olabilir; `sizeof` toplamdan büyük çıkabilir.'),
+    ]),
+  ]),
+  'ch6-t2': Lesson(practice: ['28'], cards: [
+    LessonCard(title: 'Yapıyı gösteren işaretçi', blocks: [
+      TextBlock('Bir yapının adresini bir işaretçide tutabilirsin: `struct nokta *p = &a;`\n\nAlanlara işaretçi üzerinden ulaşmak için `->` kullanılır: `p->x`, `(*p).x`\'in kısa yazılışıdır.'),
+    ]),
+    LessonCard(title: 'Ok ile alan', blocks: [
+      TraceBlock(code: '#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {1, 2};\n    struct nokta *p = &a;\n    p->y = 10;\n    printf("%d %d\\n", a.x, a.y);\n    return 0;\n}', steps: [TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '1', 'y': '2'})])]), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '1', 'y': '2'}), MemBox(name: 'p', addr: '0x18', type: 'struct nokta *', size: 8, points: 'a')])], note: '`p`, `a`\'nın adresini tutuyor.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '1', 'y': '10'}), MemBox(name: 'p', addr: '0x18', type: 'struct nokta *', size: 8, points: 'a')])], note: '`p->y = 10`: `p`\'nin gösterdiği yapının `y` alanı değişti.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct nokta', size: 8, fields: {'x': '1', 'y': '10'}), MemBox(name: 'p', addr: '0x18', type: 'struct nokta *', size: 8, points: 'a')])], out: '1 10\n')]),
+    ]),
+    LessonCard(title: 'İki nokta', refreshes: ['28'], blocks: [
+      TextBlock('İki noktanın x ve y farkları, aralarındaki uzaklığın temelidir. Bu program uzaklığın **karesini** hesaplıyor:'),
+      RunnableBlock('#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint uzaklikKare(struct nokta *a, struct nokta *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct nokta p = {1, 1};\n    struct nokta q = {7, 9};\n    printf("%d\\n", uzaklikKare(&p, &q));\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'İki yazılış', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {3, 4};\n    struct nokta *p = &a;\n    printf("%d\\n", (*p).x + p->y);\n    return 0;\n}', output: '7\n', options: ['7', '3', '34']),
+    ]),
+    LessonCard(title: 'Parantez neden?', blocks: [
+      QuizBlock(question: '`*p.x` neden çalışmaz?', options: [QuizOption(text: '`.` önce uygulanır: `*(p.x)` olur, ama `p` bir yapı değil, işaretçi.', correct: true, why: 'Evet: `.`\'nın önceliği `*`\'tan yüksek. Bu yüzden `(*p).x` ya da kısaca `p->x` yazılır.'), QuizOption(text: '`*` yapılarla hiç kullanılamaz.', correct: false, why: 'Kullanılır: `(*p).x` geçerlidir.'), QuizOption(text: 'Çalışır; `p->x` ile aynıdır.', correct: false, why: 'Parantez olmadan anlamı değişir ve derlenmez.')]),
+    ]),
+    LessonCard(title: 'Heap\'te bir yapı', blocks: [
+      TextBlock('`malloc` ile bir yapı için de yer ayırabilirsin:'),
+      RunnableBlock('#include <stdio.h>\n#include <stdlib.h>\n\nstruct urun {\n    int stok;\n    double fiyat;\n};\n\nint main() {\n    struct urun *u = malloc(sizeof(struct urun));\n    if (u == NULL) {\n        return 1;\n    }\n    u->stok = 12;\n    u->fiyat = 4.5;\n    printf("%d adet, toplam %.2f\\n", u->stok, u->stok * u->fiyat);\n    free(u);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`p` üzerinden noktayı x\'te 2, y\'de 3 kaydır. Çıktı "5 7" olmalı.', code: '#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {3, 4};\n    struct nokta *p = &a;\n    printf("%d %d\\n", a.x, a.y);\n    return 0;\n}', expectedOutput: '5 7\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `struct tip *p = &degisken;`\n- `p->alan` ile `(*p).alan` aynıdır.\n- `*p.alan` yanlıştır: `.` önce uygulanır.\n- Heap\'te yapı: `malloc(sizeof(struct tip))`, sonra `free`.'),
+    ]),
+  ]),
+  'ch6-t3': Lesson(cards: [
+    LessonCard(title: 'Kopya ya da adres', blocks: [
+      TextBlock('Bir yapıyı fonksiyona doğrudan verirsen **kopyası** gider; fonksiyon asıl yapıyı değiştiremez. Adresini verirsen değiştirebilir. Büyük yapılarda adres vermek, kopyalamaktan da hızlıdır.'),
+    ]),
+    LessonCard(title: 'İki fonksiyon, iki sonuç', blocks: [
+      TextBlock('`yatir` kopyaya, `yatirGercek` asıl hesaba para yatırıyor. Adım adım izle.'),
+      TraceBlock(code: '#include <stdio.h>\n\nstruct hesap {\n    int bakiye;\n};\n\nvoid yatir(struct hesap h) {\n    h.bakiye += 50;\n}\n\nvoid yatirGercek(struct hesap *h) {\n    h->bakiye += 50;\n}\n\nint main() {\n    struct hesap a = {100};\n    yatir(a);\n    yatirGercek(&a);\n    printf("%d\\n", a.bakiye);\n    return 0;\n}', steps: [TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct hesap', size: 4, fields: {'bakiye': '100'})])]), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct hesap', size: 4, fields: {'bakiye': '100'})]), TraceFrame(fn: 'yatir', vars: {}, boxes: [MemBox(name: 'h', addr: '0x40', type: 'struct hesap', size: 4, fields: {'bakiye': '150'})])], note: '`h`, `a`\'nın kopyası; 50 kopyaya eklendi. `a` hâlâ 100.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct hesap', size: 4, fields: {'bakiye': '150'})]), TraceFrame(fn: 'yatirGercek', vars: {}, boxes: [MemBox(name: 'h', addr: '0x40', type: 'struct hesap *', size: 8, points: 'a')])], note: 'Bu kez `h`, `a`\'nın adresini tutuyor: 50 asıl hesaba eklendi.'), TraceStep(line: 19, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct hesap', size: 4, fields: {'bakiye': '150'})])], out: '150\n')]),
+    ]),
+    LessonCard(title: 'Yapı döndürmek', blocks: [
+      TextBlock('Bir fonksiyon bir yapı da döndürebilir:'),
+      RunnableBlock('#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nstruct nokta orta(struct nokta a, struct nokta b) {\n    struct nokta m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct nokta p = {0, 0};\n    struct nokta q = {8, 6};\n    struct nokta m = orta(p, q);\n    printf("(%d, %d)\\n", m.x, m.y);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Hangisi değişti?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nstruct s {\n    int n;\n};\n\nvoid f(struct s x) {\n    x.n = 0;\n}\n\nvoid g(struct s *x) {\n    x->n = 0;\n}\n\nint main() {\n    struct s a = {4}, b = {4};\n    f(a);\n    g(&b);\n    printf("%d %d\\n", a.n, b.n);\n    return 0;\n}', output: '4 0\n', options: ['4 0', '0 0', '4 4']),
+    ]),
+    LessonCard(title: 'Noktayı yazdır', blocks: [
+      TextBlock('Bir noktayı işaretçiyle alıp yazdıran fonksiyonu ve `main`\'i kur.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'struct nokta {', '    int x;', '    int y;', '};', 'void yaz(struct nokta *p) {', '    printf("(%d, %d)\\n", p->x, p->y);', '}', 'int main() {', '    struct nokta a = {2, 5};', '    yaz(&a);', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Neden adres?', blocks: [
+      QuizBlock(question: '100 alanlı büyük bir yapıyı yalnızca okuyacak bir fonksiyona neden adresini vermek iyi bir fikir?', options: [QuizOption(text: 'Tüm alanları kopyalamak yerine yalnızca bir adres gider; daha hızlıdır.', correct: true, why: 'Evet. Değiştirmeyecekse `const struct tip *p` yazarak bunu açıkça söyleyebilirsin.'), QuizOption(text: 'Yapılar fonksiyona başka türlü verilemez.', correct: false, why: 'Verilebilir; kopya olarak gider.'), QuizOption(text: 'Adres verince yapı küçülür.', correct: false, why: 'Yapı aynı kalır; yalnızca kopyalanmaz.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`buyut` dikdörtgenin enini ve boyunu iki katına çıkarsın. Çıktı "8 10" olmalı.', code: '#include <stdio.h>\n\nstruct dikdortgen {\n    int en;\n    int boy;\n};\n\nvoid buyut(struct dikdortgen d) {\n    d.en = d.en * 2;\n    d.boy = d.boy * 2;\n}\n\nint main() {\n    struct dikdortgen r = {4, 5};\n    buyut(r);\n    printf("%d %d\\n", r.en, r.boy);\n    return 0;\n}', expectedOutput: '8 10\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Yapıyı doğrudan vermek: kopya gider, asıl değişmez.\n- Adresini vermek (`&a`, `struct tip *p`): fonksiyon asıl yapıyı değiştirebilir.\n- Fonksiyonlar yapı döndürebilir.'),
+    ]),
+  ]),
+  'ch6-t4': Lesson(cards: [
+    LessonCard(title: 'Aynı yeri paylaşan alanlar', blocks: [
+      TextBlock('`union` bir yapıya benzer ama tüm alanları **aynı belleği** paylaşır. Boyutu en büyük alanınki kadardır ve bir anda yalnızca bir alan anlamlıdır: en son yazdığın.\n\n```c\nunion kutu {\n    int i;\n    double d;\n};\n```'),
+      SimplerBlock('Tek kişilik bir dolap düşün: içine ya ceket ya da şemsiye koyabilirsin; ikisini birden değil.'),
+    ]),
+    LessonCard(title: 'Boyutları karşılaştır', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf("struct: %zu bayt\\n", sizeof(struct s));\n    printf("union: %zu bayt\\n", sizeof(union u));\n    return 0;\n}'),
+      TextBlock('`struct` iki alanı yan yana tutar; `union` ise yalnızca en büyüğü kadar yer kaplar.'),
+    ]),
+    LessonCard(title: 'Son yazılan kazanır', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nunion kutu {\n    int i;\n    double d;\n};\n\nint main() {\n    union kutu k;\n    k.i = 3;\n    k.d = 2.5;\n    printf("%.1f\\n", k.d);\n    return 0;\n}', output: '2.5\n', options: ['3', '2.5', '5.5']),
+      TextBlock('`k.d = 2.5` yazılınca `k.i`\'deki 3\'ün üzerine yazıldı. Artık `k.i` anlamsız bir değer tutuyor.'),
+    ]),
+    LessonCard(title: 'Kaç bayt?', blocks: [
+      QuizBlock(question: '`union { char c; int i; double d; }` kaç bayt kaplar?', options: [QuizOption(text: 'En büyük alan kadar: 8', correct: true, why: 'Evet: alanlar aynı yeri paylaşır; en büyüğü `double` (8 bayt).'), QuizOption(text: 'Hepsinin toplamı: 13', correct: false, why: 'Toplam bir `struct` için geçerli olurdu (boşluklarla birlikte daha da büyük).'), QuizOption(text: 'En küçüğü kadar: 1', correct: false, why: 'En büyük alan sığmalı.')]),
+    ]),
+    LessonCard(title: 'Etiketli union', blocks: [
+      TextBlock('Hangi alanın geçerli olduğunu hatırlamak için union genellikle bir **etiketle** birlikte kullanılır:'),
+      RunnableBlock('#include <stdio.h>\n\nstruct deger {\n    char tur;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid yaz(struct deger x) {\n    if (x.tur == \'i\') {\n        printf("%d\\n", x.v.i);\n    } else {\n        printf("%.2f\\n", x.v.d);\n    }\n}\n\nint main() {\n    struct deger a = {\'i\', {.i = 42}};\n    struct deger b = {\'d\', {.d = 3.75}};\n    yaz(a);\n    yaz(b);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Yanlış alan', blocks: [
+      TextBlock('Bu program anlamsız bir sayı yazıyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nunion kutu {\n    int i;\n    double d;\n};\n\nint main() {\n    union kutu k;\n    k.d = 1.5;\n    printf("%d\\n", k.i);\n    return 0;\n}', bugLine: 11, explanation: 'En son `d`\'ye yazıldı; `i` aynı baytları bir tam sayı gibi okur ve anlamsız bir değer verir. `printf("%.1f\\n", k.d);` olmalı.', lineHints: {10: '`d`\'ye yazmak doğru; sorun sonra hangi alanın okunduğu.'}),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`tur` \'d\' iken `d` alanını iki basamakla yazdır. Çıktı 2.50 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    char tur = \'d\';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (tur == \'i\') {\n        printf("%d\\n", v.i);\n    }\n    return 0;\n}', expectedOutput: '2.50\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `union`\'ın alanları aynı belleği paylaşır; boyutu en büyük alan kadardır.\n- Yalnızca en son yazılan alan anlamlıdır.\n- Hangi alanın geçerli olduğunu bir etiketle (`tur`) takip et.'),
+    ]),
+  ]),
+  'ch6-t5': Lesson(practice: ['26', '27', '28'], cards: [
+    LessonCard(title: 'Yapı dizileri', blocks: [
+      TextBlock('Bir sınıfın öğrencileri, bir mağazanın ürünleri… Aynı türden birçok kaydı bir **yapı dizisinde** tutarsın: `s[i].puan`, `i`\'nci kaydın puanıdır.'),
+    ]),
+    LessonCard(title: 'Sınıf ortalaması', refreshes: ['27'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[3] = {{"Ece", 70}, {"Can", 90}, {"Ada", 80}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        printf("%s: %d\\n", s[i].ad, s[i].puan);\n        toplam += s[i].puan;\n    }\n    printf("Ortalama: %.1f\\n", toplam / 3.0);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'En iyisini bul', blocks: [
+      TextBlock('Şimdiye kadarki en iyinin **indisini** tutup her kaydı onunla karşılaştırıyoruz.'),
+      TraceBlock(code: '#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[3] = {{"Ece", 70}, {"Can", 90}, {"Ada", 80}};\n    int enIyi = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].puan > s[enIyi].puan) {\n            enIyi = i;\n        }\n    }\n    printf("%s\\n", s[enIyi].ad);\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '0'})], note: 'Şimdilik en iyi 0. kayıt: Ece (70).'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '0', 'i': '1'})]), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '0', 'i': '1'})], note: 'Can\'ın 90\'ı > Ece\'nin 70\'i: doğru.'), TraceStep(line: 13, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '1', 'i': '1'})]), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '1', 'i': '2'})]), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '1', 'i': '2'})], note: 'Ada\'nın 80\'i > Can\'ın 90\'ı: yanlış.'), TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {'enIyi': '1'})], out: 'Can\n')]),
+    ]),
+    LessonCard(title: 'Sırayı düzenle', blocks: [
+      TextBlock('Bir kayıttaki alanları büyükten küçüğe sıralamak boşluğu azaltır. Dene: `sizeof` kaça kadar iniyor?'),
+      StructLayoutBlock(name: 'kayit', fields: [StructField('char', 'harf'), StructField('double', 'ortalama'), StructField('char', 'sinif'), StructField('int', 'yas')]),
+    ]),
+    LessonCard(title: 'İlk harf', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[2] = {{"Ece", 70}, {"Can", 90}};\n    printf("%c %d\\n", s[1].ad[0], s[0].puan);\n    return 0;\n}', output: 'C 70\n', options: ['C 70', 'E 90', 'Can 70']),
+    ]),
+    LessonCard(title: 'Ürünleri yazdır', refreshes: ['26'], blocks: [
+      TextBlock('Bir yapı dizisindeki ürünleri yazdıran programı kur.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'struct urun {', '    char ad[10];', '    int fiyat;', '};', 'int main() {', '    struct urun u[2] = {{"Kalem", 5}, {"Defter", 12}};', '    for (int i = 0; i < 2; i++) {', '        printf("%s: %d\\n", u[i].ad, u[i].fiyat);', '    }', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Kendin dene', refreshes: ['28'], blocks: [
+      ChallengeBlock(goal: 'Ürünlerin toplam fiyatını yazdır. Çıktı 17 olmalı.', code: '#include <stdio.h>\n\nstruct urun {\n    char ad[10];\n    int fiyat;\n};\n\nint main() {\n    struct urun u[2] = {{"Kalem", 5}, {"Defter", 12}};\n    int toplam = 0;\n    for (int i = 0; i < 2; i++) {\n        toplam++;\n    }\n    printf("%d\\n", toplam);\n    return 0;\n}', expectedOutput: '17\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Yapı dizisi: `struct tip ad[n]`, eleman `ad[i].alan`.\n- "En iyi" gibi aramalarda değeri değil, indisi tutmak işe yarar.\n- Alanları büyükten küçüğe sıralamak boşluğu azaltır.'),
+    ]),
+  ]),
+  'ch6-t6': Lesson(practice: ['29', '30'], cards: [
+    LessonCard(title: 'Dosyalar', blocks: [
+      TextBlock('Program bitince değişkenler kaybolur; kalıcı bir şey için [[file|dosyaya]] yazarsın.\n\n- `FILE *f = fopen("ad.txt", "w");` açar. Modlar: `"w"` yaz (siler, yoksa oluşturur), `"r"` oku, `"a"` sona ekle.\n- `fprintf(f, ...)` yazar, `fscanf(f, ...)` ya da `fgets` okur.\n- `fclose(f);` kapatır.\n\nAçılamazsa `fopen` `NULL` döndürür.'),
+    ]),
+    LessonCard(title: 'Yaz, sonra oku', refreshes: ['29'], blocks: [
+      TextBlock('Dosya paneli, program ilerledikçe dosyanın içinde ne olduğunu gösteriyor.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("notlar.txt", "w");\n    fprintf(f, "Ali 85\\n");\n    fprintf(f, "Ece 92\\n");\n    fclose(f);\n    f = fopen("notlar.txt", "r");\n    char ad[10];\n    int puan;\n    fscanf(f, "%s %d", ad, &puan);\n    printf("%s: %d\\n", ad, puan);\n    fclose(f);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (w)'})], files: {'notlar.txt': ''}, note: '`"w"`: dosya boş olarak açıldı (yoksa oluşturuldu).'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (w)'})], files: {'notlar.txt': 'Ali 85\n'}), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (w)'})], files: {'notlar.txt': 'Ali 85\nEce 92\n'}), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (w)'})], files: {'notlar.txt': 'Ali 85\nEce 92\n'}, note: '`fclose`: yazılanlar kaydedildi.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (r)'})], files: {'notlar.txt': 'Ali 85\nEce 92\n'}, note: 'Şimdi okumak için açıldı; okuma dosyanın başından başlar.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (r)', 'ad': '"Ali"', 'puan': '85'})], files: {'notlar.txt': 'Ali 85\nEce 92\n'}, note: '`fscanf` bir kelime ve bir sayı okudu: ilk satır.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (r)', 'ad': '"Ali"', 'puan': '85'})], files: {'notlar.txt': 'Ali 85\nEce 92\n'}, out: 'Ali: 85\n'), TraceStep(line: 13, frames: [TraceFrame(fn: 'main', vars: {'f': 'notlar.txt (r)', 'ad': '"Ali"', 'puan': '85'})], files: {'notlar.txt': 'Ali 85\nEce 92\n'})]),
+    ]),
+    LessonCard(title: 'Sona ekle', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("gunluk.txt", "w");\n    fprintf(f, "Pazartesi: 2 saat\\n");\n    fclose(f);\n\n    f = fopen("gunluk.txt", "a");\n    fprintf(f, "Sali: 1 saat\\n");\n    fclose(f);\n\n    f = fopen("gunluk.txt", "r");\n    char satir[50];\n    while (fgets(satir, 50, f) != NULL) {\n        printf("%s", satir);\n    }\n    fclose(f);\n    return 0;\n}'),
+      TextBlock('`"a"` yerine `"w"` yazıp çalıştır: Pazartesi satırı kaybolur.'),
+    ]),
+    LessonCard(title: 'Yeniden w', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("a.txt", "w");\n    fprintf(f, "bir\\n");\n    fclose(f);\n    f = fopen("a.txt", "w");\n    fprintf(f, "iki\\n");\n    fclose(f);\n    f = fopen("a.txt", "r");\n    char s[10];\n    fgets(s, 10, f);\n    printf("%s", s);\n    fclose(f);\n    return 0;\n}', output: 'iki\n', options: ['bir', 'iki', 'bir\niki']),
+    ]),
+    LessonCard(title: 'Hangi mod?', blocks: [
+      QuizBlock(question: 'Bir kayıt dosyasının sonuna, eskileri silmeden yeni bir satır eklemek istiyorsun. Hangi mod?', options: [QuizOption(text: '`"a"`', correct: true, why: 'Evet: "append", yani sona ekle.'), QuizOption(text: '`"w"`', correct: false, why: '`"w"` dosyayı açarken içini siler.'), QuizOption(text: '`"r"`', correct: false, why: '`"r"` yalnızca okur; yazamazsın.')]),
+    ]),
+    LessonCard(title: 'Olmayan dosya', refreshes: ['30'], blocks: [
+      TextBlock('`yok.txt` diye bir dosya yoksa bu program çöker. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("yok.txt", "r");\n    char s[20];\n    fgets(s, 20, f);\n    printf("%s", s);\n    fclose(f);\n    return 0;\n}', bugLine: 6, explanation: 'Dosya açılamazsa `f` `NULL` olur ve `fgets` olmayan bir dosyadan okumaya çalışır. Önce `if (f == NULL) { ... }` ile denetle.', lineHints: {4: '`fopen` doğru; ama başarısız olabilir. Sonucu ne zaman denetliyorsun?'}),
+    ]),
+    LessonCard(title: 'Aç ve kapat', blocks: [
+      TextBlock('Boşlukları doldur. Doğru olunca program "Yazildi" yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("sayilar.txt", "___");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, "%d\\n", i);\n    }\n    ___(f);\n    printf("Yazildi\\n");\n    return 0;\n}', answers: [['w'], ['fclose']], hints: ['Yazmak için açıyorsun.', 'İşin bitince dosyayı kapat.']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Dosyaya yazılan üç sayıyı okuyup toplamını yazdır. Çıktı 6 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("s.txt", "w");\n    fprintf(f, "1 2 3\\n");\n    fclose(f);\n    f = fopen("s.txt", "r");\n    int x, toplam = 0;\n    fscanf(f, "%d", &x);\n    toplam += x;\n    fclose(f);\n    printf("%d\\n", toplam);\n    return 0;\n}', expectedOutput: '6\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `fopen(ad, mod)` → `FILE *`; başarısızsa `NULL`.\n- `"w"` siler ve yazar, `"a"` sona ekler, `"r"` okur.\n- `fprintf` yazar; `fscanf` ve `fgets` okur.\n- Her `fopen`\'ın bir `fclose`\'u olsun.'),
+    ]),
+  ]),
+  'ch6-t7': Lesson(practice: ['30', '29'], cards: [
+    LessonCard(title: 'Dosyayı sonuna kadar oku', blocks: [
+      TextBlock('Bir dosyada kaç satır olduğunu çoğu zaman bilmezsin. İki yaygın kalıp:\n\n- `while (fgets(satir, boyut, f) != NULL)`: satır satır, dosya bitince `NULL`.\n- `while (fscanf(f, "%d", &x) == 1)`: `fscanf` okuyabildiği öğe sayısını döndürür; dosya bitince 1 olmaz.'),
+    ]),
+    LessonCard(title: 'Ortalamayı bul', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("puanlar.txt", "w");\n    fprintf(f, "70 85 90 60\\n");\n    fclose(f);\n\n    f = fopen("puanlar.txt", "r");\n    int x, toplam = 0, adet = 0;\n    while (fscanf(f, "%d", &x) == 1) {\n        toplam += x;\n        adet++;\n    }\n    fclose(f);\n    printf("%d puan, ortalama %.2f\\n", adet, (double)toplam / adet);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Satırları say', refreshes: ['30'], blocks: [
+      TextBlock('`fgets` her turda bir satır okuyor; dosya bitince `NULL` döndürüyor.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("liste.txt", "w");\n    fprintf(f, "elma\\narmut\\n");\n    fclose(f);\n    f = fopen("liste.txt", "r");\n    char satir[20];\n    int n = 0;\n    while (fgets(satir, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf("%d satir\\n", n);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (w)'})], files: {'liste.txt': ''}), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (w)'})], files: {'liste.txt': 'elma\narmut\n'}), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)'})], files: {'liste.txt': 'elma\narmut\n'}, note: 'Okumak için yeniden açıldı.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)', 'satir': '"elma"', 'n': '0'})], files: {'liste.txt': 'elma\narmut\n'}, note: '`fgets` ilk satırı okudu (sonundaki satır sonuyla birlikte).'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)', 'satir': '"elma"', 'n': '1'})], files: {'liste.txt': 'elma\narmut\n'}), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)', 'satir': '"armut"', 'n': '1'})], files: {'liste.txt': 'elma\narmut\n'}), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)', 'satir': '"armut"', 'n': '2'})], files: {'liste.txt': 'elma\narmut\n'}), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)', 'satir': '"armut"', 'n': '2'})], files: {'liste.txt': 'elma\narmut\n'}, note: 'Okunacak satır kalmadı: `fgets` `NULL` döndürdü, döngü bitti.'), TraceStep(line: 14, frames: [TraceFrame(fn: 'main', vars: {'f': 'liste.txt (r)', 'satir': '"armut"', 'n': '2'})], files: {'liste.txt': 'elma\narmut\n'}, out: '2 satir\n')]),
+    ]),
+    LessonCard(title: 'w sonra a', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("g.txt", "w");\n    fprintf(f, "A\\n");\n    fclose(f);\n    f = fopen("g.txt", "a");\n    fprintf(f, "B\\n");\n    fclose(f);\n    f = fopen("g.txt", "r");\n    char s[5];\n    while (fgets(s, 5, f) != NULL) {\n        printf("%s", s);\n    }\n    fclose(f);\n    return 0;\n}', output: 'A\nB\n', options: ['A\nB', 'B', 'A']),
+    ]),
+    LessonCard(title: 'fscanf ne döndürür?', blocks: [
+      QuizBlock(question: '`fscanf(f, "%d %d", &a, &b)` dosyanın sonunda çağrılırsa ne döndürür?', options: [QuizOption(text: 'Okuyabildiği öğe sayısından azını (dosya bitince `EOF`)', correct: true, why: 'Evet: başarılı okumada 2 döndürür. Bu yüzden döngüde `== 2` diye denetlersin.'), QuizOption(text: 'Her zaman 0', correct: false, why: 'Başarılı okumada okunan öğe sayısını döndürür.'), QuizOption(text: 'Okuduğu sayıların toplamını', correct: false, why: 'Sayıları değişkenlere yazar; döndürdüğü şey kaç tane okuduğudur.')]),
+    ]),
+    LessonCard(title: 'Kayıtları sakla', blocks: [
+      TextBlock('Yapılar ve dosyalar birlikte: kayıtları dosyaya yaz, sonra geri oku.'),
+      RunnableBlock('#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[2] = {{"Ece", 70}, {"Can", 90}};\n    FILE *f = fopen("sinif.txt", "w");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, "%s %d\\n", s[i].ad, s[i].puan);\n    }\n    fclose(f);\n\n    f = fopen("sinif.txt", "r");\n    struct ogrenci o;\n    while (fscanf(f, "%s %d", o.ad, &o.puan) == 2) {\n        printf("%s -> %d\\n", o.ad, o.puan);\n    }\n    fclose(f);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Kendin dene', refreshes: ['29'], blocks: [
+      ChallengeBlock(goal: 'Dosyadaki sayıların en büyüğünü yazdır. Çıktı 9 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("n.txt", "w");\n    fprintf(f, "4 9 2\\n");\n    fclose(f);\n    f = fopen("n.txt", "r");\n    int x, enBuyuk = 0;\n    while (fscanf(f, "%d", &x) == 1) {\n        enBuyuk = x;\n    }\n    fclose(f);\n    printf("%d\\n", enBuyuk);\n    return 0;\n}', expectedOutput: '9\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Satır satır: `while (fgets(...) != NULL)`.\n- Değer değer: `while (fscanf(...) == okunacak_sayi)`.\n- Yapıları `fprintf` ile satır satır yazıp `fscanf` ile geri okuyabilirsin.'),
+      ReflectBlock('Bir programın verilerini dosyaya yazması neden önemli? Kendi hayatından bir örnek ver.'),
+    ]),
+  ]),
 };

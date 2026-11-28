@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done; Phase 11 in progress: Chapters 2–5 drafted (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done; Phase 11 Turkish drafts written for every chapter, review pending (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -221,7 +221,7 @@ All of them work by keyboard, and none of them move on their own.
   - `/review` (`lib/pages/review_page.dart`) shows one card at a time, using the lesson's own check widgets, which now report right or wrong. The first answer counts; Skip saves nothing. It ends with "Bugünlük bu kadar", with no score. Each card links to its lesson.
   - The dashboard shows a "Tekrar · N kart tekrar için hazır" row only when something is due and the switch is on. The switch is "Tekrar kartları" under Pressure, on by default.
 
-### Phase 11: Content for Chapters 2–6
+### Phase 11: Content for Chapters 2–6 (Turkish drafts written, review pending)
 - Drafted chapter by chapter, in parallel with Phases 6–10, using the new blocks as they arrive. Traces and memory boxes go to Arrays and Pointers, and playgrounds to their topics.
 - Same review flow as Phase 3: Turkish review first, then English and German.
 - About 29 lessons and roughly 230 cards in total.
@@ -230,6 +230,8 @@ All of them work by keyboard, and none of them move on their own.
   - Chapter 3 (Fonksiyonlar, ch3-t1…t6): calls with a call-stack trace, parameters as copies (trace), the four kinds of function (power trace), recursion (a five-deep call stack), storage classes (`static` trace, scope bug), and examples (`asalMi` trace, Parsons). Refreshers teach the technique without giving away problems 11–15.
   - Chapter 4 (Diziler, ch4-t1…t4), with memory boxes: array cells with their addresses, a 2D array laid out row by row, an array parameter pointing back into `main`, a swap through a temporary box, and a string with its `\0`. Also an off-by-one bug, nested-loop Parsons, a small board, and a missing `\0` bug. Links to problems 16–20.
   - Chapter 5 (İşaretçiler, ch5-t1…t5), with memory boxes and arrows: `&` and `*` (a pointer arrow), `p++` moving along an array, a swap whose arrows reach from `degistir` into `main`, and `malloc`/`free` with a heap block that fades and a pointer left dangling, then `NULL`. Also NULL and use-after-free bugs, `*p++` vs `(*p)++`, and Parsons problems with precedence distractors. Refreshers avoid giving away problems 21–25.
+  - Chapter 6 (Yapılar ve Dosyalar, ch6-t1…t7): struct memory boxes, two struct layout playgrounds (checked against gcc), `->` through a pointer arrow, a struct passed by copy vs. by address in one trace, unions (sizes, last write wins, a tagged union), arrays of structs, and file traces with the file pane (write then read, line counting). Also missing-`;`, NULL file and wrong-union-field bugs. Links to problems 26–30.
+  - All 36 topics now have a lesson. Chapters 2–6 are Turkish drafts waiting for review, then English and German (decision 4). Every code block, prediction, challenge, trace output, Parsons solution and struct layout is checked against gcc by the backend tests.
 
 ### Phase 12: User testing and polish
 - Sessions with 3–5 learners, using the testing guide plus lesson tasks: finish a lesson, use the visualizer, ask Koda to explain, then practise.
