@@ -182,7 +182,8 @@ class _ReviewPageState extends State<ReviewPage> {
 class ReviewDueCard extends StatelessWidget {
   final int count;
   final VoidCallback onTap;
-  const ReviewDueCard({super.key, required this.count, required this.onTap});
+  final bool compact;
+  const ReviewDueCard({super.key, required this.count, required this.onTap, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
@@ -200,13 +201,15 @@ class ReviewDueCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(color: kod.accent.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10)),
-                child: Icon(Icons.replay_rounded, color: kod.accent, size: 20),
-              ),
-              const SizedBox(width: 12),
+              if (!compact) ...[
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(color: kod.accent.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10)),
+                  child: Icon(Icons.replay_rounded, color: kod.accent, size: 20),
+                ),
+                const SizedBox(width: 12),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,10 +224,11 @@ class ReviewDueCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                l.reviewStart,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: kod.accent),
-              ),
+              if (!compact)
+                Text(
+                  l.reviewStart,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: kod.accent),
+                ),
               Icon(Icons.chevron_right_rounded, color: kod.accent),
             ],
           ),

@@ -828,16 +828,23 @@ class _DashboardPageState extends State<DashboardPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    if (reviewDue > 0) ...[
-                                      ReviewDueCard(count: reviewDue, onTap: () => context.go('/review')),
-                                      const SizedBox(height: 16),
-                                    ],
-                                    if (showResume) ...[
-                                      ResumeCard(
-                                        problem: _resumeProblem!,
-                                        updatedAt: _resumeUpdatedAt,
-                                        onTap: () => context.go('/editor?id=${_resumeProblem!.id}'),
-                                      ),
+                                    if (showResume || reviewDue > 0) ...[
+                                      // Side by side when both are there; one alone fills the row.
+                                      PairedCards(children: [
+                                        if (showResume)
+                                          (compact) => ResumeCard(
+                                                problem: _resumeProblem!,
+                                                updatedAt: _resumeUpdatedAt,
+                                                compact: compact,
+                                                onTap: () => context.go('/editor?id=${_resumeProblem!.id}'),
+                                              ),
+                                        if (reviewDue > 0)
+                                          (compact) => ReviewDueCard(
+                                                count: reviewDue,
+                                                compact: compact,
+                                                onTap: () => context.go('/review'),
+                                              ),
+                                      ]),
                                       const SizedBox(height: 16),
                                     ],
                                     if (simple) ...[

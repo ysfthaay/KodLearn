@@ -178,8 +178,9 @@ class ResumeCard extends StatelessWidget {
   final CourseProblem problem;
   final DateTime? updatedAt;
   final VoidCallback onTap;
+  final bool compact;
 
-  const ResumeCard({super.key, required this.problem, required this.updatedAt, required this.onTap});
+  const ResumeCard({super.key, required this.problem, required this.updatedAt, required this.onTap, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
@@ -197,16 +198,18 @@ class ResumeCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: _kAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+              if (!compact) ...[
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: _kAccent.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(Icons.history_rounded, color: _kAccent, size: 20),
                 ),
-                child: Icon(Icons.history_rounded, color: _kAccent, size: 20),
-              ),
-              const SizedBox(width: 12),
+                const SizedBox(width: 12),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +222,8 @@ class ResumeCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(context.l10n.continueAction, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _kAccent)),
+              if (!compact)
+                Text(context.l10n.continueAction, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _kAccent)),
               Icon(Icons.chevron_right_rounded, color: _kAccent),
             ],
           ),
@@ -346,5 +350,36 @@ class KodaToggleButton extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Two dashboard rows (resume, review) side by side with the same height
+/// when there's room, then without their icon and trailing action word (the
+/// whole row is the button); stacked on narrow screens or with large text. A single
+/// row fills the width.
+class PairedCards extends StatelessWidget {
+  /// Each builds its card; the flag says it sits beside another.
+  final List<Widget Function(bool compact)> children;
+  const PairedCards({super.key, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    if (children.isEmpty) return const SizedBox.shrink();
+    if (children.length == 1) return children.first(false);
+    return LayoutBuilder(builder: (context, box) {
+      final scale = MediaQuery.textScalerOf(context).scale(1);
+      if (box.maxWidth < 400 * scale) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [children[0](false), const SizedBox(height: 12), children[1](false)],
+        );
+      }
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [Expanded(child: children[0](true)), const SizedBox(width: 12), Expanded(child: children[1](true))],
+        ),
+      );
+    });
   }
 }
