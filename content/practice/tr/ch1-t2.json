@@ -1,0 +1,40 @@
+{
+  "topicId": "ch1-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-28",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    int Yas = 30;\n    printf(\"ilk: %d, ikinci: %d\\n\", yas, Yas);\n    return 0;\n}",
+        "output": "ilk: 20, ikinci: 30\n",
+        "options": [
+          "ilk: 20, ikinci: 20",
+          "ilk: 30, ikinci: 30",
+          "ilk: 20, ikinci: 30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    double sicaklik = 25.5;\n    double Sicaklik = 30.0;\n    printf(\"Ortalama sicaklik: %.1f\\n\", (sicaklik + Sicaklik) / 2);\n    return 0;\n}",
+        "output": "Ortalama sicaklik: 27.8\n",
+        "options": [
+          "Ortalama sicaklik: 25.5",
+          "Ortalama sicaklik: 27.8",
+          "Ortalama sicaklik: 30.0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char cinsiyet = 'E';\n    char Cinsiyet = 'K';\n    printf(\"Ilk harf: %c, Ikinci harf: %c\\n\", cinsiyet, Cinsiyet);\n    return 0;\n}",
+        "output": "Ilk harf: E, Ikinci harf: K\n",
+        "options": [
+          "Ilk harf: E, Ikinci harf: E",
+          "Ilk harf: K, Ikinci harf: K",
+          "Ilk harf: E, Ikinci harf: K"
+        ]
+      }
+    ]
+  }
+}

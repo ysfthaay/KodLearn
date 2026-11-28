@@ -3777,6 +3777,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kayıt olmadan önce: verilerin nasıl işlenir?'**
   String get privacyBeforeSignUp;
+
+  /// No description provided for @practiceOneMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir tane daha'**
+  String get practiceOneMore;
+
+  /// No description provided for @practiceVariant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Benzer bir alıştırma · {n}/{total}'**
+  String practiceVariant(int n, int total);
+
+  /// No description provided for @runTimeout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman aşımı (10s)'**
+  String get runTimeout;
+
+  /// No description provided for @runOutputTooLong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıktı çok uzun (1 MB sınırı)'**
+  String get runOutputTooLong;
 }
 
 class _AppLocalizationsDelegate

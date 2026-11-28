@@ -1,0 +1,128 @@
+{
+  "topicId": "ch1-t1",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-28",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Merhaba\");\n    printf(\"Dunya\");\n    return 0;\n}",
+        "output": "MerhabaDunya",
+        "options": [
+          "MerhabaDunya",
+          "Merhaba Dunya",
+          "Merhaba\nDunya"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Birinci \");\n    printf(\"cumle.\");\n    return 0;\n}",
+        "output": "Birinci cumle.",
+        "options": [
+          "Birinci cumle.",
+          "Birinci\ncumle.",
+          "Birincicumle."
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Ilk satir budur.\\n\");\n    printf(\"Ikinci satir.\");\n    return 0;\n}",
+        "output": "Ilk satir budur.\nIkinci satir.",
+        "options": [
+          "Ilk satir budur.\nIkinci satir.",
+          "Ilk satir budur.Ikinci satir.",
+          "Ilk satir budur. Ikinci satir."
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <___>\n\nint main() {\n    ___(\"Hosgeldiniz!\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "stdio.h"
+          ],
+          [
+            "printf"
+          ]
+        ],
+        "hints": [
+          "İlk boşluk, `printf` gibi fonksiyonları kullanabilmek için gerekli kütüphanenin adıdır.",
+          "İkinci boşluk, ekrana yazı yazmak için kullanılan standart fonksiyondur."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <___>\n\nint main() {\n    int elmaSayisi = 5;\n    ___(\"Sepette %d elma var.\\n\", elmaSayisi);\n    return 0;\n}",
+        "answers": [
+          [
+            "stdio.h"
+          ],
+          [
+            "printf"
+          ]
+        ],
+        "hints": [
+          "İlk boşluk, ekrana yazdırma fonksiyonlarını içeren kütüphanenin adıdır.",
+          "İkinci boşluk, değişken değerlerini (`%d` ile) ekrana yazdıran fonksiyondur."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <___>\n\nint main() {\n    char urunAdi[] = \"Laptop\";\n    ___(\"Sectiginiz urun: %s\\n\", urunAdi);\n    return 0;\n}",
+        "answers": [
+          [
+            "stdio.h"
+          ],
+          [
+            "printf"
+          ]
+        ],
+        "hints": [
+          "İlk boşluk, C'de standart giriş/çıkış işlemlerini sağlayan başlık dosyasının adıdır.",
+          "İkinci boşluk, bir metin (`%s` ile) ve diğer bilgileri ekrana yazdıran komutun adıdır."
+        ]
+      }
+    ],
+    "7_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Merhaba Dunya 2024!\\n\")\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "printf(\"Merhaba Dunya 2024!\\n\");",
+        "explanation": "4. satırın sonunda `;` eksik. C'de her `printf` komutu noktalı virgülle biter.",
+        "lineHints": {
+          "1": "Bu satır doğru: `stdio.h` eklenmiş.",
+          "3": "`main` fonksiyonu doğru tanımlanmış; süslü parantez de açılmış.",
+          "5": "`return 0;` doğru yazılmış, sonunda `;` var."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 30\n    printf(\"Yasim: %d\\n\", yas);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "int yas = 30;",
+        "explanation": "4. satırdaki `int yas = 30` değişken tanımlamasının sonunda `;` eksik. C'de değişken tanımlamaları noktalı virgülle bitmelidir.",
+        "lineHints": {
+          "1": "Bu satır doğru: `stdio.h` eklenmiş.",
+          "3": "`main` fonksiyonu doğru tanımlanmış; süslü parantez de açılmış.",
+          "5": "`printf` komutu doğru, sonunda `;` var."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi;\n    sayi = 100\n    printf(\"Sayi: %d\\n\", sayi);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "sayi = 100;",
+        "explanation": "5. satırdaki `sayi = 100` atama ifadesinin sonunda `;` eksik. C'de atama komutları da noktalı virgülle biter.",
+        "lineHints": {
+          "1": "Bu satır doğru: `stdio.h` eklenmiş.",
+          "4": "`int sayi;` değişken tanımlaması doğru, sonunda `;` var.",
+          "6": "`printf` komutu doğru, sonunda `;` var."
+        }
+      }
+    ]
+  }
+}

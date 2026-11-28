@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/error_help.dart';
 import '../data/lessons.dart';
+import '../data/practice.dart';
 import '../data/problems.dart';
 import '../l10n/languages.dart';
 import '../logic/mistakes.dart';
@@ -18,6 +19,7 @@ import 'lesson_playgrounds.dart';
 import 'lesson_runnable.dart';
 import 'lesson_simpler.dart';
 import 'lesson_trace.dart';
+import 'practice_more.dart';
 import 'lesson_text.dart';
 import '../services/speech.dart';
 import 'read_aloud.dart';
@@ -114,6 +116,21 @@ class _LessonPlayerState extends State<LessonPlayer> {
       _answered.add(key);
       MistakeStoreScope.recorderOf(context)?.card(widget.topicId, card, block, MistakeType.challenge);
     }
+  }
+
+  /// "One more" under an exercise with verified variations (Phase 4),
+  /// once it's been tried. The Column is always there when there are
+  /// variations, so the exercise keeps its state when the button appears.
+  Widget _withPractice(int c, int i, Widget block) {
+    final more = practiceFor(widget.topicId, c, i);
+    if (more.isEmpty) return block;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        block,
+        if (_tried.contains('$c:$i')) PracticeMore(key: ValueKey('more-$c-$i'), variations: more, build: practiceBlock),
+      ],
+    );
   }
 
   void _noteHelp(List<ErrorHelp> help) => MistakeStoreScope.recorderOf(context)?.errors(help);
@@ -404,7 +421,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
         for (final (i, b) in card.blocks.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: switch (b) {
+            child: _withPractice(c, i, switch (b) {
               TextBlock(:final text) => LessonText(text, highlight: partIn(starts[i], lessonParagraphs(text).length)),
               CodeBlock(:final code) => LessonCode(code),
               RunnableBlock(:final code) => LessonRunnable(
@@ -446,7 +463,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
                   prompt: prompt,
                   thread: _thread('$c:$i'),
                 ),
-            },
+            }),
           ),
         // Koda under every card: explain it differently, ask about the code.
         Padding(

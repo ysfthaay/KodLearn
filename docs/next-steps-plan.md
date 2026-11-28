@@ -2,7 +2,7 @@
 
 **Goal:** build on what makes KodLearn different (content checked against real gcc, calm and accessible design) with seven new ideas: help with compiler errors, a personal mistakes notebook, card insights, generated practice that is guaranteed correct, running C in the browser, tracing the learner's own code, and a classroom mode.
 
-**Status:** Phases 0–3 done (2026-11-28); Phases 4–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
+**Status:** Phases 0–4 done (2026-11-28); Phases 5–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
 
 ---
 
@@ -144,7 +144,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
     - Nothing has been sent from a real browser yet: that needs a learner's yes.
     - KVKK: the notice still needs the controller's details, and a lawyer should check the transfers abroad, under-18 learners and VERBİS (`docs/kvkk-review.md`).
 
-### Phase 4: Verified practice generator
+### Phase 4: Verified practice generator ✅
 - More practice without wrong answers: Koda (Gemini) writes variations of predict, spot-the-bug and fill-the-gap blocks, and only the ones gcc confirms are kept.
 - **How (offline first):**
   - `node content/generate-practice.mjs ch2-t2` asks Gemini for, say, 20 variations of a lesson's blocks.
@@ -157,8 +157,27 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
 - **In the app:** "Bir tane daha" ("One more") after a block offers a generated variation; the review deck can use them so a card doesn't repeat word for word.
 - **Later:** live generation, only after Phase 0, with the same gcc check before anything is shown.
 - *Size:* M.
+- *Done (2026-11-28), offline (decision 2):*
+  - **Generating:** `cd backend && node scripts/generate-practice.js <topic> [--lang tr] [--ask 8] [--keep 4]`.
+    - Gemini 2.5 Flash drafts variations of a lesson's predict, fill-the-gap and spot-the-bug exercises (`services/practicePrompt.js`), with a fixed JSON answer shape and one retry.
+    - `services/practiceCheck.js` keeps only what gcc confirms, in the sandbox:
+      - a prediction's stored output is the real one, and exactly one option matches it;
+      - every fill-the-gap answer compiles and runs;
+      - a bug fails or changes the output, and its `fix` works (keeping the line's `{`);
+      - no input, a `main`, at most 30 lines, and not a copy.
+    - The kept ones go to `content/practice/<lang>/<topic>.json`.
+  - **Pipeline:** `content/practice.mjs` (in `node content/generate.mjs`) checks each against its source exercise and writes `practice_<lang>.dart` and `docs/translations/practice-<lang>.md` for review. `backend/test/practice.test.js` re-runs every saved variation through the gcc check.
+  - **App:**
+    - **"One more"** ("Bir tane daha") appears under an exercise once it's tried and shows a different variation each time. It isn't needed to finish the lesson.
+    - **Review deck:** shows the original first, then rotates through the variations by due day (`reviewVariant`).
+  - **First run (Turkish):**
+    - **ch1-t6:** 12 of 18 drafts kept. The 6 drafts for the precedence card all had no option matching the real output.
+    - **ch2-t1:** 6 kept, 3 predictions and 3 spot-the-bug.
+    - **All 18 verified twice:** with Apple clang and with GCC 12 in the Docker image.
+  - **What gcc can't check:** wording and explanations. An early draft said "always true" for `if (x = 0)`, which is always false; the prompt now asks for explanations that fit the new code. That's why every variation goes through `practice-<lang>.md` review. ASCII-only printed text can also read oddly ("Besin katidir" for "Beşin katıdır").
+  - *Not yet:* English and German variations, and lessons beyond ch1-t6 and ch2-t1. Run the script per lesson and language, then review.
 
-### Phase 5: C in the browser
+### Phase 5: C in the browser (lessons ✅, editor next)
 - Compile and run learners' code on their own device: no server cost or 10-second limit for practice runs, and it works offline. The server keeps checking submissions for points (Phase 0).
 - **Spike (decides go or no-go):**
   - Try TCC compiled to WebAssembly (small, fast, less complete) and clang/wasi-sdk in the browser (complete, large download).
@@ -172,6 +191,39 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - Every lesson block and problem solution must give the same output in the browser runner as with gcc (a test using a headless browser).
   - Any difference is listed, and the block falls back to the server.
 - *Size:* L.
+- *Spike (2026-11-28): **go, with xcc**, under the conditions below.*
+  - **Candidates:**
+    - Clang in the browser is 30–100 MB, too heavy for phones.
+    - TCC only runs under an x86 emulator.
+    - **xcc** (github.com/tyfkda/xcc, MIT, commit `761375d`) is a small C compiler that itself runs as WebAssembly and outputs WebAssembly.
+  - **Build:**
+    - `make wcc && make wcc-gen2` in a Debian container (it needs `llvm-ar`, which macOS lacks).
+    - Result: `cc.wasm` is 351 KB (123 KB gzipped); its C library and headers add about 51 KB gzipped, so **about 175 KB in all**.
+  - **Correctness:** all 570 lesson programs (three languages) plus the practice predictions, compiled with `cc.wasm` under Node's WASI and compared with gcc:
+    - **564 print exactly the same.**
+    - 3 differ only in `%p` addresses (they change on every run anyway).
+    - 3 don't compile: the `goto` example jumps backward, and xcc supports only forward jumps out of blocks ("only escape goto supported").
+  - **Speed** (M2, including Node startup): compile median 54 ms, max 132 ms; run median 28 ms. A mid-range phone is probably a few times slower, still well under a second.
+  - **Conditions found:**
+    1. **32-bit:** pointers and `long` are 4 bytes, not 8. No lesson output depends on it, but a learner printing `sizeof(int *)` would see 4 while the memory boxes and struct layout teach 8. Say so in the runner, or send programs that use `sizeof` with pointers or `long` to the server.
+    2. **Error messages differ from gcc's,** so Phase 1's help wouldn't recognise them. When `cc.wasm` fails to compile, ask the server for gcc's diagnostics and help (only failing compiles reach the server).
+    3. **Unsupported code** (backward `goto`) falls back to the server runner.
+    4. **Interactive input:** blocking `scanf` needs a Web Worker with `SharedArrayBuffer`, which requires cross-origin isolation (COOP/COEP headers). The app only uses e-mail/password sign-in (no pop-ups), but Flutter loads CanvasKit from a CDN, so it would need self-hosting or COEP `credentialless`. **Simpler first step: replay.** Run the program until it asks for input; when the learner enters a line, run it again from the start with all input so far and show only the new output. Lesson programs are deterministic and take about 30 ms.
+    5. **Grading stays on the server** (points), sandboxed as in Phase 0.
+  - **Suggested build order:**
+    1. A WASI shim and the replay runner in a Web Worker.
+    2. `WasmCodeRunner` behind `CodeRunnerScope` for lesson and practice runs, with the server as fallback.
+    3. A headless-browser test comparing every lesson program with gcc.
+    4. Then the editor.
+- *Built (2026-11-28): lesson and practice runs use the browser compiler, with the server as fallback.*
+  - **Compiler:** `tool/build-wcc.sh` builds xcc (pinned commit) in a Debian container and writes `frontend/web/wcc/cc.wasm`, `sysroot.json` and `LICENSE-xcc`. The rebuilt `cc.wasm` isn't byte-for-byte identical to the spike build, but it is the same size and gives the same results.
+  - **Runner:** `web/wcc/wcc-core.js` holds a small in-memory WASI layer, and stdout is unbuffered by a shim compiled alongside `main.c`. `web/wcc/wcc-worker.js` runs it in a module Web Worker with replay input.
+  - **App:** `HybridCodeRunner` (`lib/services/browser_c*.dart`) is the default in `CodeRunnerScope`. It sends a run to the server on a compile error, on `sizeof`, `long` or `goto`, and in browsers without Workers or WebAssembly. It has a 10-second limit (paused while waiting for input) and its own messages for timeouts and endless output.
+  - **Checks:**
+    - `backend/test/wcc.test.js`: every lesson and practice program the browser runs prints the same as gcc (542 pass, 33 left to the server), plus input replay, files, endless output and compile errors.
+    - `frontend/test/browser_c_test.dart`: 5 tests.
+    - In the app: the `scanf` lesson ran in the worker with no server connection, and a missing `;` fell back to gcc's error and the help panel.
+  - **Not yet:** the editor still runs on the server.
 
 ### Phase 6: Trace your own code
 - The step-through visualizer and memory boxes, for the learner's own small programs: "Adım adım izle" (step through) in the editor.

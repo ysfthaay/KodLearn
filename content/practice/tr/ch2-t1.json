@@ -1,0 +1,72 @@
+{
+  "topicId": "ch2-t1",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-28",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 10;\n    if (sayi % 2 == 0) {\n        printf(\"cift sayi\\n\");\n    } else {\n        printf(\"tek sayi\\n\");\n    }\n    return 0;\n}",
+        "output": "cift sayi\n",
+        "options": [
+          "cift sayi",
+          "tek sayi",
+          "sayi"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int deger = 15;\n    if (deger % 2 != 0) {\n        printf(\"tek\\n\");\n    } else {\n        printf(\"cift\\n\");\n    }\n    return 0;\n}",
+        "output": "tek\n",
+        "options": [
+          "cift",
+          "tek",
+          "deger"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int miktar = 0;\n    if (miktar % 2 == 0) {\n        printf(\"miktar cift\\n\");\n    } else {\n        printf(\"miktar tek\\n\");\n    }\n    return 0;\n}",
+        "output": "miktar cift\n",
+        "options": [
+          "miktar cift",
+          "miktar tek",
+          "sifir"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int acik_mi = 0;\n    if (acik_mi = 1) {\n        printf(\"Acik.\\n\");\n    } else {\n        printf(\"Kapali.\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "if (acik_mi == 1) {",
+        "explanation": "`=` operatörü `acik_mi` değişkenine 1 değerini atar ve koşul her zaman doğru olur. Bir değerin eşit olup olmadığını kontrol etmek için `==` kullanmalısın.",
+        "lineHints": {
+          "4": "`acik_mi` değişkeni `0` ile başlatılıyor, bu satırda bir sorun yok."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kullanici_yasi = 16;\n    if (kullanici_yasi = 18) {\n        printf(\"Yetiskin.\\n\");\n    } else {\n        printf(\"Henuz yetiskin degil.\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "if (kullanici_yasi == 18) {",
+        "explanation": "`=` operatörü `kullanici_yasi` değişkenine 18 değerini atar ve koşul her zaman doğru kabul edilir. Yaşın 18'e eşit olup olmadığını kontrol etmek için `==` kullanmalısın.",
+        "lineHints": {
+          "4": "`kullanici_yasi` 16 olarak ayarlanıyor, bu satırda sorun yok."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayac = 3;\n    if (sayac = 5) {\n        printf(\"Sayac 5'e ulasti.\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "if (sayac == 5) {",
+        "explanation": "`=` operatörü `sayac` değişkenine 5 değerini atar ve koşul her zaman doğru kabul edilir. `sayac`'ın 5'e eşit olup olmadığını kontrol etmek için `==` kullanmalısın.",
+        "lineHints": {
+          "4": "`sayac` 3 ile başlatılıyor, burada bir sorun yok."
+        }
+      }
+    ]
+  }
+}

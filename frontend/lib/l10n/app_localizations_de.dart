@@ -2215,4 +2215,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacyBeforeSignUp =>
       'Vor der Registrierung: wie deine Daten verarbeitet werden';
+
+  @override
+  String get practiceOneMore => 'Noch eine';
+
+  @override
+  String practiceVariant(int n, int total) {
+    return 'Eine ähnliche Übung · $n/$total';
+  }
+
+  @override
+  String get runTimeout => 'Zeitlimit erreicht (10 s)';
+
+  @override
+  String get runOutputTooLong => 'Ausgabe zu lang (Grenze 1 MB)';
 }

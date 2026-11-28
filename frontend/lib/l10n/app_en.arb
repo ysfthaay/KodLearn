@@ -612,5 +612,9 @@
   "privacyTitle": "Privacy notice",
   "privacyUpdated": "Last updated: {date}",
   "privacyRead": "Read the privacy notice",
-  "privacyBeforeSignUp": "Before you sign up: how your data is processed"
+  "privacyBeforeSignUp": "Before you sign up: how your data is processed",
+  "practiceOneMore": "One more",
+  "practiceVariant": "A similar exercise · {n}/{total}",
+  "runTimeout": "Time limit reached (10s)",
+  "runOutputTooLong": "Output too long (1 MB limit)"
 }

@@ -612,5 +612,9 @@
   "privacyTitle": "Datenschutzhinweis",
   "privacyUpdated": "Zuletzt aktualisiert: {date}",
   "privacyRead": "Datenschutzhinweis lesen",
-  "privacyBeforeSignUp": "Vor der Registrierung: wie deine Daten verarbeitet werden"
+  "privacyBeforeSignUp": "Vor der Registrierung: wie deine Daten verarbeitet werden",
+  "practiceOneMore": "Noch eine",
+  "practiceVariant": "Eine ähnliche Übung · {n}/{total}",
+  "runTimeout": "Zeitlimit erreicht (10 s)",
+  "runOutputTooLong": "Ausgabe zu lang (Grenze 1 MB)"
 }

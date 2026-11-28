@@ -8,6 +8,8 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import '../data/content_translation.dart';
 import '../data/error_help.dart';
 import 'api.dart';
+import 'browser_c.dart';
+import '../l10n/app_localizations.dart';
 
 /// What happens during a run, in order: maybe [RunWarning] and [RunHelp]
 /// (from compiling), [RunStarted], any number of [RunOutput]/[RunError]
@@ -143,8 +145,18 @@ class CodeRunnerScope extends InheritedWidget {
   final CodeRunner Function() create;
   const CodeRunnerScope({super.key, required this.create, required super.child});
 
-  static CodeRunner createFor(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<CodeRunnerScope>()?.create() ?? WebSocketCodeRunner();
+  /// The scope's runner, or by default the browser compiler with the server
+  /// as fallback (docs/next-steps-plan.md, Phase 5).
+  static CodeRunner createFor(BuildContext context) {
+    final scoped = context.getInheritedWidgetOfExactType<CodeRunnerScope>()?.create();
+    if (scoped != null) return scoped;
+    final l = Localizations.of<AppLocalizations>(context, AppLocalizations);
+    return HybridCodeRunner(
+      browser: createBrowserC(),
+      server: WebSocketCodeRunner.new,
+      messages: (timeout: l?.runTimeout ?? 'Time limit reached (10s)', outputTooLong: l?.runOutputTooLong ?? 'Output too long (1 MB limit)'),
+    );
+  }
 
   @override
   bool updateShouldNotify(CodeRunnerScope oldWidget) => false;

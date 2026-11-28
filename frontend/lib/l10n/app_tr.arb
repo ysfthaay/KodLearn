@@ -1378,5 +1378,10 @@
   "privacyUpdated": "Son güncelleme: {date}",
   "@privacyUpdated": {"placeholders": {"date": {"type": "String"}}},
   "privacyRead": "Aydınlatma metnini oku",
-  "privacyBeforeSignUp": "Kayıt olmadan önce: verilerin nasıl işlenir?"
+  "privacyBeforeSignUp": "Kayıt olmadan önce: verilerin nasıl işlenir?",
+  "practiceOneMore": "Bir tane daha",
+  "practiceVariant": "Benzer bir alıştırma · {n}/{total}",
+  "@practiceVariant": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "runTimeout": "Zaman aşımı (10s)",
+  "runOutputTooLong": "Çıktı çok uzun (1 MB sınırı)"
 }

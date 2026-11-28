@@ -444,6 +444,9 @@ const lessonKoda = async (body, { style = null, lang = 'tr' } = {}) => {
 };
 
 module.exports = {
+  // The client and model, for the practice generator (scripts/generate-practice.js).
+  genAI,
+  TEXT_MODEL,
   getFeedback,
   chat,
   getHint,

@@ -1,0 +1,40 @@
+{
+  "topicId": "ch1-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-28",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    yas = 25;\n    printf(\"%d\\n\", yas);\n    return 0;\n}",
+        "output": "25\n",
+        "options": [
+          "20",
+          "25",
+          "45"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int miktar = 100;\n    miktar = 50;\n    miktar = 75;\n    printf(\"%d\\n\", miktar);\n    return 0;\n}",
+        "output": "75\n",
+        "options": [
+          "100",
+          "50",
+          "75"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char harf = 'A';\n    harf = 'B';\n    printf(\"%c\\n\", harf);\n    return 0;\n}",
+        "output": "B\n",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  }
+}

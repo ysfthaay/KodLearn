@@ -2135,4 +2135,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacyBeforeSignUp =>
       'Kayıt olmadan önce: verilerin nasıl işlenir?';
+
+  @override
+  String get practiceOneMore => 'Bir tane daha';
+
+  @override
+  String practiceVariant(int n, int total) {
+    return 'Benzer bir alıştırma · $n/$total';
+  }
+
+  @override
+  String get runTimeout => 'Zaman aşımı (10s)';
+
+  @override
+  String get runOutputTooLong => 'Çıktı çok uzun (1 MB sınırı)';
 }

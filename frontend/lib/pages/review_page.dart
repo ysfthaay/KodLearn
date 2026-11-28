@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../data/course_content.dart';
 import '../data/lessons.dart';
+import '../data/practice.dart';
 import '../l10n/languages.dart';
 import '../logic/mistakes.dart';
 import '../logic/review_deck.dart';
@@ -146,7 +147,8 @@ class _ReviewPageState extends State<ReviewPage> {
     final l = context.l10n;
     final topic = findTopicById(item.topicId)?.topic.title ?? item.topicId;
     final key = ValueKey(item.id);
-    final block = switch (item.block) {
+    final shown = reviewVariant(item, _deck[item.id], practiceFor(item.topicId, item.card, reviewBlockIndex(item)));
+    final block = switch (shown) {
       final QuizBlock b => LessonQuiz(b, key: key, onResult: _answered),
       final PredictBlock b => LessonPredict(b, key: key, onResult: _answered),
       final FillGapBlock b => LessonFillGap(b, key: key, onResult: _answered),

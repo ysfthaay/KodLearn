@@ -34,7 +34,7 @@ const BLANK = '___';
 const norm = (s) => String(s).replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).join('\n').trim();
 
 /** Checks inside one block that the field list can't express. */
-function checkBlockDetails(where, b, errors) {
+export function checkBlockDetails(where, b, errors) {
   switch (b.type) {
     case 'predict':
       if (b.options) {
@@ -198,7 +198,7 @@ export function loadLessons(topicIds, problemIds = []) {
 
 const q = (s) => `'${s.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('$', '\\$').replaceAll('\n', '\\n')}'`;
 
-function dartBlock(b) {
+export function dartBlock(b) {
   switch (b.type) {
     case 'text': return `TextBlock(${q(b.text)})`;
     case 'code': return `CodeBlock(${q(b.code)})`;

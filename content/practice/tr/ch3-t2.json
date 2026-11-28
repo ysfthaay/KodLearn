@@ -1,0 +1,40 @@
+{
+  "topicId": "ch3-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-28",
+  "blocks": {
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint kup(int n) {\n    return n * 3;\n}\n\nint main() {\n    printf(\"4'un kupu: %d\\n\", kup(4));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "return n * n * n;",
+        "explanation": "`n * 3` sayının sadece üç katıdır. Küpünü almak için sayıyı kendisiyle üç kez çarp: `n * n * n`.",
+        "lineHints": {
+          "8": "Burada `kup` fonksiyonu doğru şekilde çağrılmış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint dikdortgenAlan(int uzunluk, int genislik) {\n    return uzunluk + genislik;\n}\n\nint main() {\n    printf(\"Dikdortgenin alani: %d\\n\", dikdortgenAlan(6, 5));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "return uzunluk * genislik;",
+        "explanation": "`uzunluk + genislik` dikdörtgenin çevresi veya kenar toplamıdır. Alanı bulmak için kenarları çarp: `uzunluk * genislik`.",
+        "lineHints": {
+          "8": "Fonksiyon çağrısı ve değerler doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint kendiniCarp(int sayi) {\n    return sayi + sayi;\n}\n\nint main() {\n    printf(\"Sonuc: %d\\n\", kendiniCarp(7));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "return sayi * sayi;",
+        "explanation": "`sayi + sayi` sayının iki katıdır. Sayıyı kendiyle çarpmak için `sayi * sayi` kullanmalısın.",
+        "lineHints": {
+          "8": "Ana fonksiyondaki çağrı doğru yapılmış."
+        }
+      }
+    ]
+  }
+}
