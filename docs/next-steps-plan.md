@@ -2,7 +2,7 @@
 
 **Goal:** build on what makes KodLearn different (content checked against real gcc, calm and accessible design) with seven new ideas: help with compiler errors, a personal mistakes notebook, card insights, generated practice that is guaranteed correct, running C in the browser, tracing the learner's own code, and a classroom mode.
 
-**Status:** planned, nothing started (2026-11-28) · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
+**Status:** Phase 0 done (2026-11-28); Phases 1–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
 
 ---
 
@@ -39,12 +39,24 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
 
 ## Phases
 
-### Phase 0: Groundwork
+### Phase 0: Groundwork ✅
 - **Merge the open branches.** `feature/lessons` sits on `feature/i18n`, which sits on earlier branches. Merge them into `main` in order (PRs #2–#4, then lessons) so new phases start from one base.
 - **Sandbox the server runner.** Even with Phase 5, the server must still run code: points are awarded by the server, so it has to check solutions itself. Run each compile and run in a container or nsjail with no network, a separate user, a read-only file system apart from the workspace, and limits on memory, processes and CPU time.
   - Since 2026-11-28 programs no longer inherit the server's environment (`programEnv` in `backend/src/services/codeRunner.js`), but they can still read files such as `backend/firebase-key.json`.
 - *Done when:* a test program that tries to read `firebase-key.json`, open a socket, fork 1000 processes or allocate 4 GB fails cleanly, and all lesson code still passes.
 - *Size:* M.
+- *Done (2026-11-28):*
+  - **Merge:** all branches merged into `main` (`3e853bb`).
+  - **Sandbox:** `backend/src/services/sandbox.js` sends both gcc and learner programs through a sandbox:
+    - *Linux / Docker:* `backend/sandbox/kodlearn-jail.c`, a setuid launcher. It runs the command as the `kodlearn-run` user with limits on memory (256 MB for a run), processes (128 in all), CPU time (10 s), file size (8 MB) and open files. no_new_privs and seccomp block sockets, io_uring, ptrace, bpf, namespaces and leaving the process group. The launcher collects and kills everything a run forked.
+    - *macOS:* `sandbox-exec`, so local development is protected too.
+    - *Neither available:* production refuses to run code.
+  - **Secrets:** they reach the image as environment variables (`FIREBASE_SERVICE_ACCOUNT`), which only the server's own user can read.
+  - **Tests:** `backend/test/sandbox.test.js` tries to read a private file, `#include` it, open a socket, write outside the folder, fork 1000 processes, take 4 GB and write a huge file. In the Docker image (Linux, real GCC) 623 tests pass and 1 macOS-only check is skipped; on macOS 621 pass and the 3 Linux-only limit checks are skipped.
+  - *Not covered:*
+    - A program can still write elsewhere in the container's `/tmp`; a size-limited tmpfs mount on the host would close that.
+    - The "no sandbox" message is in English only.
+    - The hosting platform must allow setuid binaries and seccomp. Docker does by default; check this on the chosen host.
 
 ### Phase 1: Compiler error help
 - When a run fails to compile, the editor and lesson runners show, under gcc's message, a short plain-language explanation and a link to the lesson card that teaches the fix ("You probably forgot a `;` at the end of line 4 → *What is C?*, card 8: Something is missing").

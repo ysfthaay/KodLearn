@@ -17,7 +17,9 @@ const _hasGemini = !!(
 console.log(`🤖 AI provider: Gemini  |  key loaded: ${_hasGemini ? 'yes' : 'NO (check .env)'}`);
 
 const codeRoutes = require('./routes/code');
-const { createWorkspace, compile, programEnv, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const { createWorkspace, compile, programEnv, runCommand, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const sandbox = require('./services/sandbox');
+console.log(`🔒 Code sandbox: ${sandbox.MODE}${sandbox.unavailableReason() ? ' (runs disabled: no sandbox in production)' : ''}`);
 const { verifyToken } = require('./middleware/auth');
 const { language, pickLanguage, t } = require('./i18n');
 
@@ -92,7 +94,8 @@ wss.on('connection', (ws) => {
       return;
     }
 
-    const proc = spawn(wsp.bin, [], { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'], env: programEnv(wsp) });
+    const cmd = runCommand(wsp);
+    const proc = spawn(cmd.file, cmd.args, { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'], env: programEnv(wsp) });
     child = proc;
     send({ type: 'started' });
 

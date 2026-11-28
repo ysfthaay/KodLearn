@@ -2,7 +2,7 @@ const { execFile } = require('child_process');
 const { t } = require('../i18n');
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
+const sandbox = require('./sandbox');
 
 // Shared by the batch runner below (POST /run) and the interactive WebSocket
 // runner in server.js, so both compile and run user code the same way.
@@ -34,8 +34,7 @@ __attribute__((constructor)) static void kodlearn_unbuffer(void) {
  * running need. Never the server's own process.env, which holds secrets
  * (the Gemini key from .env), so `getenv("GEMINI_API_KEY")` in a learner's
  * program finds nothing. HOME and TMPDIR point into the run's workspace.
- * This is not a sandbox: until runs are isolated (README: Docker / nsjail),
- * a program can still read files the server's user can read.
+ * On top of this, gcc and the program run in a sandbox (./sandbox.js).
  */
 function programEnv(workspace) {
   const env = {
@@ -57,11 +56,11 @@ function programEnv(workspace) {
  * never touch the backend's own folder or collide with other runs.
  */
 function createWorkspace(code) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kodlearn-'));
-  fs.writeFileSync(path.join(dir, 'main.c'), code);
-  fs.writeFileSync(path.join(dir, '.kodlearn_shim.c'), UNBUFFER_SHIM);
-  for (const [name, content] of Object.entries(SEED_FILES)) {
+  const dir = sandbox.makeWorkspaceDir();
+  const files = { 'main.c': code, '.kodlearn_shim.c': UNBUFFER_SHIM, ...SEED_FILES };
+  for (const [name, content] of Object.entries(files)) {
     fs.writeFileSync(path.join(dir, name), content);
+    sandbox.shareFile(path.join(dir, name));
   }
   return {
     dir,
@@ -77,9 +76,13 @@ function createWorkspace(code) {
  */
 function compile(workspace) {
   return new Promise((resolve) => {
+    const refused = sandbox.unavailableReason();
+    if (refused) return resolve({ ok: false, output: refused });
+    const cc = sandbox.compilerCommand(['main.c', '.kodlearn_shim.c', '-o', 'main', '-lm']);
+    const cmd = sandbox.wrap('compile', cc.file, cc.args, workspace.dir);
     execFile(
-      'gcc',
-      ['main.c', '.kodlearn_shim.c', '-o', 'main', '-lm'],
+      cmd.file,
+      cmd.args,
       { cwd: workspace.dir, timeout: COMPILE_TIMEOUT_MS, env: programEnv(workspace) },
       (err, stdout, stderr) => {
         if (!err) return resolve({ ok: true });
@@ -87,6 +90,11 @@ function compile(workspace) {
       },
     );
   });
+}
+
+/** The sandboxed command that runs the compiled program (also used by the WebSocket runner). */
+function runCommand(workspace) {
+  return sandbox.wrap('run', workspace.bin, [], workspace.dir);
 }
 
 const runCode = async (code, stdin = '', lang = 'tr') => {
@@ -98,9 +106,10 @@ const runCode = async (code, stdin = '', lang = 'tr') => {
     }
 
     return await new Promise((resolve) => {
+      const cmd = runCommand(workspace);
       const child = execFile(
-        workspace.bin,
-        [],
+        cmd.file,
+        cmd.args,
         { cwd: workspace.dir, timeout: RUN_TIMEOUT_MS, maxBuffer: MAX_OUTPUT_BYTES, env: programEnv(workspace) },
         (runErr, stdout, stderr) => {
           if (runErr && runErr.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
@@ -124,4 +133,4 @@ const runCode = async (code, stdin = '', lang = 'tr') => {
   }
 };
 
-module.exports = { runCode, createWorkspace, compile, programEnv, RUN_TIMEOUT_MS };
+module.exports = { runCode, createWorkspace, compile, programEnv, runCommand, RUN_TIMEOUT_MS };
