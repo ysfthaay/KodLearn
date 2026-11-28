@@ -17,7 +17,7 @@ const _hasGemini = !!(
 console.log(`🤖 AI provider: Gemini  |  key loaded: ${_hasGemini ? 'yes' : 'NO (check .env)'}`);
 
 const codeRoutes = require('./routes/code');
-const { createWorkspace, compile, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const { createWorkspace, compile, programEnv, RUN_TIMEOUT_MS } = require('./services/codeRunner');
 const { verifyToken } = require('./middleware/auth');
 const { language, pickLanguage, t } = require('./i18n');
 
@@ -92,7 +92,7 @@ wss.on('connection', (ws) => {
       return;
     }
 
-    const proc = spawn(wsp.bin, [], { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'] });
+    const proc = spawn(wsp.bin, [], { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'], env: programEnv(wsp) });
     child = proc;
     send({ type: 'started' });
 

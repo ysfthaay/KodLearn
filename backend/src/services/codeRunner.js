@@ -30,6 +30,28 @@ __attribute__((constructor)) static void kodlearn_unbuffer(void) {
 `;
 
 /**
+ * The environment gcc and the user's program get: only what compiling and
+ * running need. Never the server's own process.env, which holds secrets
+ * (the Gemini key from .env), so `getenv("GEMINI_API_KEY")` in a learner's
+ * program finds nothing. HOME and TMPDIR point into the run's workspace.
+ * This is not a sandbox: until runs are isolated (README: Docker / nsjail),
+ * a program can still read files the server's user can read.
+ */
+function programEnv(workspace) {
+  const env = {
+    PATH: process.env.PATH || '/usr/local/bin:/usr/bin:/bin',
+    HOME: workspace.dir,
+    TMPDIR: workspace.dir,
+    LANG: 'C.UTF-8',
+  };
+  // macOS: lets gcc (clang via xcrun) find the SDK; not secret.
+  for (const key of ['DEVELOPER_DIR', 'SDKROOT']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  return env;
+}
+
+/**
  * Creates a private temp directory holding main.c and the seed files.
  * Each run gets its own directory, so programs that write files (problem 29)
  * never touch the backend's own folder or collide with other runs.
@@ -58,7 +80,7 @@ function compile(workspace) {
     execFile(
       'gcc',
       ['main.c', '.kodlearn_shim.c', '-o', 'main', '-lm'],
-      { cwd: workspace.dir, timeout: COMPILE_TIMEOUT_MS },
+      { cwd: workspace.dir, timeout: COMPILE_TIMEOUT_MS, env: programEnv(workspace) },
       (err, stdout, stderr) => {
         if (!err) return resolve({ ok: true });
         resolve({ ok: false, output: `${stdout}${stderr}` || err.message });
@@ -79,7 +101,7 @@ const runCode = async (code, stdin = '', lang = 'tr') => {
       const child = execFile(
         workspace.bin,
         [],
-        { cwd: workspace.dir, timeout: RUN_TIMEOUT_MS, maxBuffer: MAX_OUTPUT_BYTES },
+        { cwd: workspace.dir, timeout: RUN_TIMEOUT_MS, maxBuffer: MAX_OUTPUT_BYTES, env: programEnv(workspace) },
         (runErr, stdout, stderr) => {
           if (runErr && runErr.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
             return resolve({ status: 'RUNTIME_ERROR', output: null, error: t(lang, 'outputTooLong') });
@@ -102,4 +124,4 @@ const runCode = async (code, stdin = '', lang = 'tr') => {
   }
 };
 
-module.exports = { runCode, createWorkspace, compile, RUN_TIMEOUT_MS };
+module.exports = { runCode, createWorkspace, compile, programEnv, RUN_TIMEOUT_MS };
