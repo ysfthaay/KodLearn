@@ -2020,4 +2020,71 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get errorHelpRawWarnings => 'Derleyici uyarıları';
+
+  @override
+  String get mistakesTitle => 'Hata defteri';
+
+  @override
+  String get mistakesSubtitle =>
+      'Zorlandığın yerler burada toplanır; konuyu açıp yeniden bakabilirsin. Bu defteri yalnızca sen görürsün.';
+
+  @override
+  String get mistakesCodeSection => 'Kodunda karşılaştıkların';
+
+  @override
+  String get mistakesQuestionsSection => 'Zorlandığın sorular';
+
+  @override
+  String get mistakesEmpty =>
+      'Defterin şimdilik boş. Bir soruda zorlandığında ya da kodun derlenmediğinde burada not alınır.';
+
+  @override
+  String get mistakesOff =>
+      'Hata defteri kapalı, yeni bir şey not edilmiyor. Ayarlar\'daki \"Hata defteri\" ile açabilirsin.';
+
+  @override
+  String get mistakesGotIt => 'Anladım';
+
+  @override
+  String get mistakesClear => 'Defteri temizle';
+
+  @override
+  String get mistakesClearConfirm =>
+      'Defterdeki her şey silinsin mi? Bu geri alınamaz.';
+
+  @override
+  String get mistakesClearYes => 'Temizle';
+
+  @override
+  String get mistakesInDeck => 'Tekrar kartlarında';
+
+  @override
+  String mistakesSeen(String date) {
+    return 'Son: $date';
+  }
+
+  @override
+  String get mistakesTypeQuiz => 'Soru';
+
+  @override
+  String get mistakesTypePredict => 'Tahmin';
+
+  @override
+  String get mistakesTypeFillGap => 'Boşluk doldurma';
+
+  @override
+  String get mistakesTypeSpotBug => 'Hatayı bul';
+
+  @override
+  String get mistakesTypeChallenge => 'Kendin dene';
+
+  @override
+  String get mistakesLink => 'Hata defterim';
+
+  @override
+  String get setMistakeNotebook => 'Hata defteri';
+
+  @override
+  String get setMistakeNotebookDesc =>
+      'Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir.';
 }

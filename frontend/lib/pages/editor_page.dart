@@ -30,6 +30,7 @@ import '../widgets/c_syntax.dart';
 import '../data/lessons.dart';
 import '../data/error_help.dart';
 import '../widgets/error_help_panel.dart';
+import '../services/mistake_store.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -604,6 +605,7 @@ class _EditorPageState extends State<EditorPage> {
           setState(() => _warnings = '${data['data']}');
         } else if (type == 'help') {
           final items = ErrorHelp.listFromJson(data['items']);
+          MistakeStoreScope.recorderOf(context)?.errors(items);
           setState(() {
             _help = items;
             // The help knows the real line of a missing `;` (gcc points at

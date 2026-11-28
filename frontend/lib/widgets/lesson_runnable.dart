@@ -40,6 +40,12 @@ class LessonRunnable extends StatefulWidget {
   /// Called after a run finishes: the learner tried it (lesson completion).
   final VoidCallback? onTried;
 
+  /// For a challenge: whether each finished run printed the expected output.
+  final ValueChanged<bool>? onChallengeRun;
+
+  /// The compiler help of a run (Phase 1), for the mistakes notebook.
+  final ValueChanged<List<ErrorHelp>>? onHelp;
+
   const LessonRunnable({
     super.key,
     required this.code,
@@ -47,6 +53,8 @@ class LessonRunnable extends StatefulWidget {
     required this.edits,
     this.goal,
     this.onTried,
+    this.onChallengeRun,
+    this.onHelp,
   });
 
   @override
@@ -124,7 +132,16 @@ class _LessonRunnableState extends State<LessonRunnable> {
             _status = _sawOutput ? _Status.done : (_errors.isEmpty ? _Status.unavailable : _Status.compileError);
         }
       });
-      if (event is RunDone) widget.onTried?.call();
+      if (event is RunHelp) widget.onHelp?.call(event.items);
+      if (event is RunDone) {
+        widget.onTried?.call();
+        final goal = widget.goal;
+        if (goal != null && _status != _Status.unavailable) {
+          widget.onChallengeRun?.call(
+            _status == _Status.done && !OutputDiff.compare(goal.expectedOutput, _output).hasDifferences,
+          );
+        }
+      }
     });
   }
 

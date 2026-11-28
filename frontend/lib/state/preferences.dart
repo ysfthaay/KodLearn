@@ -65,6 +65,7 @@ const Map<String, PreferenceSpec> kPreferenceSpecs = {
   'showLeaderboard': PreferenceSpec(true),
   'hideMeFromLeaderboard': PreferenceSpec(false),
   'reviewDeck': PreferenceSpec(true), // on by default (lessons decision 5)
+  'mistakeNotebook': PreferenceSpec(true), // private notebook (next steps, Phase 2)
 
   // Reading
   'readAloud': PreferenceSpec(false),
@@ -219,6 +220,7 @@ class AppPreferences {
   bool get showLeaderboard => get('showLeaderboard') as bool;
   bool get hideMeFromLeaderboard => get('hideMeFromLeaderboard') as bool;
   bool get reviewDeck => get('reviewDeck') as bool;
+  bool get mistakeNotebook => get('mistakeNotebook') as bool;
 
   /// Koda's style, sent with every Koda request: {tone, length}.
   Map<String, String> get kodaStyle => {

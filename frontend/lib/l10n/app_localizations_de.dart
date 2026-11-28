@@ -2100,4 +2100,71 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get errorHelpRawWarnings => 'Compiler-Warnungen';
+
+  @override
+  String get mistakesTitle => 'Fehlerheft';
+
+  @override
+  String get mistakesSubtitle =>
+      'Hier sammeln sich die Stellen, die dir schwergefallen sind; du kannst das Thema öffnen und noch einmal hinsehen. Nur du siehst dieses Heft.';
+
+  @override
+  String get mistakesCodeSection => 'In deinem Code';
+
+  @override
+  String get mistakesQuestionsSection => 'Knifflige Fragen';
+
+  @override
+  String get mistakesEmpty =>
+      'Dein Heft ist noch leer. Wenn dir eine Frage schwerfällt oder dein Code sich nicht kompilieren lässt, wird es hier notiert.';
+
+  @override
+  String get mistakesOff =>
+      'Das Fehlerheft ist aus, es wird nichts Neues notiert. Du kannst es in den Einstellungen unter „Fehlerheft“ einschalten.';
+
+  @override
+  String get mistakesGotIt => 'Verstanden';
+
+  @override
+  String get mistakesClear => 'Heft leeren';
+
+  @override
+  String get mistakesClearConfirm =>
+      'Alles im Heft löschen? Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String get mistakesClearYes => 'Leeren';
+
+  @override
+  String get mistakesInDeck => 'In deinen Wiederholungskarten';
+
+  @override
+  String mistakesSeen(String date) {
+    return 'Zuletzt: $date';
+  }
+
+  @override
+  String get mistakesTypeQuiz => 'Frage';
+
+  @override
+  String get mistakesTypePredict => 'Vorhersage';
+
+  @override
+  String get mistakesTypeFillGap => 'Lücken füllen';
+
+  @override
+  String get mistakesTypeSpotBug => 'Finde den Fehler';
+
+  @override
+  String get mistakesTypeChallenge => 'Probier es selbst';
+
+  @override
+  String get mistakesLink => 'Mein Fehlerheft';
+
+  @override
+  String get setMistakeNotebook => 'Fehlerheft';
+
+  @override
+  String get setMistakeNotebookDesc =>
+      'Notiere deine falschen ersten Antworten, schwierige Aufgaben und Compilerfehler in deinem Code in einem Heft, das nur du siehst. Was oft vorkommt, kommt zu deinen Wiederholungskarten.';
 }

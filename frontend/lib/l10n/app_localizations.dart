@@ -3573,6 +3573,126 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Derleyici uyarıları'**
   String get errorHelpRawWarnings;
+
+  /// No description provided for @mistakesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata defteri'**
+  String get mistakesTitle;
+
+  /// No description provided for @mistakesSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorlandığın yerler burada toplanır; konuyu açıp yeniden bakabilirsin. Bu defteri yalnızca sen görürsün.'**
+  String get mistakesSubtitle;
+
+  /// No description provided for @mistakesCodeSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodunda karşılaştıkların'**
+  String get mistakesCodeSection;
+
+  /// No description provided for @mistakesQuestionsSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorlandığın sorular'**
+  String get mistakesQuestionsSection;
+
+  /// No description provided for @mistakesEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Defterin şimdilik boş. Bir soruda zorlandığında ya da kodun derlenmediğinde burada not alınır.'**
+  String get mistakesEmpty;
+
+  /// No description provided for @mistakesOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata defteri kapalı, yeni bir şey not edilmiyor. Ayarlar\'daki \"Hata defteri\" ile açabilirsin.'**
+  String get mistakesOff;
+
+  /// No description provided for @mistakesGotIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anladım'**
+  String get mistakesGotIt;
+
+  /// No description provided for @mistakesClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Defteri temizle'**
+  String get mistakesClear;
+
+  /// No description provided for @mistakesClearConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Defterdeki her şey silinsin mi? Bu geri alınamaz.'**
+  String get mistakesClearConfirm;
+
+  /// No description provided for @mistakesClearYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get mistakesClearYes;
+
+  /// No description provided for @mistakesInDeck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar kartlarında'**
+  String get mistakesInDeck;
+
+  /// No description provided for @mistakesSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son: {date}'**
+  String mistakesSeen(String date);
+
+  /// No description provided for @mistakesTypeQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru'**
+  String get mistakesTypeQuiz;
+
+  /// No description provided for @mistakesTypePredict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmin'**
+  String get mistakesTypePredict;
+
+  /// No description provided for @mistakesTypeFillGap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boşluk doldurma'**
+  String get mistakesTypeFillGap;
+
+  /// No description provided for @mistakesTypeSpotBug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatayı bul'**
+  String get mistakesTypeSpotBug;
+
+  /// No description provided for @mistakesTypeChallenge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendin dene'**
+  String get mistakesTypeChallenge;
+
+  /// No description provided for @mistakesLink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata defterim'**
+  String get mistakesLink;
+
+  /// No description provided for @setMistakeNotebook.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata defteri'**
+  String get setMistakeNotebook;
+
+  /// No description provided for @setMistakeNotebookDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir.'**
+  String get setMistakeNotebookDesc;
 }
 
 class _AppLocalizationsDelegate

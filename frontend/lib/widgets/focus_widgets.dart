@@ -31,6 +31,10 @@ String formatShortDate(BuildContext context, DateTime d) {
   return '${DateFormat.MMMd(locale).format(d)}, ${DateFormat.Hm(locale).format(d)}';
 }
 
+/// Just the day, in the app's language: 26 Kas / Nov 26.
+String formatShortDay(BuildContext context, DateTime d) =>
+    DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag()).format(d);
+
 class NextStepCard extends StatelessWidget {
   /// Null when every reachable problem is solved.
   final CourseProblem? problem;

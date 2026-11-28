@@ -2085,4 +2085,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorHelpRawWarnings => 'Compiler warnings';
+
+  @override
+  String get mistakesTitle => 'Mistakes notebook';
+
+  @override
+  String get mistakesSubtitle =>
+      'The places you found tricky collect here, so you can open the topic and look again. Only you can see this notebook.';
+
+  @override
+  String get mistakesCodeSection => 'In your code';
+
+  @override
+  String get mistakesQuestionsSection => 'Tricky questions';
+
+  @override
+  String get mistakesEmpty =>
+      'Your notebook is empty for now. When a question is tricky or your code doesn\'t compile, it\'s noted here.';
+
+  @override
+  String get mistakesOff =>
+      'The mistakes notebook is off, so nothing new is noted. You can turn it on with \"Mistakes notebook\" in Settings.';
+
+  @override
+  String get mistakesGotIt => 'Got it';
+
+  @override
+  String get mistakesClear => 'Clear the notebook';
+
+  @override
+  String get mistakesClearConfirm =>
+      'Delete everything in the notebook? This can\'t be undone.';
+
+  @override
+  String get mistakesClearYes => 'Clear';
+
+  @override
+  String get mistakesInDeck => 'In your review cards';
+
+  @override
+  String mistakesSeen(String date) {
+    return 'Last: $date';
+  }
+
+  @override
+  String get mistakesTypeQuiz => 'Question';
+
+  @override
+  String get mistakesTypePredict => 'Prediction';
+
+  @override
+  String get mistakesTypeFillGap => 'Fill the gaps';
+
+  @override
+  String get mistakesTypeSpotBug => 'Spot the bug';
+
+  @override
+  String get mistakesTypeChallenge => 'Try it yourself';
+
+  @override
+  String get mistakesLink => 'My mistakes notebook';
+
+  @override
+  String get setMistakeNotebook => 'Mistakes notebook';
+
+  @override
+  String get setMistakeNotebookDesc =>
+      'Note your wrong first answers, the tasks you found hard and the compiler errors in your code in a notebook only you can see. Ones that come up often are added to your review cards.';
 }

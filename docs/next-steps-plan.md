@@ -2,7 +2,7 @@
 
 **Goal:** build on what makes KodLearn different (content checked against real gcc, calm and accessible design) with seven new ideas: help with compiler errors, a personal mistakes notebook, card insights, generated practice that is guaranteed correct, running C in the browser, tracing the learner's own code, and a classroom mode.
 
-**Status:** Phases 0–1 done (2026-11-28); Phases 2–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
+**Status:** Phases 0–2 done (2026-11-28); Phases 3–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
 
 ---
 
@@ -86,7 +86,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
     - In the browser, a lesson example with a removed `;` showed the right help, and its link opened the right card. That check turned up a bug: a link into the lesson already open (`?card=` changing) didn't move it. It's fixed with `LessonPlayer.linkedCard`.
   - *Not checked in the browser:* the editor. Running there records a session on the learner's account; it shares the panel and WebSocket handling with the lesson runner, which was checked.
 
-### Phase 2: Mistakes notebook ("Hata defteri")
+### Phase 2: Mistakes notebook ("Hata defteri") ✅
 - A private page listing the learner's own mistakes: wrong first answers to predictions and quizzes, challenges that took several tries, and the error kinds from Phase 1 they hit more than once. Each entry links to the card that helps.
 - Mistakes feed the review deck: a card answered wrongly comes back sooner (it already does), and an error kind hit three times adds its lesson card to the deck.
 - **How:**
@@ -95,6 +95,20 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - "Clear notebook" deletes it.
 - **Calm by design:** no counts on the dashboard, no "you made 12 mistakes"; the page is reachable from the review page and the profile.
 - *Size:* S–M.
+- *Done (2026-11-28):*
+  - **Data:** `frontend/lib/logic/mistakes.dart` (entries, ids, room for at most 250, the deck items) and `services/mistake_store.dart` (Firestore store, `MistakeRecorder`, `MistakeStoreScope`). Entries:
+    - `card:<topic>_<card>_<block>`: a wrong first answer (quiz, predict, fill the gap, spot the bug) or a challenge after three runs that don't pass.
+    - `err:<kind>`: a Phase 1 error kind, counted, with the last name and header.
+  - **Recording:** the lesson player notes wrong first answers, challenge struggles and compiler help kinds; the editor notes its compiler help kinds. Nothing is noted with the setting "Hata defteri" (Lower the pressure) off; it's on by default.
+  - **Page:** `/mistakes` lists "In your code" and "Tricky questions", newest first, with the day, a link to the card, "Got it" and "Clear the notebook" (asks first). It has no counts. Reachable from the review page and the profile.
+  - **Review deck:** the notebook's questions come first: wrong answers (even in unfinished lessons) and, once an error kind comes up three times, the questions on its card.
+    - 8 of the 18 kinds have such a card: unclosed quote or `{`, missing `#include` or `main`, int to pointer, format mismatch, `=` in a condition, uninitialized.
+    - The other 10 link to cards with only spot-the-bug or text; the notebook lists them but adds nothing to the deck.
+    - The dashboard's "cards ready" count includes the notebook.
+  - **Rules:** `firestore.rules` allows `mistakes` (owner only, at most 260 entries); deployed 2026-11-28.
+  - **Checks:**
+    - `test/mistakes_test.dart`: entries, room, deck items, the recorder, recording in a real lesson player (wrong first answer only, nothing when off, a challenge after three misses, help kinds), the page (sections, no counts, the day only, Got it, clear with confirm, off note), and all three languages on a phone with large text.
+    - In the browser: a wrong quiz answer and a missing `;` were saved and listed; clearing emptied it again.
 
 ### Phase 3: Card insights
 - Find the cards that confuse people, from anonymous aggregate data.

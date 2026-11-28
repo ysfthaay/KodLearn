@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/error_help.dart';
 import '../data/lessons.dart';
 import '../data/problems.dart';
 import '../l10n/languages.dart';
+import '../logic/mistakes.dart';
+import '../services/mistake_store.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
@@ -86,6 +89,31 @@ class _LessonPlayerState extends State<LessonPlayer> {
   void _markTried(String key) {
     if (mounted && _tried.add(key)) setState(() {});
   }
+
+  // The mistakes notebook (docs/next-steps-plan.md, Phase 2): only the first
+  // answer to each question in this visit counts, like in the review deck.
+  final _answered = <String>{};
+  final _challengeMisses = <String, int>{};
+
+  void _noteAnswer(int card, int block, LessonBlock b, bool right) {
+    if (!_answered.add('$card:$block') || right) return;
+    final type = mistakeTypeOf(b);
+    if (type != null) MistakeStoreScope.recorderOf(context)?.card(widget.topicId, card, block, type);
+  }
+
+  /// A challenge goes in the notebook after three runs that don't pass.
+  void _noteChallengeRun(int card, int block, bool passed) {
+    final key = '$card:$block';
+    if (passed || _answered.contains(key)) return;
+    final misses = (_challengeMisses[key] ?? 0) + 1;
+    _challengeMisses[key] = misses;
+    if (misses >= 3) {
+      _answered.add(key);
+      MistakeStoreScope.recorderOf(context)?.card(widget.topicId, card, block, MistakeType.challenge);
+    }
+  }
+
+  void _noteHelp(List<ErrorHelp> help) => MistakeStoreScope.recorderOf(context)?.errors(help);
 
   /// Blocks the learner has to try before the lesson counts as finished.
   static bool _isExercise(LessonBlock b) =>
@@ -320,19 +348,30 @@ class _LessonPlayerState extends State<LessonPlayer> {
             child: switch (b) {
               TextBlock(:final text) => LessonText(text, highlight: partIn(starts[i], lessonParagraphs(text).length)),
               CodeBlock(:final code) => LessonCode(code),
-              RunnableBlock(:final code) =>
-                LessonRunnable(code: code, editKey: '$c:$i', edits: _edits, onTried: () => _markTried('$c:$i')),
+              RunnableBlock(:final code) => LessonRunnable(
+                  code: code,
+                  editKey: '$c:$i',
+                  edits: _edits,
+                  onTried: () => _markTried('$c:$i'),
+                  onHelp: _noteHelp,
+                ),
               ChallengeBlock(:final goal, :final code, :final expectedOutput) => LessonRunnable(
                   code: code,
                   editKey: '$c:$i',
                   edits: _edits,
                   goal: LessonGoal(goal: goal, expectedOutput: expectedOutput),
                   onTried: () => _markTried('$c:$i'),
+                  onChallengeRun: (passed) => _noteChallengeRun(c, i, passed),
+                  onHelp: _noteHelp,
                 ),
-              final PredictBlock b => LessonPredict(b, onTried: () => _markTried('$c:$i')),
-              final QuizBlock b => LessonQuiz(b, onTried: () => _markTried('$c:$i')),
-              final FillGapBlock b => LessonFillGap(b, onTried: () => _markTried('$c:$i')),
-              final SpotBugBlock b => LessonSpotBug(b, onTried: () => _markTried('$c:$i')),
+              final PredictBlock b =>
+                LessonPredict(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
+              final QuizBlock b =>
+                LessonQuiz(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
+              final FillGapBlock b =>
+                LessonFillGap(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
+              final SpotBugBlock b =>
+                LessonSpotBug(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
               SimplerBlock(:final text) => LessonSimpler(text),
               final TraceBlock b => LessonTrace(b, onTried: () => _markTried('$c:$i')),
               final PrintfBenchBlock b => LessonPrintfBench(b),

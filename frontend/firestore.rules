@@ -40,6 +40,14 @@ service cloud.firestore {
         || (d.reviewDeck is map && d.reviewDeck.size() <= 400);
     }
 
+    // The mistakes notebook (docs/next-steps-plan.md, Phase 2): the
+    // learner's own wrong answers and compiler error kinds, private to them.
+    // The app keeps at most 250 entries.
+    function validMistakes(d) {
+      return !('mistakes' in d)
+        || (d.mistakes is map && d.mistakes.size() <= 260);
+    }
+
     // A new doc may only carry starting values for progress fields.
     function isFreshProfile(d) {
       return d.keys().hasOnly(clientFields())
@@ -54,10 +62,11 @@ service cloud.firestore {
       allow create: if isOwner(uid) && isFreshProfile(request.resource.data);
       allow update: if isOwner(uid)
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['name', 'surname', 'onboardingCompleted', 'preferences', 'lessonProgress', 'reviewDeck'])
+             .hasOnly(['name', 'surname', 'onboardingCompleted', 'preferences', 'lessonProgress', 'reviewDeck', 'mistakes'])
         && validPreferences(request.resource.data)
         && validLessonProgress(request.resource.data)
-        && validReviewDeck(request.resource.data);
+        && validReviewDeck(request.resource.data)
+        && validMistakes(request.resource.data);
 
       // Editor autosave drafts.
       match /editorSessions/{problemId} {

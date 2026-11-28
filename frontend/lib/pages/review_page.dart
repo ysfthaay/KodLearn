@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import '../data/course_content.dart';
 import '../data/lessons.dart';
 import '../l10n/languages.dart';
+import '../logic/mistakes.dart';
 import '../logic/review_deck.dart';
+import '../services/mistake_store.dart';
+import '../state/preferences.dart';
 import '../services/review_store.dart';
 import '../theme/kod_palette.dart';
 import '../widgets/kodlearn_page.dart';
@@ -39,11 +42,16 @@ class _ReviewPageState extends State<ReviewPage> {
   }
 
   Future<void> _load() async {
+    final useNotebook = PreferencesScope.of(context).mistakeNotebook;
+    final notebook = MistakeStoreScope.storeOf(context).store;
     final (:finished, :deck) = await ReviewStoreScope.of(context).load();
+    // The mistakes notebook adds its questions (Phase 2 of
+    // docs/next-steps-plan.md), first.
+    final mistakes = useNotebook ? await notebook.load() : const <String, MistakeEntry>{};
     if (!mounted) return;
     setState(() {
       _deck = deck;
-      _items = dueItems(reviewItems(finished), deck, _today);
+      _items = dueItems(deckItems(finished, mistakes), deck, _today);
     });
   }
 
@@ -79,6 +87,9 @@ class _ReviewPageState extends State<ReviewPage> {
         leading: const BannerIconTile(icon: Icons.replay_rounded),
         title: l.reviewTitle,
         subtitle: l.reviewSubtitle,
+        actions: [
+          BannerButton(icon: Icons.menu_book_rounded, label: l.mistakesLink, onPressed: () => context.go('/mistakes')),
+        ],
       ),
       panel: (scrollable) => ContentPanel(
         title: l.reviewTitle,

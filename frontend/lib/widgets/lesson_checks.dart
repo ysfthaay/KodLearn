@@ -594,7 +594,10 @@ class LessonSpotBug extends StatefulWidget {
   final SpotBugBlock block;
   /// Called once the learner has tried it (lesson completion, see LessonPlayer).
   final VoidCallback? onTried;
-  const LessonSpotBug(this.block, {super.key, this.onTried});
+
+  /// Each tap: whether it was the line with the bug.
+  final ValueChanged<bool>? onResult;
+  const LessonSpotBug(this.block, {super.key, this.onTried, this.onResult});
 
   @override
   State<LessonSpotBug> createState() => _LessonSpotBugState();
@@ -625,6 +628,7 @@ class _LessonSpotBugState extends State<LessonSpotBug> {
       }
     });
     widget.onTried?.call();
+    widget.onResult?.call(line == widget.block.bugLine);
   }
 
   void _move(int delta) {
