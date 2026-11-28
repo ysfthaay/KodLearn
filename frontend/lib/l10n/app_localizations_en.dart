@@ -2065,4 +2065,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setReviewDeckDesc =>
       'Bring questions from finished lessons back on the dashboard a few days later.';
+
+  @override
+  String get errorHelpTitle => 'What might be wrong?';
+
+  @override
+  String get errorHelpWarningTitle =>
+      'The program ran, but the compiler noticed something';
+
+  @override
+  String errorHelpLine(int line) {
+    return 'Line $line';
+  }
+
+  @override
+  String errorHelpOpenCard(String title) {
+    return 'Open the lesson: $title';
+  }
+
+  @override
+  String get errorHelpRawWarnings => 'Compiler warnings';
 }

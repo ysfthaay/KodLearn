@@ -244,7 +244,7 @@ class _LessonPredictState extends State<LessonPredict> {
           started = true;
         case RunOutput(:final text):
           out += text;
-        case RunError():
+        case RunError() || RunWarning() || RunHelp():
           break;
         case RunDone():
           if (!mounted) return;

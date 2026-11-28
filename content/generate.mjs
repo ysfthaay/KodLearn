@@ -20,6 +20,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { LESSON_LANGUAGES, loadLessons, writeLessonsDart, writeLessonsServer, writeLessonsReview } from './lessons.mjs';
+import { loadErrorHelp, writeErrorHelp } from './errors.mjs';
 import { GLOSSARY_LANGUAGES, loadGlossary, checkGlossaryLinks, writeGlossaryDart, writeGlossaryReview } from './glossary.mjs';
 
 const require = createRequire(import.meta.url);
@@ -246,3 +247,7 @@ for (const lang of GLOSSARY_LANGUAGES) writeGlossaryDart(lang, glossary[lang]);
 writeGlossaryReview(glossary);
 console.log(`glossary: ok (${Object.keys(glossary.tr).length})`);
 console.log(`lessons: ok (${Object.keys(lessons.tr).length})`);
+
+// ── Compiler error help ─────────────────────────────────────────────────────
+writeErrorHelp(loadErrorHelp(lessons));
+console.log('error help: ok');

@@ -2000,4 +2000,24 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get setReviewDeckDesc =>
       'Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster.';
+
+  @override
+  String get errorHelpTitle => 'Ne olmuş olabilir?';
+
+  @override
+  String get errorHelpWarningTitle =>
+      'Program çalıştı, ama derleyici bir şey fark etti';
+
+  @override
+  String errorHelpLine(int line) {
+    return 'Satır $line';
+  }
+
+  @override
+  String errorHelpOpenCard(String title) {
+    return 'Konuyu aç: $title';
+  }
+
+  @override
+  String get errorHelpRawWarnings => 'Derleyici uyarıları';
 }

@@ -573,5 +573,10 @@
   "reviewDone": "Das war's für heute. Diese Karten kommen in ein paar Tagen wieder.",
   "reviewNothing": "Gerade gibt es nichts zu wiederholen. Wenn du eine Lektion abschließt, kommen ihre Fragen hierher zurück.",
   "setReviewDeck": "Wiederholungskarten",
-  "setReviewDeckDesc": "Fragen aus abgeschlossenen Lektionen ein paar Tage später auf dem Dashboard wieder zeigen."
+  "setReviewDeckDesc": "Fragen aus abgeschlossenen Lektionen ein paar Tage später auf dem Dashboard wieder zeigen.",
+  "errorHelpTitle": "Was könnte los sein?",
+  "errorHelpWarningTitle": "Das Programm lief, aber dem Compiler ist etwas aufgefallen",
+  "errorHelpLine": "Zeile {line}",
+  "errorHelpOpenCard": "Zur Lektion: {title}",
+  "errorHelpRawWarnings": "Compiler-Warnungen"
 }

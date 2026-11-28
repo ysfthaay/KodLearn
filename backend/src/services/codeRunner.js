@@ -3,6 +3,7 @@ const { t } = require('../i18n');
 const fs = require('fs');
 const path = require('path');
 const sandbox = require('./sandbox');
+const { errorHelp } = require('./errorHelp');
 
 // Shared by the batch runner below (POST /run) and the interactive WebSocket
 // runner in server.js, so both compile and run user code the same way.
@@ -64,6 +65,7 @@ function createWorkspace(code) {
   }
   return {
     dir,
+    code,
     bin: path.join(dir, 'main'),
     cleanup: () => fs.rm(dir, { recursive: true, force: true }, () => {}),
   };
@@ -73,20 +75,28 @@ function createWorkspace(code) {
  * Compiles main.c (plus the unbuffer shim) in the workspace. Paths are relative to the workspace so
  * errors read `main.c:7:13: error: ...` instead of a long temp path.
  * `-lm` links the math library (problem 28 uses sqrt/pow).
+ * The warnings catch mistakes that compile but go wrong: a printf/scanf
+ * type that doesn't match (or a missing & in scanf), `=` in a condition, a
+ * variable used before it has a value, a function that may not return one.
+ * `help` explains the errors and warnings (./errorHelp.js, Phase 1).
  */
+const WARNINGS = ['-Wformat', '-Wparentheses', '-Wuninitialized', '-Wreturn-type'];
+
 function compile(workspace) {
   return new Promise((resolve) => {
     const refused = sandbox.unavailableReason();
-    if (refused) return resolve({ ok: false, output: refused });
-    const cc = sandbox.compilerCommand(['main.c', '.kodlearn_shim.c', '-o', 'main', '-lm']);
+    if (refused) return resolve({ ok: false, output: refused, help: [] });
+    const cc = sandbox.compilerCommand([...WARNINGS, 'main.c', '.kodlearn_shim.c', '-o', 'main', '-lm']);
     const cmd = sandbox.wrap('compile', cc.file, cc.args, workspace.dir);
     execFile(
       cmd.file,
       cmd.args,
       { cwd: workspace.dir, timeout: COMPILE_TIMEOUT_MS, env: programEnv(workspace) },
       (err, stdout, stderr) => {
-        if (!err) return resolve({ ok: true });
-        resolve({ ok: false, output: `${stdout}${stderr}` || err.message });
+        const output = `${stdout}${stderr}`;
+        const help = errorHelp(output, workspace.code, !err);
+        if (!err) return resolve({ ok: true, warnings: output.trim() ? output : null, help });
+        resolve({ ok: false, output: output || err.message, help });
       },
     );
   });
@@ -102,10 +112,14 @@ const runCode = async (code, stdin = '', lang = 'tr') => {
   try {
     const compiled = await compile(workspace);
     if (!compiled.ok) {
-      return { status: 'COMPILE_ERROR', output: null, error: compiled.output };
+      return { status: 'COMPILE_ERROR', output: null, error: compiled.output, help: compiled.help };
     }
 
-    return await new Promise((resolve) => {
+    // Warnings and their help go with every result: a warning often
+    // explains a wrong output or a crash.
+    const extra = { warnings: compiled.warnings, help: compiled.help };
+    return await new Promise((finish) => {
+      const resolve = (result) => finish({ ...result, ...extra });
       const cmd = runCommand(workspace);
       const child = execFile(
         cmd.file,

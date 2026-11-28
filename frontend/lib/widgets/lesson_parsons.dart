@@ -177,6 +177,9 @@ class _LessonParsonsState extends State<LessonParsons> {
             _output = '${_output ?? ''}$text';
           case RunError(:final text):
             _errors += text;
+          // The puzzle's own hints guide the learner here.
+          case RunWarning() || RunHelp():
+            break;
           case RunDone():
             _running = false;
         }

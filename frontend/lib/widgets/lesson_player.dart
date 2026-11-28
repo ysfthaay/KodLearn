@@ -40,6 +40,11 @@ class LessonPlayer extends StatefulWidget {
   final String topicId;
   final Lesson lesson;
   final int initialCard;
+
+  /// A card a link asked for (`/context/<topic>?card=n`). When it changes
+  /// while the lesson is open (a link into the same lesson, such as the
+  /// compiler error help's), the player jumps there.
+  final int? linkedCard;
   final ValueChanged<int>? onCardChanged;
   final Future<LessonCompletion?> Function()? onFinished;
   final VoidCallback? onPractice;
@@ -53,6 +58,7 @@ class LessonPlayer extends StatefulWidget {
     required this.topicId,
     required this.lesson,
     this.initialCard = 0,
+    this.linkedCard,
     this.onCardChanged,
     this.onFinished,
     this.onPractice,
@@ -114,6 +120,11 @@ class _LessonPlayerState extends State<LessonPlayer> {
     // Saved progress can arrive after the first frame.
     if (old.initialCard != widget.initialCard && _index == old.initialCard.clamp(0, _cardCount - 1)) {
       _index = widget.initialCard.clamp(0, _cardCount - 1);
+    }
+    final linked = widget.linkedCard;
+    if (linked != null && linked != old.linkedCard) {
+      _index = linked.clamp(0, _cardCount - 1);
+      widget.onCardChanged?.call(_index);
     }
   }
 

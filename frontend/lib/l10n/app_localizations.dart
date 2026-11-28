@@ -3543,6 +3543,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster.'**
   String get setReviewDeckDesc;
+
+  /// No description provided for @errorHelpTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne olmuş olabilir?'**
+  String get errorHelpTitle;
+
+  /// No description provided for @errorHelpWarningTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Program çalıştı, ama derleyici bir şey fark etti'**
+  String get errorHelpWarningTitle;
+
+  /// No description provided for @errorHelpLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır {line}'**
+  String errorHelpLine(int line);
+
+  /// No description provided for @errorHelpOpenCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuyu aç: {title}'**
+  String errorHelpOpenCard(String title);
+
+  /// No description provided for @errorHelpRawWarnings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derleyici uyarıları'**
+  String get errorHelpRawWarnings;
 }
 
 class _AppLocalizationsDelegate

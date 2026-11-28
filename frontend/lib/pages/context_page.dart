@@ -194,6 +194,7 @@ class _LessonSectionState extends State<_LessonSection> {
       topicId: widget.topicId,
       lesson: widget.lesson,
       initialCard: _startCard,
+      linkedCard: widget.card,
       onCardChanged: (card) => saveLessonCard(widget.topicId, card),
       onFinished: () async {
         final result = await completeLesson(widget.topicId);

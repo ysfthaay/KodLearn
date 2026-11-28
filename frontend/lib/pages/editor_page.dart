@@ -28,6 +28,8 @@ import '../l10n/languages.dart';
 import '../data/content_translation.dart';
 import '../widgets/c_syntax.dart';
 import '../data/lessons.dart';
+import '../data/error_help.dart';
+import '../widgets/error_help_panel.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -121,6 +123,11 @@ class _EditorPageState extends State<EditorPage> {
   // code ends the sequence, so the label is refreshed when this flips.
   bool _hintButtonContinues = false;
   int _errorLine = 0;
+  // What the compile errors or warnings probably mean (Phase 1 of
+  // docs/next-steps-plan.md), kept apart from the terminal text because the
+  // server sends them before the program starts and 'started' clears it.
+  List<ErrorHelp> _help = const [];
+  String? _warnings;
   // Must match TextField fontSize * height in the code area. Keep them in
   // lock-step so the highlight band lines up exactly with the row glyphs.
   static const double _kCodeFontSize = 14.0;
@@ -557,6 +564,8 @@ class _EditorPageState extends State<EditorPage> {
       _accuracy = 0;
       _completed = false;
       _errorLine = 0; // stale highlight from previous hint no longer relevant
+      _help = const [];
+      _warnings = null;
       _phase = RunPhase.running;
       _outcome = null;
     });
@@ -591,6 +600,17 @@ class _EditorPageState extends State<EditorPage> {
             }
           });
           _scrollTerminalToBottom();
+        } else if (type == 'warning') {
+          setState(() => _warnings = '${data['data']}');
+        } else if (type == 'help') {
+          final items = ErrorHelp.listFromJson(data['items']);
+          setState(() {
+            _help = items;
+            // The help knows the real line of a missing `;` (gcc points at
+            // the next one); warnings don't paint the error band.
+            final first = items.where((h) => !h.warning && h.line != null).firstOrNull;
+            if (first != null) _errorLine = first.line!;
+          });
         } else if (type == 'started') {
           setState(() => _terminalOutput = '');
         } else if (type == 'done') {
@@ -1291,7 +1311,7 @@ class _EditorPageState extends State<EditorPage> {
                                       child: SingleChildScrollView(
                                         controller: _terminalScrollController,
                                         padding: const EdgeInsets.all(16),
-                                        child: _terminalOutput.isEmpty && !_isRunning
+                                        child: _terminalOutput.isEmpty && !_isRunning && _help.isEmpty && _warnings == null
                                             ? RichText(
                                                 text: TextSpan(
                                                   style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
@@ -1346,6 +1366,8 @@ class _EditorPageState extends State<EditorPage> {
                                                         )
                                                       else if (lastLine.isNotEmpty)
                                                         Text(lastLine, style: const TextStyle(color: Colors.white, fontFamily: 'monospace', fontSize: 13, height: 1.5)),
+                                                      if (!_isRunning && (_help.isNotEmpty || _warnings != null))
+                                                        ErrorHelpPanel(items: _help, warnings: _warnings),
                                                     ],
                                                   );
                                                 },

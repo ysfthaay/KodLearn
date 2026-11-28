@@ -2,7 +2,7 @@
 
 **Goal:** build on what makes KodLearn different (content checked against real gcc, calm and accessible design) with seven new ideas: help with compiler errors, a personal mistakes notebook, card insights, generated practice that is guaranteed correct, running C in the browser, tracing the learner's own code, and a classroom mode.
 
-**Status:** Phase 0 done (2026-11-28); Phases 1–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
+**Status:** Phases 0–1 done (2026-11-28); Phases 2–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
 
 ---
 
@@ -58,7 +58,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
     - The "no sandbox" message is in English only.
     - The hosting platform must allow setuid binaries and seccomp. Docker does by default; check this on the chosen host.
 
-### Phase 1: Compiler error help
+### Phase 1: Compiler error help ✅
 - When a run fails to compile, the editor and lesson runners show, under gcc's message, a short plain-language explanation and a link to the lesson card that teaches the fix ("You probably forgot a `;` at the end of line 4 → *What is C?*, card 8: Something is missing").
 - **How:**
   - `content/errors.mjs` holds about 15–20 error kinds, each with a pattern for gcc's message, an explanation in three languages and the card that covers it. For example: missing `;`, undeclared name, missing `&` in `scanf`, `int` vs `int *`, missing `#include`, missing `return`, wrong format specifier (`-Wformat`), assignment in `if`.
@@ -69,6 +69,22 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - Each kind's card must exist (the generator checks it, like refreshers).
   - The spot-the-bug lessons already contain many of these mistakes, so they double as test cases.
 - *Size:* S.
+- *Done (2026-11-28):*
+  - **Kinds:** `content/errors.mjs` lists 18 kinds, each with gcc and clang patterns and a lesson card. The texts in three languages are in `content/errors/<lang>.json`, for review in `docs/translations/errors.md`.
+  - **Generator:** checks every card link and placeholder, then writes `backend/src/data/error-help.json` and `frontend/lib/data/l10n/error_help_<lang>.dart`.
+  - **Server:** `backend/src/services/errorHelp.js` classifies the compiler output into at most three items, `{kind, line, name?, header?, warning?}`:
+    - It moves a missing `;` back to the line it belongs to.
+    - It tells a missing `#include` (it knows which header) from a misspelled function.
+    - It tells a missing `&` in `scanf` from a `printf` type mismatch.
+    - When the code doesn't compile, it ignores side-effect warnings.
+  - **Warnings:** compiling adds `-Wformat -Wparentheses -Wuninitialized -Wreturn-type` (not `-Wall`, so lesson examples stay quiet).
+  - **Delivery:** results carry `help` and `warnings`; the WebSocket sends `warning` and `help` messages, which older apps ignore.
+  - **App:** `ErrorHelpPanel` shows under the output in runnable lesson code and in the editor's terminal: the line, a short title, the explanation and "Open the lesson". The editor's error band uses the help's line.
+  - **Checks:**
+    - `backend/test/error-help.test.js` compiles 24 broken programs with the real compiler and checks the kind and line. Every lesson example compiles without warnings. Both pass with Apple clang on macOS and GCC 12 in the Docker image.
+    - App tests cover the texts in every language, the card links, the panel on a phone with large text, the link, and the lesson runner.
+    - In the browser, a lesson example with a removed `;` showed the right help, and its link opened the right card. That check turned up a bug: a link into the lesson already open (`?card=` changing) didn't move it. It's fixed with `LessonPlayer.linkedCard`.
+  - *Not checked in the browser:* the editor. Running there records a session on the learner's account; it shares the panel and WebSocket handling with the lesson runner, which was checked.
 
 ### Phase 2: Mistakes notebook ("Hata defteri")
 - A private page listing the learner's own mistakes: wrong first answers to predictions and quizzes, challenges that took several tries, and the error kinds from Phase 1 they hit more than once. Each entry links to the card that helps.

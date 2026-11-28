@@ -573,5 +573,10 @@
   "reviewDone": "That's all for today. These cards will come back in a few days.",
   "reviewNothing": "Nothing to review right now. When you finish a lesson, its questions come back here.",
   "setReviewDeck": "Review cards",
-  "setReviewDeckDesc": "Bring questions from finished lessons back on the dashboard a few days later."
+  "setReviewDeckDesc": "Bring questions from finished lessons back on the dashboard a few days later.",
+  "errorHelpTitle": "What might be wrong?",
+  "errorHelpWarningTitle": "The program ran, but the compiler noticed something",
+  "errorHelpLine": "Line {line}",
+  "errorHelpOpenCard": "Open the lesson: {title}",
+  "errorHelpRawWarnings": "Compiler warnings"
 }

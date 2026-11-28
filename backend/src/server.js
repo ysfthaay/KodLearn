@@ -87,6 +87,11 @@ wss.on('connection', (ws) => {
     // Another run started or the socket closed while we were compiling.
     if (workspace !== wsp) return;
 
+    // Help for the compile errors or warnings (Phase 1); older apps ignore
+    // these message types.
+    if (compiled.ok && compiled.warnings) send({ type: 'warning', data: compiled.warnings });
+    if (compiled.help.length) send({ type: 'help', items: compiled.help });
+
     if (!compiled.ok) {
       send({ type: 'error', data: compiled.output });
       send({ type: 'done' });

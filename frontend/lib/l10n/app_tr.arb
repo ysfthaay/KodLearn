@@ -1335,5 +1335,12 @@
   "reviewDone": "Bugünlük bu kadar. Bu kartlar birkaç gün sonra yeniden gelecek.",
   "reviewNothing": "Şu an tekrar edilecek kart yok. Bir dersi bitirdiğinde soruları burada yeniden görürsün.",
   "setReviewDeck": "Tekrar kartları",
-  "setReviewDeckDesc": "Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster."
+  "setReviewDeckDesc": "Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster.",
+  "errorHelpTitle": "Ne olmuş olabilir?",
+  "errorHelpWarningTitle": "Program çalıştı, ama derleyici bir şey fark etti",
+  "errorHelpLine": "Satır {line}",
+  "@errorHelpLine": {"placeholders": {"line": {"type": "int"}}},
+  "errorHelpOpenCard": "Konuyu aç: {title}",
+  "@errorHelpOpenCard": {"placeholders": {"title": {"type": "String"}}},
+  "errorHelpRawWarnings": "Derleyici uyarıları"
 }
