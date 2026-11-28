@@ -17,4 +17,9 @@ function lessonExists(topicId) {
   return typeof topicId === 'string' && Object.prototype.hasOwnProperty.call(topics, topicId);
 }
 
-module.exports = { LESSON_POINTS, lessonExists };
+/** How many cards a lesson has (0 for an unknown topic). */
+function cardCount(topicId) {
+  return lessonExists(topicId) ? Number(topics[topicId].cards) || 0 : 0;
+}
+
+module.exports = { LESSON_POINTS, lessonExists, cardCount };

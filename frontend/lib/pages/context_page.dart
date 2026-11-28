@@ -13,6 +13,7 @@ import '../data/lessons.dart';
 import '../services/lesson_progress.dart';
 import '../services/review_store.dart';
 import '../widgets/lesson_player.dart';
+import '../widgets/insights_consent.dart';
 
 // Design tokens — kept in sync with the rest of the app.
 Color get _kAccent => kod.accent;
@@ -201,6 +202,8 @@ class _LessonSectionState extends State<_LessonSection> {
         if (result != null && context.mounted && PreferencesScope.of(context).reviewDeck) {
           unawaited(addLessonToReviewDeck(ReviewStoreScope.of(context), widget.topicId));
         }
+        // Card insights: asked once, after the first finished lesson.
+        if (context.mounted && PreferencesScope.of(context).shareInsights == 'ask') await askToShareInsights(context);
         return result;
       },
       onPractice: () => context.go('/dashboard'),

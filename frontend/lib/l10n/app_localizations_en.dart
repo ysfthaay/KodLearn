@@ -2152,4 +2152,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setMistakeNotebookDesc =>
       'Note your wrong first answers, the tasks you found hard and the compiler errors in your code in a notebook only you can see. Ones that come up often are added to your review cards.';
+
+  @override
+  String get insightsAskTitle => 'Help make the lessons better?';
+
+  @override
+  String get insightsAskBody =>
+      'To find the cards that confuse people, may we count what happens on the cards, anonymously? Only numbers are sent: how often a card is opened, whether the first answer was right or wrong, whether it was skipped, whether \"Explain it differently\" or a hint was used, and roughly how long you stayed on it.';
+
+  @override
+  String get insightsAskWhat =>
+      'Your name, email, answers, code and who you are are never sent. You can change this any time in Settings.';
+
+  @override
+  String get insightsAskYes => 'Yes, share';
+
+  @override
+  String get insightsAskNo => 'Don\'t share';
+
+  @override
+  String get setShareInsights => 'Anonymous counts for lesson cards';
+
+  @override
+  String get setShareInsightsDesc =>
+      'Count, anonymously, how often cards are opened, whether the first answer was right or wrong, and whether they were skipped. Who you are, your answers and your code are never sent.';
+
+  @override
+  String get insightsChoiceYes => 'Share';
+
+  @override
+  String get insightsChoiceNo => 'Don\'t share';
+
+  @override
+  String get insightsChoiceAsk => 'Ask me later';
+
+  @override
+  String get privacyTitle => 'Privacy notice';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String get privacyRead => 'Read the privacy notice';
+
+  @override
+  String get privacyBeforeSignUp =>
+      'Before you sign up: how your data is processed';
 }

@@ -2167,4 +2167,52 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get setMistakeNotebookDesc =>
       'Notiere deine falschen ersten Antworten, schwierige Aufgaben und Compilerfehler in deinem Code in einem Heft, das nur du siehst. Was oft vorkommt, kommt zu deinen Wiederholungskarten.';
+
+  @override
+  String get insightsAskTitle => 'Die Lektionen gemeinsam verbessern?';
+
+  @override
+  String get insightsAskBody =>
+      'Um die Karten zu finden, die verwirren, dürfen wir anonym zählen, was auf den Karten passiert? Es werden nur Zahlen gesendet: wie oft eine Karte geöffnet wird, ob die erste Antwort richtig oder falsch war, ob sie übersprungen wurde, ob „Anders erklären“ oder ein Tipp genutzt wurde und ungefähr wie lange du auf ihr warst.';
+
+  @override
+  String get insightsAskWhat =>
+      'Dein Name, deine E-Mail, deine Antworten, dein Code und wer du bist werden nie gesendet. Du kannst das jederzeit in den Einstellungen ändern.';
+
+  @override
+  String get insightsAskYes => 'Ja, teilen';
+
+  @override
+  String get insightsAskNo => 'Nicht teilen';
+
+  @override
+  String get setShareInsights => 'Anonyme Zahlen zu Lektionskarten';
+
+  @override
+  String get setShareInsightsDesc =>
+      'Zähle anonym, wie oft Karten geöffnet werden, ob die erste Antwort richtig oder falsch war und ob sie übersprungen wurden. Wer du bist, deine Antworten und dein Code werden nie gesendet.';
+
+  @override
+  String get insightsChoiceYes => 'Teilen';
+
+  @override
+  String get insightsChoiceNo => 'Nicht teilen';
+
+  @override
+  String get insightsChoiceAsk => 'Später fragen';
+
+  @override
+  String get privacyTitle => 'Datenschutzhinweis';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Zuletzt aktualisiert: $date';
+  }
+
+  @override
+  String get privacyRead => 'Datenschutzhinweis lesen';
+
+  @override
+  String get privacyBeforeSignUp =>
+      'Vor der Registrierung: wie deine Daten verarbeitet werden';
 }

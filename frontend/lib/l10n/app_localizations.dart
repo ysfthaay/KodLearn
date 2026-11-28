@@ -3693,6 +3693,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir.'**
   String get setMistakeNotebookDesc;
+
+  /// No description provided for @insightsAskTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersleri birlikte iyileştirelim mi?'**
+  String get insightsAskTitle;
+
+  /// No description provided for @insightsAskBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi kartların kafa karıştırdığını bulmak için, kartlarda ne olduğunu isimsiz olarak sayabilir miyiz? Sadece sayılar gider: bir kartın kaç kez açıldığı, ilk cevabın doğru mu yanlış mı olduğu, atlandığı, \"Farklı anlat\" ya da ipucu istendiği ve kartta yaklaşık ne kadar kalındığı.'**
+  String get insightsAskBody;
+
+  /// No description provided for @insightsAskWhat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın, e-postan, cevapların, kodun ve kim olduğun gönderilmez. Kararını Ayarlar\'da her zaman değiştirebilirsin.'**
+  String get insightsAskWhat;
+
+  /// No description provided for @insightsAskYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Evet, paylaş'**
+  String get insightsAskYes;
+
+  /// No description provided for @insightsAskNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşma'**
+  String get insightsAskNo;
+
+  /// No description provided for @setShareInsights.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders kartları için isimsiz sayılar'**
+  String get setShareInsights;
+
+  /// No description provided for @setShareInsightsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartların ne kadar açıldığını, ilk cevabın doğru mu yanlış mı olduğunu ve atlanıp atlanmadığını isimsiz olarak say. Kim olduğun, cevapların ya da kodun gönderilmez.'**
+  String get setShareInsightsDesc;
+
+  /// No description provided for @insightsChoiceYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get insightsChoiceYes;
+
+  /// No description provided for @insightsChoiceNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşma'**
+  String get insightsChoiceNo;
+
+  /// No description provided for @insightsChoiceAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra sor'**
+  String get insightsChoiceAsk;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aydınlatma metni'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyUpdated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son güncelleme: {date}'**
+  String privacyUpdated(String date);
+
+  /// No description provided for @privacyRead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aydınlatma metnini oku'**
+  String get privacyRead;
+
+  /// No description provided for @privacyBeforeSignUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt olmadan önce: verilerin nasıl işlenir?'**
+  String get privacyBeforeSignUp;
 }
 
 class _AppLocalizationsDelegate

@@ -66,6 +66,9 @@ const Map<String, PreferenceSpec> kPreferenceSpecs = {
   'hideMeFromLeaderboard': PreferenceSpec(false),
   'reviewDeck': PreferenceSpec(true), // on by default (lessons decision 5)
   'mistakeNotebook': PreferenceSpec(true), // private notebook (next steps, Phase 2)
+  // Anonymous card counts (next steps, Phase 3): asked once, after the
+  // first finished lesson; nothing is sent before a "yes".
+  'shareInsights': PreferenceSpec('ask', ['ask', 'yes', 'no']),
 
   // Reading
   'readAloud': PreferenceSpec(false),
@@ -221,6 +224,7 @@ class AppPreferences {
   bool get hideMeFromLeaderboard => get('hideMeFromLeaderboard') as bool;
   bool get reviewDeck => get('reviewDeck') as bool;
   bool get mistakeNotebook => get('mistakeNotebook') as bool;
+  String get shareInsights => get('shareInsights') as String;
 
   /// Koda's style, sent with every Koda request: {tone, length}.
   Map<String, String> get kodaStyle => {
@@ -343,6 +347,10 @@ final PreferencesController appPreferences = PreferencesController();
 class PreferencesScope extends InheritedNotifier<PreferencesController> {
   const PreferencesScope({super.key, required PreferencesController controller, required super.child})
       : super(notifier: controller);
+
+  /// The controller to change preferences with (the app's, outside tests).
+  static PreferencesController controllerOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<PreferencesScope>()?.notifier ?? appPreferences;
 
   static AppPreferences of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<PreferencesScope>()?.notifier?.prefs ??

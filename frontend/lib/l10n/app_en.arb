@@ -598,5 +598,19 @@
   "mistakesTypeChallenge": "Try it yourself",
   "mistakesLink": "My mistakes notebook",
   "setMistakeNotebook": "Mistakes notebook",
-  "setMistakeNotebookDesc": "Note your wrong first answers, the tasks you found hard and the compiler errors in your code in a notebook only you can see. Ones that come up often are added to your review cards."
+  "setMistakeNotebookDesc": "Note your wrong first answers, the tasks you found hard and the compiler errors in your code in a notebook only you can see. Ones that come up often are added to your review cards.",
+  "insightsAskTitle": "Help make the lessons better?",
+  "insightsAskBody": "To find the cards that confuse people, may we count what happens on the cards, anonymously? Only numbers are sent: how often a card is opened, whether the first answer was right or wrong, whether it was skipped, whether \"Explain it differently\" or a hint was used, and roughly how long you stayed on it.",
+  "insightsAskWhat": "Your name, email, answers, code and who you are are never sent. You can change this any time in Settings.",
+  "insightsAskYes": "Yes, share",
+  "insightsAskNo": "Don't share",
+  "setShareInsights": "Anonymous counts for lesson cards",
+  "setShareInsightsDesc": "Count, anonymously, how often cards are opened, whether the first answer was right or wrong, and whether they were skipped. Who you are, your answers and your code are never sent.",
+  "insightsChoiceYes": "Share",
+  "insightsChoiceNo": "Don't share",
+  "insightsChoiceAsk": "Ask me later",
+  "privacyTitle": "Privacy notice",
+  "privacyUpdated": "Last updated: {date}",
+  "privacyRead": "Read the privacy notice",
+  "privacyBeforeSignUp": "Before you sign up: how your data is processed"
 }

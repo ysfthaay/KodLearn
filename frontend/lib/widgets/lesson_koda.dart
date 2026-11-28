@@ -5,6 +5,7 @@ import '../services/lesson_koda.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'lesson_text.dart';
+import '../services/insights.dart';
 
 /// Koda's conversation about one card, kept by the player while the lesson
 /// is open so leaving the card doesn't lose it.
@@ -51,6 +52,7 @@ class _LessonKodaPanelState extends State<LessonKodaPanel> {
   Future<void> _send(String mode, {String question = ''}) async {
     final l = context.l10n;
     final call = LessonKodaScope.of(context);
+    CardInsights.note(context, mode == 'explain' ? 'explain' : 'ask');
     setState(() {
       _t.open = true;
       _waiting = true;

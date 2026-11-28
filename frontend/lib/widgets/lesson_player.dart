@@ -6,6 +6,7 @@ import '../data/lessons.dart';
 import '../data/problems.dart';
 import '../l10n/languages.dart';
 import '../logic/mistakes.dart';
+import '../services/insights.dart';
 import '../services/mistake_store.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
@@ -96,7 +97,9 @@ class _LessonPlayerState extends State<LessonPlayer> {
   final _challengeMisses = <String, int>{};
 
   void _noteAnswer(int card, int block, LessonBlock b, bool right) {
-    if (!_answered.add('$card:$block') || right) return;
+    if (!_answered.add('$card:$block')) return;
+    _count(card, right ? 'right' : 'wrong');
+    if (right) return;
     final type = mistakeTypeOf(b);
     if (type != null) MistakeStoreScope.recorderOf(context)?.card(widget.topicId, card, block, type);
   }
@@ -136,10 +139,52 @@ class _LessonPlayerState extends State<LessonPlayer> {
   int get _cardCount => widget.lesson.cards.length;
   bool get _atEnd => _index >= _cardCount;
 
+  // Card insights (docs/next-steps-plan.md, Phase 3), only with the
+  // learner's yes: kept from the last build, because dispose can't look up.
+  InsightsReporter? _insights;
+  int? _shownCard;
+  DateTime _shownAt = DateTime.now();
+
+  void _count(int card, String event) => _insights?.count(widget.topicId, card, event);
+
+  void _enterCard(int card) {
+    if (card >= _cardCount) return;
+    _shownCard = card;
+    _shownAt = DateTime.now();
+    _count(card, 'opened');
+  }
+
+  /// Time on the card left, and "skipped" when moving on past exercises
+  /// not tried.
+  void _leaveCard({bool forward = false}) {
+    final card = _shownCard;
+    if (card == null) return;
+    _shownCard = null;
+    _count(card, timeBucket(DateTime.now().difference(_shownAt)));
+    final untried = widget.lesson.cards[card].blocks.indexed.any((e) => _isExercise(e.$2) && !_tried.contains('$card:${e.$1}'));
+    if (forward && untried) _count(card, 'skipped');
+  }
+
   @override
   void initState() {
     super.initState();
     _index = widget.initialCard.clamp(0, _cardCount - 1);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final share = PreferencesScope.of(context).shareInsights == 'yes';
+    final first = _insights == null && _shownCard == null;
+    _insights = share ? InsightsScope.of(context) : null;
+    if (first && share) _enterCard(_index);
+  }
+
+  @override
+  void dispose() {
+    _leaveCard();
+    _insights?.flush();
+    super.dispose();
   }
 
   @override
@@ -154,10 +199,16 @@ class _LessonPlayerState extends State<LessonPlayer> {
       _index = linked.clamp(0, _cardCount - 1);
       widget.onCardChanged?.call(_index);
     }
+    if (_shownCard != null && _shownCard != _index) {
+      _leaveCard();
+      _enterCard(_index);
+    }
   }
 
   void _go(int index) {
     if (index < 0 || index > _cardCount || index == _index) return;
+    _leaveCard(forward: index > _index);
+    _enterCard(index);
     setState(() => _index = index);
     if (index < _cardCount) widget.onCardChanged?.call(index);
     if (index == _cardCount && _left.isEmpty) _finish();
@@ -309,6 +360,14 @@ class _LessonPlayerState extends State<LessonPlayer> {
 
   Widget _card(BuildContext context, LessonCard card) {
     final c = widget.lesson.cards.indexOf(card);
+    return CardInsights(
+      topicId: widget.topicId,
+      card: c,
+      child: _readAloudCard(context, card, c),
+    );
+  }
+
+  Widget _readAloudCard(BuildContext context, LessonCard card, int c) {
     return ValueListenableBuilder<String?>(
       valueListenable: ReadAloudSpeech.speakingId,
       builder: (context, speaking, _) => ValueListenableBuilder<int?>(

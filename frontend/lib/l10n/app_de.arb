@@ -598,5 +598,19 @@
   "mistakesTypeChallenge": "Probier es selbst",
   "mistakesLink": "Mein Fehlerheft",
   "setMistakeNotebook": "Fehlerheft",
-  "setMistakeNotebookDesc": "Notiere deine falschen ersten Antworten, schwierige Aufgaben und Compilerfehler in deinem Code in einem Heft, das nur du siehst. Was oft vorkommt, kommt zu deinen Wiederholungskarten."
+  "setMistakeNotebookDesc": "Notiere deine falschen ersten Antworten, schwierige Aufgaben und Compilerfehler in deinem Code in einem Heft, das nur du siehst. Was oft vorkommt, kommt zu deinen Wiederholungskarten.",
+  "insightsAskTitle": "Die Lektionen gemeinsam verbessern?",
+  "insightsAskBody": "Um die Karten zu finden, die verwirren, dürfen wir anonym zählen, was auf den Karten passiert? Es werden nur Zahlen gesendet: wie oft eine Karte geöffnet wird, ob die erste Antwort richtig oder falsch war, ob sie übersprungen wurde, ob „Anders erklären“ oder ein Tipp genutzt wurde und ungefähr wie lange du auf ihr warst.",
+  "insightsAskWhat": "Dein Name, deine E-Mail, deine Antworten, dein Code und wer du bist werden nie gesendet. Du kannst das jederzeit in den Einstellungen ändern.",
+  "insightsAskYes": "Ja, teilen",
+  "insightsAskNo": "Nicht teilen",
+  "setShareInsights": "Anonyme Zahlen zu Lektionskarten",
+  "setShareInsightsDesc": "Zähle anonym, wie oft Karten geöffnet werden, ob die erste Antwort richtig oder falsch war und ob sie übersprungen wurden. Wer du bist, deine Antworten und dein Code werden nie gesendet.",
+  "insightsChoiceYes": "Teilen",
+  "insightsChoiceNo": "Nicht teilen",
+  "insightsChoiceAsk": "Später fragen",
+  "privacyTitle": "Datenschutzhinweis",
+  "privacyUpdated": "Zuletzt aktualisiert: {date}",
+  "privacyRead": "Datenschutzhinweis lesen",
+  "privacyBeforeSignUp": "Vor der Registrierung: wie deine Daten verarbeitet werden"
 }

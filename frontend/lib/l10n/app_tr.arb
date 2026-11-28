@@ -1363,5 +1363,20 @@
   "mistakesTypeChallenge": "Kendin dene",
   "mistakesLink": "Hata defterim",
   "setMistakeNotebook": "Hata defteri",
-  "setMistakeNotebookDesc": "Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir."
+  "setMistakeNotebookDesc": "Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir.",
+  "insightsAskTitle": "Dersleri birlikte iyileştirelim mi?",
+  "insightsAskBody": "Hangi kartların kafa karıştırdığını bulmak için, kartlarda ne olduğunu isimsiz olarak sayabilir miyiz? Sadece sayılar gider: bir kartın kaç kez açıldığı, ilk cevabın doğru mu yanlış mı olduğu, atlandığı, \"Farklı anlat\" ya da ipucu istendiği ve kartta yaklaşık ne kadar kalındığı.",
+  "insightsAskWhat": "Adın, e-postan, cevapların, kodun ve kim olduğun gönderilmez. Kararını Ayarlar'da her zaman değiştirebilirsin.",
+  "insightsAskYes": "Evet, paylaş",
+  "insightsAskNo": "Paylaşma",
+  "setShareInsights": "Ders kartları için isimsiz sayılar",
+  "setShareInsightsDesc": "Kartların ne kadar açıldığını, ilk cevabın doğru mu yanlış mı olduğunu ve atlanıp atlanmadığını isimsiz olarak say. Kim olduğun, cevapların ya da kodun gönderilmez.",
+  "insightsChoiceYes": "Paylaş",
+  "insightsChoiceNo": "Paylaşma",
+  "insightsChoiceAsk": "Sonra sor",
+  "privacyTitle": "Aydınlatma metni",
+  "privacyUpdated": "Son güncelleme: {date}",
+  "@privacyUpdated": {"placeholders": {"date": {"type": "String"}}},
+  "privacyRead": "Aydınlatma metnini oku",
+  "privacyBeforeSignUp": "Kayıt olmadan önce: verilerin nasıl işlenir?"
 }

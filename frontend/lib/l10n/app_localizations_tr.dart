@@ -2087,4 +2087,52 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get setMistakeNotebookDesc =>
       'Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir.';
+
+  @override
+  String get insightsAskTitle => 'Dersleri birlikte iyileştirelim mi?';
+
+  @override
+  String get insightsAskBody =>
+      'Hangi kartların kafa karıştırdığını bulmak için, kartlarda ne olduğunu isimsiz olarak sayabilir miyiz? Sadece sayılar gider: bir kartın kaç kez açıldığı, ilk cevabın doğru mu yanlış mı olduğu, atlandığı, \"Farklı anlat\" ya da ipucu istendiği ve kartta yaklaşık ne kadar kalındığı.';
+
+  @override
+  String get insightsAskWhat =>
+      'Adın, e-postan, cevapların, kodun ve kim olduğun gönderilmez. Kararını Ayarlar\'da her zaman değiştirebilirsin.';
+
+  @override
+  String get insightsAskYes => 'Evet, paylaş';
+
+  @override
+  String get insightsAskNo => 'Paylaşma';
+
+  @override
+  String get setShareInsights => 'Ders kartları için isimsiz sayılar';
+
+  @override
+  String get setShareInsightsDesc =>
+      'Kartların ne kadar açıldığını, ilk cevabın doğru mu yanlış mı olduğunu ve atlanıp atlanmadığını isimsiz olarak say. Kim olduğun, cevapların ya da kodun gönderilmez.';
+
+  @override
+  String get insightsChoiceYes => 'Paylaş';
+
+  @override
+  String get insightsChoiceNo => 'Paylaşma';
+
+  @override
+  String get insightsChoiceAsk => 'Sonra sor';
+
+  @override
+  String get privacyTitle => 'Aydınlatma metni';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Son güncelleme: $date';
+  }
+
+  @override
+  String get privacyRead => 'Aydınlatma metnini oku';
+
+  @override
+  String get privacyBeforeSignUp =>
+      'Kayıt olmadan önce: verilerin nasıl işlenir?';
 }

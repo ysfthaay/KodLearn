@@ -2,7 +2,7 @@
 
 **Goal:** build on what makes KodLearn different (content checked against real gcc, calm and accessible design) with seven new ideas: help with compiler errors, a personal mistakes notebook, card insights, generated practice that is guaranteed correct, running C in the browser, tracing the learner's own code, and a classroom mode.
 
-**Status:** Phases 0–2 done (2026-11-28); Phases 3–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
+**Status:** Phases 0–3 done (2026-11-28); Phases 4–7 planned · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
 
 ---
 
@@ -110,7 +110,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
     - `test/mistakes_test.dart`: entries, room, deck items, the recorder, recording in a real lesson player (wrong first answer only, nothing when off, a challenge after three misses, help kinds), the page (sections, no counts, the day only, Got it, clear with confirm, off note), and all three languages on a phone with large text.
     - In the browser: a wrong quiz answer and a missing `;` were saved and listed; clearing emptied it again.
 
-### Phase 3: Card insights
+### Phase 3: Card insights ✅
 - Find the cards that confuse people, from anonymous aggregate data.
 - **Events:** card opened, time on card (bucketed), first answer right or wrong, skipped, "explain differently" pressed, hint used. Sent in batches to `POST /events` with no user id, only the topic, card, block, language and app version.
 - **Storage:** daily counters per card (`insights/{date}/{topicId_card}`), never raw events with identities.
@@ -120,6 +120,29 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
   - The privacy text says exactly what is counted.
   - Check KVKK (Turkish data protection law) requirements before turning it on.
 - *Size:* M.
+- *Done (2026-11-28):*
+  - **Consent:** decided: ask once.
+    - `shareInsights` is `ask` / `yes` / `no`. Nothing is counted or sent before a yes.
+    - The question (`widgets/insights_consent.dart`) comes after the first finished lesson and can't be dismissed by tapping outside. It says what is counted and what isn't.
+    - Settings → Lower the pressure has "Anonymous counts for lesson cards" (Share / Don't share / Ask me later).
+  - **App:** `services/insights.dart`.
+    - The lesson player counts `opened`, the first answer (`right` / `wrong`), `skipped` (leaving forward with exercises not tried) and time on the card in buckets (`t10`, `t30`, `t120`, `tlong`), never the exact time.
+    - "Explain it differently", "ask about this example" and fill-the-gap hints count through a per-card `CardInsights` scope.
+    - Counts are sent as one batch after 20 seconds or when the lesson closes; a failed send is dropped.
+  - **Server:** `POST /lesson/events` needs a signed-in learner, but the uid is only used for the rate limit (30 batches per 10 minutes) and never stored.
+    - `services/insights.js` keeps only real lessons, cards and events, caps each count at 50, and adds them to `insights/{YYYY-Www}/cards/{topic_card}`: per ISO week, with no day or language, so groups stay large (`docs/kvkk-review.md`).
+    - The Firestore rules don't open this collection to clients.
+  - **Report:** `cd backend && node scripts/insights.js [weeks] [top]` prints the cards ranked by wrong first answers, skips, "explain differently" and hints (`services/insightsReport.js`). Cards opened fewer than 10 times are left out.
+  - **Retention:** `node scripts/insights-cleanup.js --delete` deletes weeks older than 12 months; run it monthly.
+  - **KVKK:** reviewed in `docs/kvkk-review.md`. It led to the weekly counts, the retention script, the information notice (`/privacy`, linked from sign-up, Settings and the question) and full account deletion.
+  - **Checks:**
+    - Backend tests: what's kept, the per-card writes with no user in them, the report ranking.
+    - App tests: batching, buckets, a real lesson player counting the right events (and nothing while `ask` or `no`), the question saving yes or no, and the question in three languages on a phone with large text.
+    - Live, the route refuses requests without a valid sign-in.
+  - *Not checked:*
+    - The setting and the question weren't viewed in the browser; the dev servers running at the time had older code. The layout tests cover them.
+    - Nothing has been sent from a real browser yet: that needs a learner's yes.
+    - KVKK: the notice still needs the controller's details, and a lawyer should check the transfers abroad, under-18 learners and VERBİS (`docs/kvkk-review.md`).
 
 ### Phase 4: Verified practice generator
 - More practice without wrong answers: Koda (Gemini) writes variations of predict, spot-the-bug and fill-the-gap blocks, and only the ones gcc confirms are kept.
@@ -181,7 +204,7 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
 
 For each question, my recommendation comes first.
 
-1. **Card insights consent:** off until the learner agrees (one calm question after the first lesson), or on with an easy opt-out? → *Recommended: ask once; respect the answer.*
+1. **Card insights consent:** off until the learner agrees (one calm question after the first lesson), or on with an easy opt-out? → **Decided 2026-11-28: ask once; respect the answer.**
 2. **Generated practice:** offline with a spot-check only, or live later? → *Recommended: offline first; live only after Phase 0 and if the offline pass rate is high.*
 3. **Browser compiler:** decided by the Phase 5 spike, by download size and phone compile time.
 4. **Teacher view detail:** per-learner progress (who finished) or class aggregates only? → *Recommended: who finished an assignment, plus aggregates per card; no per-learner answers.*

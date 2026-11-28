@@ -12,6 +12,7 @@ const { computeStreak } = require('../services/streak');
 const { buildLeaders } = require('../services/leaderboard');
 const { t } = require('../i18n');
 const { LESSON_POINTS, lessonExists } = require('../data/lessons');
+const { cleanItems, recordInsights } = require('../services/insights');
 
 const POINTS_PER_PROBLEM = 10;
 
@@ -231,6 +232,24 @@ router.post('/lesson/complete', requireAuth, async (req, res) => {
     res.json({ newlyCompleted, points: newlyCompleted ? LESSON_POINTS : 0 });
   } catch (error) {
     console.error('Lesson hatası:', error);
+    res.status(500).json({ error: t(req.lang, 'serverError') });
+  }
+});
+
+// Card insights (docs/next-steps-plan.md, Phase 3): anonymous counts from
+// learners who agreed. The token only proves a real learner sent them; the
+// uid is used for the rate limit and never stored.
+const insightsAllowed = createLimiter({ max: 30, windowMs: 10 * 60 * 1000 });
+
+router.post('/lesson/events', requireAuth, async (req, res) => {
+  try {
+    const items = cleanItems(req.body);
+    if (!items) return res.status(400).json({ error: t(req.lang, 'invalidMessage') });
+    if (!insightsAllowed(req.user.uid)) return res.status(429).end();
+    if (items.length) await recordInsights(db, items);
+    res.status(204).end();
+  } catch (error) {
+    console.error('Insights hatası:', error);
     res.status(500).json({ error: t(req.lang, 'serverError') });
   }
 });

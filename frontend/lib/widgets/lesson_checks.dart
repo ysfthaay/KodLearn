@@ -13,6 +13,7 @@ import 'c_syntax.dart';
 import 'lesson_text.dart' show inlineSpans;
 import 'lesson_player.dart' show LessonCode;
 import 'tap_target.dart';
+import '../services/insights.dart';
 
 // Checks inside lessons (docs/lessons-plan.md, Phase 2). They give gentle,
 // specific feedback (amber, never red) and never block: the learner can
@@ -428,7 +429,10 @@ class _HintsState extends State<_Hints> {
           ),
         if (more)
           TextButton.icon(
-            onPressed: () => setState(() => _shown = oneByOne ? _shown + 1 : widget.hints.length),
+            onPressed: () {
+              CardInsights.note(context, 'hint');
+              setState(() => _shown = oneByOne ? _shown + 1 : widget.hints.length);
+            },
             icon: const Icon(Icons.lightbulb_outline_rounded, size: 16),
             label: Text(_shown == 0 ? l.lessonHint : l.lessonNextHint),
             style: TextButton.styleFrom(foregroundColor: kod.accent, visualDensity: VisualDensity.compact),
