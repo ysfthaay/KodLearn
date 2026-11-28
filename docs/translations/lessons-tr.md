@@ -2104,4 +2104,914 @@ int main() {
 
 ---
 
-**Total:** 14 lessons, 117 cards.
+## ch3-t1 · C ile Fonksiyonlara Giriş — *draft, waiting for review; English and German follow*
+
+### Kart 1: Neden fonksiyon?
+
+Bir [[function|fonksiyon]], adı olan bir kod parçasıdır. Bir kez yazarsın, istediğin kadar çağırırsın. `main` de bir fonksiyondur: program oradan başlar.
+
+Fonksiyonlar uzun programları küçük, anlaşılır parçalara böler.
+
+*Simpler explanation:* Fonksiyon bir tarif gibidir: "kek yap" dediğinde adımları tek tek söylemene gerek kalmaz; tarif zaten yazılıdır.
+
+### Kart 2: İlk fonksiyonun
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+void selamla() {
+    printf("Merhaba!\n");
+}
+
+int main() {
+    selamla();
+    selamla();
+    return 0;
+}
+```
+
+`void`, bu fonksiyonun bir değer döndürmediğini söyler. `selamla();` satırını bir kez daha ekleyip çalıştır.
+
+### Kart 3: Değer döndürmek
+
+Bir fonksiyon `return` ile bir değer geri verebilir. Parantez içindeki `int n` bir **parametredir**: çağırırken verdiğin değer ona yazılır.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int kare(int n) {
+    return n * n;
+}
+
+int main() {
+    int s = kare(4);
+    printf("%d\n", s);
+    return 0;
+}
+```
+
+### Kart 4: Çağrıyı izle
+
+`kare(4)` çağrılınca ne oluyor? Her fonksiyon çağrısı kendi değişkenleriyle gelir; `main` o sırada bekler.
+
+*Step through (5 steps):*
+
+1. line 8 — main(s=?) · `main` çalışıyor; `kare(4)` çağrılacak. `s` henüz bir değer almadı.
+2. line 4 — main(s=?) › kare(n=4) · `kare` çağrıldı: `n` 4 oldu. `main` bekliyor.
+3. line 8 — main(s=16) · `kare` 16 döndürdü; değer `s`'ye yazıldı. `kare`'nin `n`'i artık yok.
+4. line 9 — main(s=16) · prints `16↵`
+5. line 10 — main(s=16)
+
+```c
+#include <stdio.h>
+
+int kare(int n) {
+    return n * n;
+}
+
+int main() {
+    int s = kare(4);
+    printf("%d\n", s);
+    return 0;
+}
+```
+
+### Kart 5: İç içe çağrı
+
+Bir fonksiyonun sonucu başka bir çağrıya verilebilir. İçteki önce çalışır. Bu program ne yazar?
+
+*Predict:* output `12`
+
+Options: `6` · `12` · `9`
+
+```c
+#include <stdio.h>
+
+int ikiKati(int x) {
+    return x * 2;
+}
+
+int main() {
+    printf("%d\n", ikiKati(ikiKati(3)));
+    return 0;
+}
+```
+
+### Kart 6: void ne demek?
+
+*Quiz:* `void cizgiCiz()` diye tanımlanmış bir fonksiyon için hangisi doğru?
+
+- ✅ Bir değer döndürmez; yalnızca bir iş yapar. — Evet: `void` "boş" demektir; `return` ile bir değer vermez.
+- ◻️ 0 döndürür. — Hiçbir şey döndürmez; `int x = cizgiCiz();` yazmak hatadır.
+- ◻️ Hiç çağrılamaz. — Çağrılabilir: `cizgiCiz();` yazman yeterli.
+
+### Kart 7: Kendin dene
+
+*Challenge:* `kup` fonksiyonu bir sayının küpünü döndürsün. `kup(3)` için çıktı 27 olmalı.
+
+Expected output: `27`
+
+```c
+#include <stdio.h>
+
+int kup(int n) {
+    return n * n;
+}
+
+int main() {
+    printf("%d\n", kup(3));
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Fonksiyon: `dönüş_tipi ad(parametreler) { ... }`
+- `return değer;` sonucu geri verir; `void` fonksiyon bir şey döndürmez.
+- Her çağrının kendi değişkenleri vardır; çağrı bitince silinir.
+- İç içe çağrıda içteki önce çalışır.
+
+---
+
+## ch3-t2 · C ile Kullanıcı tanımlı fonksiyonlar — *draft, waiting for review; English and German follow*
+
+### Kart 1: Bir fonksiyonun parçaları
+
+```c
+int topla(int a, int b) {
+    return a + b;
+}
+```
+
+- `int`: dönüş tipi
+- `topla`: ad
+- `int a, int b`: parametreler
+- `{ ... }`: gövde
+
+Fonksiyonu `main`'den sonra yazmak istersen, önce bir **prototip** (bildirim) yazarsın: `int topla(int a, int b);`
+
+### Kart 2: Prototip
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int topla(int a, int b);
+
+int main() {
+    printf("%d\n", topla(2, 3));
+    return 0;
+}
+
+int topla(int a, int b) {
+    return a + b;
+}
+```
+
+Prototip satırını silip derlemeyi dene: derleyici `topla`'yı tanımadığını söyler.
+
+### Kart 3: Küçük olanı döndür
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int kucuk(int a, int b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+
+int main() {
+    printf("%d\n", kucuk(8, 3));
+    return 0;
+}
+```
+
+`return` çalıştığı anda fonksiyon biter; bu yüzden `else` gerekmiyor.
+
+### Kart 4: Bir kopya gider
+
+Fonksiyona bir değişken verdiğinde, değerinin **kopyası** gider. Bu program ne yazar?
+
+*Predict:* output `5`
+
+Options: `5` · `6` · `0`
+
+```c
+#include <stdio.h>
+
+void artir(int x) {
+    x = x + 1;
+}
+
+int main() {
+    int a = 5;
+    artir(a);
+    printf("%d\n", a);
+    return 0;
+}
+```
+
+### Kart 5: Kopyayı izle
+
+*Step through (5 steps):*
+
+1. line 8 — main(a=5) · `a` 5 ile oluşturuldu.
+2. line 3 — main(a=5) › artir(x=5) · `artir(a)`: `x`, `a`'nın kopyası olarak 5 aldı.
+3. line 4 — main(a=5) › artir(x=6) · `x` 6 oldu. `a` değişmedi: ikisi ayrı kutular.
+4. line 10 — main(a=5) · prints `5↵` · `artir` bitti, `x` silindi. `a` hâlâ 5.
+5. line 11 — main(a=5)
+
+```c
+#include <stdio.h>
+
+void artir(int x) {
+    x = x + 1;
+}
+
+int main() {
+    int a = 5;
+    artir(a);
+    printf("%d\n", a);
+    return 0;
+}
+```
+
+*Simpler explanation:* Arkadaşına ödevinin fotokopisini verirsin; o fotokopiye ne yazarsa yazsın, senin defterin değişmez.
+
+### Kart 6: İki katı değil
+
+`kare(5)` 25 yerine 10 veriyor. Hatalı satırı bul.
+
+*Spot the bug:* line 4 — `n * 2` sayının iki katıdır. Kare için sayıyı kendisiyle çarp: `n * n`.
+
+- line 8: Çağrı doğru: `kare`'ye 5 gönderiliyor.
+
+```c
+#include <stdio.h>
+
+int kare(int n) {
+    return n * 2;
+}
+
+int main() {
+    printf("%d\n", kare(5));
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `mutlak` fonksiyonu bir sayının mutlak değerini döndürsün. `mutlak(-7)` için çıktı 7 olmalı.
+
+Expected output: `7`
+
+```c
+#include <stdio.h>
+
+int mutlak(int n) {
+    return n;
+}
+
+int main() {
+    printf("%d\n", mutlak(-7));
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Dönüş tipi, ad, parametreler, gövde.
+- `main`'den sonra tanımlanan fonksiyon için önce prototip yaz.
+- Parametreler kopyadır: fonksiyon içindeki değişiklik çağıranın değişkenini değiştirmez.
+- `return` fonksiyonu hemen bitirir.
+
+---
+
+## ch3-t3 · C Fonksiyon Türleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Dört tür
+
+Fonksiyonlar, bir şey alıp almadıklarına ve bir şey döndürüp döndürmediklerine göre dört türlüdür:
+
+- Almaz, döndürmez: `void cizgi()`
+- Alır, döndürmez: `void yaz(int n)`
+- Almaz, döndürür: `int sansliSayi()`
+- Alır, döndürür: `int us(int taban, int kuvvet)`
+
+### Kart 2: Hepsi bir arada
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+void cizgi() {
+    printf("----------\n");
+}
+
+void yaz(int n) {
+    printf("Sayi: %d\n", n);
+}
+
+int sansliSayi() {
+    return 7;
+}
+
+int main() {
+    cizgi();
+    yaz(sansliSayi());
+    cizgi();
+    return 0;
+}
+```
+
+### Kart 3: Üs alma
+
+Bir döngüyle üs alan bir fonksiyon. `us(3, 2)` çağrısını adım adım izle.
+
+*Step through (6 steps):*
+
+1. line 12 — main() · `us(3, 2)` çağrılıyor.
+2. line 4 — main() › us(taban=3, kuvvet=2, sonuc=1) · `taban` 3, `kuvvet` 2. `sonuc` 1 ile başlar.
+3. line 6 — main() › us(taban=3, kuvvet=2, sonuc=3, i=0) · 1. tur: sonuc = 1 * 3.
+4. line 6 — main() › us(taban=3, kuvvet=2, sonuc=9, i=1) · 2. tur: sonuc = 3 * 3.
+5. line 8 — main() › us(taban=3, kuvvet=2, sonuc=9) · `i` 2 oldu; 2 < 2 yanlış. `sonuc` döndürülüyor.
+6. line 12 — main() · prints `9↵` · `us` 9 döndürdü; `printf` yazdı.
+
+```c
+#include <stdio.h>
+
+int us(int taban, int kuvvet) {
+    int sonuc = 1;
+    for (int i = 0; i < kuvvet; i++) {
+        sonuc *= taban;
+    }
+    return sonuc;
+}
+
+int main() {
+    printf("%d\n", us(3, 2));
+    return 0;
+}
+```
+
+### Kart 4: Hangi tür?
+
+*Quiz:* Bir sayı alıp ekrana o kadar yıldız çizen fonksiyon hangi türdür?
+
+- ✅ Alır, döndürmez: `void yildiz(int n)` — Evet: bir sayı alıyor, işi ekrana çizmek; geri bir değer vermesi gerekmiyor.
+- ◻️ Almaz, döndürür: `int yildiz()` — Kaç yıldız çizeceğini bilmesi için bir sayı alması gerekir.
+- ◻️ Alır, döndürür: `int yildiz(int n)` — Olabilir ama gereksiz: çizim için bir sonuç döndürmesi gerekmiyor.
+
+### Kart 5: Bölüm küsuratı
+
+*Predict:* output `3`
+
+Options: `3` · `3.5` · `4`
+
+```c
+#include <stdio.h>
+
+int yariyaBol(int n) {
+    return n / 2;
+}
+
+void yaz(int n) {
+    printf("%d\n", n);
+}
+
+int main() {
+    yaz(yariyaBol(7));
+    return 0;
+}
+```
+
+### Kart 6: Tipleri yaz
+
+İki fonksiyonun dönüş tiplerini yaz. Doğru olunca program 7 yazar.
+
+*Fill the gap:* answers `int`, `void`
+
+Hints: `topla` bir tam sayı döndürüyor. · `yazdir` yalnızca yazıyor, bir şey döndürmüyor.
+
+```c
+#include <stdio.h>
+
+___ topla(int a, int b) {
+    return a + b;
+}
+
+___ yazdir(int n) {
+    printf("%d\n", n);
+}
+
+int main() {
+    yazdir(topla(2, 5));
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `ortalama(4, 7)` ondalıklı sonucu döndürsün: çıktı 5.50 olmalı. (İpucu: tam sayı bölmesi.)
+
+Expected output: `5.50`
+
+```c
+#include <stdio.h>
+
+double ortalama(int a, int b) {
+    return (a + b) / 2;
+}
+
+int main() {
+    printf("%.2f\n", ortalama(4, 7));
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Fonksiyon bir şey alabilir (parametre) ve bir şey döndürebilir (`return`).
+- Döndürmeyenin tipi `void`'dur.
+- Ondalıklı sonuç döndürmek için `double` kullan ve tam sayı bölmesine dikkat et.
+
+---
+
+## ch3-t4 · C Özyineleme — *draft, waiting for review; English and German follow*
+
+### Kart 1: Kendini çağıran fonksiyon
+
+Bir fonksiyon kendini çağırabilir: buna **özyineleme** denir. Her çağrı problemi biraz küçültür. Sonunda bir **durma koşulu** gelir ve çağrılar geri döner.
+
+```c
+int topla(int n) {
+    if (n == 0) {
+        return 0;      // durma koşulu
+    }
+    return n + topla(n - 1);
+}
+```
+
+*Simpler explanation:* Matruşka bebekleri gibi: her bebeğin içinde daha küçük bir bebek var; en küçüğe gelince açmayı bırakırsın.
+
+### Kart 2: Geri sayım
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+void geriSay(int n) {
+    if (n == 0) {
+        printf("Kalkis!\n");
+        return;
+    }
+    printf("%d\n", n);
+    geriSay(n - 1);
+}
+
+int main() {
+    geriSay(3);
+    return 0;
+}
+```
+
+### Kart 3: Çağrı yığını
+
+Her çağrı yığına yeni bir kopya ekler ve bir sonrakini bekler. Durma koşuluna gelince kopyalar sırayla geri döner.
+
+*Step through (13 steps):*
+
+1. line 11 — main() · `topla(3)` çağrılıyor.
+2. line 4 — main() › topla(n=3) · n = 3: 3 == 0 yanlış.
+3. line 7 — main() › topla(n=3) · 3 + topla(2) hesaplanacak: önce `topla(2)` çağrılır; bu kopya bekler.
+4. line 4 — main() › topla(n=3) › topla(n=2) · Yeni bir kopya: n = 2.
+5. line 7 — main() › topla(n=3) › topla(n=2) · 2 + topla(1): bir kopya daha.
+6. line 4 — main() › topla(n=3) › topla(n=2) › topla(n=1) · n = 1.
+7. line 7 — main() › topla(n=3) › topla(n=2) › topla(n=1) · 1 + topla(0).
+8. line 4 — main() › topla(n=3) › topla(n=2) › topla(n=1) › topla(n=0) · n = 0: durma koşulu doğru.
+9. line 5 — main() › topla(n=3) › topla(n=2) › topla(n=1) › topla(n=0) · 0 döndürülür; artık çağrılar geri dönmeye başlar.
+10. line 7 — main() › topla(n=3) › topla(n=2) › topla(n=1) · 1 + 0 = 1 döndürülür.
+11. line 7 — main() › topla(n=3) › topla(n=2) · 2 + 1 = 3 döndürülür.
+12. line 7 — main() › topla(n=3) · 3 + 3 = 6 döndürülür.
+13. line 11 — main() · prints `6↵` · `topla(3)` 6 döndürdü.
+
+```c
+#include <stdio.h>
+
+int topla(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return n + topla(n - 1);
+}
+
+int main() {
+    printf("%d\n", topla(3));
+    return 0;
+}
+```
+
+### Kart 4: Ne yazılır?
+
+*Predict:* output `1↵2↵3`
+
+Options: `3↵2↵1` · `1↵2↵3` · `3`
+
+```c
+#include <stdio.h>
+
+void yaz(int n) {
+    if (n == 0) {
+        return;
+    }
+    yaz(n - 1);
+    printf("%d\n", n);
+}
+
+int main() {
+    yaz(3);
+    return 0;
+}
+```
+
+*Simpler explanation:* `printf` çağrıdan **sonra** geliyor: önce en derindeki çağrı (n = 1) yazar, sonra geri dönerken diğerleri.
+
+### Kart 5: Durmayan çağrı
+
+Bu program hiç bitmiyor (ya da çöküyor). Hatalı satırı bul.
+
+*Spot the bug:* line 4 — Durma koşulu yok: `topla` kendini sonsuza kadar çağırır. Bu satırdan önce `if (n == 0) { return 0; }` gerekir.
+
+- line 8: Çağrı doğru; sorun fonksiyonun içinde.
+
+```c
+#include <stdio.h>
+
+int topla(int n) {
+    return n + topla(n - 1);
+}
+
+int main() {
+    printf("%d\n", topla(3));
+    return 0;
+}
+```
+
+### Kart 6: Olmazsa olmaz
+
+*Quiz:* Her özyinelemeli fonksiyonda mutlaka ne olmalı?
+
+- ✅ Kendini çağırmadan döndüğü bir durma koşulu — Evet: yoksa çağrılar hiç bitmez ve program çöker.
+- ◻️ Bir döngü — Özyineleme döngünün yerini tutar; ayrıca döngü gerekmez.
+- ◻️ Global bir değişken — Gerekmez: her çağrının kendi parametreleri vardır.
+
+### Kart 7: Kendin dene
+
+*Challenge:* `us(taban, kuvvet)` özyinelemeyle üs alsın: `us(2, 10)` için çıktı 1024 olmalı.
+
+Expected output: `1024`
+
+```c
+#include <stdio.h>
+
+int us(int taban, int kuvvet) {
+    if (kuvvet == 0) {
+        return 1;
+    }
+    return taban + us(taban, kuvvet - 1);
+}
+
+int main() {
+    printf("%d\n", us(2, 10));
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Özyineleme: fonksiyon kendini daha küçük bir problemle çağırır.
+- Durma koşulu şart.
+- Her çağrı yığına kendi kopyasıyla eklenir; dönüşler ters sırada olur.
+
+*In your own words (Koda gives feedback):* Özyinelemede durma koşulu neden gerekli? Bir örnekle anlat.
+
+---
+
+## ch3-t5 · C Depolama Sınıfı — *draft, waiting for review; English and German follow*
+
+### Kart 1: Değişken nerede yaşar?
+
+Bir değişken tanımlandığı [[block|bloğun]] içinde yaşar:
+
+- **Yerel** değişken: bir fonksiyonun ya da bloğun içinde. Blok bitince silinir.
+- **Global** değişken: tüm fonksiyonların dışında. Program boyunca yaşar ve her yerden görülür.
+
+C'de dört depolama sınıfı vardır: `auto` (yerellerin varsayılanı), `static`, `extern` ve `register`.
+
+### Kart 2: Yerel ve global
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int sayac = 0;
+
+void artir() {
+    sayac++;
+}
+
+int main() {
+    artir();
+    artir();
+    printf("%d\n", sayac);
+    return 0;
+}
+```
+
+`sayac` global olduğu için `artir` onu değiştirebiliyor. Global değişkenleri az kullan: kimin değiştirdiğini izlemek zorlaşır.
+
+### Kart 3: static: hatırlayan yerel
+
+`static` yerel bir değişken yalnızca bir kez oluşturulur ve çağrılar arasında değerini korur.
+
+*Step through (7 steps):*
+
+1. line 10 — main() · `say()` ilk kez çağrılıyor.
+2. line 5 — main() › say(kez=1) · `static int kez = 0;` yalnızca bir kez çalışır; şimdi `kez` 1.
+3. line 6 — main() › say(kez=1) · prints `1. kez↵`
+4. line 11 — main() · `say()` bitti ama `kez` silinmedi; ikinci kez çağrılıyor.
+5. line 5 — main() › say(kez=2) · `kez` yeniden 0 olmadı: 1'den 2'ye çıktı.
+6. line 6 — main() › say(kez=2) · prints `2. kez↵`
+7. line 12 — main()
+
+```c
+#include <stdio.h>
+
+void say() {
+    static int kez = 0;
+    kez++;
+    printf("%d. kez\n", kez);
+}
+
+int main() {
+    say();
+    say();
+    return 0;
+}
+```
+
+### Kart 4: static mi değil mi?
+
+*Predict:* output `1 1 1 1 2 3`
+
+Options: `1 1 1 1 2 3` · `1 2 3 1 2 3` · `1 1 1 1 1 1`
+
+```c
+#include <stdio.h>
+
+void a() {
+    int x = 0;
+    x++;
+    printf("%d ", x);
+}
+
+void b() {
+    static int y = 0;
+    y++;
+    printf("%d ", y);
+}
+
+int main() {
+    a();
+    a();
+    a();
+    b();
+    b();
+    b();
+    printf("\n");
+    return 0;
+}
+```
+
+### Kart 5: Bloğun dışında
+
+Bu program derlenmiyor. Hatalı satırı bul.
+
+*Spot the bug:* line 8 — `sonuc` `if` bloğunun içinde tanımlandı ve blok bitince silindi. Dışarıda kullanmak için bloktan önce tanımla.
+
+- line 6: Burada `sonuc` tanımlanıyor; sorun onu nerede kullandığın.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int puan = 80;
+    if (puan > 50) {
+        int sonuc = 1;
+    }
+    printf("%d\n", sonuc);
+    return 0;
+}
+```
+
+### Kart 6: Aynı ad
+
+*Quiz:* Global bir `x` varken bir fonksiyonun içinde `int x = 3;` tanımlarsan, o fonksiyonda `x` hangisidir?
+
+- ✅ Yerel olan (3); global `x`'i gölgeler — Evet: en yakın tanım kazanır. Global `x` değişmeden kalır.
+- ◻️ Global olan — İçeride aynı adla yeni bir değişken tanımlayınca o kullanılır.
+- ◻️ Derleyici hata verir — Hata vermez ama kafa karıştırır; farklı adlar seçmek iyi bir alışkanlık.
+
+### Kart 7: Kendin dene
+
+*Challenge:* Her çağrıda bir sonraki bilet numarasını döndüren `bilet()` yaz: üç çağrı 1, 2, 3 yazsın.
+
+Expected output: `1↵2↵3`
+
+```c
+#include <stdio.h>
+
+int bilet() {
+    int no = 0;
+    no++;
+    return no;
+}
+
+int main() {
+    printf("%d\n", bilet());
+    printf("%d\n", bilet());
+    printf("%d\n", bilet());
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Yerel değişken bloğunda yaşar; blok bitince silinir.
+- Global değişken her yerden görülür; az kullan.
+- `static` yerel, çağrılar arasında değerini korur.
+- `extern` başka dosyadaki bir globali bildirir; `register` bugün pek kullanılmaz.
+
+---
+
+## ch3-t6 · C Fonksiyon Örnekleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Küçük parçalar
+
+İyi bir fonksiyon tek bir iş yapar ve adı o işi söyler: `asalMi`, `ortalama`, `buyukHarf`. Böylece `main` bir hikâye gibi okunur.
+
+### Kart 2: Asal sayılar
+
+`asalMi` 1 (doğru) ya da 0 (yanlış) döndürür. `main` onu bir döngüde kullanıyor:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int asalMi(int n) {
+    if (n < 2) {
+        return 0;
+    }
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int main() {
+    for (int n = 2; n <= 20; n++) {
+        if (asalMi(n)) {
+            printf("%d ", n);
+        }
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+### Kart 3: asalMi(9) adım adım
+
+`i * i <= n` yeterli: 9'un bir böleni varsa 3'ten büyük olmayan bir böleni de vardır.
+
+*Step through (8 steps):*
+
+1. line 16 — main() · `asalMi(9)` çağrılıyor.
+2. line 4 — main() › asalMi(n=9) · 9 < 2 yanlış.
+3. line 7 — main() › asalMi(n=9, i=2) · i = 2: 2 * 2 = 4 <= 9 doğru.
+4. line 8 — main() › asalMi(n=9, i=2) · 9 % 2 = 1: bölünmüyor.
+5. line 7 — main() › asalMi(n=9, i=3) · i = 3: 3 * 3 = 9 <= 9 doğru.
+6. line 8 — main() › asalMi(n=9, i=3) · 9 % 3 = 0: bölünüyor!
+7. line 9 — main() › asalMi(n=9, i=3) · Asal değil: 0 döndürülür, döngü de biter.
+8. line 16 — main() · prints `0↵`
+
+```c
+#include <stdio.h>
+
+int asalMi(int n) {
+    if (n < 2) {
+        return 0;
+    }
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int main() {
+    printf("%d\n", asalMi(9));
+    return 0;
+}
+```
+
+### Kart 4: Fonksiyonu kur
+
+İki sayının büyüğünü döndüren fonksiyonu ve onu kullanan `main`'i kur. Girinti de önemli.
+
+*Put the lines in order (indentation counts):*
+
+```c
+#include <stdio.h>
+int buyuk(int a, int b) {
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+int main() {
+    printf("%d\n", buyuk(3, 8));
+    return 0;
+}
+```
+
+### Kart 5: Su ihtiyacı
+
+`double` alan ve `double` döndüren bir fonksiyon. Bu program ne yazar?
+
+*Predict:* output `2.10`
+
+Options: `2.10` · `2` · `21.00`
+
+```c
+#include <stdio.h>
+
+double suIhtiyaci(double kilo) {
+    return kilo * 0.035;
+}
+
+int main() {
+    printf("%.2f\n", suIhtiyaci(60));
+    return 0;
+}
+```
+
+### Kart 6: Kendin dene
+
+*Challenge:* `basamakSayisi(4721)` 4 döndürsün: sayıyı 10'a bölerek basamakları say.
+
+Expected output: `4`
+
+```c
+#include <stdio.h>
+
+int basamakSayisi(int n) {
+    int sayac = 0;
+    while (n > 0) {
+        n = n / 10;
+    }
+    return sayac;
+}
+
+int main() {
+    printf("%d\n", basamakSayisi(4721));
+    return 0;
+}
+```
+
+### Kart 7: Özet
+
+- Her fonksiyon tek bir iş yapsın; adı o işi söylesin.
+- 1/0 döndüren fonksiyonlar `if` içinde doğrudan kullanılabilir.
+- Önce küçük fonksiyonları yaz ve dene, sonra `main`'de birleştir.
+
+*In your own words (Koda gives feedback):* Bir programı fonksiyonlara bölmek neden işe yarar? Kendi cümlenle anlat.
+
+---
+
+**Total:** 20 lessons, 164 cards.

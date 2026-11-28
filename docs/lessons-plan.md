@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done; Phase 11 in progress: Chapter 2 drafted (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done; Phase 11 in progress: Chapters 2–3 drafted (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -227,6 +227,7 @@ All of them work by keyboard, and none of them move on their own.
 - About 29 lessons and roughly 230 cards in total.
 - *Progress (Turkish drafts, `pendingTranslation`; full size, about 8 cards each, decided 2026-11-28):*
   - Chapter 2 (Akış Kontrolü, ch2-t1…t7): if/else (trace, if/else flow), for (trace, loop sliders, Parsons with indentation), while/do…while (trace), break/continue (trace), switch (trace, fall-through), goto, and combined examples (trace, FizzBuzz flow, Parsons with a distractor). Links to problems 6–10.
+  - Chapter 3 (Fonksiyonlar, ch3-t1…t6): calls with a call-stack trace, parameters as copies (trace), the four kinds of function (power trace), recursion (a five-deep call stack), storage classes (`static` trace, scope bug), and examples (`asalMi` trace, Parsons). Refreshers teach the technique without giving away problems 11–15.
 
 ### Phase 12: User testing and polish
 - Sessions with 3–5 learners, using the testing guide plus lesson tasks: finish a lesson, use the visualizer, ask Koda to explain, then practise.

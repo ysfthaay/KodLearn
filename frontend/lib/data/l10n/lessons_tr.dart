@@ -487,4 +487,182 @@ const Map<String, Lesson> kLessonsTr = {
       ReflectBlock('FizzBuzz\'da neden önce 15\'e bölünmeyi denetliyoruz? Kendi cümlenle anlat.'),
     ]),
   ]),
+  'ch3-t1': Lesson(practice: ['11', '12'], cards: [
+    LessonCard(title: 'Neden fonksiyon?', blocks: [
+      TextBlock('Bir [[function|fonksiyon]], adı olan bir kod parçasıdır. Bir kez yazarsın, istediğin kadar çağırırsın. `main` de bir fonksiyondur: program oradan başlar.\n\nFonksiyonlar uzun programları küçük, anlaşılır parçalara böler.'),
+      SimplerBlock('Fonksiyon bir tarif gibidir: "kek yap" dediğinde adımları tek tek söylemene gerek kalmaz; tarif zaten yazılıdır.'),
+    ]),
+    LessonCard(title: 'İlk fonksiyonun', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nvoid selamla() {\n    printf("Merhaba!\\n");\n}\n\nint main() {\n    selamla();\n    selamla();\n    return 0;\n}'),
+      TextBlock('`void`, bu fonksiyonun bir değer döndürmediğini söyler. `selamla();` satırını bir kez daha ekleyip çalıştır.'),
+    ]),
+    LessonCard(title: 'Değer döndürmek', blocks: [
+      TextBlock('Bir fonksiyon `return` ile bir değer geri verebilir. Parantez içindeki `int n` bir **parametredir**: çağırırken verdiğin değer ona yazılır.'),
+      RunnableBlock('#include <stdio.h>\n\nint kare(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = kare(4);\n    printf("%d\\n", s);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Çağrıyı izle', blocks: [
+      TextBlock('`kare(4)` çağrılınca ne oluyor? Her fonksiyon çağrısı kendi değişkenleriyle gelir; `main` o sırada bekler.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint kare(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = kare(4);\n    printf("%d\\n", s);\n    return 0;\n}', steps: [TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'s': '?'})], note: '`main` çalışıyor; `kare(4)` çağrılacak. `s` henüz bir değer almadı.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'s': '?'}), TraceFrame(fn: 'kare', vars: {'n': '4'})], note: '`kare` çağrıldı: `n` 4 oldu. `main` bekliyor.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'s': '16'})], note: '`kare` 16 döndürdü; değer `s`\'ye yazıldı. `kare`\'nin `n`\'i artık yok.'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {'s': '16'})], out: '16\n'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'s': '16'})])]),
+    ]),
+    LessonCard(title: 'İç içe çağrı', blocks: [
+      TextBlock('Bir fonksiyonun sonucu başka bir çağrıya verilebilir. İçteki önce çalışır. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint ikiKati(int x) {\n    return x * 2;\n}\n\nint main() {\n    printf("%d\\n", ikiKati(ikiKati(3)));\n    return 0;\n}', output: '12\n', options: ['6', '12', '9']),
+    ]),
+    LessonCard(title: 'void ne demek?', blocks: [
+      QuizBlock(question: '`void cizgiCiz()` diye tanımlanmış bir fonksiyon için hangisi doğru?', options: [QuizOption(text: 'Bir değer döndürmez; yalnızca bir iş yapar.', correct: true, why: 'Evet: `void` "boş" demektir; `return` ile bir değer vermez.'), QuizOption(text: '0 döndürür.', correct: false, why: 'Hiçbir şey döndürmez; `int x = cizgiCiz();` yazmak hatadır.'), QuizOption(text: 'Hiç çağrılamaz.', correct: false, why: 'Çağrılabilir: `cizgiCiz();` yazman yeterli.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`kup` fonksiyonu bir sayının küpünü döndürsün. `kup(3)` için çıktı 27 olmalı.', code: '#include <stdio.h>\n\nint kup(int n) {\n    return n * n;\n}\n\nint main() {\n    printf("%d\\n", kup(3));\n    return 0;\n}', expectedOutput: '27\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Fonksiyon: `dönüş_tipi ad(parametreler) { ... }`\n- `return değer;` sonucu geri verir; `void` fonksiyon bir şey döndürmez.\n- Her çağrının kendi değişkenleri vardır; çağrı bitince silinir.\n- İç içe çağrıda içteki önce çalışır.'),
+    ]),
+  ]),
+  'ch3-t2': Lesson(practice: ['12'], cards: [
+    LessonCard(title: 'Bir fonksiyonun parçaları', blocks: [
+      TextBlock('```c\nint topla(int a, int b) {\n    return a + b;\n}\n```\n\n- `int`: dönüş tipi\n- `topla`: ad\n- `int a, int b`: parametreler\n- `{ ... }`: gövde\n\nFonksiyonu `main`\'den sonra yazmak istersen, önce bir **prototip** (bildirim) yazarsın: `int topla(int a, int b);`'),
+    ]),
+    LessonCard(title: 'Prototip', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint topla(int a, int b);\n\nint main() {\n    printf("%d\\n", topla(2, 3));\n    return 0;\n}\n\nint topla(int a, int b) {\n    return a + b;\n}'),
+      TextBlock('Prototip satırını silip derlemeyi dene: derleyici `topla`\'yı tanımadığını söyler.'),
+    ]),
+    LessonCard(title: 'Küçük olanı döndür', refreshes: ['12'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint kucuk(int a, int b) {\n    if (a < b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    printf("%d\\n", kucuk(8, 3));\n    return 0;\n}'),
+      TextBlock('`return` çalıştığı anda fonksiyon biter; bu yüzden `else` gerekmiyor.'),
+    ]),
+    LessonCard(title: 'Bir kopya gider', blocks: [
+      TextBlock('Fonksiyona bir değişken verdiğinde, değerinin **kopyası** gider. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nvoid artir(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    artir(a);\n    printf("%d\\n", a);\n    return 0;\n}', output: '5\n', options: ['5', '6', '0']),
+    ]),
+    LessonCard(title: 'Kopyayı izle', blocks: [
+      TraceBlock(code: '#include <stdio.h>\n\nvoid artir(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    artir(a);\n    printf("%d\\n", a);\n    return 0;\n}', steps: [TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'a': '5'})], note: '`a` 5 ile oluşturuldu.'), TraceStep(line: 3, frames: [TraceFrame(fn: 'main', vars: {'a': '5'}), TraceFrame(fn: 'artir', vars: {'x': '5'})], note: '`artir(a)`: `x`, `a`\'nın kopyası olarak 5 aldı.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'a': '5'}), TraceFrame(fn: 'artir', vars: {'x': '6'})], note: '`x` 6 oldu. `a` değişmedi: ikisi ayrı kutular.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'a': '5'})], out: '5\n', note: '`artir` bitti, `x` silindi. `a` hâlâ 5.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'a': '5'})])]),
+      SimplerBlock('Arkadaşına ödevinin fotokopisini verirsin; o fotokopiye ne yazarsa yazsın, senin defterin değişmez.'),
+    ]),
+    LessonCard(title: 'İki katı değil', blocks: [
+      TextBlock('`kare(5)` 25 yerine 10 veriyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint kare(int n) {\n    return n * 2;\n}\n\nint main() {\n    printf("%d\\n", kare(5));\n    return 0;\n}', bugLine: 4, explanation: '`n * 2` sayının iki katıdır. Kare için sayıyı kendisiyle çarp: `n * n`.', lineHints: {8: 'Çağrı doğru: `kare`\'ye 5 gönderiliyor.'}),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`mutlak` fonksiyonu bir sayının mutlak değerini döndürsün. `mutlak(-7)` için çıktı 7 olmalı.', code: '#include <stdio.h>\n\nint mutlak(int n) {\n    return n;\n}\n\nint main() {\n    printf("%d\\n", mutlak(-7));\n    return 0;\n}', expectedOutput: '7\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Dönüş tipi, ad, parametreler, gövde.\n- `main`\'den sonra tanımlanan fonksiyon için önce prototip yaz.\n- Parametreler kopyadır: fonksiyon içindeki değişiklik çağıranın değişkenini değiştirmez.\n- `return` fonksiyonu hemen bitirir.'),
+    ]),
+  ]),
+  'ch3-t3': Lesson(practice: ['14'], cards: [
+    LessonCard(title: 'Dört tür', blocks: [
+      TextBlock('Fonksiyonlar, bir şey alıp almadıklarına ve bir şey döndürüp döndürmediklerine göre dört türlüdür:\n\n- Almaz, döndürmez: `void cizgi()`\n- Alır, döndürmez: `void yaz(int n)`\n- Almaz, döndürür: `int sansliSayi()`\n- Alır, döndürür: `int us(int taban, int kuvvet)`'),
+    ]),
+    LessonCard(title: 'Hepsi bir arada', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nvoid cizgi() {\n    printf("----------\\n");\n}\n\nvoid yaz(int n) {\n    printf("Sayi: %d\\n", n);\n}\n\nint sansliSayi() {\n    return 7;\n}\n\nint main() {\n    cizgi();\n    yaz(sansliSayi());\n    cizgi();\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Üs alma', refreshes: ['14'], blocks: [
+      TextBlock('Bir döngüyle üs alan bir fonksiyon. `us(3, 2)` çağrısını adım adım izle.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint us(int taban, int kuvvet) {\n    int sonuc = 1;\n    for (int i = 0; i < kuvvet; i++) {\n        sonuc *= taban;\n    }\n    return sonuc;\n}\n\nint main() {\n    printf("%d\\n", us(3, 2));\n    return 0;\n}', steps: [TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {})], note: '`us(3, 2)` çağrılıyor.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'us', vars: {'taban': '3', 'kuvvet': '2', 'sonuc': '1'})], note: '`taban` 3, `kuvvet` 2. `sonuc` 1 ile başlar.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'us', vars: {'taban': '3', 'kuvvet': '2', 'sonuc': '3', 'i': '0'})], note: '1. tur: sonuc = 1 * 3.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'us', vars: {'taban': '3', 'kuvvet': '2', 'sonuc': '9', 'i': '1'})], note: '2. tur: sonuc = 3 * 3.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'us', vars: {'taban': '3', 'kuvvet': '2', 'sonuc': '9'})], note: '`i` 2 oldu; 2 < 2 yanlış. `sonuc` döndürülüyor.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {})], out: '9\n', note: '`us` 9 döndürdü; `printf` yazdı.')]),
+    ]),
+    LessonCard(title: 'Hangi tür?', blocks: [
+      QuizBlock(question: 'Bir sayı alıp ekrana o kadar yıldız çizen fonksiyon hangi türdür?', options: [QuizOption(text: 'Alır, döndürmez: `void yildiz(int n)`', correct: true, why: 'Evet: bir sayı alıyor, işi ekrana çizmek; geri bir değer vermesi gerekmiyor.'), QuizOption(text: 'Almaz, döndürür: `int yildiz()`', correct: false, why: 'Kaç yıldız çizeceğini bilmesi için bir sayı alması gerekir.'), QuizOption(text: 'Alır, döndürür: `int yildiz(int n)`', correct: false, why: 'Olabilir ama gereksiz: çizim için bir sonuç döndürmesi gerekmiyor.')]),
+    ]),
+    LessonCard(title: 'Bölüm küsuratı', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint yariyaBol(int n) {\n    return n / 2;\n}\n\nvoid yaz(int n) {\n    printf("%d\\n", n);\n}\n\nint main() {\n    yaz(yariyaBol(7));\n    return 0;\n}', output: '3\n', options: ['3', '3.5', '4']),
+    ]),
+    LessonCard(title: 'Tipleri yaz', blocks: [
+      TextBlock('İki fonksiyonun dönüş tiplerini yaz. Doğru olunca program 7 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\n___ topla(int a, int b) {\n    return a + b;\n}\n\n___ yazdir(int n) {\n    printf("%d\\n", n);\n}\n\nint main() {\n    yazdir(topla(2, 5));\n    return 0;\n}', answers: [['int'], ['void']], hints: ['`topla` bir tam sayı döndürüyor.', '`yazdir` yalnızca yazıyor, bir şey döndürmüyor.']),
+    ]),
+    LessonCard(title: 'Kendin dene', refreshes: ['15'], blocks: [
+      ChallengeBlock(goal: '`ortalama(4, 7)` ondalıklı sonucu döndürsün: çıktı 5.50 olmalı. (İpucu: tam sayı bölmesi.)', code: '#include <stdio.h>\n\ndouble ortalama(int a, int b) {\n    return (a + b) / 2;\n}\n\nint main() {\n    printf("%.2f\\n", ortalama(4, 7));\n    return 0;\n}', expectedOutput: '5.50\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Fonksiyon bir şey alabilir (parametre) ve bir şey döndürebilir (`return`).\n- Döndürmeyenin tipi `void`\'dur.\n- Ondalıklı sonuç döndürmek için `double` kullan ve tam sayı bölmesine dikkat et.'),
+    ]),
+  ]),
+  'ch3-t4': Lesson(practice: ['11'], cards: [
+    LessonCard(title: 'Kendini çağıran fonksiyon', blocks: [
+      TextBlock('Bir fonksiyon kendini çağırabilir: buna **özyineleme** denir. Her çağrı problemi biraz küçültür. Sonunda bir **durma koşulu** gelir ve çağrılar geri döner.\n\n```c\nint topla(int n) {\n    if (n == 0) {\n        return 0;      // durma koşulu\n    }\n    return n + topla(n - 1);\n}\n```'),
+      SimplerBlock('Matruşka bebekleri gibi: her bebeğin içinde daha küçük bir bebek var; en küçüğe gelince açmayı bırakırsın.'),
+    ]),
+    LessonCard(title: 'Geri sayım', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nvoid geriSay(int n) {\n    if (n == 0) {\n        printf("Kalkis!\\n");\n        return;\n    }\n    printf("%d\\n", n);\n    geriSay(n - 1);\n}\n\nint main() {\n    geriSay(3);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Çağrı yığını', refreshes: ['11'], blocks: [
+      TextBlock('Her çağrı yığına yeni bir kopya ekler ve bir sonrakini bekler. Durma koşuluna gelince kopyalar sırayla geri döner.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint topla(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + topla(n - 1);\n}\n\nint main() {\n    printf("%d\\n", topla(3));\n    return 0;\n}', steps: [TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {})], note: '`topla(3)` çağrılıyor.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'})], note: 'n = 3: 3 == 0 yanlış.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'})], note: '3 + topla(2) hesaplanacak: önce `topla(2)` çağrılır; bu kopya bekler.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'})], note: 'Yeni bir kopya: n = 2.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'})], note: '2 + topla(1): bir kopya daha.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'}), TraceFrame(fn: 'topla', vars: {'n': '1'})], note: 'n = 1.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'}), TraceFrame(fn: 'topla', vars: {'n': '1'})], note: '1 + topla(0).'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'}), TraceFrame(fn: 'topla', vars: {'n': '1'}), TraceFrame(fn: 'topla', vars: {'n': '0'})], note: 'n = 0: durma koşulu doğru.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'}), TraceFrame(fn: 'topla', vars: {'n': '1'}), TraceFrame(fn: 'topla', vars: {'n': '0'})], note: '0 döndürülür; artık çağrılar geri dönmeye başlar.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'}), TraceFrame(fn: 'topla', vars: {'n': '1'})], note: '1 + 0 = 1 döndürülür.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'}), TraceFrame(fn: 'topla', vars: {'n': '2'})], note: '2 + 1 = 3 döndürülür.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'topla', vars: {'n': '3'})], note: '3 + 3 = 6 döndürülür.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {})], out: '6\n', note: '`topla(3)` 6 döndürdü.')]),
+    ]),
+    LessonCard(title: 'Ne yazılır?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid yaz(int n) {\n    if (n == 0) {\n        return;\n    }\n    yaz(n - 1);\n    printf("%d\\n", n);\n}\n\nint main() {\n    yaz(3);\n    return 0;\n}', output: '1\n2\n3\n', options: ['3\n2\n1', '1\n2\n3', '3']),
+      SimplerBlock('`printf` çağrıdan **sonra** geliyor: önce en derindeki çağrı (n = 1) yazar, sonra geri dönerken diğerleri.'),
+    ]),
+    LessonCard(title: 'Durmayan çağrı', blocks: [
+      TextBlock('Bu program hiç bitmiyor (ya da çöküyor). Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint topla(int n) {\n    return n + topla(n - 1);\n}\n\nint main() {\n    printf("%d\\n", topla(3));\n    return 0;\n}', bugLine: 4, explanation: 'Durma koşulu yok: `topla` kendini sonsuza kadar çağırır. Bu satırdan önce `if (n == 0) { return 0; }` gerekir.', lineHints: {8: 'Çağrı doğru; sorun fonksiyonun içinde.'}),
+    ]),
+    LessonCard(title: 'Olmazsa olmaz', blocks: [
+      QuizBlock(question: 'Her özyinelemeli fonksiyonda mutlaka ne olmalı?', options: [QuizOption(text: 'Kendini çağırmadan döndüğü bir durma koşulu', correct: true, why: 'Evet: yoksa çağrılar hiç bitmez ve program çöker.'), QuizOption(text: 'Bir döngü', correct: false, why: 'Özyineleme döngünün yerini tutar; ayrıca döngü gerekmez.'), QuizOption(text: 'Global bir değişken', correct: false, why: 'Gerekmez: her çağrının kendi parametreleri vardır.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`us(taban, kuvvet)` özyinelemeyle üs alsın: `us(2, 10)` için çıktı 1024 olmalı.', code: '#include <stdio.h>\n\nint us(int taban, int kuvvet) {\n    if (kuvvet == 0) {\n        return 1;\n    }\n    return taban + us(taban, kuvvet - 1);\n}\n\nint main() {\n    printf("%d\\n", us(2, 10));\n    return 0;\n}', expectedOutput: '1024\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Özyineleme: fonksiyon kendini daha küçük bir problemle çağırır.\n- Durma koşulu şart.\n- Her çağrı yığına kendi kopyasıyla eklenir; dönüşler ters sırada olur.'),
+      ReflectBlock('Özyinelemede durma koşulu neden gerekli? Bir örnekle anlat.'),
+    ]),
+  ]),
+  'ch3-t5': Lesson(cards: [
+    LessonCard(title: 'Değişken nerede yaşar?', blocks: [
+      TextBlock('Bir değişken tanımlandığı [[block|bloğun]] içinde yaşar:\n\n- **Yerel** değişken: bir fonksiyonun ya da bloğun içinde. Blok bitince silinir.\n- **Global** değişken: tüm fonksiyonların dışında. Program boyunca yaşar ve her yerden görülür.\n\nC\'de dört depolama sınıfı vardır: `auto` (yerellerin varsayılanı), `static`, `extern` ve `register`.'),
+    ]),
+    LessonCard(title: 'Yerel ve global', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint sayac = 0;\n\nvoid artir() {\n    sayac++;\n}\n\nint main() {\n    artir();\n    artir();\n    printf("%d\\n", sayac);\n    return 0;\n}'),
+      TextBlock('`sayac` global olduğu için `artir` onu değiştirebiliyor. Global değişkenleri az kullan: kimin değiştirdiğini izlemek zorlaşır.'),
+    ]),
+    LessonCard(title: 'static: hatırlayan yerel', blocks: [
+      TextBlock('`static` yerel bir değişken yalnızca bir kez oluşturulur ve çağrılar arasında değerini korur.'),
+      TraceBlock(code: '#include <stdio.h>\n\nvoid say() {\n    static int kez = 0;\n    kez++;\n    printf("%d. kez\\n", kez);\n}\n\nint main() {\n    say();\n    say();\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {})], note: '`say()` ilk kez çağrılıyor.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'say', vars: {'kez': '1'})], note: '`static int kez = 0;` yalnızca bir kez çalışır; şimdi `kez` 1.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'say', vars: {'kez': '1'})], out: '1. kez\n'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {})], note: '`say()` bitti ama `kez` silinmedi; ikinci kez çağrılıyor.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'say', vars: {'kez': '2'})], note: '`kez` yeniden 0 olmadı: 1\'den 2\'ye çıktı.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'say', vars: {'kez': '2'})], out: '2. kez\n'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {})])]),
+    ]),
+    LessonCard(title: 'static mi değil mi?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid a() {\n    int x = 0;\n    x++;\n    printf("%d ", x);\n}\n\nvoid b() {\n    static int y = 0;\n    y++;\n    printf("%d ", y);\n}\n\nint main() {\n    a();\n    a();\n    a();\n    b();\n    b();\n    b();\n    printf("\\n");\n    return 0;\n}', output: '1 1 1 1 2 3 \n', options: ['1 1 1 1 2 3', '1 2 3 1 2 3', '1 1 1 1 1 1']),
+    ]),
+    LessonCard(title: 'Bloğun dışında', blocks: [
+      TextBlock('Bu program derlenmiyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int puan = 80;\n    if (puan > 50) {\n        int sonuc = 1;\n    }\n    printf("%d\\n", sonuc);\n    return 0;\n}', bugLine: 8, explanation: '`sonuc` `if` bloğunun içinde tanımlandı ve blok bitince silindi. Dışarıda kullanmak için bloktan önce tanımla.', lineHints: {6: 'Burada `sonuc` tanımlanıyor; sorun onu nerede kullandığın.'}),
+    ]),
+    LessonCard(title: 'Aynı ad', blocks: [
+      QuizBlock(question: 'Global bir `x` varken bir fonksiyonun içinde `int x = 3;` tanımlarsan, o fonksiyonda `x` hangisidir?', options: [QuizOption(text: 'Yerel olan (3); global `x`\'i gölgeler', correct: true, why: 'Evet: en yakın tanım kazanır. Global `x` değişmeden kalır.'), QuizOption(text: 'Global olan', correct: false, why: 'İçeride aynı adla yeni bir değişken tanımlayınca o kullanılır.'), QuizOption(text: 'Derleyici hata verir', correct: false, why: 'Hata vermez ama kafa karıştırır; farklı adlar seçmek iyi bir alışkanlık.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Her çağrıda bir sonraki bilet numarasını döndüren `bilet()` yaz: üç çağrı 1, 2, 3 yazsın.', code: '#include <stdio.h>\n\nint bilet() {\n    int no = 0;\n    no++;\n    return no;\n}\n\nint main() {\n    printf("%d\\n", bilet());\n    printf("%d\\n", bilet());\n    printf("%d\\n", bilet());\n    return 0;\n}', expectedOutput: '1\n2\n3\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Yerel değişken bloğunda yaşar; blok bitince silinir.\n- Global değişken her yerden görülür; az kullan.\n- `static` yerel, çağrılar arasında değerini korur.\n- `extern` başka dosyadaki bir globali bildirir; `register` bugün pek kullanılmaz.'),
+    ]),
+  ]),
+  'ch3-t6': Lesson(practice: ['13', '15'], cards: [
+    LessonCard(title: 'Küçük parçalar', blocks: [
+      TextBlock('İyi bir fonksiyon tek bir iş yapar ve adı o işi söyler: `asalMi`, `ortalama`, `buyukHarf`. Böylece `main` bir hikâye gibi okunur.'),
+    ]),
+    LessonCard(title: 'Asal sayılar', refreshes: ['13'], blocks: [
+      TextBlock('`asalMi` 1 (doğru) ya da 0 (yanlış) döndürür. `main` onu bir döngüde kullanıyor:'),
+      RunnableBlock('#include <stdio.h>\n\nint asalMi(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    for (int n = 2; n <= 20; n++) {\n        if (asalMi(n)) {\n            printf("%d ", n);\n        }\n    }\n    printf("\\n");\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'asalMi(9) adım adım', blocks: [
+      TextBlock('`i * i <= n` yeterli: 9\'un bir böleni varsa 3\'ten büyük olmayan bir böleni de vardır.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint asalMi(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    printf("%d\\n", asalMi(9));\n    return 0;\n}', steps: [TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {})], note: '`asalMi(9)` çağrılıyor.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'asalMi', vars: {'n': '9'})], note: '9 < 2 yanlış.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'asalMi', vars: {'n': '9', 'i': '2'})], note: 'i = 2: 2 * 2 = 4 <= 9 doğru.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'asalMi', vars: {'n': '9', 'i': '2'})], note: '9 % 2 = 1: bölünmüyor.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'asalMi', vars: {'n': '9', 'i': '3'})], note: 'i = 3: 3 * 3 = 9 <= 9 doğru.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'asalMi', vars: {'n': '9', 'i': '3'})], note: '9 % 3 = 0: bölünüyor!'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'asalMi', vars: {'n': '9', 'i': '3'})], note: 'Asal değil: 0 döndürülür, döngü de biter.'), TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {})], out: '0\n')]),
+    ]),
+    LessonCard(title: 'Fonksiyonu kur', blocks: [
+      TextBlock('İki sayının büyüğünü döndüren fonksiyonu ve onu kullanan `main`\'i kur. Girinti de önemli.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int buyuk(int a, int b) {', '    if (a > b) {', '        return a;', '    }', '    return b;', '}', 'int main() {', '    printf("%d\\n", buyuk(3, 8));', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Su ihtiyacı', blocks: [
+      TextBlock('`double` alan ve `double` döndüren bir fonksiyon. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\ndouble suIhtiyaci(double kilo) {\n    return kilo * 0.035;\n}\n\nint main() {\n    printf("%.2f\\n", suIhtiyaci(60));\n    return 0;\n}', output: '2.10\n', options: ['2.10', '2', '21.00']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`basamakSayisi(4721)` 4 döndürsün: sayıyı 10\'a bölerek basamakları say.', code: '#include <stdio.h>\n\nint basamakSayisi(int n) {\n    int sayac = 0;\n    while (n > 0) {\n        n = n / 10;\n    }\n    return sayac;\n}\n\nint main() {\n    printf("%d\\n", basamakSayisi(4721));\n    return 0;\n}', expectedOutput: '4\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Her fonksiyon tek bir iş yapsın; adı o işi söylesin.\n- 1/0 döndüren fonksiyonlar `if` içinde doğrudan kullanılabilir.\n- Önce küçük fonksiyonları yaz ve dene, sonra `main`\'de birleştir.'),
+      ReflectBlock('Bir programı fonksiyonlara bölmek neden işe yarar? Kendi cümlenle anlat.'),
+    ]),
+  ]),
 };
