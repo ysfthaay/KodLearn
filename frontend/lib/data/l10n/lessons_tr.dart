@@ -794,4 +794,161 @@ const Map<String, Lesson> kLessonsTr = {
       ReflectBlock('Bir metnin sonunda neden `\'\\0\'` var? Olmasaydı ne olurdu?'),
     ]),
   ]),
+  'ch5-t1': Lesson(practice: ['21'], cards: [
+    LessonCard(title: 'Adres tutan değişken', blocks: [
+      TextBlock('Her değişkenin bellekte bir [[address|adresi]] vardır. Bir [[pointer|işaretçi]], başka bir değişkenin adresini tutan değişkendir.\n\n- `&x`: `x`\'in adresi\n- `int *p = &x;`: `p` bir `int` işaretçisi ve `x`\'i gösteriyor\n- `*p`: `p`\'nin gösterdiği yerdeki değer'),
+      SimplerBlock('İşaretçi, bir evin adresinin yazılı olduğu kâğıt gibidir. Kâğıdı (`p`) değil, adresteki evi (`*p`) boyarsan ev (`x`) değişir.'),
+    ]),
+    LessonCard(title: 'Ok ile izle', refreshes: ['21'], blocks: [
+      TextBlock('Ok, `p`\'nin hangi kutuyu gösterdiğini çiziyor. `*p`\'ye yazınca hangi kutu değişiyor?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    *p = 8;\n    printf("%d\\n", x);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '5')])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '5'), MemBox(name: 'p', addr: '0x18', type: 'int *', size: 8, points: 'x')])], note: '`&x`, `x`\'in adresi (0x10). `p` bu adresi tutuyor.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'p', addr: '0x18', type: 'int *', size: 8, points: 'x')])], note: '`*p = 8`: `p`\'nin gösterdiği kutuya 8 yazıldı. `x` değişti!'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'p', addr: '0x18', type: 'int *', size: 8, points: 'x')])], out: '8\n')]),
+    ]),
+    LessonCard(title: 'Gerçek adresler', blocks: [
+      TextBlock('Gerçek adresler uzundur ve her çalıştırmada değişebilir. `%p` bir adresi yazdırır:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    printf("x\'in adresi: %p\\n", (void *)&x);\n    printf("p\'nin tuttugu: %p\\n", (void *)p);\n    printf("*p: %d\\n", *p);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Ne yazılır?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int *p = &a;\n    *p = *p + 4;\n    printf("%d %d\\n", a, *p);\n    return 0;\n}', output: '7 7\n', options: ['3 7', '7 7', '3 3']),
+    ]),
+    LessonCard(title: 'Boş işaretçi', blocks: [
+      TextBlock('`NULL`, hiçbir yeri göstermeyen işaretçidir. Bir işaretçiyi henüz bir yere bağlamadıysan `NULL` yapmak iyi bir alışkanlıktır. Ama `NULL`\'ın gösterdiği yere yazamazsın. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    *p = 10;\n    printf("%d\\n", *p);\n    return 0;\n}', bugLine: 5, explanation: '`p` `NULL`: hiçbir kutuyu göstermiyor. `*p = 10` olmayan bir yere yazmaya çalışır ve program çöker. Önce `p = &x;` gibi geçerli bir adres ver.', lineHints: {4: '`NULL` ile başlamak güvenli; sorun sonra.'}),
+    ]),
+    LessonCard(title: 'İlk değeri yok', blocks: [
+      QuizBlock(question: '`int *p;` yazdın ve başka bir şey yapmadın. `p` için hangisi doğru?', options: [QuizOption(text: 'Rastgele bir yeri gösteriyor olabilir; `*p` kullanmak tehlikeli.', correct: true, why: 'Evet: ilk değer verilmemiş bir işaretçi bilinmeyen bir adres tutar. `NULL` ya da geçerli bir adresle başlat.'), QuizOption(text: 'Otomatik olarak `NULL`\'dır.', correct: false, why: 'Yerel değişkenler kendiliğinden sıfırlanmaz; içinde ne olduğu belli değildir.'), QuizOption(text: '0 değerini tutan bir `int`\'i gösterir.', correct: false, why: 'Hiçbir şeyi bilinçli olarak göstermez.')]),
+    ]),
+    LessonCard(title: '& ve *', blocks: [
+      TextBlock('Boşluklara `&` ya da `*` koy. Doğru olunca program 12 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 12;\n    int *p = ___x;\n    printf("%d\\n", ___p);\n    return 0;\n}', answers: [['&'], ['*']], hints: ['`p`\'ye `x`\'in adresi lazım.', '`p`\'nin gösterdiği değeri istiyorsun.']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`x`\'e doğrudan dokunmadan, `p` üzerinden `x`\'i iki katına çıkar. Çıktı 14 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    int x = 7;\n    int *p = &x;\n    printf("%d\\n", x);\n    return 0;\n}', expectedOutput: '14\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `&x`: adres; `*p`: adresteki değer.\n- `int *p = &x;` `p`\'yi `x`\'e bağlar.\n- `*p`\'ye yazmak `x`\'i değiştirir.\n- `NULL` hiçbir yeri göstermez; onun üzerinden okuyup yazma.'),
+    ]),
+  ]),
+  'ch5-t2': Lesson(practice: ['23', '22'], cards: [
+    LessonCard(title: 'Dizinin adı bir adrestir', blocks: [
+      TextBlock('Bir dizinin adı, ilk elemanının adresidir: `int *p = a;` ile `p`, `a[0]`\'ı gösterir.\n\n`p + 1` bir sonraki **elemanın** adresidir: `int` için 4 bayt ileri. Bu yüzden `*(p + i)` ile `a[i]` aynı şeydir.'),
+    ]),
+    LessonCard(title: 'p++ ile ilerle', blocks: [
+      TextBlock('`p++` işaretçiyi bir eleman ileri taşır. Ok her adımda bir sonraki kutuya kayıyor.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {4, 7, 9};\n    int *p = a;\n    p++;\n    printf("%d\\n", *p);\n    p++;\n    printf("%d\\n", *p);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9'])])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[0]')])], note: '`p = a`: dizinin adı, ilk elemanın adresi (0x20).'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[1]')])], note: '`p++`: bir `int` ileri, yani 4 bayt: 0x24.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[1]')])], out: '7\n'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[2]')])], note: 'Bir eleman daha: 0x28.'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[2]')])], out: '9\n')]),
+    ]),
+    LessonCard(title: 'Harf harf', refreshes: ['22'], blocks: [
+      TextBlock('Bir `char` işaretçisi de metnin harflerini tek tek gezebilir: `\'\\0\'` gelene kadar ilerle.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "kod";\n    char *p = s;\n    while (*p != \'\\0\') {\n        printf("%c-", *p);\n        p++;\n    }\n    printf("\\n");\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'İki adım ötesi', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a + 1;\n    printf("%d %d\\n", *p, *(p + 2));\n    return 0;\n}', output: '20 40\n', options: ['20 40', '10 30', '20 30']),
+    ]),
+    LessonCard(title: 'Aynı mı?', blocks: [
+      QuizBlock(question: '`int a[5];` için `a[2]` ile `*(a + 2)` hakkında hangisi doğru?', options: [QuizOption(text: 'İkisi de aynı elemanı verir.', correct: true, why: 'Evet: `a[i]`, aslında `*(a + i)`\'nin kısa yazılışıdır.'), QuizOption(text: '`*(a + 2)`, `a[0] + 2` demektir.', correct: false, why: 'Bu `*a + 2` olurdu: önce `*`, sonra `+`. Parantez burada sırayı değiştiriyor.'), QuizOption(text: '`a + 2` 2 bayt ileri gider.', correct: false, why: '2 **eleman** ileri gider: `int` için 8 bayt.')]),
+    ]),
+    LessonCard(title: 'Tersten, işaretçiyle', blocks: [
+      TextBlock('Diziyi sondan başa `*(a + i)` ile yazan programı kur. Bir satır bu programa ait değil: önceliğe dikkat!'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    int a[3] = {1, 2, 3};', '    for (int i = 2; i >= 0; i--) {', '        printf("%d\\n", *(a + i));', '    }', '    return 0;', '}'], distractors: ['        printf("%d\\n", *a + i);'], indent: true),
+    ]),
+    LessonCard(title: 'Kendin dene', refreshes: ['23'], blocks: [
+      ChallengeBlock(goal: '`p` ile dizide ilerleyerek elemanların **çarpımını** bul. Çıktı 24 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {2, 3, 4};\n    int *p = a;\n    int sonuc = 0;\n    for (int i = 0; i < 3; i++) {\n        sonuc += *p;\n        p++;\n    }\n    printf("%d\\n", sonuc);\n    return 0;\n}', expectedOutput: '24\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Dizinin adı ilk elemanın adresidir.\n- `p + i`, `i` eleman ilerisidir; `*(p + i)` ile `p[i]` aynıdır.\n- `p++` işaretçiyi bir eleman ileri taşır.\n- `*a + i` ile `*(a + i)` farklıdır: parantez önemli.'),
+    ]),
+  ]),
+  'ch5-t3': Lesson(practice: ['25'], cards: [
+    LessonCard(title: 'Kopya yerine adres', blocks: [
+      TextBlock('Bir fonksiyona değişkenin kendisini verirsen kopyası gider; fonksiyon asıl değişkeni değiştiremez. **Adresini** verirsen fonksiyon, işaretçi üzerinden asıl değişkene ulaşır:\n\n```c\nvoid sifirla(int *p) {\n    *p = 0;\n}\n...\nsifirla(&x);\n```'),
+    ]),
+    LessonCard(title: 'Yer değiştirme', refreshes: ['25'], blocks: [
+      TextBlock('`degistir`\'in `a` ve `b`\'si, `main`\'deki `x` ve `y`\'yi gösteriyor. Oklar fonksiyonun içinden `main`\'in kutularına uzanıyor.'),
+      TraceBlock(code: '#include <stdio.h>\n\nvoid degistir(int *a, int *b) {\n    int gecici = *a;\n    *a = *b;\n    *b = gecici;\n}\n\nint main() {\n    int x = 3, y = 8;\n    degistir(&x, &y);\n    printf("%d %d\\n", x, y);\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '3'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '8')])]), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '3'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '8')]), TraceFrame(fn: 'degistir', vars: {}, boxes: [MemBox(name: 'a', addr: '0x40', type: 'int *', size: 8, points: 'x'), MemBox(name: 'b', addr: '0x48', type: 'int *', size: 8, points: 'y'), MemBox(name: 'gecici', addr: '0x50', type: 'int', size: 4, value: '3')])], note: '`a` `x`\'in, `b` `y`\'nin adresini tutuyor. `*a` (3) `gecici`\'ye kopyalandı.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '8')]), TraceFrame(fn: 'degistir', vars: {}, boxes: [MemBox(name: 'a', addr: '0x40', type: 'int *', size: 8, points: 'x'), MemBox(name: 'b', addr: '0x48', type: 'int *', size: 8, points: 'y'), MemBox(name: 'gecici', addr: '0x50', type: 'int', size: 4, value: '3')])], note: '`*a = *b`: `a`\'nın gösterdiği `x`\'e, `y`\'deki 8 yazıldı.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '3')]), TraceFrame(fn: 'degistir', vars: {}, boxes: [MemBox(name: 'a', addr: '0x40', type: 'int *', size: 8, points: 'x'), MemBox(name: 'b', addr: '0x48', type: 'int *', size: 8, points: 'y'), MemBox(name: 'gecici', addr: '0x50', type: 'int', size: 4, value: '3')])], note: '`*b = gecici`: `y`\'ye 3 yazıldı.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '3')])], out: '8 3\n', note: 'Fonksiyon bitti; `x` ve `y`\'deki değişiklikler kaldı.')]),
+    ]),
+    LessonCard(title: 'Kopya mı, adres mi?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid a(int x) {\n    x = 0;\n}\n\nvoid b(int *x) {\n    *x = 0;\n}\n\nint main() {\n    int m = 5, n = 5;\n    a(m);\n    b(&n);\n    printf("%d %d\\n", m, n);\n    return 0;\n}', output: '5 0\n', options: ['5 0', '0 0', '5 5']),
+    ]),
+    LessonCard(title: 'İki sonuç birden', blocks: [
+      TextBlock('Bir fonksiyon yalnızca bir değer döndürebilir. Daha fazla sonuç için adresler kullanılır:'),
+      RunnableBlock('#include <stdio.h>\n\nvoid bol(int a, int b, int *bolum, int *kalan) {\n    *bolum = a / b;\n    *kalan = a % b;\n}\n\nint main() {\n    int q, r;\n    bol(17, 5, &q, &r);\n    printf("Bolum: %d, Kalan: %d\\n", q, r);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: '& unutulursa', blocks: [
+      TextBlock('Bu program derlenmiyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nvoid sifirla(int *p) {\n    *p = 0;\n}\n\nint main() {\n    int x = 9;\n    sifirla(x);\n    printf("%d\\n", x);\n    return 0;\n}', bugLine: 9, explanation: '`sifirla` bir adres bekliyor ama `x`\'in değeri (9) gönderiliyor. `sifirla(&x);` olmalı.', lineHints: {4: 'Fonksiyon doğru: gösterdiği yere 0 yazıyor.'}),
+    ]),
+    LessonCard(title: 'scanf\'teki &', blocks: [
+      QuizBlock(question: '`scanf("%d", &yas);` satırında neden `&` var?', options: [QuizOption(text: '`scanf` okuduğu değeri `yas`\'a yazabilsin diye adresini alıyor.', correct: true, why: 'Evet: değeri değil, kutunun adresini verirsin; `scanf` o adrese yazar.'), QuizOption(text: '`&` metni sayıya çeviriyor.', correct: false, why: 'Çeviriyi `%d` yapar; `&` yalnızca adresi verir.'), QuizOption(text: 'Süs; olmasa da çalışır.', correct: false, why: 'Olmazsa `scanf` bir değeri adres sanar ve program çökebilir.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`sifirla` fonksiyonu, `p`\'nin gösterdiği değeri 0 yapsın. Çıktı 0 olmalı.', code: '#include <stdio.h>\n\nvoid sifirla(int *p) {\n    p = 0;\n}\n\nint main() {\n    int x = 42;\n    sifirla(&x);\n    printf("%d\\n", x);\n    return 0;\n}', expectedOutput: '0\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Fonksiyonun asıl değişkeni değiştirmesi için adresini (`&x`) ver.\n- Fonksiyonda `*p = ...` gösterilen yere yazar; `p = ...` yalnızca işaretçinin kendi kopyasını değiştirir.\n- Birden çok sonuç için birden çok işaretçi parametre kullanılabilir.'),
+    ]),
+  ]),
+  'ch5-t4': Lesson(cards: [
+    LessonCard(title: 'Stack ve heap', blocks: [
+      TextBlock('Şimdiye kadarki değişkenler **stack**\'te yaşadı: fonksiyon bitince silinirler ve boyutları önceden bellidir.\n\n`malloc` ise **heap**\'ten, program çalışırken istediğin kadar [[memory|bellek]] ayırır ve adresini döndürür. İşin bitince `free` ile geri verirsin. İkisi de `<stdlib.h>`\'tadır.'),
+      SimplerBlock('Stack, masandaki çekmeceler gibidir: hazırdır ama sayısı bellidir. Heap ise depodan istediğin kadar kutu ödünç almak gibidir; işin bitince geri götürmen gerekir.'),
+    ]),
+    LessonCard(title: 'malloc ve free', blocks: [
+      TextBlock('`malloc` heap\'te bir blok ayırıyor; `p` onu gösteriyor. `free`\'den sonra ne olduğuna dikkat et.'),
+      TraceBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(3 * sizeof(int));\n    p[0] = 10;\n    p[1] = 20;\n    p[2] = 30;\n    printf("%d\\n", p[0] + p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}', steps: [TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['?', '?', '?'])], note: '`malloc` heap\'te 3 `int`\'lik (12 bayt) yer ayırdı ve adresini döndürdü. İçi henüz belirsiz.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '?', '?'])], note: '`p[0]`: bloğun ilk kutusu.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '?'])]), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'])]), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'])], out: '40\n'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'], freed: true)], note: '`free`: blok geri verildi. Ama `p` hâlâ eski adresi tutuyor: onu kullanmak tehlikeli!'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: 'NULL')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'], freed: true)], note: '`p = NULL`: artık hiçbir yeri göstermiyor. Güvenli.')]),
+    ]),
+    LessonCard(title: 'Boyutu sen seç', blocks: [
+      TextBlock('`malloc`\'un asıl gücü: boyut çalışırken belli olabilir. `malloc` yer bulamazsa `NULL` döndürür; bunu denetlemek iyi bir alışkanlıktır.'),
+      RunnableBlock('#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 5;\n    int *kareler = malloc(n * sizeof(int));\n    if (kareler == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        kareler[i] = i * i;\n    }\n    for (int i = 0; i < n; i++) {\n        printf("%d ", kareler[i]);\n    }\n    printf("\\n");\n    free(kareler);\n    return 0;\n}'),
+      TextBlock('`n`\'i değiştirip tekrar çalıştır.'),
+    ]),
+    LessonCard(title: 'İki işaretçi, bir blok', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 7;\n    int *q = p;\n    *q = 9;\n    printf("%d\\n", *p);\n    free(p);\n    return 0;\n}', output: '9\n', options: ['7', '9', '0']),
+      SimplerBlock('`q = p` yeni bir blok ayırmaz: iki işaretçi aynı kutuyu gösterir.'),
+    ]),
+    LessonCard(title: 'Geri verilen bellek', blocks: [
+      QuizBlock(question: '`malloc` ile ayrılan bellek ne zaman geri verilir?', options: [QuizOption(text: 'Sen `free` çağırdığında (ya da program bittiğinde)', correct: true, why: 'Evet: stack\'teki değişkenlerin aksine kendiliğinden silinmez.'), QuizOption(text: 'Onu ayıran fonksiyon bitince', correct: false, why: 'Heap\'teki blok fonksiyon bitince de yaşar; bu yüzden fonksiyondan döndürülebilir.'), QuizOption(text: 'Hemen bir sonraki satırda', correct: false, why: 'Hayır; `free` çağırana kadar senindir.')]),
+    ]),
+    LessonCard(title: 'Verdikten sonra kullanmak', blocks: [
+      TextBlock('Bu programın son satırında bir sorun var. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 5;\n    free(p);\n    printf("%d\\n", *p);\n    return 0;\n}', bugLine: 8, explanation: '`free(p)`\'den sonra blok artık senin değil. `*p` okumak tanımsız davranıştır: bazen çalışır gibi görünür, bazen çöker. Değeri `free`\'den önce kullan.', lineHints: {7: '`free` doğru; sorun ondan sonra bloğa dokunmak.'}),
+    ]),
+    LessonCard(title: 'malloc\'u tamamla', blocks: [
+      TextBlock('Boşlukları doldur. Doğru olunca program 9 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * ___(int));\n    for (int i = 0; i < 4; i++) {\n        d[i] = i * i;\n    }\n    printf("%d\\n", d[3]);\n    ___(d);\n    return 0;\n}', answers: [['sizeof'], ['free']], hints: ['Bir `int`\'in kaç bayt olduğunu söyleyen operatör.', 'İşin bitince bloğu geri ver.']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Heap\'te 4 elemanlık bir dizi ayır, içine 1, 2, 3, 4 yaz ve toplamlarını yazdır. Çıktı 10 olmalı.', code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    int toplam = 0;\n    for (int i = 0; i < 4; i++) {\n        d[i] = i + 1;\n        toplam += 1;\n    }\n    printf("%d\\n", toplam);\n    free(d);\n    return 0;\n}', expectedOutput: '10\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `malloc(bayt)` heap\'ten yer ayırır ve adresini döndürür; olmazsa `NULL`.\n- Boyut için `n * sizeof(tip)` yaz.\n- İşin bitince `free(p);`, sonra `p = NULL;`.\n- `free`\'den sonra bloğa dokunma.'),
+      ReflectBlock('Stack ile heap arasındaki farkı kendi cümlenle anlat. `malloc`\'a ne zaman ihtiyaç duyarsın?'),
+    ]),
+  ]),
+  'ch5-t5': Lesson(practice: ['22', '24', '23'], cards: [
+    LessonCard(title: 'İşaretçilerle düşün', blocks: [
+      TextBlock('İşaretçilerle çalışırken iki soruyu sor: işaretçi **neyi** gösteriyor ve **ne zaman** ilerliyor? Bu derste ikisini birlikte kullanacaksın.'),
+    ]),
+    LessonCard(title: 'Sesli harfler', refreshes: ['24'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "programlama";\n    int sesli = 0;\n    for (char *p = s; *p != \'\\0\'; p++) {\n        if (*p == \'a\' || *p == \'e\' || *p == \'i\' || *p == \'o\' || *p == \'u\') {\n            sesli++;\n        }\n    }\n    printf("%d\\n", sesli);\n    return 0;\n}'),
+      TextBlock('`for` döngüsünün değişkeni bir işaretçi: her turda bir harf ilerliyor.'),
+    ]),
+    LessonCard(title: '*p++', blocks: [
+      TextBlock('`*p++` önce `*p`\'yi kullanır, **sonra** `p`\'yi ilerletir. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {5, 6, 7};\n    int *p = a;\n    printf("%d\\n", *p++);\n    printf("%d\\n", *p);\n    return 0;\n}', output: '5\n6\n', options: ['5\n6', '6\n6', '5\n5']),
+    ]),
+    LessonCard(title: '0\'a kadar', blocks: [
+      TextBlock('Dizide 0 görene kadar sayıları yazan programı kur. Bir satır bu programa ait değil.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    int a[4] = {3, 6, 9, 0};', '    int *p = a;', '    while (*p != 0) {', '        printf("%d\\n", *p);', '        p++;', '    }', '    return 0;', '}'], distractors: ['        (*p)++;'], indent: true),
+    ]),
+    LessonCard(title: 'İlerlemeyen işaretçi', refreshes: ['22'], blocks: [
+      TextBlock('Bu program "kod" yazmalıydı ama hep aynı harfi yazıyor ve durmuyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    char s[] = "kod";\n    char *p = s;\n    while (*p != \'\\0\') {\n        printf("%c", *p);\n    }\n    printf("\\n");\n    return 0;\n}', bugLine: 7, explanation: '`p` hiç ilerlemiyor: hep \'k\'yı gösteriyor ve koşul hep doğru. Bu satırdan sonra `p++;` gerekir.', lineHints: {6: 'Koşul doğru: `\'\\0\'` gelene kadar dön.'}),
+    ]),
+    LessonCard(title: 'Kendin dene', refreshes: ['23'], blocks: [
+      ChallengeBlock(goal: '`p` ile dizide ilerleyerek en büyük elemanı bul. Çıktı 11 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {4, 11, 7, 2};\n    int *p = a;\n    int enBuyuk = *p;\n    printf("%d\\n", enBuyuk);\n    return 0;\n}', expectedOutput: '11\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Bir `char *` ile metni `\'\\0\'`\'a kadar gezebilirsin.\n- `*p++`: önce değer, sonra ilerleme. `(*p)++`: değeri artırır, `p` yerinde kalır.\n- Döngüde işaretçiyi ilerletmeyi unutma.'),
+      ReflectBlock('`*p++` ile `(*p)++` arasındaki farkı bir örnekle anlat.'),
+    ]),
+  ]),
 };

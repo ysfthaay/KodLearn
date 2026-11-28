@@ -3633,4 +3633,724 @@ int main() {
 
 ---
 
-**Total:** 24 lessons, 198 cards.
+## ch5-t1 · C İşaretçiler (Pointers) — *draft, waiting for review; English and German follow*
+
+### Kart 1: Adres tutan değişken
+
+Her değişkenin bellekte bir [[address|adresi]] vardır. Bir [[pointer|işaretçi]], başka bir değişkenin adresini tutan değişkendir.
+
+- `&x`: `x`'in adresi
+- `int *p = &x;`: `p` bir `int` işaretçisi ve `x`'i gösteriyor
+- `*p`: `p`'nin gösterdiği yerdeki değer
+
+*Simpler explanation:* İşaretçi, bir evin adresinin yazılı olduğu kâğıt gibidir. Kâğıdı (`p`) değil, adresteki evi (`*p`) boyarsan ev (`x`) değişir.
+
+### Kart 2: Ok ile izle
+
+Ok, `p`'nin hangi kutuyu gösterdiğini çiziyor. `*p`'ye yazınca hangi kutu değişiyor?
+
+*Step through (4 steps):*
+
+1. line 4 — main(x=5)
+2. line 5 — main(x=5, p→x) · `&x`, `x`'in adresi (0x10). `p` bu adresi tutuyor.
+3. line 6 — main(x=8, p→x) · `*p = 8`: `p`'nin gösterdiği kutuya 8 yazıldı. `x` değişti!
+4. line 7 — main(x=8, p→x) · prints `8↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    int *p = &x;
+    *p = 8;
+    printf("%d\n", x);
+    return 0;
+}
+```
+
+### Kart 3: Gerçek adresler
+
+Gerçek adresler uzundur ve her çalıştırmada değişebilir. `%p` bir adresi yazdırır:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    int *p = &x;
+    printf("x'in adresi: %p\n", (void *)&x);
+    printf("p'nin tuttugu: %p\n", (void *)p);
+    printf("*p: %d\n", *p);
+    return 0;
+}
+```
+
+### Kart 4: Ne yazılır?
+
+*Predict:* output `7 7`
+
+Options: `3 7` · `7 7` · `3 3`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 3;
+    int *p = &a;
+    *p = *p + 4;
+    printf("%d %d\n", a, *p);
+    return 0;
+}
+```
+
+### Kart 5: Boş işaretçi
+
+`NULL`, hiçbir yeri göstermeyen işaretçidir. Bir işaretçiyi henüz bir yere bağlamadıysan `NULL` yapmak iyi bir alışkanlıktır. Ama `NULL`'ın gösterdiği yere yazamazsın. Hatalı satırı bul.
+
+*Spot the bug:* line 5 — `p` `NULL`: hiçbir kutuyu göstermiyor. `*p = 10` olmayan bir yere yazmaya çalışır ve program çöker. Önce `p = &x;` gibi geçerli bir adres ver.
+
+- line 4: `NULL` ile başlamak güvenli; sorun sonra.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int *p = NULL;
+    *p = 10;
+    printf("%d\n", *p);
+    return 0;
+}
+```
+
+### Kart 6: İlk değeri yok
+
+*Quiz:* `int *p;` yazdın ve başka bir şey yapmadın. `p` için hangisi doğru?
+
+- ✅ Rastgele bir yeri gösteriyor olabilir; `*p` kullanmak tehlikeli. — Evet: ilk değer verilmemiş bir işaretçi bilinmeyen bir adres tutar. `NULL` ya da geçerli bir adresle başlat.
+- ◻️ Otomatik olarak `NULL`'dır. — Yerel değişkenler kendiliğinden sıfırlanmaz; içinde ne olduğu belli değildir.
+- ◻️ 0 değerini tutan bir `int`'i gösterir. — Hiçbir şeyi bilinçli olarak göstermez.
+
+### Kart 7: & ve *
+
+Boşluklara `&` ya da `*` koy. Doğru olunca program 12 yazar.
+
+*Fill the gap:* answers `&`, `*`
+
+Hints: `p`'ye `x`'in adresi lazım. · `p`'nin gösterdiği değeri istiyorsun.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 12;
+    int *p = ___x;
+    printf("%d\n", ___p);
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* `x`'e doğrudan dokunmadan, `p` üzerinden `x`'i iki katına çıkar. Çıktı 14 olmalı.
+
+Expected output: `14`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 7;
+    int *p = &x;
+    printf("%d\n", x);
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `&x`: adres; `*p`: adresteki değer.
+- `int *p = &x;` `p`'yi `x`'e bağlar.
+- `*p`'ye yazmak `x`'i değiştirir.
+- `NULL` hiçbir yeri göstermez; onun üzerinden okuyup yazma.
+
+---
+
+## ch5-t2 · C İşaretçiler ve Diziler — *draft, waiting for review; English and German follow*
+
+### Kart 1: Dizinin adı bir adrestir
+
+Bir dizinin adı, ilk elemanının adresidir: `int *p = a;` ile `p`, `a[0]`'ı gösterir.
+
+`p + 1` bir sonraki **elemanın** adresidir: `int` için 4 bayt ileri. Bu yüzden `*(p + i)` ile `a[i]` aynı şeydir.
+
+### Kart 2: p++ ile ilerle
+
+`p++` işaretçiyi bir eleman ileri taşır. Ok her adımda bir sonraki kutuya kayıyor.
+
+*Step through (6 steps):*
+
+1. line 4 — main(a=[4, 7, 9])
+2. line 5 — main(a=[4, 7, 9], p→a[0]) · `p = a`: dizinin adı, ilk elemanın adresi (0x20).
+3. line 6 — main(a=[4, 7, 9], p→a[1]) · `p++`: bir `int` ileri, yani 4 bayt: 0x24.
+4. line 7 — main(a=[4, 7, 9], p→a[1]) · prints `7↵`
+5. line 8 — main(a=[4, 7, 9], p→a[2]) · Bir eleman daha: 0x28.
+6. line 9 — main(a=[4, 7, 9], p→a[2]) · prints `9↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[3] = {4, 7, 9};
+    int *p = a;
+    p++;
+    printf("%d\n", *p);
+    p++;
+    printf("%d\n", *p);
+    return 0;
+}
+```
+
+### Kart 3: Harf harf
+
+Bir `char` işaretçisi de metnin harflerini tek tek gezebilir: `'\0'` gelene kadar ilerle.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    char s[] = "kod";
+    char *p = s;
+    while (*p != '\0') {
+        printf("%c-", *p);
+        p++;
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+### Kart 4: İki adım ötesi
+
+*Predict:* output `20 40`
+
+Options: `20 40` · `10 30` · `20 30`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[4] = {10, 20, 30, 40};
+    int *p = a + 1;
+    printf("%d %d\n", *p, *(p + 2));
+    return 0;
+}
+```
+
+### Kart 5: Aynı mı?
+
+*Quiz:* `int a[5];` için `a[2]` ile `*(a + 2)` hakkında hangisi doğru?
+
+- ✅ İkisi de aynı elemanı verir. — Evet: `a[i]`, aslında `*(a + i)`'nin kısa yazılışıdır.
+- ◻️ `*(a + 2)`, `a[0] + 2` demektir. — Bu `*a + 2` olurdu: önce `*`, sonra `+`. Parantez burada sırayı değiştiriyor.
+- ◻️ `a + 2` 2 bayt ileri gider. — 2 **eleman** ileri gider: `int` için 8 bayt.
+
+### Kart 6: Tersten, işaretçiyle
+
+Diziyi sondan başa `*(a + i)` ile yazan programı kur. Bir satır bu programa ait değil: önceliğe dikkat!
+
+*Put the lines in order (indentation counts):* distractors `printf("%d\n", *a + i);`
+
+```c
+#include <stdio.h>
+int main() {
+    int a[3] = {1, 2, 3};
+    for (int i = 2; i >= 0; i--) {
+        printf("%d\n", *(a + i));
+    }
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `p` ile dizide ilerleyerek elemanların **çarpımını** bul. Çıktı 24 olmalı.
+
+Expected output: `24`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[3] = {2, 3, 4};
+    int *p = a;
+    int sonuc = 0;
+    for (int i = 0; i < 3; i++) {
+        sonuc += *p;
+        p++;
+    }
+    printf("%d\n", sonuc);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Dizinin adı ilk elemanın adresidir.
+- `p + i`, `i` eleman ilerisidir; `*(p + i)` ile `p[i]` aynıdır.
+- `p++` işaretçiyi bir eleman ileri taşır.
+- `*a + i` ile `*(a + i)` farklıdır: parantez önemli.
+
+---
+
+## ch5-t3 · C İşaretçiler ve Fonksiyonlar — *draft, waiting for review; English and German follow*
+
+### Kart 1: Kopya yerine adres
+
+Bir fonksiyona değişkenin kendisini verirsen kopyası gider; fonksiyon asıl değişkeni değiştiremez. **Adresini** verirsen fonksiyon, işaretçi üzerinden asıl değişkene ulaşır:
+
+```c
+void sifirla(int *p) {
+    *p = 0;
+}
+...
+sifirla(&x);
+```
+
+### Kart 2: Yer değiştirme
+
+`degistir`'in `a` ve `b`'si, `main`'deki `x` ve `y`'yi gösteriyor. Oklar fonksiyonun içinden `main`'in kutularına uzanıyor.
+
+*Step through (5 steps):*
+
+1. line 10 — main(x=3, y=8)
+2. line 4 — main(x=3, y=8) › degistir(a→x, b→y, gecici=3) · `a` `x`'in, `b` `y`'nin adresini tutuyor. `*a` (3) `gecici`'ye kopyalandı.
+3. line 5 — main(x=8, y=8) › degistir(a→x, b→y, gecici=3) · `*a = *b`: `a`'nın gösterdiği `x`'e, `y`'deki 8 yazıldı.
+4. line 6 — main(x=8, y=3) › degistir(a→x, b→y, gecici=3) · `*b = gecici`: `y`'ye 3 yazıldı.
+5. line 12 — main(x=8, y=3) · prints `8 3↵` · Fonksiyon bitti; `x` ve `y`'deki değişiklikler kaldı.
+
+```c
+#include <stdio.h>
+
+void degistir(int *a, int *b) {
+    int gecici = *a;
+    *a = *b;
+    *b = gecici;
+}
+
+int main() {
+    int x = 3, y = 8;
+    degistir(&x, &y);
+    printf("%d %d\n", x, y);
+    return 0;
+}
+```
+
+### Kart 3: Kopya mı, adres mi?
+
+*Predict:* output `5 0`
+
+Options: `5 0` · `0 0` · `5 5`
+
+```c
+#include <stdio.h>
+
+void a(int x) {
+    x = 0;
+}
+
+void b(int *x) {
+    *x = 0;
+}
+
+int main() {
+    int m = 5, n = 5;
+    a(m);
+    b(&n);
+    printf("%d %d\n", m, n);
+    return 0;
+}
+```
+
+### Kart 4: İki sonuç birden
+
+Bir fonksiyon yalnızca bir değer döndürebilir. Daha fazla sonuç için adresler kullanılır:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+void bol(int a, int b, int *bolum, int *kalan) {
+    *bolum = a / b;
+    *kalan = a % b;
+}
+
+int main() {
+    int q, r;
+    bol(17, 5, &q, &r);
+    printf("Bolum: %d, Kalan: %d\n", q, r);
+    return 0;
+}
+```
+
+### Kart 5: & unutulursa
+
+Bu program derlenmiyor. Hatalı satırı bul.
+
+*Spot the bug:* line 9 — `sifirla` bir adres bekliyor ama `x`'in değeri (9) gönderiliyor. `sifirla(&x);` olmalı.
+
+- line 4: Fonksiyon doğru: gösterdiği yere 0 yazıyor.
+
+```c
+#include <stdio.h>
+
+void sifirla(int *p) {
+    *p = 0;
+}
+
+int main() {
+    int x = 9;
+    sifirla(x);
+    printf("%d\n", x);
+    return 0;
+}
+```
+
+### Kart 6: scanf'teki &
+
+*Quiz:* `scanf("%d", &yas);` satırında neden `&` var?
+
+- ✅ `scanf` okuduğu değeri `yas`'a yazabilsin diye adresini alıyor. — Evet: değeri değil, kutunun adresini verirsin; `scanf` o adrese yazar.
+- ◻️ `&` metni sayıya çeviriyor. — Çeviriyi `%d` yapar; `&` yalnızca adresi verir.
+- ◻️ Süs; olmasa da çalışır. — Olmazsa `scanf` bir değeri adres sanar ve program çökebilir.
+
+### Kart 7: Kendin dene
+
+*Challenge:* `sifirla` fonksiyonu, `p`'nin gösterdiği değeri 0 yapsın. Çıktı 0 olmalı.
+
+Expected output: `0`
+
+```c
+#include <stdio.h>
+
+void sifirla(int *p) {
+    p = 0;
+}
+
+int main() {
+    int x = 42;
+    sifirla(&x);
+    printf("%d\n", x);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Fonksiyonun asıl değişkeni değiştirmesi için adresini (`&x`) ver.
+- Fonksiyonda `*p = ...` gösterilen yere yazar; `p = ...` yalnızca işaretçinin kendi kopyasını değiştirir.
+- Birden çok sonuç için birden çok işaretçi parametre kullanılabilir.
+
+---
+
+## ch5-t4 · C Bellek Ayırma — *draft, waiting for review; English and German follow*
+
+### Kart 1: Stack ve heap
+
+Şimdiye kadarki değişkenler **stack**'te yaşadı: fonksiyon bitince silinirler ve boyutları önceden bellidir.
+
+`malloc` ise **heap**'ten, program çalışırken istediğin kadar [[memory|bellek]] ayırır ve adresini döndürür. İşin bitince `free` ile geri verirsin. İkisi de `<stdlib.h>`'tadır.
+
+*Simpler explanation:* Stack, masandaki çekmeceler gibidir: hazırdır ama sayısı bellidir. Heap ise depodan istediğin kadar kutu ödünç almak gibidir; işin bitince geri götürmen gerekir.
+
+### Kart 2: malloc ve free
+
+`malloc` heap'te bir blok ayırıyor; `p` onu gösteriyor. `free`'den sonra ne olduğuna dikkat et.
+
+*Step through (7 steps):*
+
+1. line 5 — main(p→#1) · heap: #1=[?, ?, ?] · `malloc` heap'te 3 `int`'lik (12 bayt) yer ayırdı ve adresini döndürdü. İçi henüz belirsiz.
+2. line 6 — main(p→#1) · heap: #1=[10, ?, ?] · `p[0]`: bloğun ilk kutusu.
+3. line 7 — main(p→#1) · heap: #1=[10, 20, ?]
+4. line 8 — main(p→#1) · heap: #1=[10, 20, 30]
+5. line 9 — main(p→#1) · heap: #1=[10, 20, 30] · prints `40↵`
+6. line 10 — main(p→#1) · heap: #1=[10, 20, 30] (freed) · `free`: blok geri verildi. Ama `p` hâlâ eski adresi tutuyor: onu kullanmak tehlikeli!
+7. line 11 — main(p→NULL) · heap: #1=[10, 20, 30] (freed) · `p = NULL`: artık hiçbir yeri göstermiyor. Güvenli.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *p = malloc(3 * sizeof(int));
+    p[0] = 10;
+    p[1] = 20;
+    p[2] = 30;
+    printf("%d\n", p[0] + p[2]);
+    free(p);
+    p = NULL;
+    return 0;
+}
+```
+
+### Kart 3: Boyutu sen seç
+
+`malloc`'un asıl gücü: boyut çalışırken belli olabilir. `malloc` yer bulamazsa `NULL` döndürür; bunu denetlemek iyi bir alışkanlıktır.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n = 5;
+    int *kareler = malloc(n * sizeof(int));
+    if (kareler == NULL) {
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        kareler[i] = i * i;
+    }
+    for (int i = 0; i < n; i++) {
+        printf("%d ", kareler[i]);
+    }
+    printf("\n");
+    free(kareler);
+    return 0;
+}
+```
+
+`n`'i değiştirip tekrar çalıştır.
+
+### Kart 4: İki işaretçi, bir blok
+
+*Predict:* output `9`
+
+Options: `7` · `9` · `0`
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *p = malloc(sizeof(int));
+    *p = 7;
+    int *q = p;
+    *q = 9;
+    printf("%d\n", *p);
+    free(p);
+    return 0;
+}
+```
+
+*Simpler explanation:* `q = p` yeni bir blok ayırmaz: iki işaretçi aynı kutuyu gösterir.
+
+### Kart 5: Geri verilen bellek
+
+*Quiz:* `malloc` ile ayrılan bellek ne zaman geri verilir?
+
+- ✅ Sen `free` çağırdığında (ya da program bittiğinde) — Evet: stack'teki değişkenlerin aksine kendiliğinden silinmez.
+- ◻️ Onu ayıran fonksiyon bitince — Heap'teki blok fonksiyon bitince de yaşar; bu yüzden fonksiyondan döndürülebilir.
+- ◻️ Hemen bir sonraki satırda — Hayır; `free` çağırana kadar senindir.
+
+### Kart 6: Verdikten sonra kullanmak
+
+Bu programın son satırında bir sorun var. Hatalı satırı bul.
+
+*Spot the bug:* line 8 — `free(p)`'den sonra blok artık senin değil. `*p` okumak tanımsız davranıştır: bazen çalışır gibi görünür, bazen çöker. Değeri `free`'den önce kullan.
+
+- line 7: `free` doğru; sorun ondan sonra bloğa dokunmak.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *p = malloc(sizeof(int));
+    *p = 5;
+    free(p);
+    printf("%d\n", *p);
+    return 0;
+}
+```
+
+### Kart 7: malloc'u tamamla
+
+Boşlukları doldur. Doğru olunca program 9 yazar.
+
+*Fill the gap:* answers `sizeof`, `free`
+
+Hints: Bir `int`'in kaç bayt olduğunu söyleyen operatör. · İşin bitince bloğu geri ver.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *d = malloc(4 * ___(int));
+    for (int i = 0; i < 4; i++) {
+        d[i] = i * i;
+    }
+    printf("%d\n", d[3]);
+    ___(d);
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* Heap'te 4 elemanlık bir dizi ayır, içine 1, 2, 3, 4 yaz ve toplamlarını yazdır. Çıktı 10 olmalı.
+
+Expected output: `10`
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *d = malloc(4 * sizeof(int));
+    int toplam = 0;
+    for (int i = 0; i < 4; i++) {
+        d[i] = i + 1;
+        toplam += 1;
+    }
+    printf("%d\n", toplam);
+    free(d);
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `malloc(bayt)` heap'ten yer ayırır ve adresini döndürür; olmazsa `NULL`.
+- Boyut için `n * sizeof(tip)` yaz.
+- İşin bitince `free(p);`, sonra `p = NULL;`.
+- `free`'den sonra bloğa dokunma.
+
+*In your own words (Koda gives feedback):* Stack ile heap arasındaki farkı kendi cümlenle anlat. `malloc`'a ne zaman ihtiyaç duyarsın?
+
+---
+
+## ch5-t5 · C İşaretçi Örnekler — *draft, waiting for review; English and German follow*
+
+### Kart 1: İşaretçilerle düşün
+
+İşaretçilerle çalışırken iki soruyu sor: işaretçi **neyi** gösteriyor ve **ne zaman** ilerliyor? Bu derste ikisini birlikte kullanacaksın.
+
+### Kart 2: Sesli harfler
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    char s[] = "programlama";
+    int sesli = 0;
+    for (char *p = s; *p != '\0'; p++) {
+        if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u') {
+            sesli++;
+        }
+    }
+    printf("%d\n", sesli);
+    return 0;
+}
+```
+
+`for` döngüsünün değişkeni bir işaretçi: her turda bir harf ilerliyor.
+
+### Kart 3: *p++
+
+`*p++` önce `*p`'yi kullanır, **sonra** `p`'yi ilerletir. Bu program ne yazar?
+
+*Predict:* output `5↵6`
+
+Options: `5↵6` · `6↵6` · `5↵5`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[3] = {5, 6, 7};
+    int *p = a;
+    printf("%d\n", *p++);
+    printf("%d\n", *p);
+    return 0;
+}
+```
+
+### Kart 4: 0'a kadar
+
+Dizide 0 görene kadar sayıları yazan programı kur. Bir satır bu programa ait değil.
+
+*Put the lines in order (indentation counts):* distractors `(*p)++;`
+
+```c
+#include <stdio.h>
+int main() {
+    int a[4] = {3, 6, 9, 0};
+    int *p = a;
+    while (*p != 0) {
+        printf("%d\n", *p);
+        p++;
+    }
+    return 0;
+}
+```
+
+### Kart 5: İlerlemeyen işaretçi
+
+Bu program "kod" yazmalıydı ama hep aynı harfi yazıyor ve durmuyor. Hatalı satırı bul.
+
+*Spot the bug:* line 7 — `p` hiç ilerlemiyor: hep 'k'yı gösteriyor ve koşul hep doğru. Bu satırdan sonra `p++;` gerekir.
+
+- line 6: Koşul doğru: `'\0'` gelene kadar dön.
+
+```c
+#include <stdio.h>
+
+int main() {
+    char s[] = "kod";
+    char *p = s;
+    while (*p != '\0') {
+        printf("%c", *p);
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+### Kart 6: Kendin dene
+
+*Challenge:* `p` ile dizide ilerleyerek en büyük elemanı bul. Çıktı 11 olmalı.
+
+Expected output: `11`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[4] = {4, 11, 7, 2};
+    int *p = a;
+    int enBuyuk = *p;
+    printf("%d\n", enBuyuk);
+    return 0;
+}
+```
+
+### Kart 7: Özet
+
+- Bir `char *` ile metni `'\0'`'a kadar gezebilirsin.
+- `*p++`: önce değer, sonra ilerleme. `(*p)++`: değeri artırır, `p` yerinde kalır.
+- Döngüde işaretçiyi ilerletmeyi unutma.
+
+*In your own words (Koda gives feedback):* `*p++` ile `(*p)++` arasındaki farkı bir örnekle anlat.
+
+---
+
+**Total:** 29 lessons, 239 cards.
