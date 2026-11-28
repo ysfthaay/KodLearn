@@ -3014,4 +3014,623 @@ int main() {
 
 ---
 
-**Total:** 20 lessons, 164 cards.
+## ch4-t1 · Diziler — *draft, waiting for review; English and German follow*
+
+### Kart 1: Aynı tipten birçok değer
+
+Bir [[array|dizi]], aynı tipten değerleri yan yana tutar. Her elemana bir [[index|indisle]] ulaşırsın ve indis **0'dan** başlar:
+
+```c
+int notlar[5] = {70, 85, 90, 60, 75};
+printf("%d\n", notlar[0]);   // 70
+printf("%d\n", notlar[4]);   // 75
+```
+
+5 elemanlı bir dizinin son indisi 4'tür.
+
+*Simpler explanation:* Dizi, numaralı dolaplar sırası gibidir. İlk dolabın numarası 0'dır.
+
+### Kart 2: Hepsini yazdır
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int notlar[5] = {70, 85, 90, 60, 75};
+    for (int i = 0; i < 5; i++) {
+        printf("%d. not: %d\n", i, notlar[i]);
+    }
+    return 0;
+}
+```
+
+Döngünün `i`'si dizinin indisi olarak kullanılıyor. Bir not daha ekle (dizinin boyunu ve döngüyü de değiştirmeyi unutma).
+
+### Kart 3: Bellekte yan yana
+
+Dizinin elemanları bellekte arka arkaya durur. `int` 4 bayt olduğu için her kutunun [[address|adresi]] bir öncekinden 4 fazladır.
+
+*Step through (3 steps):*
+
+1. line 4 — main(a=[10, 20, 30]) · Üç kutu yan yana: `a[0]` 0x20'de, `a[1]` 0x24'te, `a[2]` 0x28'de.
+2. line 5 — main(a=[10, 25, 30]) · Yalnızca `a[1]` değişti.
+3. line 6 — main(a=[10, 25, 30]) · prints `35↵` · 10 + 25 = 35.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[3] = {10, 20, 30};
+    a[1] = 25;
+    printf("%d\n", a[0] + a[1]);
+    return 0;
+}
+```
+
+### Kart 4: Hangi eleman?
+
+*Predict:* output `2`
+
+Options: `8` · `2` · `9`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[4] = {5, 8, 2, 9};
+    printf("%d\n", a[2]);
+    return 0;
+}
+```
+
+### Kart 5: Kaç kez geçiyor?
+
+Bir dizide bir değeri aramak için her elemana bakarsın. Bu program 3'ün kaç kez geçtiğini sayıyor:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayilar[6] = {3, 1, 3, 7, 3, 2};
+    int kez = 0;
+    for (int i = 0; i < 6; i++) {
+        if (sayilar[i] == 3) {
+            kez++;
+        }
+    }
+    printf("%d kez\n", kez);
+    return 0;
+}
+```
+
+### Kart 6: Bir fazla
+
+Bu program 5 elemanlı diziyi yazdırırken sonda tuhaf bir sayı da yazıyor. Hatalı satırı bul.
+
+*Spot the bug:* line 5 — İndisler 0'dan 4'e kadar. `i <= 5`, dizinin dışındaki `a[5]`'i de okur. `i < 5` olmalı.
+
+- line 4: Dizi doğru tanımlanmış: 5 eleman.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[5] = {1, 2, 3, 4, 5};
+    for (int i = 0; i <= 5; i++) {
+        printf("%d\n", a[i]);
+    }
+    return 0;
+}
+```
+
+### Kart 7: Toplamı bul
+
+Dizinin toplamını bulan programı tamamla. Doğru olunca 15 yazar.
+
+*Fill the gap:* answers `5`, `i`
+
+Hints: Dizide kaç eleman var? · Her turda hangi indisteki elemanı eklemelisin?
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayilar[5] = {1, 2, 3, 4, 5};
+    int toplam = 0;
+    for (int i = 0; i < ___; i++) {
+        toplam += sayilar[___];
+    }
+    printf("%d\n", toplam);
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* Diziyi sondan başa doğru yazdır: her sayı ayrı satırda.
+
+Expected output: `9↵2↵8↵5`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[4] = {5, 8, 2, 9};
+    for (int i = 0; i < 4; i++) {
+        printf("%d\n", a[i]);
+    }
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `tip ad[boyut] = {...};`
+- İndis 0'dan başlar; son indis `boyut - 1`.
+- Elemanlar bellekte yan yana durur.
+- Dizinin dışına çıkmak (örneğin `a[5]`) hatadır ve derleyici seni durdurmaz.
+
+---
+
+## ch4-t2 · Çok Boyutlu Diziler — *draft, waiting for review; English and German follow*
+
+### Kart 1: Satırlar ve sütunlar
+
+İki boyutlu dizi bir tablo gibidir: `int t[2][3]` 2 satır ve 3 sütundur. `t[satır][sütun]` ile bir hücreye ulaşırsın.
+
+```c
+int t[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+printf("%d\n", t[1][2]);   // 6
+```
+
+### Kart 2: Tabloyu yazdır
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("%d ", t[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+Dıştaki döngü satırları, içteki döngü sütunları geziyor.
+
+### Kart 3: Bellekte bir sıra
+
+Bellekte tablo yoktur: satırlar arka arkaya dizilir. `t[1][0]`, 0'dan sayınca 3. kutudur.
+
+*Step through (3 steps):*
+
+1. line 4 — main(t=[1, 2, 3, 4, 5, 6]) · Önce 0. satır (1, 2, 3), hemen ardından 1. satır (4, 5, 6).
+2. line 5 — main(t=[1, 2, 3, 9, 5, 6]) · `t[1][0]`: 1. satırın başı, yani 3. kutu.
+3. line 6 — main(t=[1, 2, 3, 9, 5, 6]) · prints `12↵` · `t[1][0]` + `t[0][2]` = 9 + 3.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    t[1][0] = 9;
+    printf("%d\n", t[1][0] + t[0][2]);
+    return 0;
+}
+```
+
+### Kart 4: Köşegen
+
+`m[i][i]`, satır ve sütun numarası aynı olan hücrelerdir: köşegen. Bu program ne yazar?
+
+*Predict:* output `15`
+
+Options: `15` · `45` · `12`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int toplam = 0;
+    for (int i = 0; i < 3; i++) {
+        toplam += m[i][i];
+    }
+    printf("%d\n", toplam);
+    return 0;
+}
+```
+
+### Kart 5: Kaç hücre?
+
+*Quiz:* `int x[3][4];` kaç tam sayı tutar?
+
+- ✅ 12 — Evet: 3 satır × 4 sütun.
+- ◻️ 7 — Boyutlar toplanmaz, çarpılır: 3 × 4.
+- ◻️ 20 — İndisler 0'dan başlasa da hücre sayısı 3 × 4'tür.
+
+### Kart 6: Yıldız karesi
+
+3×3 yıldız çizen programı kur. İçteki döngü bir satır çizer; satır bitince alt satıra geçilir.
+
+*Put the lines in order (indentation counts):*
+
+```c
+#include <stdio.h>
+int main() {
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+### Kart 7: Küçük bir tahta
+
+Bir oyun tahtası da iki boyutlu bir karakter dizisidir. Taşı başka bir hücreye koyup tekrar çalıştır.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    char tahta[4][4];
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            tahta[i][j] = '.';
+        }
+    }
+    tahta[1][2] = 'P';
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            printf("%c", tahta[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* Her satırın toplamını ayrı bir satıra yaz: 6, 15 ve 24.
+
+Expected output: `6↵15↵24`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int toplam = 0;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            toplam += m[i][j];
+        }
+    }
+    printf("%d\n", toplam);
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `tip ad[satır][sütun]`; hücre `ad[i][j]`.
+- İç içe döngülerle gezilir: dıştaki satır, içteki sütun.
+- Bellekte satırlar arka arkaya durur.
+
+---
+
+## ch4-t3 · Diziler ve Fonksiyonlar — *draft, waiting for review; English and German follow*
+
+### Kart 1: Diziyi fonksiyona vermek
+
+Bir diziyi fonksiyona verirken boyutunu da ayrıca verirsin:
+
+```c
+int toplam(int dizi[], int n) { ... }
+```
+
+Önemli fark: `int` gibi tek bir değer kopyalanır, ama dizinin **kopyası gitmez**. Fonksiyon dizinin [[address|adresini]] alır; elemanları değiştirirse asıl dizi değişir.
+
+### Kart 2: Toplam
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int toplam(int dizi[], int n) {
+    int t = 0;
+    for (int i = 0; i < n; i++) {
+        t += dizi[i];
+    }
+    return t;
+}
+
+int main() {
+    int notlar[4] = {70, 80, 90, 60};
+    printf("%d\n", toplam(notlar, 4));
+    return 0;
+}
+```
+
+### Kart 3: Asıl dizi değişir
+
+`dizi` bir kopya değil, `main`'deki `a`'yı gösteren bir adres. Ok, nereyi gösterdiğini çiziyor.
+
+*Step through (5 steps):*
+
+1. line 10 — main(a=[1, 2, 3]) · `main`'de `a` oluşturuldu.
+2. line 5 — main(a=[2, 2, 3]) › ikiyeKatla(dizi→a, n=3, i=0) · `dizi`, `a`'nın adresini (0x10) tutuyor. `dizi[0]` değişince `a[0]` değişti.
+3. line 5 — main(a=[2, 4, 3]) › ikiyeKatla(dizi→a, n=3, i=1)
+4. line 5 — main(a=[2, 4, 6]) › ikiyeKatla(dizi→a, n=3, i=2)
+5. line 12 — main(a=[2, 4, 6]) · prints `2 4 6↵` · Fonksiyon bitti; `a`'daki değişiklikler kaldı.
+
+```c
+#include <stdio.h>
+
+void ikiyeKatla(int dizi[], int n) {
+    for (int i = 0; i < n; i++) {
+        dizi[i] = dizi[i] * 2;
+    }
+}
+
+int main() {
+    int a[3] = {1, 2, 3};
+    ikiyeKatla(a, 3);
+    printf("%d %d %d\n", a[0], a[1], a[2]);
+    return 0;
+}
+```
+
+### Kart 4: Ne yazılır?
+
+*Predict:* output `0 8`
+
+Options: `7 8` · `0 8` · `0 0`
+
+```c
+#include <stdio.h>
+
+void sifirla(int d[]) {
+    d[0] = 0;
+}
+
+int main() {
+    int x[2] = {7, 8};
+    sifirla(x);
+    printf("%d %d\n", x[0], x[1]);
+    return 0;
+}
+```
+
+### Kart 5: Boyut neden ayrı?
+
+*Quiz:* `int toplam(int dizi[], int n)` fonksiyonunda `n` neden gerekli?
+
+- ✅ Fonksiyon yalnızca dizinin adresini alır; kaç eleman olduğunu bilemez. — Evet: `dizi` bir adrestir. Nerede bittiğini söyleyen bir bilgi yok, bu yüzden boyutu sen verirsin.
+- ◻️ C'de her fonksiyon iki parametre almak zorunda. — Böyle bir kural yok.
+- ◻️ `n` olmazsa dizi kopyalanır. — Dizi hiçbir zaman kopyalanmaz; `n` yalnızca uzunluğu söyler.
+
+### Kart 6: Yer değiştirmek
+
+Sıralamanın temel hareketi: iki elemanın yerini değiştirmek. Bunun için geçici bir kutu gerekir; yoksa bir değer kaybolur.
+
+*Step through (6 steps):*
+
+1. line 4 — main(a=[7, 3, 5])
+2. line 5 — main(a=[7, 3, 5]) · 7 > 3 doğru: yer değiştirilecek.
+3. line 6 — main(a=[7, 3, 5], gecici=7) · 7, `gecici`'ye kopyalandı.
+4. line 7 — main(a=[3, 3, 5], gecici=7) · `a[0]`'a 3 yazıldı. 7 kaybolmadı: `gecici`'de duruyor.
+5. line 8 — main(a=[3, 7, 5], gecici=7) · `a[1]`'e 7 yazıldı.
+6. line 10 — main(a=[3, 7, 5]) · prints `3 7 5↵` · Blok bitti, `gecici` silindi.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[3] = {7, 3, 5};
+    if (a[0] > a[1]) {
+        int gecici = a[0];
+        a[0] = a[1];
+        a[1] = gecici;
+    }
+    printf("%d %d %d\n", a[0], a[1], a[2]);
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `enKucuk` fonksiyonu dizinin en küçük elemanını döndürsün. Çıktı 1 olmalı.
+
+Expected output: `1`
+
+```c
+#include <stdio.h>
+
+int enKucuk(int dizi[], int n) {
+    int k = dizi[0];
+    return k;
+}
+
+int main() {
+    int a[4] = {4, 9, 1, 7};
+    printf("%d\n", enKucuk(a, 4));
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Dizi parametresi: `tip ad[]`, yanında boyut.
+- Fonksiyon dizinin adresini alır; elemanları değiştirirse asıl dizi değişir.
+- İki elemanın yerini değiştirmek için geçici bir değişken kullan.
+
+---
+
+## ch4-t4 · Dizi Örnekleri — *draft, waiting for review; English and German follow*
+
+### Kart 1: Metin bir karakter dizisidir
+
+C'de bir [[string|metin]], `char` dizisidir ve sonunda görünmeyen bir [[null-terminator|`'\0'`]] karakteri vardır. `"Ali"` 3 harftir ama 4 kutu kaplar.
+
+*Step through (3 steps):*
+
+1. line 4 — main(ad="Ali") · 'A', 'l', 'i' ve sonda '\0': dört kutu.
+2. line 5 — main(ad="Vli") · İlk harf değişti; metin bir dizi olduğu için harfleri tek tek değiştirebilirsin.
+3. line 6 — main(ad="Vli") · prints `Vli↵` · `%s`, '\0' görene kadar yazar.
+
+```c
+#include <stdio.h>
+
+int main() {
+    char ad[4] = "Ali";
+    ad[0] = 'V';
+    printf("%s\n", ad);
+    return 0;
+}
+```
+
+### Kart 2: Uzunluğu say
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    char s[] = "Merhaba";
+    int n = 0;
+    while (s[n] != '\0') {
+        n++;
+    }
+    printf("%d\n", n);
+    return 0;
+}
+```
+
+`'\0'` gelene kadar sayıyoruz. `char s[] = ...` yazınca boyutu derleyici kendisi hesaplar.
+
+### Kart 3: Harfleri seç
+
+*Predict:* output `dk`
+
+Options: `dk` · `ko` · `kd`
+
+```c
+#include <stdio.h>
+
+int main() {
+    char s[] = "kod";
+    printf("%c%c\n", s[2], s[0]);
+    return 0;
+}
+```
+
+### Kart 4: Büyük harfe çevir
+
+Küçük harfler ASCII'de büyüklerinden 32 fazladır. Metni harf harf gezip çeviriyoruz:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    char s[] = "merhaba";
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] >= 'a' && s[i] <= 'z') {
+            s[i] = s[i] - 32;
+        }
+    }
+    printf("%s\n", s);
+    return 0;
+}
+```
+
+### Kart 5: Harf harf yaz
+
+Metnin her harfini ayrı satıra yazan programı kur. Bir satır bu programa ait değil.
+
+*Put the lines in order (indentation counts):* distractors `for (int i = 0; i <= 3; i++) {`
+
+```c
+#include <stdio.h>
+int main() {
+    char s[] = "abc";
+    for (int i = 0; s[i] != '\0'; i++) {
+        printf("%c\n", s[i]);
+    }
+    return 0;
+}
+```
+
+### Kart 6: Bir kutu eksik
+
+Bu program bazen "Ali"nin arkasına tuhaf karakterler yazıyor. Hatalı satırı bul.
+
+*Spot the bug:* line 4 — "Ali" 3 harf ve bir `'\0'`, yani 4 kutu ister. `ad[3]`'te `'\0'`'a yer kalmaz; `%s` nerede duracağını bilemez. `char ad[4]` (ya da `char ad[]`) olmalı.
+
+- line 5: `%s` doğru; ama metnin sonunu bulması gerekiyor.
+
+```c
+#include <stdio.h>
+
+int main() {
+    char ad[3] = "Ali";
+    printf("%s\n", ad);
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* Dizideki çift sayıların kaç tane olduğunu yaz. Çıktı 3 olmalı.
+
+Expected output: `3`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[5] = {3, 8, 6, 1, 4};
+    int sayac = 0;
+    for (int i = 0; i < 5; i++) {
+        sayac++;
+    }
+    printf("%d\n", sayac);
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Metin, `'\0'` ile biten bir `char` dizisidir.
+- `"Ali"` için 4 kutu gerekir.
+- Metni gezerken `s[i] != '\0'` koşulunu kullan.
+- Harfler sayıdır: `'a' - 32` büyük `'A'`'dır.
+
+*In your own words (Koda gives feedback):* Bir metnin sonunda neden `'\0'` var? Olmasaydı ne olurdu?
+
+---
+
+**Total:** 24 lessons, 198 cards.

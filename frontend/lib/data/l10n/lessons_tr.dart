@@ -665,4 +665,133 @@ const Map<String, Lesson> kLessonsTr = {
       ReflectBlock('Bir programı fonksiyonlara bölmek neden işe yarar? Kendi cümlenle anlat.'),
     ]),
   ]),
+  'ch4-t1': Lesson(practice: ['16', '17'], cards: [
+    LessonCard(title: 'Aynı tipten birçok değer', blocks: [
+      TextBlock('Bir [[array|dizi]], aynı tipten değerleri yan yana tutar. Her elemana bir [[index|indisle]] ulaşırsın ve indis **0\'dan** başlar:\n\n```c\nint notlar[5] = {70, 85, 90, 60, 75};\nprintf("%d\\n", notlar[0]);   // 70\nprintf("%d\\n", notlar[4]);   // 75\n```\n\n5 elemanlı bir dizinin son indisi 4\'tür.'),
+      SimplerBlock('Dizi, numaralı dolaplar sırası gibidir. İlk dolabın numarası 0\'dır.'),
+    ]),
+    LessonCard(title: 'Hepsini yazdır', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int notlar[5] = {70, 85, 90, 60, 75};\n    for (int i = 0; i < 5; i++) {\n        printf("%d. not: %d\\n", i, notlar[i]);\n    }\n    return 0;\n}'),
+      TextBlock('Döngünün `i`\'si dizinin indisi olarak kullanılıyor. Bir not daha ekle (dizinin boyunu ve döngüyü de değiştirmeyi unutma).'),
+    ]),
+    LessonCard(title: 'Bellekte yan yana', blocks: [
+      TextBlock('Dizinin elemanları bellekte arka arkaya durur. `int` 4 bayt olduğu için her kutunun [[address|adresi]] bir öncekinden 4 fazladır.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {10, 20, 30};\n    a[1] = 25;\n    printf("%d\\n", a[0] + a[1]);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['10', '20', '30'])])], note: 'Üç kutu yan yana: `a[0]` 0x20\'de, `a[1]` 0x24\'te, `a[2]` 0x28\'de.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['10', '25', '30'])])], note: 'Yalnızca `a[1]` değişti.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['10', '25', '30'])])], out: '35\n', note: '10 + 25 = 35.')]),
+    ]),
+    LessonCard(title: 'Hangi eleman?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    printf("%d\\n", a[2]);\n    return 0;\n}', output: '2\n', options: ['8', '2', '9']),
+    ]),
+    LessonCard(title: 'Kaç kez geçiyor?', refreshes: ['17'], blocks: [
+      TextBlock('Bir dizide bir değeri aramak için her elemana bakarsın. Bu program 3\'ün kaç kez geçtiğini sayıyor:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int sayilar[6] = {3, 1, 3, 7, 3, 2};\n    int kez = 0;\n    for (int i = 0; i < 6; i++) {\n        if (sayilar[i] == 3) {\n            kez++;\n        }\n    }\n    printf("%d kez\\n", kez);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Bir fazla', blocks: [
+      TextBlock('Bu program 5 elemanlı diziyi yazdırırken sonda tuhaf bir sayı da yazıyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i <= 5; i++) {\n        printf("%d\\n", a[i]);\n    }\n    return 0;\n}', bugLine: 5, explanation: 'İndisler 0\'dan 4\'e kadar. `i <= 5`, dizinin dışındaki `a[5]`\'i de okur. `i < 5` olmalı.', lineHints: {4: 'Dizi doğru tanımlanmış: 5 eleman.'}),
+    ]),
+    LessonCard(title: 'Toplamı bul', blocks: [
+      TextBlock('Dizinin toplamını bulan programı tamamla. Doğru olunca 15 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int sayilar[5] = {1, 2, 3, 4, 5};\n    int toplam = 0;\n    for (int i = 0; i < ___; i++) {\n        toplam += sayilar[___];\n    }\n    printf("%d\\n", toplam);\n    return 0;\n}', answers: [['5'], ['i']], hints: ['Dizide kaç eleman var?', 'Her turda hangi indisteki elemanı eklemelisin?']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Diziyi sondan başa doğru yazdır: her sayı ayrı satırda.', code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    for (int i = 0; i < 4; i++) {\n        printf("%d\\n", a[i]);\n    }\n    return 0;\n}', expectedOutput: '9\n2\n8\n5\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `tip ad[boyut] = {...};`\n- İndis 0\'dan başlar; son indis `boyut - 1`.\n- Elemanlar bellekte yan yana durur.\n- Dizinin dışına çıkmak (örneğin `a[5]`) hatadır ve derleyici seni durdurmaz.'),
+    ]),
+  ]),
+  'ch4-t2': Lesson(practice: ['20'], cards: [
+    LessonCard(title: 'Satırlar ve sütunlar', blocks: [
+      TextBlock('İki boyutlu dizi bir tablo gibidir: `int t[2][3]` 2 satır ve 3 sütundur. `t[satır][sütun]` ile bir hücreye ulaşırsın.\n\n```c\nint t[2][3] = {\n    {1, 2, 3},\n    {4, 5, 6}\n};\nprintf("%d\\n", t[1][2]);   // 6\n```'),
+    ]),
+    LessonCard(title: 'Tabloyu yazdır', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 3; j++) {\n            printf("%d ", t[i][j]);\n        }\n        printf("\\n");\n    }\n    return 0;\n}'),
+      TextBlock('Dıştaki döngü satırları, içteki döngü sütunları geziyor.'),
+    ]),
+    LessonCard(title: 'Bellekte bir sıra', blocks: [
+      TextBlock('Bellekte tablo yoktur: satırlar arka arkaya dizilir. `t[1][0]`, 0\'dan sayınca 3. kutudur.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    t[1][0] = 9;\n    printf("%d\\n", t[1][0] + t[0][2]);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 't', addr: '0x10', type: 'int[2][3]', size: 4, cells: ['1', '2', '3', '4', '5', '6'])])], note: 'Önce 0. satır (1, 2, 3), hemen ardından 1. satır (4, 5, 6).'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 't', addr: '0x10', type: 'int[2][3]', size: 4, cells: ['1', '2', '3', '9', '5', '6'])])], note: '`t[1][0]`: 1. satırın başı, yani 3. kutu.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 't', addr: '0x10', type: 'int[2][3]', size: 4, cells: ['1', '2', '3', '9', '5', '6'])])], out: '12\n', note: '`t[1][0]` + `t[0][2]` = 9 + 3.')]),
+    ]),
+    LessonCard(title: 'Köşegen', blocks: [
+      TextBlock('`m[i][i]`, satır ve sütun numarası aynı olan hücrelerdir: köşegen. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        toplam += m[i][i];\n    }\n    printf("%d\\n", toplam);\n    return 0;\n}', output: '15\n', options: ['15', '45', '12']),
+    ]),
+    LessonCard(title: 'Kaç hücre?', blocks: [
+      QuizBlock(question: '`int x[3][4];` kaç tam sayı tutar?', options: [QuizOption(text: '12', correct: true, why: 'Evet: 3 satır × 4 sütun.'), QuizOption(text: '7', correct: false, why: 'Boyutlar toplanmaz, çarpılır: 3 × 4.'), QuizOption(text: '20', correct: false, why: 'İndisler 0\'dan başlasa da hücre sayısı 3 × 4\'tür.')]),
+    ]),
+    LessonCard(title: 'Yıldız karesi', blocks: [
+      TextBlock('3×3 yıldız çizen programı kur. İçteki döngü bir satır çizer; satır bitince alt satıra geçilir.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    for (int i = 0; i < 3; i++) {', '        for (int j = 0; j < 3; j++) {', '            printf("*");', '        }', '        printf("\\n");', '    }', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Küçük bir tahta', refreshes: ['20'], blocks: [
+      TextBlock('Bir oyun tahtası da iki boyutlu bir karakter dizisidir. Taşı başka bir hücreye koyup tekrar çalıştır.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char tahta[4][4];\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            tahta[i][j] = \'.\';\n        }\n    }\n    tahta[1][2] = \'P\';\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            printf("%c", tahta[i][j]);\n        }\n        printf("\\n");\n    }\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Her satırın toplamını ayrı bir satıra yaz: 6, 15 ve 24.', code: '#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            toplam += m[i][j];\n        }\n    }\n    printf("%d\\n", toplam);\n    return 0;\n}', expectedOutput: '6\n15\n24\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `tip ad[satır][sütun]`; hücre `ad[i][j]`.\n- İç içe döngülerle gezilir: dıştaki satır, içteki sütun.\n- Bellekte satırlar arka arkaya durur.'),
+    ]),
+  ]),
+  'ch4-t3': Lesson(practice: ['18'], cards: [
+    LessonCard(title: 'Diziyi fonksiyona vermek', blocks: [
+      TextBlock('Bir diziyi fonksiyona verirken boyutunu da ayrıca verirsin:\n\n```c\nint toplam(int dizi[], int n) { ... }\n```\n\nÖnemli fark: `int` gibi tek bir değer kopyalanır, ama dizinin **kopyası gitmez**. Fonksiyon dizinin [[address|adresini]] alır; elemanları değiştirirse asıl dizi değişir.'),
+    ]),
+    LessonCard(title: 'Toplam', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint toplam(int dizi[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        t += dizi[i];\n    }\n    return t;\n}\n\nint main() {\n    int notlar[4] = {70, 80, 90, 60};\n    printf("%d\\n", toplam(notlar, 4));\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Asıl dizi değişir', blocks: [
+      TextBlock('`dizi` bir kopya değil, `main`\'deki `a`\'yı gösteren bir adres. Ok, nereyi gösterdiğini çiziyor.'),
+      TraceBlock(code: '#include <stdio.h>\n\nvoid ikiyeKatla(int dizi[], int n) {\n    for (int i = 0; i < n; i++) {\n        dizi[i] = dizi[i] * 2;\n    }\n}\n\nint main() {\n    int a[3] = {1, 2, 3};\n    ikiyeKatla(a, 3);\n    printf("%d %d %d\\n", a[0], a[1], a[2]);\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['1', '2', '3'])])], note: '`main`\'de `a` oluşturuldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '2', '3'])]), TraceFrame(fn: 'ikiyeKatla', vars: {}, boxes: [MemBox(name: 'dizi', addr: '0x40', type: 'int *', points: 'a'), MemBox(name: 'n', addr: '0x48', type: 'int', size: 4, value: '3'), MemBox(name: 'i', addr: '0x4c', type: 'int', size: 4, value: '0')])], note: '`dizi`, `a`\'nın adresini (0x10) tutuyor. `dizi[0]` değişince `a[0]` değişti.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '4', '3'])]), TraceFrame(fn: 'ikiyeKatla', vars: {}, boxes: [MemBox(name: 'dizi', addr: '0x40', type: 'int *', points: 'a'), MemBox(name: 'n', addr: '0x48', type: 'int', size: 4, value: '3'), MemBox(name: 'i', addr: '0x4c', type: 'int', size: 4, value: '1')])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '4', '6'])]), TraceFrame(fn: 'ikiyeKatla', vars: {}, boxes: [MemBox(name: 'dizi', addr: '0x40', type: 'int *', points: 'a'), MemBox(name: 'n', addr: '0x48', type: 'int', size: 4, value: '3'), MemBox(name: 'i', addr: '0x4c', type: 'int', size: 4, value: '2')])]), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '4', '6'])])], out: '2 4 6\n', note: 'Fonksiyon bitti; `a`\'daki değişiklikler kaldı.')]),
+    ]),
+    LessonCard(title: 'Ne yazılır?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid sifirla(int d[]) {\n    d[0] = 0;\n}\n\nint main() {\n    int x[2] = {7, 8};\n    sifirla(x);\n    printf("%d %d\\n", x[0], x[1]);\n    return 0;\n}', output: '0 8\n', options: ['7 8', '0 8', '0 0']),
+    ]),
+    LessonCard(title: 'Boyut neden ayrı?', blocks: [
+      QuizBlock(question: '`int toplam(int dizi[], int n)` fonksiyonunda `n` neden gerekli?', options: [QuizOption(text: 'Fonksiyon yalnızca dizinin adresini alır; kaç eleman olduğunu bilemez.', correct: true, why: 'Evet: `dizi` bir adrestir. Nerede bittiğini söyleyen bir bilgi yok, bu yüzden boyutu sen verirsin.'), QuizOption(text: 'C\'de her fonksiyon iki parametre almak zorunda.', correct: false, why: 'Böyle bir kural yok.'), QuizOption(text: '`n` olmazsa dizi kopyalanır.', correct: false, why: 'Dizi hiçbir zaman kopyalanmaz; `n` yalnızca uzunluğu söyler.')]),
+    ]),
+    LessonCard(title: 'Yer değiştirmek', refreshes: ['18'], blocks: [
+      TextBlock('Sıralamanın temel hareketi: iki elemanın yerini değiştirmek. Bunun için geçici bir kutu gerekir; yoksa bir değer kaybolur.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {7, 3, 5};\n    if (a[0] > a[1]) {\n        int gecici = a[0];\n        a[0] = a[1];\n        a[1] = gecici;\n    }\n    printf("%d %d %d\\n", a[0], a[1], a[2]);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['7', '3', '5'])])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['7', '3', '5'])])], note: '7 > 3 doğru: yer değiştirilecek.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['7', '3', '5']), MemBox(name: 'gecici', addr: '0x1c', type: 'int', size: 4, value: '7')])], note: '7, `gecici`\'ye kopyalandı.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['3', '3', '5']), MemBox(name: 'gecici', addr: '0x1c', type: 'int', size: 4, value: '7')])], note: '`a[0]`\'a 3 yazıldı. 7 kaybolmadı: `gecici`\'de duruyor.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['3', '7', '5']), MemBox(name: 'gecici', addr: '0x1c', type: 'int', size: 4, value: '7')])], note: '`a[1]`\'e 7 yazıldı.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['3', '7', '5'])])], out: '3 7 5\n', note: 'Blok bitti, `gecici` silindi.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`enKucuk` fonksiyonu dizinin en küçük elemanını döndürsün. Çıktı 1 olmalı.', code: '#include <stdio.h>\n\nint enKucuk(int dizi[], int n) {\n    int k = dizi[0];\n    return k;\n}\n\nint main() {\n    int a[4] = {4, 9, 1, 7};\n    printf("%d\\n", enKucuk(a, 4));\n    return 0;\n}', expectedOutput: '1\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Dizi parametresi: `tip ad[]`, yanında boyut.\n- Fonksiyon dizinin adresini alır; elemanları değiştirirse asıl dizi değişir.\n- İki elemanın yerini değiştirmek için geçici bir değişken kullan.'),
+    ]),
+  ]),
+  'ch4-t4': Lesson(practice: ['19', '16'], cards: [
+    LessonCard(title: 'Metin bir karakter dizisidir', blocks: [
+      TextBlock('C\'de bir [[string|metin]], `char` dizisidir ve sonunda görünmeyen bir [[null-terminator|`\'\\0\'`]] karakteri vardır. `"Ali"` 3 harftir ama 4 kutu kaplar.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    char ad[4] = "Ali";\n    ad[0] = \'V\';\n    printf("%s\\n", ad);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'ad', addr: '0x30', type: 'char[4]', size: 1, chars: 'Ali')])], note: '\'A\', \'l\', \'i\' ve sonda \'\\0\': dört kutu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'ad', addr: '0x30', type: 'char[4]', size: 1, chars: 'Vli')])], note: 'İlk harf değişti; metin bir dizi olduğu için harfleri tek tek değiştirebilirsin.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'ad', addr: '0x30', type: 'char[4]', size: 1, chars: 'Vli')])], out: 'Vli\n', note: '`%s`, \'\\0\' görene kadar yazar.')]),
+    ]),
+    LessonCard(title: 'Uzunluğu say', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "Merhaba";\n    int n = 0;\n    while (s[n] != \'\\0\') {\n        n++;\n    }\n    printf("%d\\n", n);\n    return 0;\n}'),
+      TextBlock('`\'\\0\'` gelene kadar sayıyoruz. `char s[] = ...` yazınca boyutu derleyici kendisi hesaplar.'),
+    ]),
+    LessonCard(title: 'Harfleri seç', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    char s[] = "kod";\n    printf("%c%c\\n", s[2], s[0]);\n    return 0;\n}', output: 'dk\n', options: ['dk', 'ko', 'kd']),
+    ]),
+    LessonCard(title: 'Büyük harfe çevir', refreshes: ['19'], blocks: [
+      TextBlock('Küçük harfler ASCII\'de büyüklerinden 32 fazladır. Metni harf harf gezip çeviriyoruz:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "merhaba";\n    for (int i = 0; s[i] != \'\\0\'; i++) {\n        if (s[i] >= \'a\' && s[i] <= \'z\') {\n            s[i] = s[i] - 32;\n        }\n    }\n    printf("%s\\n", s);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Harf harf yaz', blocks: [
+      TextBlock('Metnin her harfini ayrı satıra yazan programı kur. Bir satır bu programa ait değil.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    char s[] = "abc";', '    for (int i = 0; s[i] != \'\\0\'; i++) {', '        printf("%c\\n", s[i]);', '    }', '    return 0;', '}'], distractors: ['    for (int i = 0; i <= 3; i++) {'], indent: true),
+    ]),
+    LessonCard(title: 'Bir kutu eksik', blocks: [
+      TextBlock('Bu program bazen "Ali"nin arkasına tuhaf karakterler yazıyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    char ad[3] = "Ali";\n    printf("%s\\n", ad);\n    return 0;\n}', bugLine: 4, explanation: '"Ali" 3 harf ve bir `\'\\0\'`, yani 4 kutu ister. `ad[3]`\'te `\'\\0\'`\'a yer kalmaz; `%s` nerede duracağını bilemez. `char ad[4]` (ya da `char ad[]`) olmalı.', lineHints: {5: '`%s` doğru; ama metnin sonunu bulması gerekiyor.'}),
+    ]),
+    LessonCard(title: 'Kendin dene', refreshes: ['16'], blocks: [
+      ChallengeBlock(goal: 'Dizideki çift sayıların kaç tane olduğunu yaz. Çıktı 3 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 8, 6, 1, 4};\n    int sayac = 0;\n    for (int i = 0; i < 5; i++) {\n        sayac++;\n    }\n    printf("%d\\n", sayac);\n    return 0;\n}', expectedOutput: '3\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Metin, `\'\\0\'` ile biten bir `char` dizisidir.\n- `"Ali"` için 4 kutu gerekir.\n- Metni gezerken `s[i] != \'\\0\'` koşulunu kullan.\n- Harfler sayıdır: `\'a\' - 32` büyük `\'A\'`\'dır.'),
+      ReflectBlock('Bir metnin sonunda neden `\'\\0\'` var? Olmasaydı ne olurdu?'),
+    ]),
+  ]),
 };
