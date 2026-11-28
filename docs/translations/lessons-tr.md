@@ -1079,4 +1079,1029 @@ int main() {
 
 ---
 
-**Total:** 7 lessons, 62 cards.
+## ch2-t1 · C if else — *draft, waiting for review; English and German follow*
+
+### Kart 1: Karar vermek
+
+Programlar her zaman aynı yoldan gitmez; duruma göre karar verir. `if`, bir [[condition|koşul]] doğruysa bir [[block|bloğu]] çalıştırır:
+
+```c
+if (sicaklik > 25) {
+    printf("Hava sicak\n");
+}
+```
+
+Koşul yanlışsa blok atlanır ve program bir sonraki satırdan devam eder.
+
+*Simpler explanation:* `if` bir kapı gibidir: koşul doğruysa kapı açılır ve içeri girersin; yanlışsa kapının önünden geçip yoluna devam edersin.
+
+### Kart 2: İlk if
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sicaklik = 30;
+    if (sicaklik > 25) {
+        printf("Hava sicak\n");
+    }
+    printf("Bitti\n");
+    return 0;
+}
+```
+
+Şimdi `sicaklik` değerini 20 yap ve tekrar çalıştır. Hangi satır kayboldu? `Bitti` neden hâlâ yazılıyor?
+
+### Kart 3: else ile iki yol
+
+`else`, koşul yanlış olduğunda çalışacak bloğu verir. İki yoldan **tam olarak biri** çalışır.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 16;
+    if (yas >= 18) {
+        printf("Oy verebilir\n");
+    } else {
+        printf("Henuz degil\n");
+    }
+    return 0;
+}
+```
+
+Şimdi adım adım izle: hangi satırlar çalışıyor, hangileri atlanıyor?
+
+*Step through (4 steps):*
+
+1. line 4 — main(yas=16) · `yas` 16 değeriyle oluşturuldu.
+2. line 5 — main(yas=16) · Koşul: 16 >= 18 yanlış. `if` bloğu atlanır, `else` bloğuna gidilir.
+3. line 8 — main(yas=16) · prints `Henuz degil↵` · `else` bloğundaki `printf` çalıştı.
+4. line 10 — main(yas=16) · `return 0;` ile program bitti. 6. satır hiç çalışmadı.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int yas = 16;
+    if (yas >= 18) {
+        printf("Oy verebilir\n");
+    } else {
+        printf("Henuz degil\n");
+    }
+    return 0;
+}
+```
+
+### Kart 4: else if zinciri
+
+Daha fazla seçenek için `else if` kullanırsın. Koşullar yukarıdan aşağıya denenir; **ilk doğru olan** çalışır, gerisine bakılmaz.
+
+Notu değiştir ve programın hangi yoldan gittiğine bak.
+
+*if/else flow:* `not >= 85` → AA · `not >= 70` → BB · `not >= 50` → CC · else → FF (not from 0 to 100)
+
+*Simpler explanation:* Merdiven gibi düşün: en üst basamaktan başlarsın ve ilk uyan basamakta durursun.
+
+### Kart 5: Tek mi çift mi?
+
+Bir sayının 2'ye bölümünden kalan 0 ise sayı çifttir. Bu program ne yazar?
+
+*Predict:* output `tek`
+
+Options: `cift` · `tek` · `cift↵tek`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 7;
+    if (x % 2 == 0) {
+        printf("cift\n");
+    } else {
+        printf("tek\n");
+    }
+    return 0;
+}
+```
+
+### Kart 6: Bir eşittir eksik
+
+Bu program `puan` 100 değilken bile "Tam puan!" yazıyor. Hatalı satırı bul.
+
+*Spot the bug:* line 5 — `=` atama yapar: `puan`'a 100 yazar ve koşul her zaman doğru olur. Karşılaştırmak için `==` gerekir.
+
+- line 4: `puan` 40 ile başlıyor; burada sorun yok.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int puan = 40;
+    if (puan = 100) {
+        printf("Tam puan!\n");
+    }
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* Sayı negatifse "negatif", sıfırsa "sifir", pozitifse "pozitif" yazsın. `sayi = -3` için çıktı "negatif" olmalı.
+
+Expected output: `negatif`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayi = -3;
+    if (sayi > 0) {
+        printf("pozitif\n");
+    }
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `if (koşul) { ... }`: koşul doğruysa blok çalışır.
+- `else`: koşul yanlışsa çalışan blok.
+- `else if`: sırayla denenen ek koşullar; ilk doğru olan kazanır.
+- Karşılaştırmada `==` kullan, `=` atamadır.
+
+*In your own words (Koda gives feedback):* `if` ile `else if` zinciri nasıl çalışır? Kendi cümlenle, bir örnekle anlat.
+
+---
+
+## ch2-t2 · C For Döngüsü — *draft, waiting for review; English and German follow*
+
+### Kart 1: Tekrar etmek
+
+Bir işi birçok kez yapmak için [[loop|döngü]] kullanırsın. `for` döngüsünün üç parçası vardır:
+
+```c
+for (int i = 1; i <= 5; i++) {
+    printf("%d\n", i);
+}
+```
+
+- `int i = 1`: başlangıç, bir kez çalışır.
+- `i <= 5`: koşul, her turdan önce bakılır.
+- `i++`: güncelleme, her turun sonunda çalışır.
+
+*Simpler explanation:* Merdiven çıkmak gibi: birinci basamaktan başlarsın (başlangıç), en üste gelmediysen devam edersin (koşul) ve her seferinde bir basamak çıkarsın (güncelleme).
+
+### Kart 2: İlk for
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        printf("%d\n", i);
+    }
+    return 0;
+}
+```
+
+`5`'i `10` yap ve tekrar çalıştır. Sonra `i++` yerine `i += 2` dene.
+
+### Kart 3: Tur tur izle
+
+Döngünün her turunda `i` nasıl değişiyor, koşula ne zaman bakılıyor? Adım adım izle.
+
+*Step through (8 steps):*
+
+1. line 4 — main(i=0) · `i` 0 ile başlar. Koşul: 0 < 3 doğru.
+2. line 5 — main(i=0) · prints `0↵` · Döngünün içi çalıştı.
+3. line 4 — main(i=1) · `i++`: `i` 1 oldu. Koşul: 1 < 3 doğru.
+4. line 5 — main(i=1) · prints `1↵`
+5. line 4 — main(i=2) · `i` 2 oldu. Koşul: 2 < 3 doğru.
+6. line 5 — main(i=2) · prints `2↵`
+7. line 4 — main(i=3) · `i` 3 oldu. Koşul: 3 < 3 yanlış. Döngü biter.
+8. line 7 — main() · prints `Bitti↵` · `i` yalnızca döngünün içinde vardı; artık yok.
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 0; i < 3; i++) {
+        printf("%d\n", i);
+    }
+    printf("Bitti\n");
+    return 0;
+}
+```
+
+### Kart 4: Kaydırıcılarla dene
+
+Başlangıcı, bitişi, adımı ve koşulu değiştir. Döngü kaç tur dönüyor? Döngüden sonra `i` kaç oluyor? Hiç dönmeyen ya da hiç bitmeyen bir döngü bulabilir misin?
+
+*Loop sliders:* `for (int i = 0; i < 5; i += 1)`
+
+### Kart 5: Geriye doğru
+
+Döngü geriye de sayabilir. Bu program ne yazar?
+
+*Predict:* output `10 7 4 1`
+
+Options: `10 7 4 1` · `10 7 4` · `10 7 4 1 0`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 10; i > 0; i -= 3) {
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+### Kart 6: Toplamı bul
+
+1'den 10'a kadar sayıların toplamını bulan programın boşluklarını doldur. Doğru çalışınca 55 yazar.
+
+*Fill the gap:* answers `<=`, `+=`
+
+Hints: 10 de toplama girmeli: koşul `i` 10 olduğunda da doğru olmalı. · `toplam`'a `i`'yi eklemek için kısaltılmış bir operatör kullan.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int toplam = 0;
+    for (int i = 1; i ___ 10; i++) {
+        toplam ___ i;
+    }
+    printf("%d\n", toplam);
+    return 0;
+}
+```
+
+### Kart 7: Girintiyle kur
+
+Satırları sıraya koy ve döngünün içindeki satırları içeri al. Girinti, hangi satırın hangi bloğa ait olduğunu gösterir.
+
+*Put the lines in order (indentation counts):*
+
+```c
+#include <stdio.h>
+int main() {
+    for (int i = 1; i <= 3; i++) {
+        printf("%d. tur\n", i);
+    }
+    printf("Bitti\n");
+    return 0;
+}
+```
+
+### Kart 8: Kendin dene
+
+*Challenge:* 5'ten 1'e geriye doğru say: her sayı ayrı satırda.
+
+Expected output: `5↵4↵3↵2↵1`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        printf("%d\n", i);
+    }
+    return 0;
+}
+```
+
+### Kart 9: Özet
+
+- `for (başlangıç; koşul; güncelleme) { ... }`
+- Koşul her turdan **önce** denetlenir; yanlış olunca döngü biter.
+- Döngünün içinde tanımlanan `i`, döngüden sonra yoktur.
+- Geriye saymak için `i--` ya da `i -= 2` kullan.
+
+---
+
+## ch2-t3 · C While ve do…While — *draft, waiting for review; English and German follow*
+
+### Kart 1: Koşul doğru oldukça
+
+`while`, koşulu doğru olduğu sürece bloğu tekrar eder. Kaç tur döneceğini önceden bilmediğinde işine yarar.
+
+```c
+while (n > 0) {
+    ...
+}
+```
+
+Koşul en baştan yanlışsa blok hiç çalışmaz.
+
+### Kart 2: Geri sayım
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n = 3;
+    while (n > 0) {
+        printf("%d\n", n);
+        n--;
+    }
+    printf("Kalkis!\n");
+    return 0;
+}
+```
+
+`n--` satırını silersen ne olur? Önce tahmin et. (Çalıştırırsan Durdur düğmesini kullan.)
+
+### Kart 3: Tur tur izle
+
+Koşula her turdan önce bakılıyor. `n` 0 olduğu anda ne oluyor?
+
+*Step through (12 steps):*
+
+1. line 4 — main(n=3) · `n` 3 ile başlar.
+2. line 5 — main(n=3) · Koşul: 3 > 0 doğru.
+3. line 6 — main(n=3) · prints `3↵`
+4. line 7 — main(n=2) · `n--`: `n` 2 oldu.
+5. line 5 — main(n=2) · Koşul: 2 > 0 doğru.
+6. line 6 — main(n=2) · prints `2↵`
+7. line 7 — main(n=1) · `n--`: `n` 1 oldu.
+8. line 5 — main(n=1) · Koşul: 1 > 0 doğru.
+9. line 6 — main(n=1) · prints `1↵`
+10. line 7 — main(n=0) · `n--`: `n` 0 oldu.
+11. line 5 — main(n=0) · Koşul: 0 > 0 yanlış. Döngü biter.
+12. line 9 — main(n=0) · prints `Kalkis!↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n = 3;
+    while (n > 0) {
+        printf("%d\n", n);
+        n--;
+    }
+    printf("Kalkis!\n");
+    return 0;
+}
+```
+
+### Kart 4: do…while: en az bir kez
+
+`do…while`, önce bloğu çalıştırır, **sonra** koşula bakar. Bu yüzden blok en az bir kez çalışır:
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n = 10;
+    do {
+        printf("%d\n", n);
+        n++;
+    } while (n < 5);
+    return 0;
+}
+```
+
+Koşul (10 < 5) en baştan yanlış ama 10 yine de yazıldı.
+
+*In your own words (Koda gives feedback):* `while` ile `do…while` arasındaki farkı kendi cümlenle anlat. Hangisini ne zaman seçerdin?
+
+### Kart 5: Hangisi çalışır?
+
+İki döngünün koşulu da en baştan yanlış. Bu program ne yazar?
+
+*Predict:* output `do`
+
+Options: `while↵do` · `do` · `while`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 5;
+    while (a < 3) {
+        printf("while\n");
+        a++;
+    }
+    do {
+        printf("do\n");
+    } while (a < 3);
+    return 0;
+}
+```
+
+### Kart 6: Bitmeyen döngü
+
+Bu program 0'dan 4'e kadar saymalıydı ama hiç durmuyor. Hatalı satırı bul.
+
+*Spot the bug:* line 7 — `i` her turda azalıyor: 0, -1, -2… 5'e hiç ulaşmaz, koşul hep doğru kalır. `i++` olmalı.
+
+- line 5: Koşul doğru görünüyor: `i` 5'ten küçük oldukça döner.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int i = 0;
+    while (i < 5) {
+        printf("%d\n", i);
+        i--;
+    }
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* `while` ile 100'den küçük 2'nin kuvvetlerini yazdır: 1, 2, 4, 8, 16, 32, 64, her biri ayrı satırda.
+
+Expected output: `1↵2↵4↵8↵16↵32↵64`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 1;
+    while (x < 100) {
+        printf("%d\n", x);
+        x = x + 1;
+    }
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `while (koşul) { ... }`: önce koşul, sonra blok.
+- `do { ... } while (koşul);`: önce blok, sonra koşul; en az bir kez çalışır.
+- Döngünün içinde koşulu bir gün yanlış yapacak bir değişiklik olmalı; yoksa döngü bitmez.
+
+---
+
+## ch2-t4 · C break ve continue — *draft, waiting for review; English and German follow*
+
+### Kart 1: break: döngüden çık
+
+`break`, döngüyü o anda bitirir. Program, döngüden sonraki satırdan devam eder.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        if (i == 4) {
+            break;
+        }
+        printf("%d\n", i);
+    }
+    return 0;
+}
+```
+
+### Kart 2: continue: bu turu atla
+
+`continue`, turun geri kalanını atlar ve bir sonraki tura geçer. Döngü bitmez.
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 6; i++) {
+        if (i % 2 == 0) {
+            continue;
+        }
+        printf("%d\n", i);
+    }
+    return 0;
+}
+```
+
+*Simpler explanation:* `break` oyunu bırakıp eve gitmek gibidir; `continue` ise bu eli pas geçip bir sonraki elde oynamaya devam etmek gibi.
+
+### Kart 3: break anında
+
+`break` çalıştığı anda ne oluyor? Adım adım izle.
+
+*Step through (10 steps):*
+
+1. line 4 — main(i=1) · `i` 1 ile başlar. 1 <= 5 doğru.
+2. line 5 — main(i=1) · 1 == 3 yanlış.
+3. line 8 — main(i=1) · prints `1↵`
+4. line 4 — main(i=2) · `i` 2 oldu.
+5. line 5 — main(i=2) · 2 == 3 yanlış.
+6. line 8 — main(i=2) · prints `2↵`
+7. line 4 — main(i=3) · `i` 3 oldu.
+8. line 5 — main(i=3) · 3 == 3 doğru.
+9. line 6 — main(i=3) · `break`: döngüden hemen çıkılır. 3 yazılmaz.
+10. line 10 — main() · prints `Bitti↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        if (i == 3) {
+            break;
+        }
+        printf("%d\n", i);
+    }
+    printf("Bitti\n");
+    return 0;
+}
+```
+
+### Kart 4: Ne yazılır?
+
+*Predict:* output `135`
+
+Options: `135` · `12345` · `1`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        if (i == 2 || i == 4) {
+            continue;
+        }
+        printf("%d", i);
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+### Kart 5: Hangisi?
+
+*Quiz:* Kullanıcıdan sayılar okuyorsun ve 0 gelince okumayı tamamen bırakmak istiyorsun. Hangisini kullanırsın?
+
+- ✅ `break` — Evet: `break` döngüyü bitirir, okuma durur.
+- ◻️ `continue` — `continue` yalnızca bu turu atlar; döngü okumaya devam eder.
+- ◻️ Hiçbiri; döngü kendisi durur — Koşul değişmedikçe döngü durmaz; bir şeyin onu bitirmesi gerekir.
+
+### Kart 6: İlk 7'nin katı
+
+50 ile 100 arasındaki ilk 7'nin katını yazıp duran programı tamamla. Doğru çalışınca yalnızca 56 yazar.
+
+*Fill the gap:* answers `break`
+
+Hints: İlk katı bulunca döngünün durması gerekiyor.
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 50; i <= 100; i++) {
+        if (i % 7 == 0) {
+            printf("%d\n", i);
+            ___;
+        }
+    }
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* 1'den 10'a kadar sayıları yazdır ama 3'e bölünenleri `continue` ile atla.
+
+Expected output: `1↵2↵4↵5↵7↵8↵10`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        printf("%d\n", i);
+    }
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `break`: döngüden tamamen çıkar.
+- `continue`: bu turun geri kalanını atlar, döngü sürer.
+- İkisi de genellikle bir `if` içinde kullanılır.
+
+---
+
+## ch2-t5 · C switch … case — *draft, waiting for review; English and German follow*
+
+### Kart 1: Birçok seçenek
+
+Bir değişkenin değerine göre birçok yoldan birini seçmek için `switch` kullanabilirsin:
+
+```c
+switch (gun) {
+    case 1:
+        printf("Pazartesi\n");
+        break;
+    default:
+        printf("Bilinmeyen gun\n");
+}
+```
+
+`case` değerleri sabit olmalıdır: bir sayı ya da `'A'` gibi bir karakter.
+
+### Kart 2: İlk switch
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int gun = 3;
+    switch (gun) {
+        case 1:
+            printf("Pazartesi\n");
+            break;
+        case 2:
+            printf("Sali\n");
+            break;
+        case 3:
+            printf("Carsamba\n");
+            break;
+        default:
+            printf("Bilinmeyen gun\n");
+    }
+    return 0;
+}
+```
+
+`gun`'ü 7 yap: hiçbir `case` uymayınca `default` çalışır.
+
+### Kart 3: Adım adım
+
+`switch` doğrudan uyan `case`'e atlar. `break` ise switch'ten çıkarır.
+
+*Step through (5 steps):*
+
+1. line 4 — main(not='B') · `not` 'B' değeriyle oluşturuldu.
+2. line 5 — main(not='B') · `switch`: değer 'B', doğrudan `case 'B'` etiketine atlanır.
+3. line 10 — main(not='B') · prints `Iyi↵`
+4. line 11 — main(not='B') · `break`: switch'ten çıkılır, `default` çalışmaz.
+5. line 15 — main(not='B')
+
+```c
+#include <stdio.h>
+
+int main() {
+    char not = 'B';
+    switch (not) {
+        case 'A':
+            printf("Harika\n");
+            break;
+        case 'B':
+            printf("Iyi\n");
+            break;
+        default:
+            printf("Calis\n");
+    }
+    return 0;
+}
+```
+
+### Kart 4: break unutulursa
+
+`break` yazmazsan program bir sonraki `case`'e **düşer** ve onu da çalıştırır. Bu program ne yazar?
+
+*Predict:* output `iki↵uc↵diger`
+
+Options: `iki` · `iki↵uc↵diger` · `bir↵iki↵uc↵diger`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 2;
+    switch (x) {
+        case 1:
+            printf("bir\n");
+        case 2:
+            printf("iki\n");
+        case 3:
+            printf("uc\n");
+        default:
+            printf("diger\n");
+    }
+    return 0;
+}
+```
+
+### Kart 5: Fazladan çay
+
+1 seçilince yalnızca "Kahve" yazılmalı ama "Cay" da yazılıyor. Hatanın olduğu satırı bul.
+
+*Spot the bug:* line 7 — "Kahve" yazıldıktan sonra `break;` yok. Program `case 2`'ye düşer ve "Cay" da yazılır. Bu satırdan sonra `break;` gerekir.
+
+- line 10: Bu `break` doğru yerde: "Cay"dan sonra switch'ten çıkar.
+
+```c
+#include <stdio.h>
+
+int main() {
+    int secim = 1;
+    switch (secim) {
+        case 1:
+            printf("Kahve\n");
+        case 2:
+            printf("Cay\n");
+            break;
+        default:
+            printf("Su\n");
+    }
+    return 0;
+}
+```
+
+### Kart 6: switch mi if mi?
+
+*Quiz:* Hangi durumda `switch` yerine `if` kullanmak gerekir?
+
+- ✅ Bir sayının 18'den büyük olup olmadığını denetlerken — Doğru: `case` yalnızca tek tek sabit değerlerle eşleşir; `> 18` gibi aralıklar için `if` gerekir.
+- ◻️ Menüde 1, 2, 3 seçeneklerinden birini seçerken — Bu tam `switch`'e göre bir iş: birkaç sabit değer var.
+- ◻️ Bir karakterin 'E' ya da 'H' olduğunu denetlerken — `case 'E':` ve `case 'H':` ile `switch` burada da çalışır.
+
+### Kart 7: Kendin dene
+
+*Challenge:* `islem` karakterine göre (`+`, `-`, `*`, `/`) `a` ile `b`'nin sonucunu yazdır. `islem = '*'` için çıktı 12 olmalı.
+
+Expected output: `12`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 3, b = 4;
+    char islem = '*';
+    switch (islem) {
+        case '+':
+            printf("%d\n", a + b);
+            break;
+    }
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- `switch (değer)` uyan `case`'e atlar; hiçbiri uymazsa `default` çalışır.
+- Her `case`'in sonuna `break;` yaz; yoksa bir sonrakine düşer.
+- Aralıklar ve karmaşık koşullar için `if` kullan.
+
+---
+
+## ch2-t6 · C goto — *draft, waiting for review; English and German follow*
+
+### Kart 1: goto nedir?
+
+`goto`, programı aynı fonksiyondaki bir **etikete** atlatır. Etiket, bir isim ve iki noktadan oluşur: `basa:`
+
+C'de vardır ama çok az kullanılır: atlamalar çoğalınca programı okumak zorlaşır. Döngüler ve `break` neredeyse her işi daha okunur yapar.
+
+### Kart 2: Bir örnek
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int i = 1;
+basa:
+    printf("%d\n", i);
+    i++;
+    if (i <= 3) {
+        goto basa;
+    }
+    printf("Bitti\n");
+    return 0;
+}
+```
+
+Bu program 1'den 3'e sayıyor. Aynısını bir döngüyle yazmak daha kolay okunur:
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 3; i++) {
+        printf("%d\n", i);
+    }
+    printf("Bitti\n");
+    return 0;
+}
+```
+
+### Kart 3: Atlanan satır
+
+`goto` bazı satırların üzerinden atlayabilir. Bu program ne yazar?
+
+*Predict:* output `A↵C`
+
+Options: `A↵B↵C` · `A↵C` · `C`
+
+```c
+#include <stdio.h>
+
+int main() {
+    printf("A\n");
+    goto son;
+    printf("B\n");
+son:
+    printf("C\n");
+    return 0;
+}
+```
+
+### Kart 4: Ne zaman?
+
+*Quiz:* `goto` için en makul kullanım hangisi?
+
+- ✅ İç içe birkaç döngüden tek hamlede çıkmak — Evet: `break` yalnızca bir döngüden çıkar. Bu nadir durumda `goto` bazen okunur bir çözümdür.
+- ◻️ Her döngünün yerine — Döngüler aynı işi daha okunur yapar; `goto` ile yazılmış döngüyü izlemek zordur.
+- ◻️ Başka bir fonksiyonun içine atlamak — `goto` yalnızca aynı fonksiyonun içindeki bir etikete atlayabilir.
+
+*Simpler explanation:* `goto` bir ışınlanma gibidir: işe yarar ama çok kullanırsan kimse nerede olduğunu bilemez.
+
+### Kart 5: Kendin dene
+
+*Challenge:* `goto` olmadan, bir `while` ile 1'den 3'e kadar say: her sayı ayrı satırda.
+
+Expected output: `1↵2↵3`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int i = 1;
+    while (i < 3) {
+        printf("%d\n", i);
+        i++;
+    }
+    return 0;
+}
+```
+
+### Kart 6: Özet
+
+- `goto etiket;` aynı fonksiyondaki `etiket:` satırına atlar.
+- Çoğu zaman bir döngü ya da `break` daha okunurdur.
+- Okuduğun kodda görürsen tanı; kendi kodunda nadiren kullan.
+
+---
+
+## ch2-t7 · Karar Verme Yapıları ve Örnekler — *draft, waiting for review; English and German follow*
+
+### Kart 1: Hepsini birleştir
+
+Gerçek programlarda döngüler ve kararlar iç içe kullanılır: bir döngünün her turunda bir `if` karar verir. Bu derste bunları birlikte kullanacaksın.
+
+### Kart 2: Çiftleri say
+
+*Runnable:*
+
+```c
+#include <stdio.h>
+
+int main() {
+    int sayac = 0;
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) {
+            sayac++;
+        }
+    }
+    printf("%d cift sayi var\n", sayac);
+    return 0;
+}
+```
+
+Programı 3'e bölünenleri sayacak şekilde değiştir.
+
+### Kart 3: En büyüğü bul
+
+Üç sayının en büyüğünü bulmanın bir yolu: ilkini en büyük say, sonra diğerlerini onunla karşılaştır.
+
+*Step through (6 steps):*
+
+1. line 4 — main(a=7, b=12, c=9) · Üç sayı oluşturuldu.
+2. line 5 — main(a=7, b=12, c=9, enBuyuk=7) · Şimdilik en büyük `a`.
+3. line 6 — main(a=7, b=12, c=9, enBuyuk=7) · 12 > 7 doğru.
+4. line 7 — main(a=7, b=12, c=9, enBuyuk=12)
+5. line 9 — main(a=7, b=12, c=9, enBuyuk=12) · 9 > 12 yanlış; blok atlanır.
+6. line 12 — main(a=7, b=12, c=9, enBuyuk=12) · prints `12↵`
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 7, b = 12, c = 9;
+    int enBuyuk = a;
+    if (b > enBuyuk) {
+        enBuyuk = b;
+    }
+    if (c > enBuyuk) {
+        enBuyuk = c;
+    }
+    printf("%d\n", enBuyuk);
+    return 0;
+}
+```
+
+### Kart 4: Fizz'e ısınma
+
+Bu program ne yazar?
+
+*Predict:* output `1↵2↵Fizz↵4↵5↵Fizz`
+
+Options: `1↵2↵Fizz↵4↵5↵Fizz` · `1↵2↵3↵4↵5↵6` · `Fizz↵Fizz`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 6; i++) {
+        if (i % 3 == 0) {
+            printf("Fizz\n");
+        } else {
+            printf("%d\n", i);
+        }
+    }
+    return 0;
+}
+```
+
+### Kart 5: Hangi yol?
+
+Koşulların sırası önemlidir: 15 hem 3'e hem 5'e bölünür. Önce `% 15` denetlendiği için 15'te ne yazılıyor? Sayıyı değiştirip dene.
+
+*if/else flow:* `sayi % 15 == 0` → FizzBuzz · `sayi % 3 == 0` → Fizz · `sayi % 5 == 0` → Buzz · else → (sayinin kendisi) (sayi from 1 to 30)
+
+### Kart 6: İç içe kur
+
+1'den 5'e kadar sayılardan yalnızca 2'den büyükleri yazan programı kur. Girintiye dikkat: `if`, döngünün içinde. Bir satır bu programa ait değil.
+
+*Put the lines in order (indentation counts):* distractors `if (i < 2) {`
+
+```c
+#include <stdio.h>
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        if (i > 2) {
+            printf("%d\n", i);
+        }
+    }
+    return 0;
+}
+```
+
+### Kart 7: Kendin dene
+
+*Challenge:* 1'den 20'ye kadar hem 2'ye hem 3'e bölünen sayıları yazdır: her biri ayrı satırda.
+
+Expected output: `6↵12↵18`
+
+```c
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 20; i++) {
+        if (i % 2 == 0) {
+            printf("%d\n", i);
+        }
+    }
+    return 0;
+}
+```
+
+### Kart 8: Özet
+
+- Döngü tekrar eder, `if` karar verir; ikisi birlikte çoğu problemi çözer.
+- Koşulların sırası önemlidir: daha özel olanı önce denetle.
+- "Şimdiye kadarki en büyük" gibi bir değişken, döngüde ya da adım adım güncellenir.
+
+*In your own words (Koda gives feedback):* FizzBuzz'da neden önce 15'e bölünmeyi denetliyoruz? Kendi cümlenle anlat.
+
+---
+
+**Total:** 14 lessons, 117 cards.

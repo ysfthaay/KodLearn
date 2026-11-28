@@ -237,35 +237,11 @@ class _LessonParsonsState extends State<LessonParsons> {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: picked || focused ? kod.accent : Colors.transparent, width: 2),
               ),
-              child: Row(
-                children: [
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                      child: Icon(Icons.drag_indicator_rounded, size: 18, color: Colors.white38),
-                    ),
-                  ),
-                  SizedBox(width: line.indent * 22.0),
-                  Expanded(
-                    child: Semantics(
-                      label: label,
-                      excludeSemantics: true,
-                      child: GestureDetector(
-                        onTap: () {
-                          _node(line.id).requestFocus();
-                          setState(() => _picked = picked ? null : line.id);
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Text.rich(
-                            highlightC(line.text, const TextStyle(fontFamily: 'monospace', fontSize: 13.5, color: Colors.white)),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Theme(
+              // On narrow screens the buttons go under the line.
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  final narrow = c.maxWidth < 460;
+                  final buttons = Theme(
                     data: Theme.of(context).copyWith(iconTheme: const IconThemeData(color: Colors.white70)),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -288,8 +264,40 @@ class _LessonParsonsState extends State<LessonParsons> {
                           button(Icons.remove_circle_outline_rounded, l.parsonsSetAside, () => _setAside(index)),
                       ],
                     ),
-                  ),
-                ],
+                  );
+                  final row = Row(
+                    children: [
+                      ReorderableDragStartListener(
+                        index: index,
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                          child: Icon(Icons.drag_indicator_rounded, size: 18, color: Colors.white38),
+                        ),
+                      ),
+                      SizedBox(width: line.indent * 18.0),
+                      Expanded(
+                        child: Semantics(
+                          label: label,
+                          excludeSemantics: true,
+                          child: GestureDetector(
+                            onTap: () {
+                              _node(line.id).requestFocus();
+                              setState(() => _picked = picked ? null : line.id);
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Text.rich(
+                                highlightC(line.text, const TextStyle(fontFamily: 'monospace', fontSize: 13.5, color: Colors.white)),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (!narrow) buttons,
+                    ],
+                  );
+                  return narrow ? Column(crossAxisAlignment: CrossAxisAlignment.end, children: [row, buttons]) : row;
+                },
               ),
             );
           },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/data/content_translation.dart';
+import 'package:frontend/data/l10n/lessons_tr.dart';
 import 'package:frontend/data/lessons.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 import 'package:frontend/pages/context_page.dart';
@@ -9,6 +10,9 @@ import 'package:frontend/state/preferences.dart';
 import 'package:frontend/widgets/lesson_player.dart';
 
 final _turkishOnly = RegExp('[ğışĞİŞ]');
+
+/// Every Turkish lesson except the translated sample (ch1-t1).
+final _drafts = kLessonsTr.keys.where((id) => id != 'ch1-t1').toList();
 
 // A small lesson: a text card, then a card with one question.
 const _quizLesson = Lesson(cards: [
@@ -240,14 +244,15 @@ void main() {
   }
 
   test('Turkish drafts show in Turkish only until they are translated', () {
-    for (final id in ['ch1-t2', 'ch1-t3', 'ch1-t4', 'ch1-t5', 'ch1-t6', 'ch1-t7']) {
+    // Every lesson but the translated sample is a Turkish draft for now.
+    for (final id in _drafts) {
       expect(lessonFor(id, 'tr'), isNotNull, reason: id);
       expect(lessonFor(id, 'en'), isNull, reason: '$id has no English version yet');
       expect(lessonFor(id, 'de'), isNull, reason: '$id has no German version yet');
     }
   });
 
-  for (final id in ['ch1-t2', 'ch1-t3', 'ch1-t4', 'ch1-t5', 'ch1-t6', 'ch1-t7']) {
+  for (final id in _drafts) {
     for (final (name, size, scale) in [
       ('desktop', const Size(1440, 900), 1.0),
       ('phone, very large text', const Size(390, 844), 1.3),

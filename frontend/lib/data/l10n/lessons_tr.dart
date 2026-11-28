@@ -265,4 +265,226 @@ const Map<String, Lesson> kLessonsTr = {
       TextBlock('- Küçük programlar: değerleri değişkenlerde tut, hesapla, yazdır.\n- `/` ve `%` birlikte birim çevirmede çok işe yarar.\n- [[integer-division|Tam sayı bölmesine]] dikkat: gerekiyorsa `(float)` ile çevir.\n\nŞimdi Bölüm 1\'in problemlerini çözerek öğrendiklerini dene.'),
     ]),
   ]),
+  'ch2-t1': Lesson(practice: ['7', '9'], cards: [
+    LessonCard(title: 'Karar vermek', blocks: [
+      TextBlock('Programlar her zaman aynı yoldan gitmez; duruma göre karar verir. `if`, bir [[condition|koşul]] doğruysa bir [[block|bloğu]] çalıştırır:\n\n```c\nif (sicaklik > 25) {\n    printf("Hava sicak\\n");\n}\n```\n\nKoşul yanlışsa blok atlanır ve program bir sonraki satırdan devam eder.'),
+      SimplerBlock('`if` bir kapı gibidir: koşul doğruysa kapı açılır ve içeri girersin; yanlışsa kapının önünden geçip yoluna devam edersin.'),
+    ]),
+    LessonCard(title: 'İlk if', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int sicaklik = 30;\n    if (sicaklik > 25) {\n        printf("Hava sicak\\n");\n    }\n    printf("Bitti\\n");\n    return 0;\n}'),
+      TextBlock('Şimdi `sicaklik` değerini 20 yap ve tekrar çalıştır. Hangi satır kayboldu? `Bitti` neden hâlâ yazılıyor?'),
+    ]),
+    LessonCard(title: 'else ile iki yol', blocks: [
+      TextBlock('`else`, koşul yanlış olduğunda çalışacak bloğu verir. İki yoldan **tam olarak biri** çalışır.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 16;\n    if (yas >= 18) {\n        printf("Oy verebilir\\n");\n    } else {\n        printf("Henuz degil\\n");\n    }\n    return 0;\n}'),
+      TextBlock('Şimdi adım adım izle: hangi satırlar çalışıyor, hangileri atlanıyor?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int yas = 16;\n    if (yas >= 18) {\n        printf("Oy verebilir\\n");\n    } else {\n        printf("Henuz degil\\n");\n    }\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'yas': '16'})], note: '`yas` 16 değeriyle oluşturuldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'yas': '16'})], note: 'Koşul: 16 >= 18 yanlış. `if` bloğu atlanır, `else` bloğuna gidilir.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'yas': '16'})], out: 'Henuz degil\n', note: '`else` bloğundaki `printf` çalıştı.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'yas': '16'})], note: '`return 0;` ile program bitti. 6. satır hiç çalışmadı.')]),
+    ]),
+    LessonCard(title: 'else if zinciri', refreshes: ['9'], blocks: [
+      TextBlock('Daha fazla seçenek için `else if` kullanırsın. Koşullar yukarıdan aşağıya denenir; **ilk doğru olan** çalışır, gerisine bakılmaz.\n\nNotu değiştir ve programın hangi yoldan gittiğine bak.'),
+      IfFlowBlock(variable: 'not', min: 0, max: 100, value: 75, branches: [IfBranch('>= 85', 'AA'), IfBranch('>= 70', 'BB'), IfBranch('>= 50', 'CC')], otherwise: 'FF'),
+      SimplerBlock('Merdiven gibi düşün: en üst basamaktan başlarsın ve ilk uyan basamakta durursun.'),
+    ]),
+    LessonCard(title: 'Tek mi çift mi?', refreshes: ['7'], blocks: [
+      TextBlock('Bir sayının 2\'ye bölümünden kalan 0 ise sayı çifttir. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        printf("cift\\n");\n    } else {\n        printf("tek\\n");\n    }\n    return 0;\n}', output: 'tek\n', options: ['cift', 'tek', 'cift\ntek']),
+    ]),
+    LessonCard(title: 'Bir eşittir eksik', blocks: [
+      TextBlock('Bu program `puan` 100 değilken bile "Tam puan!" yazıyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int puan = 40;\n    if (puan = 100) {\n        printf("Tam puan!\\n");\n    }\n    return 0;\n}', bugLine: 5, explanation: '`=` atama yapar: `puan`\'a 100 yazar ve koşul her zaman doğru olur. Karşılaştırmak için `==` gerekir.', lineHints: {4: '`puan` 40 ile başlıyor; burada sorun yok.'}),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: 'Sayı negatifse "negatif", sıfırsa "sifir", pozitifse "pozitif" yazsın. `sayi = -3` için çıktı "negatif" olmalı.', code: '#include <stdio.h>\n\nint main() {\n    int sayi = -3;\n    if (sayi > 0) {\n        printf("pozitif\\n");\n    }\n    return 0;\n}', expectedOutput: 'negatif\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `if (koşul) { ... }`: koşul doğruysa blok çalışır.\n- `else`: koşul yanlışsa çalışan blok.\n- `else if`: sırayla denenen ek koşullar; ilk doğru olan kazanır.\n- Karşılaştırmada `==` kullan, `=` atamadır.'),
+      ReflectBlock('`if` ile `else if` zinciri nasıl çalışır? Kendi cümlenle, bir örnekle anlat.'),
+    ]),
+  ]),
+  'ch2-t2': Lesson(practice: ['6', '8'], cards: [
+    LessonCard(title: 'Tekrar etmek', blocks: [
+      TextBlock('Bir işi birçok kez yapmak için [[loop|döngü]] kullanırsın. `for` döngüsünün üç parçası vardır:\n\n```c\nfor (int i = 1; i <= 5; i++) {\n    printf("%d\\n", i);\n}\n```\n\n- `int i = 1`: başlangıç, bir kez çalışır.\n- `i <= 5`: koşul, her turdan önce bakılır.\n- `i++`: güncelleme, her turun sonunda çalışır.'),
+      SimplerBlock('Merdiven çıkmak gibi: birinci basamaktan başlarsın (başlangıç), en üste gelmediysen devam edersin (koşul) ve her seferinde bir basamak çıkarsın (güncelleme).'),
+    ]),
+    LessonCard(title: 'İlk for', refreshes: ['6'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}'),
+      TextBlock('`5`\'i `10` yap ve tekrar çalıştır. Sonra `i++` yerine `i += 2` dene.'),
+    ]),
+    LessonCard(title: 'Tur tur izle', blocks: [
+      TextBlock('Döngünün her turunda `i` nasıl değişiyor, koşula ne zaman bakılıyor? Adım adım izle.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        printf("%d\\n", i);\n    }\n    printf("Bitti\\n");\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '0'})], note: '`i` 0 ile başlar. Koşul: 0 < 3 doğru.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '0'})], out: '0\n', note: 'Döngünün içi çalıştı.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], note: '`i++`: `i` 1 oldu. Koşul: 1 < 3 doğru.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], out: '1\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], note: '`i` 2 oldu. Koşul: 2 < 3 doğru.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], out: '2\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '`i` 3 oldu. Koşul: 3 < 3 yanlış. Döngü biter.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {})], out: 'Bitti\n', note: '`i` yalnızca döngünün içinde vardı; artık yok.')]),
+    ]),
+    LessonCard(title: 'Kaydırıcılarla dene', blocks: [
+      TextBlock('Başlangıcı, bitişi, adımı ve koşulu değiştir. Döngü kaç tur dönüyor? Döngüden sonra `i` kaç oluyor? Hiç dönmeyen ya da hiç bitmeyen bir döngü bulabilir misin?'),
+      LoopSliderBlock(variable: 'i', start: 0, end: 5, step: 1, op: '<'),
+    ]),
+    LessonCard(title: 'Geriye doğru', blocks: [
+      TextBlock('Döngü geriye de sayabilir. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 10; i > 0; i -= 3) {\n        printf("%d ", i);\n    }\n    printf("\\n");\n    return 0;\n}', output: '10 7 4 1 \n', options: ['10 7 4 1', '10 7 4', '10 7 4 1 0']),
+    ]),
+    LessonCard(title: 'Toplamı bul', refreshes: ['8'], blocks: [
+      TextBlock('1\'den 10\'a kadar sayıların toplamını bulan programın boşluklarını doldur. Doğru çalışınca 55 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int toplam = 0;\n    for (int i = 1; i ___ 10; i++) {\n        toplam ___ i;\n    }\n    printf("%d\\n", toplam);\n    return 0;\n}', answers: [['<='], ['+=']], hints: ['10 de toplama girmeli: koşul `i` 10 olduğunda da doğru olmalı.', '`toplam`\'a `i`\'yi eklemek için kısaltılmış bir operatör kullan.']),
+    ]),
+    LessonCard(title: 'Girintiyle kur', blocks: [
+      TextBlock('Satırları sıraya koy ve döngünün içindeki satırları içeri al. Girinti, hangi satırın hangi bloğa ait olduğunu gösterir.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    for (int i = 1; i <= 3; i++) {', '        printf("%d. tur\\n", i);', '    }', '    printf("Bitti\\n");', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '5\'ten 1\'e geriye doğru say: her sayı ayrı satırda.', code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}', expectedOutput: '5\n4\n3\n2\n1\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `for (başlangıç; koşul; güncelleme) { ... }`\n- Koşul her turdan **önce** denetlenir; yanlış olunca döngü biter.\n- Döngünün içinde tanımlanan `i`, döngüden sonra yoktur.\n- Geriye saymak için `i--` ya da `i -= 2` kullan.'),
+    ]),
+  ]),
+  'ch2-t3': Lesson(practice: ['6'], cards: [
+    LessonCard(title: 'Koşul doğru oldukça', blocks: [
+      TextBlock('`while`, koşulu doğru olduğu sürece bloğu tekrar eder. Kaç tur döneceğini önceden bilmediğinde işine yarar.\n\n```c\nwhile (n > 0) {\n    ...\n}\n```\n\nKoşul en baştan yanlışsa blok hiç çalışmaz.'),
+    ]),
+    LessonCard(title: 'Geri sayım', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf("%d\\n", n);\n        n--;\n    }\n    printf("Kalkis!\\n");\n    return 0;\n}'),
+      TextBlock('`n--` satırını silersen ne olur? Önce tahmin et. (Çalıştırırsan Durdur düğmesini kullan.)'),
+    ]),
+    LessonCard(title: 'Tur tur izle', blocks: [
+      TextBlock('Koşula her turdan önce bakılıyor. `n` 0 olduğu anda ne oluyor?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf("%d\\n", n);\n        n--;\n    }\n    printf("Kalkis!\\n");\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'n': '3'})], note: '`n` 3 ile başlar.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '3'})], note: 'Koşul: 3 > 0 doğru.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'n': '3'})], out: '3\n'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'n': '2'})], note: '`n--`: `n` 2 oldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '2'})], note: 'Koşul: 2 > 0 doğru.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'n': '2'})], out: '2\n'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'n': '1'})], note: '`n--`: `n` 1 oldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '1'})], note: 'Koşul: 1 > 0 doğru.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'n': '1'})], out: '1\n'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'n': '0'})], note: '`n--`: `n` 0 oldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '0'})], note: 'Koşul: 0 > 0 yanlış. Döngü biter.'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {'n': '0'})], out: 'Kalkis!\n')]),
+    ]),
+    LessonCard(title: 'do…while: en az bir kez', blocks: [
+      TextBlock('`do…while`, önce bloğu çalıştırır, **sonra** koşula bakar. Bu yüzden blok en az bir kez çalışır:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int n = 10;\n    do {\n        printf("%d\\n", n);\n        n++;\n    } while (n < 5);\n    return 0;\n}'),
+      TextBlock('Koşul (10 < 5) en baştan yanlış ama 10 yine de yazıldı.'),
+      ReflectBlock('`while` ile `do…while` arasındaki farkı kendi cümlenle anlat. Hangisini ne zaman seçerdin?'),
+    ]),
+    LessonCard(title: 'Hangisi çalışır?', blocks: [
+      TextBlock('İki döngünün koşulu da en baştan yanlış. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 5;\n    while (a < 3) {\n        printf("while\\n");\n        a++;\n    }\n    do {\n        printf("do\\n");\n    } while (a < 3);\n    return 0;\n}', output: 'do\n', options: ['while\ndo', 'do', 'while']),
+    ]),
+    LessonCard(title: 'Bitmeyen döngü', blocks: [
+      TextBlock('Bu program 0\'dan 4\'e kadar saymalıydı ama hiç durmuyor. Hatalı satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int i = 0;\n    while (i < 5) {\n        printf("%d\\n", i);\n        i--;\n    }\n    return 0;\n}', bugLine: 7, explanation: '`i` her turda azalıyor: 0, -1, -2… 5\'e hiç ulaşmaz, koşul hep doğru kalır. `i++` olmalı.', lineHints: {5: 'Koşul doğru görünüyor: `i` 5\'ten küçük oldukça döner.'}),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`while` ile 100\'den küçük 2\'nin kuvvetlerini yazdır: 1, 2, 4, 8, 16, 32, 64, her biri ayrı satırda.', code: '#include <stdio.h>\n\nint main() {\n    int x = 1;\n    while (x < 100) {\n        printf("%d\\n", x);\n        x = x + 1;\n    }\n    return 0;\n}', expectedOutput: '1\n2\n4\n8\n16\n32\n64\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `while (koşul) { ... }`: önce koşul, sonra blok.\n- `do { ... } while (koşul);`: önce blok, sonra koşul; en az bir kez çalışır.\n- Döngünün içinde koşulu bir gün yanlış yapacak bir değişiklik olmalı; yoksa döngü bitmez.'),
+    ]),
+  ]),
+  'ch2-t4': Lesson(practice: ['10'], cards: [
+    LessonCard(title: 'break: döngüden çık', blocks: [
+      TextBlock('`break`, döngüyü o anda bitirir. Program, döngüden sonraki satırdan devam eder.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i == 4) {\n            break;\n        }\n        printf("%d\\n", i);\n    }\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'continue: bu turu atla', blocks: [
+      TextBlock('`continue`, turun geri kalanını atlar ve bir sonraki tura geçer. Döngü bitmez.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        printf("%d\\n", i);\n    }\n    return 0;\n}'),
+      SimplerBlock('`break` oyunu bırakıp eve gitmek gibidir; `continue` ise bu eli pas geçip bir sonraki elde oynamaya devam etmek gibi.'),
+    ]),
+    LessonCard(title: 'break anında', blocks: [
+      TextBlock('`break` çalıştığı anda ne oluyor? Adım adım izle.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) {\n            break;\n        }\n        printf("%d\\n", i);\n    }\n    printf("Bitti\\n");\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], note: '`i` 1 ile başlar. 1 <= 5 doğru.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], note: '1 == 3 yanlış.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], out: '1\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], note: '`i` 2 oldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], note: '2 == 3 yanlış.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], out: '2\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '`i` 3 oldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '3 == 3 doğru.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '`break`: döngüden hemen çıkılır. 3 yazılmaz.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {})], out: 'Bitti\n')]),
+    ]),
+    LessonCard(title: 'Ne yazılır?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 2 || i == 4) {\n            continue;\n        }\n        printf("%d", i);\n    }\n    printf("\\n");\n    return 0;\n}', output: '135\n', options: ['135', '12345', '1']),
+    ]),
+    LessonCard(title: 'Hangisi?', blocks: [
+      QuizBlock(question: 'Kullanıcıdan sayılar okuyorsun ve 0 gelince okumayı tamamen bırakmak istiyorsun. Hangisini kullanırsın?', options: [QuizOption(text: '`break`', correct: true, why: 'Evet: `break` döngüyü bitirir, okuma durur.'), QuizOption(text: '`continue`', correct: false, why: '`continue` yalnızca bu turu atlar; döngü okumaya devam eder.'), QuizOption(text: 'Hiçbiri; döngü kendisi durur', correct: false, why: 'Koşul değişmedikçe döngü durmaz; bir şeyin onu bitirmesi gerekir.')]),
+    ]),
+    LessonCard(title: 'İlk 7\'nin katı', blocks: [
+      TextBlock('50 ile 100 arasındaki ilk 7\'nin katını yazıp duran programı tamamla. Doğru çalışınca yalnızca 56 yazar.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 50; i <= 100; i++) {\n        if (i % 7 == 0) {\n            printf("%d\\n", i);\n            ___;\n        }\n    }\n    return 0;\n}', answers: [['break']], hints: ['İlk katı bulunca döngünün durması gerekiyor.']),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '1\'den 10\'a kadar sayıları yazdır ama 3\'e bölünenleri `continue` ile atla.', code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}', expectedOutput: '1\n2\n4\n5\n7\n8\n10\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `break`: döngüden tamamen çıkar.\n- `continue`: bu turun geri kalanını atlar, döngü sürer.\n- İkisi de genellikle bir `if` içinde kullanılır.'),
+    ]),
+  ]),
+  'ch2-t5': Lesson(practice: ['9'], cards: [
+    LessonCard(title: 'Birçok seçenek', blocks: [
+      TextBlock('Bir değişkenin değerine göre birçok yoldan birini seçmek için `switch` kullanabilirsin:\n\n```c\nswitch (gun) {\n    case 1:\n        printf("Pazartesi\\n");\n        break;\n    default:\n        printf("Bilinmeyen gun\\n");\n}\n```\n\n`case` değerleri sabit olmalıdır: bir sayı ya da `\'A\'` gibi bir karakter.'),
+    ]),
+    LessonCard(title: 'İlk switch', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int gun = 3;\n    switch (gun) {\n        case 1:\n            printf("Pazartesi\\n");\n            break;\n        case 2:\n            printf("Sali\\n");\n            break;\n        case 3:\n            printf("Carsamba\\n");\n            break;\n        default:\n            printf("Bilinmeyen gun\\n");\n    }\n    return 0;\n}'),
+      TextBlock('`gun`\'ü 7 yap: hiçbir `case` uymayınca `default` çalışır.'),
+    ]),
+    LessonCard(title: 'Adım adım', blocks: [
+      TextBlock('`switch` doğrudan uyan `case`\'e atlar. `break` ise switch\'ten çıkarır.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    char not = \'B\';\n    switch (not) {\n        case \'A\':\n            printf("Harika\\n");\n            break;\n        case \'B\':\n            printf("Iyi\\n");\n            break;\n        default:\n            printf("Calis\\n");\n    }\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'not': '\'B\''})], note: '`not` \'B\' değeriyle oluşturuldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'not': '\'B\''})], note: '`switch`: değer \'B\', doğrudan `case \'B\'` etiketine atlanır.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'not': '\'B\''})], out: 'Iyi\n'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'not': '\'B\''})], note: '`break`: switch\'ten çıkılır, `default` çalışmaz.'), TraceStep(line: 15, frames: [TraceFrame(fn: 'main', vars: {'not': '\'B\''})])]),
+    ]),
+    LessonCard(title: 'break unutulursa', blocks: [
+      TextBlock('`break` yazmazsan program bir sonraki `case`\'e **düşer** ve onu da çalıştırır. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1:\n            printf("bir\\n");\n        case 2:\n            printf("iki\\n");\n        case 3:\n            printf("uc\\n");\n        default:\n            printf("diger\\n");\n    }\n    return 0;\n}', output: 'iki\nuc\ndiger\n', options: ['iki', 'iki\nuc\ndiger', 'bir\niki\nuc\ndiger']),
+    ]),
+    LessonCard(title: 'Fazladan çay', blocks: [
+      TextBlock('1 seçilince yalnızca "Kahve" yazılmalı ama "Cay" da yazılıyor. Hatanın olduğu satırı bul.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int secim = 1;\n    switch (secim) {\n        case 1:\n            printf("Kahve\\n");\n        case 2:\n            printf("Cay\\n");\n            break;\n        default:\n            printf("Su\\n");\n    }\n    return 0;\n}', bugLine: 7, explanation: '"Kahve" yazıldıktan sonra `break;` yok. Program `case 2`\'ye düşer ve "Cay" da yazılır. Bu satırdan sonra `break;` gerekir.', lineHints: {10: 'Bu `break` doğru yerde: "Cay"dan sonra switch\'ten çıkar.'}),
+    ]),
+    LessonCard(title: 'switch mi if mi?', blocks: [
+      QuizBlock(question: 'Hangi durumda `switch` yerine `if` kullanmak gerekir?', options: [QuizOption(text: 'Bir sayının 18\'den büyük olup olmadığını denetlerken', correct: true, why: 'Doğru: `case` yalnızca tek tek sabit değerlerle eşleşir; `> 18` gibi aralıklar için `if` gerekir.'), QuizOption(text: 'Menüde 1, 2, 3 seçeneklerinden birini seçerken', correct: false, why: 'Bu tam `switch`\'e göre bir iş: birkaç sabit değer var.'), QuizOption(text: 'Bir karakterin \'E\' ya da \'H\' olduğunu denetlerken', correct: false, why: '`case \'E\':` ve `case \'H\':` ile `switch` burada da çalışır.')]),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`islem` karakterine göre (`+`, `-`, `*`, `/`) `a` ile `b`\'nin sonucunu yazdır. `islem = \'*\'` için çıktı 12 olmalı.', code: '#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    char islem = \'*\';\n    switch (islem) {\n        case \'+\':\n            printf("%d\\n", a + b);\n            break;\n    }\n    return 0;\n}', expectedOutput: '12\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `switch (değer)` uyan `case`\'e atlar; hiçbiri uymazsa `default` çalışır.\n- Her `case`\'in sonuna `break;` yaz; yoksa bir sonrakine düşer.\n- Aralıklar ve karmaşık koşullar için `if` kullan.'),
+    ]),
+  ]),
+  'ch2-t6': Lesson(cards: [
+    LessonCard(title: 'goto nedir?', blocks: [
+      TextBlock('`goto`, programı aynı fonksiyondaki bir **etikete** atlatır. Etiket, bir isim ve iki noktadan oluşur: `basa:`\n\nC\'de vardır ama çok az kullanılır: atlamalar çoğalınca programı okumak zorlaşır. Döngüler ve `break` neredeyse her işi daha okunur yapar.'),
+    ]),
+    LessonCard(title: 'Bir örnek', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int i = 1;\nbasa:\n    printf("%d\\n", i);\n    i++;\n    if (i <= 3) {\n        goto basa;\n    }\n    printf("Bitti\\n");\n    return 0;\n}'),
+      TextBlock('Bu program 1\'den 3\'e sayıyor. Aynısını bir döngüyle yazmak daha kolay okunur:'),
+      CodeBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf("%d\\n", i);\n    }\n    printf("Bitti\\n");\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Atlanan satır', blocks: [
+      TextBlock('`goto` bazı satırların üzerinden atlayabilir. Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("A\\n");\n    goto son;\n    printf("B\\n");\nson:\n    printf("C\\n");\n    return 0;\n}', output: 'A\nC\n', options: ['A\nB\nC', 'A\nC', 'C']),
+    ]),
+    LessonCard(title: 'Ne zaman?', blocks: [
+      QuizBlock(question: '`goto` için en makul kullanım hangisi?', options: [QuizOption(text: 'İç içe birkaç döngüden tek hamlede çıkmak', correct: true, why: 'Evet: `break` yalnızca bir döngüden çıkar. Bu nadir durumda `goto` bazen okunur bir çözümdür.'), QuizOption(text: 'Her döngünün yerine', correct: false, why: 'Döngüler aynı işi daha okunur yapar; `goto` ile yazılmış döngüyü izlemek zordur.'), QuizOption(text: 'Başka bir fonksiyonun içine atlamak', correct: false, why: '`goto` yalnızca aynı fonksiyonun içindeki bir etikete atlayabilir.')]),
+      SimplerBlock('`goto` bir ışınlanma gibidir: işe yarar ama çok kullanırsan kimse nerede olduğunu bilemez.'),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '`goto` olmadan, bir `while` ile 1\'den 3\'e kadar say: her sayı ayrı satırda.', code: '#include <stdio.h>\n\nint main() {\n    int i = 1;\n    while (i < 3) {\n        printf("%d\\n", i);\n        i++;\n    }\n    return 0;\n}', expectedOutput: '1\n2\n3\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- `goto etiket;` aynı fonksiyondaki `etiket:` satırına atlar.\n- Çoğu zaman bir döngü ya da `break` daha okunurdur.\n- Okuduğun kodda görürsen tanı; kendi kodunda nadiren kullan.'),
+    ]),
+  ]),
+  'ch2-t7': Lesson(practice: ['10', '8'], cards: [
+    LessonCard(title: 'Hepsini birleştir', blocks: [
+      TextBlock('Gerçek programlarda döngüler ve kararlar iç içe kullanılır: bir döngünün her turunda bir `if` karar verir. Bu derste bunları birlikte kullanacaksın.'),
+    ]),
+    LessonCard(title: 'Çiftleri say', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int sayac = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            sayac++;\n        }\n    }\n    printf("%d cift sayi var\\n", sayac);\n    return 0;\n}'),
+      TextBlock('Programı 3\'e bölünenleri sayacak şekilde değiştir.'),
+    ]),
+    LessonCard(title: 'En büyüğü bul', blocks: [
+      TextBlock('Üç sayının en büyüğünü bulmanın bir yolu: ilkini en büyük say, sonra diğerlerini onunla karşılaştır.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7, b = 12, c = 9;\n    int enBuyuk = a;\n    if (b > enBuyuk) {\n        enBuyuk = b;\n    }\n    if (c > enBuyuk) {\n        enBuyuk = c;\n    }\n    printf("%d\\n", enBuyuk);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9'})], note: 'Üç sayı oluşturuldu.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'enBuyuk': '7'})], note: 'Şimdilik en büyük `a`.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'enBuyuk': '7'})], note: '12 > 7 doğru.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'enBuyuk': '12'})]), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'enBuyuk': '12'})], note: '9 > 12 yanlış; blok atlanır.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'enBuyuk': '12'})], out: '12\n')]),
+    ]),
+    LessonCard(title: 'Fizz\'e ısınma', refreshes: ['10'], blocks: [
+      TextBlock('Bu program ne yazar?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 3 == 0) {\n            printf("Fizz\\n");\n        } else {\n            printf("%d\\n", i);\n        }\n    }\n    return 0;\n}', output: '1\n2\nFizz\n4\n5\nFizz\n', options: ['1\n2\nFizz\n4\n5\nFizz', '1\n2\n3\n4\n5\n6', 'Fizz\nFizz']),
+    ]),
+    LessonCard(title: 'Hangi yol?', blocks: [
+      TextBlock('Koşulların sırası önemlidir: 15 hem 3\'e hem 5\'e bölünür. Önce `% 15` denetlendiği için 15\'te ne yazılıyor? Sayıyı değiştirip dene.'),
+      IfFlowBlock(variable: 'sayi', min: 1, max: 30, value: 9, branches: [IfBranch('% 15 == 0', 'FizzBuzz'), IfBranch('% 3 == 0', 'Fizz'), IfBranch('% 5 == 0', 'Buzz')], otherwise: '(sayinin kendisi)'),
+    ]),
+    LessonCard(title: 'İç içe kur', blocks: [
+      TextBlock('1\'den 5\'e kadar sayılardan yalnızca 2\'den büyükleri yazan programı kur. Girintiye dikkat: `if`, döngünün içinde. Bir satır bu programa ait değil.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    for (int i = 1; i <= 5; i++) {', '        if (i > 2) {', '            printf("%d\\n", i);', '        }', '    }', '    return 0;', '}'], distractors: ['        if (i < 2) {'], indent: true),
+    ]),
+    LessonCard(title: 'Kendin dene', blocks: [
+      ChallengeBlock(goal: '1\'den 20\'ye kadar hem 2\'ye hem 3\'e bölünen sayıları yazdır: her biri ayrı satırda.', code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 20; i++) {\n        if (i % 2 == 0) {\n            printf("%d\\n", i);\n        }\n    }\n    return 0;\n}', expectedOutput: '6\n12\n18\n'),
+    ]),
+    LessonCard(title: 'Özet', blocks: [
+      TextBlock('- Döngü tekrar eder, `if` karar verir; ikisi birlikte çoğu problemi çözer.\n- Koşulların sırası önemlidir: daha özel olanı önce denetle.\n- "Şimdiye kadarki en büyük" gibi bir değişken, döngüde ya da adım adım güncellenir.'),
+      ReflectBlock('FizzBuzz\'da neden önce 15\'e bölünmeyi denetliyoruz? Kendi cümlenle anlat.'),
+    ]),
+  ]),
 };
