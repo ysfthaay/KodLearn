@@ -182,6 +182,1186 @@
           ]
         }
       ]
+    },
+    "ch1-t2": {
+      "cards": [
+        {
+          "title": "Die reservierten Wörter von C",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "C reserviert einige Wörter für sich. Man nennt sie [[keyword|Schlüsselwörter]] (keywords). Jedes hat eine feste Bedeutung; du kannst es nicht als Namen für etwas anderes verwenden.\n\n`int` und `return`, die du schon kennst, sind Schlüsselwörter."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Schlüsselwörter",
+          "blocks": [
+            {
+              "type": "code",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 7;\n    if (zahl > 5) {\n        printf(\"Gross\\n\");\n    } else {\n        printf(\"Klein\\n\");\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "- `int`, `float`, `char`: Datentypen.\n- `if`, `else`: Entscheidungen treffen.\n- `for`, `while`: wiederholen (Schleifen).\n- `return`: eine Funktion verlassen und einen Wert zurückgeben.\n\nDer Editor zeigt Schlüsselwörter in einer anderen Farbe; so erkennst du sie leichter."
+            }
+          ]
+        },
+        {
+          "title": "Was ist ein Bezeichner?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Die Namen, die du vergibst, heißen [[identifier|Bezeichner]] (identifier): die Namen von Variablen und Funktionen.\n\nIm Programm unten sind `alter`, `groesse` und `main` Bezeichner."
+            },
+            {
+              "type": "code",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    float groesse = 1.75;\n    printf(\"%d %.2f\\n\", alter, groesse);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Regeln für Namen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Beginnt mit einem Buchstaben oder einem Unterstrich (`_`), nie mit einer Ziffer.\n- Darf Buchstaben, Ziffern und `_` enthalten, aber keine Leerzeichen.\n- Darf kein Schlüsselwort sein (eine Variable namens `int` gibt es nicht).\n- Groß- und Kleinschreibung zählen: `zahl` und `Zahl` sind zwei verschiedene Namen.\n- Verwende keine Umlaute oder ß; schreibe zum Beispiel `schueler`."
+            },
+            {
+              "type": "quiz",
+              "question": "Welcher ist ein gültiger Bezeichner?",
+              "options": [
+                {
+                  "text": "`anzahl_schueler`",
+                  "correct": true,
+                  "why": "Er beginnt mit einem Buchstaben und enthält nur Buchstaben und `_`."
+                },
+                {
+                  "text": "`2zahl`",
+                  "correct": false,
+                  "why": "Bezeichner dürfen nicht mit einer Ziffer beginnen."
+                },
+                {
+                  "text": "`int`",
+                  "correct": false,
+                  "why": "`int` ist ein Schlüsselwort und kann nicht als Name verwendet werden."
+                },
+                {
+                  "text": "`gesamt punkte`",
+                  "correct": false,
+                  "why": "Ein Name darf kein Leerzeichen enthalten; du könntest `gesamt_punkte` schreiben."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Groß und klein",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "C unterscheidet Groß- und Kleinbuchstaben. Rate, bevor du es ausführst:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 1;\n    int Zahl = 2;\n    printf(\"%d %d\\n\", zahl, Zahl);\n    return 0;\n}",
+              "output": "1 2\n",
+              "options": [
+                "1 1",
+                "1 2",
+                "2 2"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ein Name ist falsch",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm lässt sich nicht kompilieren. In welcher Zeile liegt das Problem?"
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    int float = 3;\n    printf(\"%d\\n\", alter);\n    return 0;\n}",
+              "bugLine": 5,
+              "explanation": "`float` ist ein Schlüsselwort und kann kein Variablenname sein. Du könntest zum Beispiel `int anzahl = 3;` schreiben.",
+              "lineHints": {
+                "4": "`alter` ist ein gültiger Name: Er beginnt mit einem Buchstaben.",
+                "6": "Diese `printf`-Zeile ist richtig."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Gute Namen wählen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jeder Name, der die Regeln einhält, funktioniert, aber ein guter Name macht Code leichter lesbar.\n\n- `anzahl_schueler` sagt, was darin steckt; `x` nicht.\n- Vermeide sehr kurze und sehr lange Namen.\n- Wähle eine Schreibweise und bleib dabei: `gesamt_punkte` oder `gesamtPunkte`."
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Schlüsselwörter gehören zu C: `int`, `if`, `return`…\n- Bezeichner sind die Namen, die du vergibst.\n- Namen beginnen mit einem Buchstaben oder `_`, enthalten keine Leerzeichen und sind keine Schlüsselwörter.\n- `zahl` und `Zahl` sind verschieden."
+            }
+          ]
+        }
+      ]
+    },
+    "ch1-t3": {
+      "cards": [
+        {
+          "title": "Was ist eine Variable?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine [[variable|Variable]] ist ein Kasten mit Namen im Speicher, der einen Wert enthält. Bevor du eine Variable benutzt, deklarierst du sie: zuerst den Typ, dann den Namen und, wenn du willst, einen Anfangswert.\n\n`int alter = 20;` → Typ `int`, Name `alter`, Wert `20`."
+            },
+            {
+              "type": "simpler",
+              "text": "Eine Variable ist wie ein Kasten mit einem Namen darauf. Du legst eine Zahl hinein und rufst sie später über ihren Namen ab."
+            },
+            {
+              "type": "text",
+              "text": "Sieh dir an, wie das im Speicher aussieht. Jede Variable hat einen Namen, einen Typ, einen Wert und eine [[address|Adresse]]. Die Adresse ist der Ort des Kastens im [[memory|Speicher]]."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    alter = 21;\n    printf(\"%d\\n\", alter);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "alter",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "20"
+                    }
+                  ],
+                  "note": "Im Speicher wurde ein 4 Byte großer Kasten namens `alter` angelegt und 20 hineingelegt. Seine Adresse ist `0x10`."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "alter",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "21"
+                    }
+                  ],
+                  "note": "In denselben Kasten wurde 21 geschrieben. Kasten und Adresse blieben gleich; nur der Wert darin hat sich geändert."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "alter",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "21"
+                    }
+                  ],
+                  "out": "21\n",
+                  "note": "`printf` hat den Wert aus dem Kasten gelesen und ausgegeben."
+                }
+              ]
+            },
+            {
+              "type": "reflect",
+              "prompt": "Was ist eine Variable? Schreib es in deinen eigenen Worten, als würdest du es einem Freund erklären."
+            }
+          ]
+        },
+        {
+          "title": "Deine erste Variable",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    printf(\"Mein Alter: %d\\n\", alter);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "`%d` sagt `printf`: „Hier kommt eine ganze Zahl hin“; das `alter` nach dem Komma liefert diese Zahl. Ändere den Wert und führe es noch einmal aus."
+            }
+          ]
+        },
+        {
+          "title": "Den Wert ändern",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Mit `=` gibst du einer Variable einen neuen Wert; der alte ist dann weg. Rate:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 10;\n    punkte = 25;\n    printf(\"%d\\n\", punkte);\n    return 0;\n}",
+              "output": "25\n",
+              "options": [
+                "10",
+                "25",
+                "35"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Mit sich selbst aktualisieren",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`zaehler = zaehler + 2;` rechnet zuerst die rechte Seite aus und schreibt das Ergebnis dann in `zaehler`. Diesmal tippst du deine Vermutung selbst ein:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zaehler = 3;\n    zaehler = zaehler + 2;\n    zaehler = zaehler * 2;\n    printf(\"%d\\n\", zaehler);\n    return 0;\n}",
+              "output": "10\n"
+            },
+            {
+              "type": "text",
+              "text": "Verfolge es jetzt Schritt für Schritt: Wie ändern sich die Variablen in jeder Zeile?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zaehler = 3;\n    zaehler = zaehler + 2;\n    zaehler = zaehler * 2;\n    printf(\"%d\\n\", zaehler);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "zaehler": "3"
+                  },
+                  "note": "`zaehler` wurde mit dem Wert 3 angelegt."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "zaehler": "5"
+                  },
+                  "note": "Zuerst wurde die rechte Seite ausgerechnet: 3 + 2 = 5. Das Ergebnis wurde in `zaehler` geschrieben."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "zaehler": "10"
+                  },
+                  "note": "5 * 2 = 10. Der alte Wert ist weg."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "zaehler": "10"
+                  },
+                  "out": "10\n",
+                  "note": "`printf` hat den aktuellen Wert von `zaehler` ausgegeben."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "zaehler": "10"
+                  },
+                  "note": "Mit `return 0;` endete das Programm."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Setze `kekse` auf 8, damit das Programm `Kekse: 8` ausgibt.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int kekse = 3;\n    printf(\"Kekse: %d\\n\", kekse);\n    return 0;\n}",
+              "expectedOutput": "Kekse: 8\n"
+            }
+          ]
+        },
+        {
+          "title": "Konstanten",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Manche Werte ändern sich nie: die Anzahl der Tage einer Woche, die Zahl Pi. Dafür verwendest du eine [[constant|Konstante]]:\n\n- `const int WOCHENTAGE = 7;` eine Variable, die nicht geändert werden kann.\n- `#define PI 3.14` ersetzt vor dem Kompilieren jedes `PI` durch `3.14`.\n\nNamen von Konstanten schreibt man meist in GROSSBUCHSTABEN; so fallen sie im Code sofort auf."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n#define PI 3.14\n\nint main() {\n    const int WOCHENTAGE = 7;\n    printf(\"Eine Woche hat %d Tage.\\n\", WOCHENTAGE);\n    printf(\"Pi ist etwa %.2f\\n\", PI);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Eine Konstante ändert sich nicht",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm lässt sich nicht kompilieren. Welche Zeile verletzt eine Regel?"
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    const int max = 100;\n    int zahl = 50;\n    max = 200;\n    printf(\"%d %d\\n\", max, zahl);\n    return 0;\n}",
+              "bugLine": 6,
+              "explanation": "`max` ist eine `const`: Ihr Wert kann nach der Deklaration nicht mehr geändert werden. Wenn er sich ändern soll, lass `const` weg.",
+              "lineHints": {
+                "4": "Die `const`-Deklaration ist richtig; der Anfangswert wird hier vergeben.",
+                "5": "`zahl` ist eine normale Variable; hier gibt es kein Problem."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Und ohne Anfangswert?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Welchen Wert hat eine lokale Variable, die ohne Anfangswert deklariert wurde (`int x;`)?",
+              "options": [
+                {
+                  "text": "Unbestimmt: Es kann eine beliebige Zahl darin stehen.",
+                  "correct": true,
+                  "why": "C setzt lokale Variablen nicht von selbst auf null. Gib immer einen Wert, bevor du sie benutzt."
+                },
+                {
+                  "text": "Er ist immer 0.",
+                  "correct": false,
+                  "why": "Manchmal siehst du vielleicht 0, aber darauf kannst du dich nicht verlassen."
+                },
+                {
+                  "text": "Das Programm lässt sich nicht kompilieren.",
+                  "correct": false,
+                  "why": "Meist lässt es sich kompilieren; das Problem zeigt sich erst beim Ausführen als falsches Ergebnis."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Variable: ein Kasten mit Typ, Name und Wert (`int alter = 20;`).\n- `=` gibt einen neuen Wert; `zaehler = zaehler + 1` aktualisiert sich selbst.\n- Konstanten ändern sich nicht: `const` oder `#define`.\n- Gib einer Variable immer einen Anfangswert, bevor du sie benutzt."
+            }
+          ]
+        }
+      ]
+    },
+    "ch1-t4": {
+      "cards": [
+        {
+          "title": "Warum gibt es Typen?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jede Variable hat einen [[data-type|Typ]]. Der Typ sagt, welche Art von Wert die Variable enthält und wie viel Platz sie im Speicher braucht: eine ganze Zahl, eine Kommazahl oder ein einzelnes Zeichen?"
+            }
+          ]
+        },
+        {
+          "title": "Die Grundtypen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `int`: eine ganze Zahl (`42`, `-7`). In `printf` `%d`.\n- `float`: eine Kommazahl (`1.75`). In `printf` `%f`.\n- `double`: eine genauere Kommazahl. In `printf` `%f`, in `scanf` `%lf`.\n- `char`: ein einzelnes Zeichen in einfachen Anführungszeichen (`'K'`). In `printf` `%c`.\n\nAchtung: In C schreibt man Kommazahlen mit Punkt: `1.75`."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    float groesse = 1.75;\n    char buchstabe = 'K';\n    printf(\"Alter: %d\\n\", alter);\n    printf(\"Groesse: %.2f\\n\", groesse);\n    printf(\"Buchstabe: %c\\n\", buchstabe);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Ganzzahldivision",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Wenn du zwei `int`s teilst, ist das Ergebnis auch ein `int`: Der Rest hinter dem Komma fällt weg. Rate:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 7 / 2);\n    return 0;\n}",
+              "output": "3\n",
+              "options": [
+                "3",
+                "3.5",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Division mit Kommazahlen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Ist eine der Zahlen eine Kommazahl (`7.0`), wird auch mit Kommastellen geteilt. `%.1f` zeigt eine Stelle nach dem Punkt. Tippe deine Vermutung:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%.1f\\n\", 7.0 / 2);\n    return 0;\n}",
+              "output": "3.5\n"
+            }
+          ]
+        },
+        {
+          "title": "Wie viele Bytes?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`sizeof` sagt dir, wie viele [[byte|Bytes]] ein Typ im Speicher belegt. Die Ergebnisse können sich je nach Computer unterscheiden; auf den meisten ist ein `int` 4 Bytes groß."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"char:   %zu Bytes\\n\", sizeof(char));\n    printf(\"int:    %zu Bytes\\n\", sizeof(int));\n    printf(\"float:  %zu Bytes\\n\", sizeof(float));\n    printf(\"double: %zu Bytes\\n\", sizeof(double));\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Sieh dir diese Kästen jetzt nebeneinander im Speicher an. Wie groß ein Kasten ist, hängt von seinem Typ ab."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    char buchstabe = 'K';\n    int alter = 20;\n    double groesse = 1.75;\n    printf(\"%zu %zu %zu\\n\", sizeof buchstabe, sizeof alter, sizeof groesse);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "buchstabe",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    }
+                  ],
+                  "note": "`buchstabe` belegt 1 Byte; seine Adresse ist `0x10`."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "buchstabe",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    },
+                    {
+                      "name": "alter",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x14",
+                      "value": "20"
+                    }
+                  ],
+                  "note": "`alter` belegt 4 Bytes. Es beginnt bei `0x14`, nicht bei `0x11`: Der Computer legt `int`s gern an Adressen, die ein Vielfaches von 4 sind."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "buchstabe",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    },
+                    {
+                      "name": "alter",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x14",
+                      "value": "20"
+                    },
+                    {
+                      "name": "groesse",
+                      "type": "double",
+                      "size": 8,
+                      "addr": "0x18",
+                      "value": "1.75"
+                    }
+                  ],
+                  "note": "`groesse` belegt 8 Bytes und beginnt bei `0x18`."
+                },
+                {
+                  "line": 7,
+                  "boxes": [
+                    {
+                      "name": "buchstabe",
+                      "type": "char",
+                      "size": 1,
+                      "addr": "0x10",
+                      "value": "'K'"
+                    },
+                    {
+                      "name": "alter",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x14",
+                      "value": "20"
+                    },
+                    {
+                      "name": "groesse",
+                      "type": "double",
+                      "size": 8,
+                      "addr": "0x18",
+                      "value": "1.75"
+                    }
+                  ],
+                  "out": "1 4 8\n",
+                  "note": "`sizeof` hat die Größe jedes Kastens geliefert: 1, 4 und 8 Bytes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Der richtige Formatplatzhalter",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jeder Typ hat seinen eigenen Formatplatzhalter. Fülle die Lücken:"
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    int anzahl = 3;\n    float preis = 2.5;\n    printf(\"%___ Stueck\\n\", anzahl);\n    printf(\"%.2___ Euro\\n\", preis);\n    return 0;\n}",
+              "answers": [
+                [
+                  "d",
+                  "i"
+                ],
+                [
+                  "f"
+                ]
+              ],
+              "hints": [
+                "Denk an den Buchstaben, den du in `printf` für ganze Zahlen benutzt.",
+                "Der Buchstabe für Kommazahlen ist der erste Buchstabe des Wortes `float`."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Einfache und doppelte Anführungszeichen",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Welches ist ein `char`-Wert?",
+              "options": [
+                {
+                  "text": "`'A'`",
+                  "correct": true,
+                  "why": "Einfache Anführungszeichen bedeuten ein einzelnes Zeichen."
+                },
+                {
+                  "text": "`\"A\"`",
+                  "correct": false,
+                  "why": "Doppelte Anführungszeichen bilden einen Text (String), kein einzelnes Zeichen."
+                },
+                {
+                  "text": "`A`",
+                  "correct": false,
+                  "why": "Ohne Anführungszeichen wird `A` wie der Name einer Variable gelesen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `int` enthält eine ganze Zahl, `float`/`double` eine Kommazahl, `char` ein einzelnes Zeichen.\n- Formatplatzhalter: `%d`, `%f`, `%c`.\n- Beim Teilen zweier ganzer Zahlen fallen die Kommastellen weg: `7 / 2` → `3`.\n- `sizeof` sagt, wie viele Bytes ein Typ belegt."
+            }
+          ]
+        }
+      ]
+    },
+    "ch1-t5": {
+      "cards": [
+        {
+          "title": "Ausgeben mit printf",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`printf` gibt auf dem Bildschirm aus. In den Text setzt du [[format-specifier|Formatplatzhalter]]; die Werte nach dem Komma treten der Reihe nach an ihre Stelle."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf(\"%d plus %d ist %d\\n\", a, b, a + b);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Spiel mit dem Format",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Mit einer Zahl im Formatplatzhalter bestimmst du, wie breit die Ausgabe ist und wie viele Stellen sie zeigt:\n\n- `%5d`: mindestens 5 Zeichen, rechtsbündig\n- `%-5d`: mindestens 5 Zeichen, linksbündig\n- `%.2f`: 2 Stellen nach dem Punkt\n\nWähle ein Format, ändere den Wert und sieh, wie sich die Ausgabe ändert."
+            },
+            {
+              "type": "printfBench",
+              "formats": [
+                "%d",
+                "%5d",
+                "%-5d",
+                "%05d",
+                "%f",
+                "%.2f",
+                "%8.3f",
+                "%c",
+                "%s",
+                "%10s",
+                "%-10s"
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "Die Breite vor der Zahl ist wie der Platz, der für die Ausgabe reserviert wird. Ist die Zahl kürzer, werden die freien Stellen mit Leerzeichen gefüllt."
+            }
+          ]
+        },
+        {
+          "title": "Sonderzeichen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Manche Zeichen schreibt man mit einem Backslash:\n\n- `\\n` neue Zeile\n- `\\t` Tabulator\n- `\\\\` Backslash\n- `%%` Prozentzeichen (weil ein einzelnes `%` einen Formatplatzhalter beginnt)\n\nRate:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"100%%\\n\");\n    return 0;\n}",
+              "output": "100%\n",
+              "options": [
+                "100%%",
+                "100%",
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Einlesen mit scanf",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`scanf` liest von der Tastatur. Das `&`-Zeichen sagt, in welche Variable der Wert geschrieben wird (die [[address|Adresse]] der Variable).\n\nDrücke **Ausführen**: Das Programm fragt dich nach einer Zahl. Tippe sie in das Feld im Terminal und drücke Enter."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 0;\n    printf(\"Wie alt bist du? \");\n    scanf(\"%d\", &alter);\n    printf(\"In einem Jahr bist du %d.\\n\", alter + 1);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Vergiss das & nicht",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm soll eine Zahl einlesen und ihr Doppeltes ausgeben, aber in einer Zeile fehlt etwas Wichtiges."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 0;\n    printf(\"Gib eine Zahl ein: \");\n    scanf(\"%d\", zahl);\n    printf(\"%d\\n\", zahl * 2);\n    return 0;\n}",
+              "bugLine": 6,
+              "explanation": "`scanf` braucht die Adresse, an die der Wert geschrieben wird: Es muss `&zahl` heißen. Ohne `&` kann das Programm abstürzen.",
+              "lineHints": {
+                "5": "Diese Zeile sagt dem Benutzer, was er eingeben soll; sie ist richtig.",
+                "7": "Die Zeile, die das Doppelte ausgibt, ist richtig."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Eine Kommazahl einlesen",
+          "blocks": [
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    float groesse = 0;\n    printf(\"Wie gross bist du (in m)? \");\n    scanf(\"%___\", ___groesse);\n    printf(\"Du bist %.2f m gross\\n\", groesse);\n    return 0;\n}",
+              "answers": [
+                [
+                  "f"
+                ],
+                [
+                  "&"
+                ]
+              ],
+              "hints": [
+                "Der Buchstabe zum Einlesen eines `float` ist derselbe wie beim Ausgeben.",
+                "Die zweite Lücke ist das Zeichen, das die Adresse einer Variable liefert."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Der richtige Platzhalter",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Welchen Formatplatzhalter verwendest du, um eine `double`-Variable mit `scanf` einzulesen?",
+              "options": [
+                {
+                  "text": "`%lf`",
+                  "correct": true,
+                  "why": "`scanf` braucht für `double` `%lf` (in `printf` reicht `%f`)."
+                },
+                {
+                  "text": "`%d`",
+                  "correct": false,
+                  "why": "`%d` ist für ganze Zahlen."
+                },
+                {
+                  "text": "`%c`",
+                  "correct": false,
+                  "why": "`%c` liest ein einzelnes Zeichen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Ändere das Programm so, dass es `4 + 6 = 10` ausgibt. Schreib das Ergebnis nicht selbst hin; verwende `a + b`.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+              "expectedOutput": "4 + 6 = 10\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `printf` gibt aus, `scanf` liest ein.\n- Formatplatzhalter zeigen, wo die Werte hinkommen: `%d`, `%f`, `%c`, `%lf` (`double` mit `scanf`).\n- Setze in `scanf` ein `&` vor die Variable.\n- `\\n` ist eine neue Zeile, `%%` ein Prozentzeichen."
+            }
+          ]
+        }
+      ]
+    },
+    "ch1-t6": {
+      "cards": [
+        {
+          "title": "Arithmetische Operatoren",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `+` Addition, `-` Subtraktion, `*` Multiplikation, `/` Division\n- `%` [[modulo|Rest (Modulo)]]: was beim Teilen übrig bleibt"
+            },
+            {
+              "type": "simpler",
+              "text": "Operatoren sind wie die Tasten eines Taschenrechners: `+` addiert, `-` subtrahiert, `*` multipliziert, `/` teilt. `%` sagt, was beim Teilen übrig bleibt: Verteilst du 7 Äpfel an 2 Personen, bleibt 1 Apfel übrig."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 17;\n    int b = 5;\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%d - %d = %d\\n\", a, b, a - b);\n    printf(\"%d * %d = %d\\n\", a, b, a * b);\n    printf(\"%d / %d = %d\\n\", a, b, a / b);\n    printf(\"%d %% %d = %d\\n\", a, b, a % b);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Der Rest-Operator",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`%` liefert den Rest einer Division. So erkennst du am einfachsten, ob eine Zahl gerade ist: Ist `zahl % 2` gleich 0, ist die Zahl gerade. Rate:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 17 % 5);\n    return 0;\n}",
+              "output": "2\n",
+              "options": [
+                "2",
+                "3",
+                "3.4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rangfolge der Operatoren",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Wie in der Mathematik gibt es in C eine [[precedence|Rangfolge]]: `*`, `/` und `%` kommen vor `+` und `-`. Was zuerst gerechnet werden soll, setzt du in Klammern. Rate:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 2 + 3 * 4);\n    return 0;\n}",
+              "output": "14\n",
+              "options": [
+                "20",
+                "14",
+                "24"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Verfolge jetzt Schritt für Schritt, in welcher Reihenfolge C einen Ausdruck ausrechnet. Du kannst auch einen eigenen Ausdruck eingeben."
+            },
+            {
+              "type": "precedence",
+              "expressions": [
+                "2 + 3 * 4",
+                "(2 + 3) * 4",
+                "10 - 4 - 3",
+                "7 / 2 * 2",
+                "10 % 3 + 1",
+                "1 + 2 < 4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Vergleich",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`==` gleich, `!=` ungleich, `<`, `>`, `<=`, `>=`. Ist das Ergebnis wahr, ergibt es `1`, sonst `0`. Rate:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 5 > 3);\n    return 0;\n}",
+              "output": "1\n",
+              "options": [
+                "1",
+                "0",
+                "true"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "= und ==",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Was ist der Unterschied zwischen `x = 5` und `x == 5`?",
+              "options": [
+                {
+                  "text": "`=` weist zu, `==` vergleicht.",
+                  "correct": true,
+                  "why": "`x = 5` schreibt 5 in x; `x == 5` fragt, ob x gleich 5 ist, und liefert 1 oder 0."
+                },
+                {
+                  "text": "Beide sind gleich.",
+                  "correct": false,
+                  "why": "Ein sehr häufiger Fehler: `if (x = 5)` ist eine Zuweisung, kein Vergleich."
+                },
+                {
+                  "text": "`==` weist zu, `=` vergleicht.",
+                  "correct": false,
+                  "why": "Genau umgekehrt: Zuweisung ist ein `=`, Vergleich sind zwei `==`."
+                }
+              ]
+            },
+            {
+              "type": "reflect",
+              "prompt": "Erkläre den Unterschied zwischen `=` und `==` in deinen eigenen Worten."
+            }
+          ]
+        },
+        {
+          "title": "Logische Operatoren",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `&&` und: wahr, wenn beide Bedingungen wahr sind.\n- `||` oder: wahr, wenn eine der Bedingungen wahr ist.\n- `!` nicht: macht aus wahr falsch und aus falsch wahr."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    int ticket = 1;\n    printf(\"Darf rein? %d\\n\", alter >= 18 && ticket == 1);\n    printf(\"Rabatt? %d\\n\", alter < 12 || alter > 65);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Abkürzungen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`x += 3` bedeutet `x = x + 3`. `x++` erhöht x um eins. Tippe deine Vermutung:"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "output": "9\n"
+            },
+            {
+              "type": "text",
+              "text": "Verfolge es jetzt Schritt für Schritt: Wie ändern sich die Variablen in jeder Zeile?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "x": "5"
+                  },
+                  "note": "`x` begann mit 5."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "x": "8"
+                  },
+                  "note": "`x += 3` bedeutet `x = x + 3`: 5 + 3 = 8."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "x": "9"
+                  },
+                  "note": "`x++` hat x um eins erhöht."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "x": "9"
+                  },
+                  "out": "9\n",
+                  "note": "`printf` hat 9 ausgegeben."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "x": "9"
+                  },
+                  "note": "Das Programm ist zu Ende."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Gerade?",
+          "blocks": [
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 14;\n    if (zahl ___ 2 == 0) {\n        printf(\"Gerade\\n\");\n    }\n    return 0;\n}",
+              "answers": [
+                [
+                  "%"
+                ]
+              ],
+              "hints": [
+                "Denk an den Operator, der den Rest einer Division liefert."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Arithmetik: `+ - * / %`.\n- `*`, `/`, `%` kommen zuerst; Klammern ändern die Reihenfolge.\n- Ein Vergleich liefert `1` oder `0`; `==` vergleicht, `=` weist zu.\n- Logisch: `&&`, `||`, `!`.\n- `x += 3` und `x++` sind Abkürzungen."
+            }
+          ]
+        }
+      ]
+    },
+    "ch1-t7": {
+      "cards": [
+        {
+          "title": "Alles zusammen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In diesem Kapitel hast du Variablen, Typen, `printf`/`scanf` und Operatoren kennengelernt. Jetzt setzt du sie gemeinsam in kleinen Programmen ein."
+            }
+          ]
+        },
+        {
+          "title": "Fläche eines Rechtecks",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int breite = 8;\n    int groesse = 5;\n    int flaeche = breite * groesse;\n    printf(\"Flaeche: %d\\n\", flaeche);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Ändere die Werte und führe es noch einmal aus. Wenn du die Fläche in einer eigenen Variable speicherst, bekommt das Ergebnis einen Namen."
+            }
+          ]
+        },
+        {
+          "title": "Sekunden umrechnen",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Berechne `minuten` und `rest` mit `/` und `%`, damit das Programm `2 Minuten 30 Sekunden` ausgibt.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int sekunden = 150;\n    int minuten = 0;\n    int rest = 0;\n    printf(\"%d Minuten %d Sekunden\\n\", minuten, rest);\n    return 0;\n}",
+              "expectedOutput": "2 Minuten 30 Sekunden\n"
+            }
+          ]
+        },
+        {
+          "title": "Durchschnitt (ganze Zahlen)",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Was gibt dieses Programm aus, das den Durchschnitt zweier Noten berechnet?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf(\"%d\\n\", (a + b) / 2);\n    return 0;\n}",
+              "output": "7\n",
+              "options": [
+                "7",
+                "7.5",
+                "8"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Verfolge es jetzt Schritt für Schritt: Wie ändern sich die Variablen in jeder Zeile?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf(\"%d\\n\", (a + b) / 2);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "a": "7"
+                  }
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "a": "7",
+                    "b": "8"
+                  }
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "a": "7",
+                    "b": "8"
+                  },
+                  "out": "7\n",
+                  "note": "Zuerst die Klammer: 7 + 8 = 15. Dann 15 / 2: Beim Teilen zweier ganzer Zahlen fallen die Kommastellen weg, das Ergebnis ist 7."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "a": "7",
+                    "b": "8"
+                  },
+                  "note": "Das Programm ist zu Ende."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Warum 7.0?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm soll `7.5` ausgeben, gibt aber `7.0` aus. In welcher Zeile liegt das Problem?"
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int summe = 15;\n    int anzahl = 2;\n    float schnitt = summe / anzahl;\n    printf(\"%.1f\\n\", schnitt);\n    return 0;\n}",
+              "bugLine": 6,
+              "explanation": "`summe / anzahl` teilt zwei ganze Zahlen: Es wird zuerst `7` und erst danach in einen `float` umgewandelt. Schreibst du `(float)summe / anzahl`, wird mit Kommastellen geteilt.",
+              "lineHints": {
+                "4": "`summe` darf eine ganze Zahl sein; daran liegt es nicht.",
+                "7": "`%.1f` ist richtig; der ausgegebene Wert ist schon falsch."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Wochen und Tage",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Lies eine Anzahl von Tagen ein und gib aus, wie viele Wochen und Tage das sind. Drücke **Ausführen** und gib eine Zahl ein (zum Beispiel 23)."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int tage = 0;\n    printf(\"Wie viele Tage? \");\n    scanf(\"%d\", &tage);\n    printf(\"%d Wochen %d Tage\\n\", tage / 7, tage % 7);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Erinnerst du dich?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Welcher Ausdruck ergibt `7.5`, wenn `summe = 15` und `anzahl = 2` vom Typ `int` sind?",
+              "options": [
+                {
+                  "text": "`(float)summe / anzahl`",
+                  "correct": true,
+                  "why": "`summe` wird vor dem Teilen in eine Kommazahl umgewandelt, daher gehen die Kommastellen nicht verloren."
+                },
+                {
+                  "text": "`(float)(summe / anzahl)`",
+                  "correct": false,
+                  "why": "Die Ganzzahldivision in der Klammer kommt zuerst: Das Ergebnis ist `7.0`."
+                },
+                {
+                  "text": "`summe / anzahl`",
+                  "correct": false,
+                  "why": "Die Division zweier ganzer Zahlen ergibt `7`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Zeile für Zeile aufbauen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Ein Programm funktioniert, wenn seine Zeilen in der richtigen Reihenfolge stehen: Eine Variable musst du deklarieren, bevor du sie benutzt. Die Zeilen unten sind durcheinander. Bring sie in die richtige Reihenfolge; eine Zeile gehört nicht in dieses Programm."
+            },
+            {
+              "type": "parsons",
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    int breite = 4;",
+                "    int groesse = breite + 2;",
+                "    int flaeche = breite * groesse;",
+                "    printf(\"Flaeche: %d\\n\", flaeche);",
+                "    return 0;",
+                "}"
+              ],
+              "distractors": [
+                "    int flaeche = breite + groesse;"
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "Erst den Kasten anlegen (deklarieren), dann hineinschauen (benutzen). In falscher Reihenfolge fragt der Compiler: „Was ist das?“"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Kleine Programme: Werte in Variablen speichern, rechnen, ausgeben.\n- `/` und `%` zusammen sind sehr praktisch zum Umrechnen von Einheiten.\n- Achte auf die [[integer-division|Ganzzahldivision]]: Wandle bei Bedarf mit `(float)` um.\n\nProbier jetzt dein Wissen an den Aufgaben von Kapitel 1 aus."
+            }
+          ]
+        }
+      ]
     }
   }
 }

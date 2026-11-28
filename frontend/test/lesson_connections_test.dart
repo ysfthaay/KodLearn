@@ -36,9 +36,10 @@ void main() {
     test('a problem finds the card it relies on, in the shown language', () {
       expect(refresherFor('3', 'tr'), (topicId: 'ch1-t4', card: 1, title: 'Temel tipler'));
       expect(refresherFor('1', 'en'), (topicId: 'ch1-t1', card: 2, title: 'Your first program'));
-      expect(refresherFor('3', 'en'), isNull, reason: 'that lesson is not translated yet');
+      expect(refresherFor('3', 'en'), (topicId: 'ch1-t4', card: 1, title: 'The basic types'));
+      expect(refresherFor('3', 'de'), (topicId: 'ch1-t4', card: 1, title: 'Die Grundtypen'));
       expect(refresherFor('30', 'tr')?.topicId, 'ch6-t6');
-      expect(refresherFor('30', 'en'), isNull, reason: 'chapter 6 is not translated yet');
+      expect(refresherFor('30', 'de')?.topicId, 'ch6-t6');
     });
 
     testWidgets('the finished card offers the lesson\'s practice problems', (tester) async {

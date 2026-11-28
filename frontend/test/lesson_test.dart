@@ -11,8 +11,8 @@ import 'package:frontend/widgets/lesson_player.dart';
 
 final _turkishOnly = RegExp('[ğışĞİŞ]');
 
-/// Every Turkish lesson except the translated sample (ch1-t1).
-final _drafts = kLessonsTr.keys.where((id) => id != 'ch1-t1').toList();
+/// Every lesson except the sample (ch1-t1), which has its own tests above.
+final _lessons = kLessonsTr.keys.where((id) => id != 'ch1-t1').toList();
 
 // A small lesson: a text card, then a card with one question.
 const _quizLesson = Lesson(cards: [
@@ -243,31 +243,38 @@ void main() {
     }
   }
 
-  test('Turkish drafts show in Turkish only until they are translated', () {
-    // Every lesson but the translated sample is a Turkish draft for now.
-    for (final id in _drafts) {
-      expect(lessonFor(id, 'tr'), isNotNull, reason: id);
-      expect(lessonFor(id, 'en'), isNull, reason: '$id has no English version yet');
-      expect(lessonFor(id, 'de'), isNull, reason: '$id has no German version yet');
+  test('every lesson is there in Turkish, English and German, with the same cards', () {
+    for (final id in kLessonsTr.keys) {
+      final tr = lessonFor(id, 'tr')!;
+      for (final lang in ['en', 'de']) {
+        final other = lessonFor(id, lang);
+        expect(other, isNotNull, reason: '$id has no $lang version');
+        expect(other!.cards.length, tr.cards.length, reason: '$id in $lang');
+      }
     }
   });
 
-  for (final id in _drafts) {
-    for (final (name, size, scale) in [
-      ('desktop', const Size(1440, 900), 1.0),
-      ('phone, very large text', const Size(390, 844), 1.3),
-    ]) {
-      testWidgets('$id ($name): every card fits', (tester) async {
-        await pumpHost(tester, ContextPage(topicId: id), size: size, scale: scale);
-        final lesson = lessonFor(id, 'tr')!;
-        for (var i = 0; i < lesson.cards.length; i++) {
-          expect(tester.takeException(), isNull, reason: 'card ${i + 1}');
-          expect(find.text(lesson.cards[i].title), findsOneWidget, reason: 'card ${i + 1}');
-          await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-          await tester.pumpAndSettle();
-        }
-        expect(tester.takeException(), isNull);
-      });
+  for (final id in _lessons) {
+    for (final lang in ['tr', 'en', 'de']) {
+      for (final (name, size, scale) in [
+        ('desktop', const Size(1440, 900), 1.0),
+        ('phone, very large text', const Size(390, 844), 1.3),
+      ]) {
+        testWidgets('$id, $lang ($name): every card fits', (tester) async {
+          await pumpHost(tester, ContextPage(topicId: id), lang: lang, size: size, scale: scale);
+          final lesson = lessonFor(id, lang)!;
+          for (var i = 0; i < lesson.cards.length; i++) {
+            expect(tester.takeException(), isNull, reason: 'card ${i + 1}');
+            expect(find.text(lesson.cards[i].title), findsOneWidget, reason: 'card ${i + 1}');
+            if (lang != 'tr') {
+              expect(shownTexts(tester).where(_turkishOnly.hasMatch), isEmpty, reason: 'card ${i + 1} shows Turkish in $lang');
+            }
+            await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+            await tester.pumpAndSettle();
+          }
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   }
 }

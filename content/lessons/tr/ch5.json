@@ -2,7 +2,6 @@
   "chapter": "ch5",
   "topics": {
     "ch5-t1": {
-      "pendingTranslation": true,
       "practice": [
         "21"
       ],
@@ -230,7 +229,6 @@
       ]
     },
     "ch5-t2": {
-      "pendingTranslation": true,
       "practice": [
         "23",
         "22"
@@ -505,7 +503,6 @@
       ]
     },
     "ch5-t3": {
-      "pendingTranslation": true,
       "practice": [
         "25"
       ],
@@ -835,7 +832,6 @@
       ]
     },
     "ch5-t4": {
-      "pendingTranslation": true,
       "cards": [
         {
           "title": "Stack ve heap",
@@ -1179,7 +1175,6 @@
       ]
     },
     "ch5-t5": {
-      "pendingTranslation": true,
       "practice": [
         "22",
         "24",

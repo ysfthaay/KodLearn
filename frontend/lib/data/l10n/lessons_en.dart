@@ -48,4 +48,1121 @@ const Map<String, Lesson> kLessonsEn = {
       TextBlock('- C is a fast programming language that is close to the hardware.\n- Every C program starts in the `main` function.\n- `printf` prints to the screen, and `\\n` moves to a new line.\n- A compiler turns code into something that can run.\n\nNext step: solve the first problem by writing your own `printf` line.'),
     ]),
   ]),
+  'ch1-t2': Lesson(practice: ['1'], cards: [
+    LessonCard(title: 'C\'s reserved words', blocks: [
+      TextBlock('C keeps some words for itself. They are called [[keyword|keywords]]. Each has a fixed meaning, so you can\'t use it as the name of something else.\n\n`int` and `return`, which you\'ve already seen, are keywords.'),
+    ]),
+    LessonCard(title: 'Keywords you see often', blocks: [
+      CodeBlock('#include <stdio.h>\n\nint main() {\n    int number = 7;\n    if (number > 5) {\n        printf("Big\\n");\n    } else {\n        printf("Small\\n");\n    }\n    return 0;\n}'),
+      TextBlock('- `int`, `float`, `char`: data types.\n- `if`, `else`: making decisions.\n- `for`, `while`: repeating (loops).\n- `return`: leaving a function and giving back a value.\n\nThe editor shows keywords in a different color, which helps you spot them.'),
+    ]),
+    LessonCard(title: 'What is an identifier?', blocks: [
+      TextBlock('The names you choose are called [[identifier|identifiers]]: the names of variables and functions.\n\nIn the program below, `age`, `height` and `main` are identifiers.'),
+      CodeBlock('#include <stdio.h>\n\nint main() {\n    int age = 20;\n    float height = 1.75;\n    printf("%d %.2f\\n", age, height);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Naming rules', blocks: [
+      TextBlock('- Starts with a letter or an underscore (`_`), never with a digit.\n- May contain letters, digits and `_`, but no spaces.\n- Can\'t be a keyword (there\'s no variable called `int`).\n- Upper and lower case are different: `number` and `Number` are two different names.\n- Use plain English letters only: no accents such as é or ü.'),
+      QuizBlock(question: 'Which one is a valid identifier?', options: [QuizOption(text: '`student_count`', correct: true, why: 'It starts with a letter and contains only letters and `_`.'), QuizOption(text: '`2number`', correct: false, why: 'Identifiers can\'t start with a digit.'), QuizOption(text: '`int`', correct: false, why: '`int` is a keyword; it can\'t be used as a name.'), QuizOption(text: '`total score`', correct: false, why: 'A name can\'t contain a space; you could write `total_score`.')]),
+    ]),
+    LessonCard(title: 'Upper and lower case', blocks: [
+      TextBlock('C cares whether a letter is upper or lower case. Guess before you run it:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int number = 1;\n    int Number = 2;\n    printf("%d %d\\n", number, Number);\n    return 0;\n}', output: '1 2\n', options: ['1 1', '1 2', '2 2']),
+    ]),
+    LessonCard(title: 'One name is wrong', blocks: [
+      TextBlock('This program doesn\'t compile. Which line is the problem?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int age = 20;\n    int float = 3;\n    printf("%d\\n", age);\n    return 0;\n}', bugLine: 5, explanation: '`float` is a keyword, so it can\'t be a variable name. You could write `int count = 3;` instead.', lineHints: {4: '`age` is a valid name: it starts with a letter.', 6: 'This `printf` line is fine.'}),
+    ]),
+    LessonCard(title: 'Choose good names', blocks: [
+      TextBlock('Every name that follows the rules works, but a good name makes code easier to read.\n\n- `student_count` says what it holds; `x` doesn\'t.\n- Avoid names that are very short or very long.\n- Pick one style and stick to it: `total_score` or `totalScore`.'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Keywords belong to C: `int`, `if`, `return`…\n- Identifiers are the names you choose.\n- Names start with a letter or `_`, contain no spaces and can\'t be keywords.\n- `number` and `Number` are different.'),
+    ]),
+  ]),
+  'ch1-t3': Lesson(practice: ['2'], cards: [
+    LessonCard(title: 'What is a variable?', blocks: [
+      TextBlock('A [[variable]] is a named box in memory that holds a value. You declare a variable before you use it: first its type, then its name, and, if you like, a starting value.\n\n`int age = 20;` → type `int`, name `age`, value `20`.'),
+      SimplerBlock('A variable is like a box with a name written on it. You put a number in the box, and later you ask for that number by its name.'),
+      TextBlock('See what it looks like in memory. Every variable has a name, a type, a value and an [[address]]. The address is where the box is in [[memory]].'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int age = 20;\n    age = 21;\n    printf("%d\\n", age);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'age', addr: '0x10', type: 'int', size: 4, value: '20')])], note: 'A 4-byte box called `age` was made in memory, and 20 was put in it. The box\'s address is `0x10`.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'age', addr: '0x10', type: 'int', size: 4, value: '21')])], note: '21 was written into the same box. The box and its address stayed the same; only the value inside changed.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'age', addr: '0x10', type: 'int', size: 4, value: '21')])], out: '21\n', note: '`printf` read the value in the box and printed it.')]),
+      ReflectBlock('What is a variable? Write it in your own words, as if explaining it to a friend.'),
+    ]),
+    LessonCard(title: 'Your first variable', refreshes: ['2'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int age = 20;\n    printf("My age: %d\\n", age);\n    return 0;\n}'),
+      TextBlock('`%d` tells `printf` "a whole number goes here"; the `age` after the comma gives that number. Change the value and run it again.'),
+    ]),
+    LessonCard(title: 'Changing the value', blocks: [
+      TextBlock('You can give a variable a new value with `=`; the old value is gone. Guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int points = 10;\n    points = 25;\n    printf("%d\\n", points);\n    return 0;\n}', output: '25\n', options: ['10', '25', '35']),
+    ]),
+    LessonCard(title: 'Updating with itself', blocks: [
+      TextBlock('`counter = counter + 2;` first works out the right-hand side, then writes the result into `counter`. This time, type your guess yourself:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int counter = 3;\n    counter = counter + 2;\n    counter = counter * 2;\n    printf("%d\\n", counter);\n    return 0;\n}', output: '10\n'),
+      TextBlock('Now follow it step by step: how do the variables change on each line?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int counter = 3;\n    counter = counter + 2;\n    counter = counter * 2;\n    printf("%d\\n", counter);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'counter': '3'})], note: '`counter` was created with the value 3.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'counter': '5'})], note: 'First the right-hand side was worked out: 3 + 2 = 5. The result was written into `counter`.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'counter': '10'})], note: '5 * 2 = 10. The old value is gone.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'counter': '10'})], out: '10\n', note: '`printf` printed the current value of `counter`.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'counter': '10'})], note: '`return 0;` ended the program.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Set `apples` to 8, so the program prints `Apples: 8`.', code: '#include <stdio.h>\n\nint main() {\n    int apples = 3;\n    printf("Apples: %d\\n", apples);\n    return 0;\n}', expectedOutput: 'Apples: 8\n'),
+    ]),
+    LessonCard(title: 'Constants', blocks: [
+      TextBlock('Some values never change: the number of days in a week, the number pi. For these you use a [[constant]]:\n\n- `const int WEEK_DAYS = 7;` a variable that can\'t be changed.\n- `#define PI 3.14` replaces every `PI` with `3.14` before compiling.\n\nConstant names are usually written in CAPITALS, so they stand out in the code.'),
+      RunnableBlock('#include <stdio.h>\n#define PI 3.14\n\nint main() {\n    const int WEEK_DAYS = 7;\n    printf("A week has %d days.\\n", WEEK_DAYS);\n    printf("Pi is about %.2f\\n", PI);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'A constant doesn\'t change', blocks: [
+      TextBlock('This program doesn\'t compile. Which line breaks a rule?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    const int max = 100;\n    int number = 50;\n    max = 200;\n    printf("%d %d\\n", max, number);\n    return 0;\n}', bugLine: 6, explanation: '`max` is a `const`: its value can\'t change after it\'s declared. If it needs to change, don\'t write `const`.', lineHints: {4: 'The `const` declaration is fine; the starting value is given here.', 5: '`number` is an ordinary variable; no problem here.'}),
+    ]),
+    LessonCard(title: 'What if you give no starting value?', blocks: [
+      QuizBlock(question: 'What is the value of a local variable declared without a starting value (`int x;`)?', options: [QuizOption(text: 'Undefined: it could hold any random number.', correct: true, why: 'C doesn\'t set local variables to zero for you. Always give a value before you use one.'), QuizOption(text: 'It\'s always 0.', correct: false, why: 'Sometimes you may see 0, but you can\'t rely on it.'), QuizOption(text: 'The program doesn\'t compile.', correct: false, why: 'It usually compiles; the problem shows up as a wrong result while it runs.')]),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Variable: a box with a type, a name and a value (`int age = 20;`).\n- `=` gives a new value; `counter = counter + 1` updates itself.\n- Constants don\'t change: `const` or `#define`.\n- Always give a variable a starting value before using it.'),
+    ]),
+  ]),
+  'ch1-t4': Lesson(practice: ['3'], cards: [
+    LessonCard(title: 'Why are there types?', blocks: [
+      TextBlock('Every variable has a [[data-type|type]]. The type says what kind of value the variable holds and how much room it takes in memory: a whole number, a decimal number, or a single character?'),
+    ]),
+    LessonCard(title: 'The basic types', refreshes: ['3'], blocks: [
+      TextBlock('- `int`: a whole number (`42`, `-7`). `%d` in `printf`.\n- `float`: a decimal number (`1.75`). `%f` in `printf`.\n- `double`: a more precise decimal number. `%f` in `printf`, `%lf` in `scanf`.\n- `char`: a single character, in single quotes (`\'K\'`). `%c` in `printf`.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int age = 20;\n    float height = 1.75;\n    char letter = \'K\';\n    printf("Age: %d\\n", age);\n    printf("Height: %.2f\\n", height);\n    printf("Letter: %c\\n", letter);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Whole-number division', blocks: [
+      TextBlock('When you divide two `int`s, the result is an `int` too: the fraction is dropped. Guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 7 / 2);\n    return 0;\n}', output: '3\n', options: ['3', '3.5', '4']),
+    ]),
+    LessonCard(title: 'Decimal division', blocks: [
+      TextBlock('If one of the numbers is a decimal (`7.0`), the division is done with decimals too. `%.1f` shows one digit after the point. Type your guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%.1f\\n", 7.0 / 2);\n    return 0;\n}', output: '3.5\n'),
+    ]),
+    LessonCard(title: 'How many bytes?', blocks: [
+      TextBlock('`sizeof` tells you how many [[byte|bytes]] a type takes in memory. The results can differ between computers; on most, an `int` is 4 bytes.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    printf("char:   %zu bytes\\n", sizeof(char));\n    printf("int:    %zu bytes\\n", sizeof(int));\n    printf("float:  %zu bytes\\n", sizeof(float));\n    printf("double: %zu bytes\\n", sizeof(double));\n    return 0;\n}'),
+      TextBlock('Now see these boxes side by side in memory. Each box\'s size depends on its type.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    char letter = \'K\';\n    int age = 20;\n    double height = 1.75;\n    printf("%zu %zu %zu\\n", sizeof letter, sizeof age, sizeof height);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'letter', addr: '0x10', type: 'char', size: 1, value: '\'K\'')])], note: '`letter` takes 1 byte; its address is `0x10`.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'letter', addr: '0x10', type: 'char', size: 1, value: '\'K\''), MemBox(name: 'age', addr: '0x14', type: 'int', size: 4, value: '20')])], note: '`age` takes 4 bytes. It starts at `0x14`, not `0x11`: the computer likes to put `int`s at addresses that are multiples of 4.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'letter', addr: '0x10', type: 'char', size: 1, value: '\'K\''), MemBox(name: 'age', addr: '0x14', type: 'int', size: 4, value: '20'), MemBox(name: 'height', addr: '0x18', type: 'double', size: 8, value: '1.75')])], note: '`height` takes 8 bytes and starts at `0x18`.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'letter', addr: '0x10', type: 'char', size: 1, value: '\'K\''), MemBox(name: 'age', addr: '0x14', type: 'int', size: 4, value: '20'), MemBox(name: 'height', addr: '0x18', type: 'double', size: 8, value: '1.75')])], out: '1 4 8\n', note: '`sizeof` gave each box\'s size: 1, 4 and 8 bytes.')]),
+    ]),
+    LessonCard(title: 'The right format specifier', blocks: [
+      TextBlock('Each type has its own format specifier. Fill in the gaps:'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int count = 3;\n    float price = 2.5;\n    printf("%___ items\\n", count);\n    printf("%.2___ dollars\\n", price);\n    return 0;\n}', answers: [['d', 'i'], ['f']], hints: ['Remember the letter you use in `printf` for whole numbers.', 'The letter for decimal numbers is the first letter of the word `float`.']),
+    ]),
+    LessonCard(title: 'Single quotes, double quotes', blocks: [
+      QuizBlock(question: 'Which one is a `char` value?', options: [QuizOption(text: '`\'A\'`', correct: true, why: 'Single quotes mean a single character.'), QuizOption(text: '`"A"`', correct: false, why: 'Double quotes make a piece of text (a string), not a single character.'), QuizOption(text: '`A`', correct: false, why: 'Without quotes, `A` is read like the name of a variable.')]),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `int` holds a whole number, `float`/`double` a decimal number, `char` a single character.\n- Format specifiers: `%d`, `%f`, `%c`.\n- Dividing two whole numbers drops the fraction: `7 / 2` → `3`.\n- `sizeof` tells you how many bytes a type takes.'),
+    ]),
+  ]),
+  'ch1-t5': Lesson(practice: ['5'], cards: [
+    LessonCard(title: 'Printing with printf', refreshes: ['5'], blocks: [
+      TextBlock('`printf` prints to the screen. You put [[format-specifier|format specifiers]] in the text; the values after the comma take their places in order.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf("%d plus %d is %d\\n", a, b, a + b);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Play with the format', blocks: [
+      TextBlock('Add a number to the format specifier to choose how wide the output is and how many digits it shows:\n\n- `%5d`: at least 5 characters, right-aligned\n- `%-5d`: at least 5 characters, left-aligned\n- `%.2f`: 2 digits after the point\n\nPick a format, change the value and watch how the output changes.'),
+      PrintfBenchBlock(['%d', '%5d', '%-5d', '%05d', '%f', '%.2f', '%8.3f', '%c', '%s', '%10s', '%-10s']),
+      SimplerBlock('The width you write before the number is like the space set aside for the output. If the number is shorter, the empty places are filled with spaces.'),
+    ]),
+    LessonCard(title: 'Special characters', blocks: [
+      TextBlock('Some characters are written with a backslash:\n\n- `\\n` new line\n- `\\t` tab\n- `\\\\` backslash\n- `%%` percent sign (because a single `%` starts a format specifier)\n\nGuess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("100%%\\n");\n    return 0;\n}', output: '100%\n', options: ['100%%', '100%', '100']),
+    ]),
+    LessonCard(title: 'Reading with scanf', blocks: [
+      TextBlock('`scanf` reads from the keyboard. The `&` sign tells it which variable to put the value in (the variable\'s [[address]]).\n\nPress **Run**: the program will ask you for a number. Type it in the box in the terminal and press Enter.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int age = 0;\n    printf("Enter your age: ");\n    scanf("%d", &age);\n    printf("Next year you will be %d.\\n", age + 1);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Don\'t forget &', blocks: [
+      TextBlock('This program should read a number and print it doubled, but something important is missing on one line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int number = 0;\n    printf("Enter a number: ");\n    scanf("%d", number);\n    printf("%d\\n", number * 2);\n    return 0;\n}', bugLine: 6, explanation: '`scanf` needs the address to write the value to: it should be `&number`. Without `&` the program can crash.', lineHints: {5: 'This line tells the user what to type; it\'s fine.', 7: 'The line that prints the double is fine.'}),
+    ]),
+    LessonCard(title: 'Read a decimal number', blocks: [
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    float height = 0;\n    printf("Enter your height: ");\n    scanf("%___", ___height);\n    printf("Your height: %.2f\\n", height);\n    return 0;\n}', answers: [['f'], ['&']], hints: ['The letter for reading a `float` is the same one you use to print it.', 'The second gap is the sign that gives a variable\'s address.']),
+    ]),
+    LessonCard(title: 'The right specifier', blocks: [
+      QuizBlock(question: 'Which format specifier do you use to read a `double` variable with `scanf`?', options: [QuizOption(text: '`%lf`', correct: true, why: '`scanf` needs `%lf` for a `double` (`%f` is enough in `printf`).'), QuizOption(text: '`%d`', correct: false, why: '`%d` is for whole numbers.'), QuizOption(text: '`%c`', correct: false, why: '`%c` reads a single character.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Change the program so it prints `4 + 6 = 10`. Don\'t type the result yourself; use `a + b`.', code: '#include <stdio.h>\n\nint main() {\n    int a = 4;\n    int b = 6;\n    printf("%d\\n", a);\n    return 0;\n}', expectedOutput: '4 + 6 = 10\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `printf` prints, `scanf` reads.\n- Format specifiers mark where the values go: `%d`, `%f`, `%c`, `%lf` (`double` with `scanf`).\n- In `scanf`, put `&` before the variable.\n- `\\n` is a new line, `%%` a percent sign.'),
+    ]),
+  ]),
+  'ch1-t6': Lesson(practice: ['2'], cards: [
+    LessonCard(title: 'Arithmetic operators', blocks: [
+      TextBlock('- `+` addition, `-` subtraction, `*` multiplication, `/` division\n- `%` [[modulo|remainder (modulo)]]: what\'s left over after dividing'),
+      SimplerBlock('Operators are like the keys on a calculator: `+` adds, `-` subtracts, `*` multiplies, `/` divides. `%` tells you what\'s left after dividing: share 7 apples between 2 people and 1 apple is left.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int a = 17;\n    int b = 5;\n    printf("%d + %d = %d\\n", a, b, a + b);\n    printf("%d - %d = %d\\n", a, b, a - b);\n    printf("%d * %d = %d\\n", a, b, a * b);\n    printf("%d / %d = %d\\n", a, b, a / b);\n    printf("%d %% %d = %d\\n", a, b, a % b);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'The remainder operator', blocks: [
+      TextBlock('`%` gives the remainder of a division. It\'s the easiest way to tell whether a number is even: if `number % 2` is 0, the number is even. Guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 17 % 5);\n    return 0;\n}', output: '2\n', options: ['2', '3', '3.4']),
+    ]),
+    LessonCard(title: 'Order of operations', blocks: [
+      TextBlock('As in maths, C has an [[precedence|order of operations]]: `*`, `/` and `%` come before `+` and `-`. Put whatever you want done first in parentheses. Guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 2 + 3 * 4);\n    return 0;\n}', output: '14\n', options: ['20', '14', '24']),
+      TextBlock('Now follow step by step in which order C works out an expression. You can type your own expression too.'),
+      PrecedenceBlock(['2 + 3 * 4', '(2 + 3) * 4', '10 - 4 - 3', '7 / 2 * 2', '10 % 3 + 1', '1 + 2 < 4']),
+    ]),
+    LessonCard(title: 'Comparison', blocks: [
+      TextBlock('`==` equal, `!=` not equal, `<`, `>`, `<=`, `>=`. If the result is true it\'s `1`, if false it\'s `0`. Guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("%d\\n", 5 > 3);\n    return 0;\n}', output: '1\n', options: ['1', '0', 'true']),
+    ]),
+    LessonCard(title: '= and ==', blocks: [
+      QuizBlock(question: 'What\'s the difference between `x = 5` and `x == 5`?', options: [QuizOption(text: '`=` assigns, `==` compares.', correct: true, why: '`x = 5` writes 5 into x; `x == 5` asks whether x is 5 and gives 1 or 0.'), QuizOption(text: 'They\'re the same.', correct: false, why: 'A very common mistake: `if (x = 5)` is an assignment, not a comparison.'), QuizOption(text: '`==` assigns, `=` compares.', correct: false, why: 'It\'s the other way round: assignment is one `=`, comparison is two `==`.')]),
+      ReflectBlock('Explain the difference between `=` and `==` in your own words.'),
+    ]),
+    LessonCard(title: 'Logical operators', blocks: [
+      TextBlock('- `&&` and: true if both conditions are true.\n- `||` or: true if either condition is true.\n- `!` not: turns true into false and false into true.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int age = 20;\n    int ticket = 1;\n    printf("Can enter? %d\\n", age >= 18 && ticket == 1);\n    printf("Discount? %d\\n", age < 12 || age > 65);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Shortcuts', blocks: [
+      TextBlock('`x += 3` means `x = x + 3`. `x++` adds one to x. Type your guess:'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf("%d\\n", x);\n    return 0;\n}', output: '9\n'),
+      TextBlock('Now follow it step by step: how do the variables change on each line?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x += 3;\n    x++;\n    printf("%d\\n", x);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'x': '5'})], note: '`x` started at 5.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'x': '8'})], note: '`x += 3` means `x = x + 3`: 5 + 3 = 8.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'x': '9'})], note: '`x++` added one to x.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'x': '9'})], out: '9\n', note: '`printf` printed 9.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'x': '9'})], note: 'The program ended.')]),
+    ]),
+    LessonCard(title: 'Even?', blocks: [
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int number = 14;\n    if (number ___ 2 == 0) {\n        printf("Even\\n");\n    }\n    return 0;\n}', answers: [['%']], hints: ['Think of the operator that gives the remainder of a division.']),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Arithmetic: `+ - * / %`.\n- `*`, `/`, `%` come first; parentheses change the order.\n- A comparison gives `1` or `0`; `==` compares, `=` assigns.\n- Logical: `&&`, `||`, `!`.\n- `x += 3` and `x++` are shortcuts.'),
+    ]),
+  ]),
+  'ch1-t7': Lesson(practice: ['4', '5'], cards: [
+    LessonCard(title: 'Put it all together', blocks: [
+      TextBlock('In this chapter you\'ve seen variables, types, `printf`/`scanf` and operators. Now you\'ll use them together in small programs.'),
+    ]),
+    LessonCard(title: 'Area of a rectangle', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int width = 8;\n    int height = 5;\n    int area = width * height;\n    printf("Area: %d\\n", area);\n    return 0;\n}'),
+      TextBlock('Change the values and run it again. Keeping the area in its own variable lets you give the result a name.'),
+    ]),
+    LessonCard(title: 'Convert seconds', blocks: [
+      ChallengeBlock(goal: 'Work out `minutes` and `rest` with `/` and `%`, so the program prints `2 minutes 30 seconds`.', code: '#include <stdio.h>\n\nint main() {\n    int seconds = 150;\n    int minutes = 0;\n    int rest = 0;\n    printf("%d minutes %d seconds\\n", minutes, rest);\n    return 0;\n}', expectedOutput: '2 minutes 30 seconds\n'),
+    ]),
+    LessonCard(title: 'Average (whole numbers)', blocks: [
+      TextBlock('What does this program, which works out the average of two grades, print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf("%d\\n", (a + b) / 2);\n    return 0;\n}', output: '7\n', options: ['7', '7.5', '8']),
+      TextBlock('Now follow it step by step: how do the variables change on each line?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7;\n    int b = 8;\n    printf("%d\\n", (a + b) / 2);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'a': '7'})]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '8'})]), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '8'})], out: '7\n', note: 'Parentheses first: 7 + 8 = 15. Then 15 / 2: dividing two whole numbers drops the fraction, so the result is 7.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '8'})], note: 'The program ended.')]),
+    ]),
+    LessonCard(title: 'Why 7.0?', refreshes: ['4'], blocks: [
+      TextBlock('This program should print `7.5`, but it prints `7.0`. Which line is the problem?'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int total = 15;\n    int count = 2;\n    float average = total / count;\n    printf("%.1f\\n", average);\n    return 0;\n}', bugLine: 6, explanation: '`total / count` divides two whole numbers: it becomes `7` first and only then turns into a `float`. If you write `(float)total / count`, the division is done with decimals.', lineHints: {4: '`total` can be a whole number; that\'s not the problem.', 7: '`%.1f` is right; the value being printed is already wrong.'}),
+    ]),
+    LessonCard(title: 'Weeks and days', blocks: [
+      TextBlock('Read a number of days and print how many weeks and days that is. Press **Run** and enter a number (for example 23).'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int days = 0;\n    printf("How many days? ");\n    scanf("%d", &days);\n    printf("%d weeks %d days\\n", days / 7, days % 7);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Remember', blocks: [
+      QuizBlock(question: 'With `int` values `total = 15` and `count = 2`, which expression gives `7.5`?', options: [QuizOption(text: '`(float)total / count`', correct: true, why: '`total` is turned into a decimal before dividing, so the fraction isn\'t lost.'), QuizOption(text: '`(float)(total / count)`', correct: false, why: 'The whole-number division in the parentheses happens first: the result is `7.0`.'), QuizOption(text: '`total / count`', correct: false, why: 'Dividing two whole numbers gives `7`.')]),
+    ]),
+    LessonCard(title: 'Build it line by line', blocks: [
+      TextBlock('A program works when its lines are in the right order: you have to declare a variable before you use it. The lines below are mixed up. Put them in order; one line doesn\'t belong in this program.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    int width = 4;', '    int height = width + 2;', '    int area = width * height;', '    printf("Area: %d\\n", area);', '    return 0;', '}'], distractors: ['    int area = width + height;']),
+      SimplerBlock('First open the box (declare it), then look inside (use it). In the wrong order, the compiler says "what\'s this?"'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Small programs: keep values in variables, calculate, print.\n- `/` and `%` together are very handy for converting units.\n- Watch out for [[integer-division|whole-number division]]: convert with `(float)` when you need to.\n\nNow try what you\'ve learned on the Chapter 1 problems.'),
+    ]),
+  ]),
+  'ch2-t1': Lesson(practice: ['7', '9'], cards: [
+    LessonCard(title: 'Making decisions', blocks: [
+      TextBlock('Programs don\'t always take the same path; they decide depending on the situation. `if` runs a [[block]] when a [[condition]] is true:\n\n```c\nif (temperature > 25) {\n    printf("It\'s hot\\n");\n}\n```\n\nIf the condition is false, the block is skipped and the program carries on from the next line.'),
+      SimplerBlock('`if` is like a door: if the condition is true, the door opens and you go in; if not, you walk past the door and carry on.'),
+    ]),
+    LessonCard(title: 'Your first if', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int temperature = 30;\n    if (temperature > 25) {\n        printf("It\'s hot\\n");\n    }\n    printf("Done\\n");\n    return 0;\n}'),
+      TextBlock('Now set `temperature` to 20 and run it again. Which line disappeared? Why is `Done` still printed?'),
+    ]),
+    LessonCard(title: 'Two paths with else', blocks: [
+      TextBlock('`else` gives the block that runs when the condition is false. **Exactly one** of the two paths runs.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int age = 16;\n    if (age >= 18) {\n        printf("Can vote\\n");\n    } else {\n        printf("Not yet\\n");\n    }\n    return 0;\n}'),
+      TextBlock('Now follow it step by step: which lines run, and which are skipped?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int age = 16;\n    if (age >= 18) {\n        printf("Can vote\\n");\n    } else {\n        printf("Not yet\\n");\n    }\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'age': '16'})], note: '`age` was created with the value 16.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'age': '16'})], note: 'The condition 16 >= 18 is false. The `if` block is skipped and the program goes to the `else` block.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'age': '16'})], out: 'Not yet\n', note: 'The `printf` in the `else` block ran.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'age': '16'})], note: '`return 0;` ended the program. Line 6 never ran.')]),
+    ]),
+    LessonCard(title: 'An else if chain', refreshes: ['9'], blocks: [
+      TextBlock('For more choices you use `else if`. The conditions are tried from top to bottom; **the first true one** runs, and the rest aren\'t looked at.\n\nChange the grade and see which path the program takes.'),
+      IfFlowBlock(variable: 'grade', min: 0, max: 100, value: 75, branches: [IfBranch('>= 85', 'A'), IfBranch('>= 70', 'B'), IfBranch('>= 50', 'C')], otherwise: 'F'),
+      SimplerBlock('Think of a staircase: you start at the top step and stop at the first one that fits.'),
+    ]),
+    LessonCard(title: 'Odd or even?', refreshes: ['7'], blocks: [
+      TextBlock('If a number leaves 0 when divided by 2, it\'s even. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        printf("even\\n");\n    } else {\n        printf("odd\\n");\n    }\n    return 0;\n}', output: 'odd\n', options: ['even', 'odd', 'even\nodd']),
+    ]),
+    LessonCard(title: 'An equals sign is missing', blocks: [
+      TextBlock('This program prints "Full marks!" even when `score` isn\'t 100. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int score = 40;\n    if (score = 100) {\n        printf("Full marks!\\n");\n    }\n    return 0;\n}', bugLine: 5, explanation: '`=` assigns: it writes 100 into `score`, so the condition is always true. To compare, you need `==`.', lineHints: {4: '`score` starts at 40; nothing wrong here.'}),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print "negative" if the number is negative, "zero" if it\'s zero and "positive" if it\'s positive. For `number = -3` the output should be "negative".', code: '#include <stdio.h>\n\nint main() {\n    int number = -3;\n    if (number > 0) {\n        printf("positive\\n");\n    }\n    return 0;\n}', expectedOutput: 'negative\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `if (condition) { ... }`: the block runs if the condition is true.\n- `else`: the block that runs if the condition is false.\n- `else if`: extra conditions tried in order; the first true one wins.\n- Use `==` to compare; `=` is assignment.'),
+      ReflectBlock('How does an `if` and `else if` chain work? Explain it in your own words, with an example.'),
+    ]),
+  ]),
+  'ch2-t2': Lesson(practice: ['6', '8'], cards: [
+    LessonCard(title: 'Repeating', blocks: [
+      TextBlock('To do something many times, you use a [[loop]]. A `for` loop has three parts:\n\n```c\nfor (int i = 1; i <= 5; i++) {\n    printf("%d\\n", i);\n}\n```\n\n- `int i = 1`: the start; runs once.\n- `i <= 5`: the condition; checked before every round.\n- `i++`: the update; runs at the end of every round.'),
+      SimplerBlock('Like climbing stairs: you start at the first step (start), keep going while you\'re not at the top (condition), and go up one step each time (update).'),
+    ]),
+    LessonCard(title: 'Your first for', refreshes: ['6'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}'),
+      TextBlock('Change `5` to `10` and run it again. Then try `i += 2` instead of `i++`.'),
+    ]),
+    LessonCard(title: 'Round by round', blocks: [
+      TextBlock('How does `i` change in each round of the loop, and when is the condition checked? Follow it step by step.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        printf("%d\\n", i);\n    }\n    printf("Done\\n");\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '0'})], note: '`i` starts at 0. Condition: 0 < 3 is true.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '0'})], out: '0\n', note: 'The inside of the loop ran.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], note: '`i++`: `i` became 1. Condition: 1 < 3 is true.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], out: '1\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], note: '`i` became 2. Condition: 2 < 3 is true.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], out: '2\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '`i` became 3. Condition: 3 < 3 is false. The loop ends.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {})], out: 'Done\n', note: '`i` only existed inside the loop; now it\'s gone.')]),
+    ]),
+    LessonCard(title: 'Try it with sliders', blocks: [
+      TextBlock('Change the start, the end, the step and the condition. How many rounds does the loop run? What is `i` after the loop? Can you find a loop that never runs, or one that never ends?'),
+      LoopSliderBlock(variable: 'i', start: 0, end: 5, step: 1, op: '<'),
+    ]),
+    LessonCard(title: 'Counting down', blocks: [
+      TextBlock('A loop can count down too. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 10; i > 0; i -= 3) {\n        printf("%d ", i);\n    }\n    printf("\\n");\n    return 0;\n}', output: '10 7 4 1 \n', options: ['10 7 4 1', '10 7 4', '10 7 4 1 0']),
+    ]),
+    LessonCard(title: 'Find the total', refreshes: ['8'], blocks: [
+      TextBlock('Fill in the gaps in this program that adds up the numbers from 1 to 10. When it works, it prints 55.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int i = 1; i ___ 10; i++) {\n        total ___ i;\n    }\n    printf("%d\\n", total);\n    return 0;\n}', answers: [['<='], ['+=']], hints: ['10 must be added too: the condition must still be true when `i` is 10.', 'Use a shortcut operator to add `i` to `total`.']),
+    ]),
+    LessonCard(title: 'Build it with indentation', blocks: [
+      TextBlock('Put the lines in order and indent the lines that belong inside the loop. Indentation shows which line belongs to which block.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    for (int i = 1; i <= 3; i++) {', '        printf("Round %d\\n", i);', '    }', '    printf("Done\\n");', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Count down from 5 to 1, each number on its own line.', code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}', expectedOutput: '5\n4\n3\n2\n1\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `for (start; condition; update) { ... }`\n- The condition is checked **before** every round; when it\'s false, the loop ends.\n- An `i` declared inside the loop doesn\'t exist after the loop.\n- To count down, use `i--` or `i -= 2`.'),
+    ]),
+  ]),
+  'ch2-t3': Lesson(practice: ['6'], cards: [
+    LessonCard(title: 'While the condition is true', blocks: [
+      TextBlock('`while` repeats a block for as long as its condition is true. It\'s useful when you don\'t know in advance how many rounds you need.\n\n```c\nwhile (n > 0) {\n    ...\n}\n```\n\nIf the condition is false right at the start, the block never runs.'),
+    ]),
+    LessonCard(title: 'Countdown', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf("%d\\n", n);\n        n--;\n    }\n    printf("Liftoff!\\n");\n    return 0;\n}'),
+      TextBlock('What happens if you delete the `n--` line? Guess first. (If you run it, use the Stop button.)'),
+    ]),
+    LessonCard(title: 'Round by round', blocks: [
+      TextBlock('The condition is checked before every round. What happens the moment `n` becomes 0?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf("%d\\n", n);\n        n--;\n    }\n    printf("Liftoff!\\n");\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'n': '3'})], note: '`n` starts at 3.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '3'})], note: 'Condition: 3 > 0 is true.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'n': '3'})], out: '3\n'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'n': '2'})], note: '`n--`: `n` became 2.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '2'})], note: 'Condition: 2 > 0 is true.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'n': '2'})], out: '2\n'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'n': '1'})], note: '`n--`: `n` became 1.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '1'})], note: 'Condition: 1 > 0 is true.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'n': '1'})], out: '1\n'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'n': '0'})], note: '`n--`: `n` became 0.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'n': '0'})], note: 'Condition: 0 > 0 is false. The loop ends.'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {'n': '0'})], out: 'Liftoff!\n')]),
+    ]),
+    LessonCard(title: 'do…while: at least once', blocks: [
+      TextBlock('`do…while` runs the block first and checks the condition **afterwards**. So the block always runs at least once:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int n = 10;\n    do {\n        printf("%d\\n", n);\n        n++;\n    } while (n < 5);\n    return 0;\n}'),
+      TextBlock('The condition (10 < 5) is false from the start, but 10 was still printed.'),
+      ReflectBlock('Explain the difference between `while` and `do…while` in your own words. When would you choose which?'),
+    ]),
+    LessonCard(title: 'Which one runs?', blocks: [
+      TextBlock('Both loops\' conditions are false right from the start. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 5;\n    while (a < 3) {\n        printf("while\\n");\n        a++;\n    }\n    do {\n        printf("do\\n");\n    } while (a < 3);\n    return 0;\n}', output: 'do\n', options: ['while\ndo', 'do', 'while']),
+    ]),
+    LessonCard(title: 'A loop that never ends', blocks: [
+      TextBlock('This program should count from 0 to 4, but it never stops. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int i = 0;\n    while (i < 5) {\n        printf("%d\\n", i);\n        i--;\n    }\n    return 0;\n}', bugLine: 7, explanation: '`i` goes down every round: 0, -1, -2… It never reaches 5, so the condition stays true forever. It should be `i++`.', lineHints: {5: 'The condition looks right: it loops while `i` is less than 5.'}),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Use `while` to print the powers of 2 below 100: 1, 2, 4, 8, 16, 32, 64, each on its own line.', code: '#include <stdio.h>\n\nint main() {\n    int x = 1;\n    while (x < 100) {\n        printf("%d\\n", x);\n        x = x + 1;\n    }\n    return 0;\n}', expectedOutput: '1\n2\n4\n8\n16\n32\n64\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `while (condition) { ... }`: condition first, then the block.\n- `do { ... } while (condition);`: block first, then the condition; runs at least once.\n- Something inside the loop must eventually make the condition false; otherwise the loop never ends.'),
+    ]),
+  ]),
+  'ch2-t4': Lesson(practice: ['10'], cards: [
+    LessonCard(title: 'break: leave the loop', blocks: [
+      TextBlock('`break` ends the loop right away. The program carries on from the line after the loop.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i == 4) {\n            break;\n        }\n        printf("%d\\n", i);\n    }\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'continue: skip this round', blocks: [
+      TextBlock('`continue` skips the rest of the round and goes on to the next one. The loop doesn\'t end.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        printf("%d\\n", i);\n    }\n    return 0;\n}'),
+      SimplerBlock('`break` is like leaving the game and going home; `continue` is like sitting out this hand and playing on in the next one.'),
+    ]),
+    LessonCard(title: 'The moment of break', blocks: [
+      TextBlock('What happens the moment `break` runs? Follow it step by step.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) {\n            break;\n        }\n        printf("%d\\n", i);\n    }\n    printf("Done\\n");\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], note: '`i` starts at 1. 1 <= 5 is true.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], note: '1 == 3 is false.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'i': '1'})], out: '1\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], note: '`i` became 2.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], note: '2 == 3 is false.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'i': '2'})], out: '2\n'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '`i` became 3.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '3 == 3 is true.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'i': '3'})], note: '`break`: the program leaves the loop at once. 3 isn\'t printed.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {})], out: 'Done\n')]),
+    ]),
+    LessonCard(title: 'What gets printed?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 2 || i == 4) {\n            continue;\n        }\n        printf("%d", i);\n    }\n    printf("\\n");\n    return 0;\n}', output: '135\n', options: ['135', '12345', '1']),
+    ]),
+    LessonCard(title: 'Which one?', blocks: [
+      QuizBlock(question: 'You\'re reading numbers from the user and want to stop reading completely when a 0 comes in. Which do you use?', options: [QuizOption(text: '`break`', correct: true, why: 'Yes: `break` ends the loop, so the reading stops.'), QuizOption(text: '`continue`', correct: false, why: '`continue` only skips this round; the loop keeps reading.'), QuizOption(text: 'Neither; the loop stops by itself', correct: false, why: 'A loop doesn\'t stop unless its condition changes; something has to end it.')]),
+    ]),
+    LessonCard(title: 'The first multiple of 7', blocks: [
+      TextBlock('Finish the program that prints the first multiple of 7 between 50 and 100 and then stops. When it works, it prints only 56.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 50; i <= 100; i++) {\n        if (i % 7 == 0) {\n            printf("%d\\n", i);\n            ___;\n        }\n    }\n    return 0;\n}', answers: [['break']], hints: ['Once the first multiple is found, the loop needs to stop.']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print the numbers from 1 to 10, but skip the ones divisible by 3 using `continue`.', code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}', expectedOutput: '1\n2\n4\n5\n7\n8\n10\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `break`: leaves the loop completely.\n- `continue`: skips the rest of this round; the loop goes on.\n- Both are usually used inside an `if`.'),
+    ]),
+  ]),
+  'ch2-t5': Lesson(practice: ['9'], cards: [
+    LessonCard(title: 'Many choices', blocks: [
+      TextBlock('To pick one of many paths based on a variable\'s value, you can use `switch`:\n\n```c\nswitch (day) {\n    case 1:\n        printf("Monday\\n");\n        break;\n    default:\n        printf("Unknown day\\n");\n}\n```\n\n`case` values must be constants: a number, or a character such as `\'A\'`.'),
+    ]),
+    LessonCard(title: 'Your first switch', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int day = 3;\n    switch (day) {\n        case 1:\n            printf("Monday\\n");\n            break;\n        case 2:\n            printf("Tuesday\\n");\n            break;\n        case 3:\n            printf("Wednesday\\n");\n            break;\n        default:\n            printf("Unknown day\\n");\n    }\n    return 0;\n}'),
+      TextBlock('Set `day` to 7: when no `case` matches, `default` runs.'),
+    ]),
+    LessonCard(title: 'Step by step', blocks: [
+      TextBlock('`switch` jumps straight to the matching `case`. `break` takes you out of the switch.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    char grade = \'B\';\n    switch (grade) {\n        case \'A\':\n            printf("Great\\n");\n            break;\n        case \'B\':\n            printf("Good\\n");\n            break;\n        default:\n            printf("Keep at it\\n");\n    }\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'grade': '\'B\''})], note: '`grade` was created with the value \'B\'.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'grade': '\'B\''})], note: '`switch`: the value is \'B\', so it jumps straight to the `case \'B\'` label.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'grade': '\'B\''})], out: 'Good\n'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'grade': '\'B\''})], note: '`break`: the program leaves the switch; `default` doesn\'t run.'), TraceStep(line: 15, frames: [TraceFrame(fn: 'main', vars: {'grade': '\'B\''})])]),
+    ]),
+    LessonCard(title: 'If you forget break', blocks: [
+      TextBlock('If you don\'t write `break`, the program **falls through** to the next `case` and runs it too. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1:\n            printf("one\\n");\n        case 2:\n            printf("two\\n");\n        case 3:\n            printf("three\\n");\n        default:\n            printf("other\\n");\n    }\n    return 0;\n}', output: 'two\nthree\nother\n', options: ['two', 'two\nthree\nother', 'one\ntwo\nthree\nother']),
+    ]),
+    LessonCard(title: 'An extra cup of tea', blocks: [
+      TextBlock('When 1 is chosen, only "Coffee" should be printed, but "Tea" is printed too. Find the line where the mistake is.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int choice = 1;\n    switch (choice) {\n        case 1:\n            printf("Coffee\\n");\n        case 2:\n            printf("Tea\\n");\n            break;\n        default:\n            printf("Water\\n");\n    }\n    return 0;\n}', bugLine: 7, explanation: 'There\'s no `break;` after "Coffee" is printed. The program falls through to `case 2` and prints "Tea" too. A `break;` is needed after this line.', lineHints: {10: 'This `break` is in the right place: it leaves the switch after "Tea".'}),
+    ]),
+    LessonCard(title: 'switch or if?', blocks: [
+      QuizBlock(question: 'When do you need `if` instead of `switch`?', options: [QuizOption(text: 'When checking whether a number is greater than 18', correct: true, why: 'Right: `case` only matches single constant values; for ranges like `> 18` you need `if`.'), QuizOption(text: 'When choosing one of the options 1, 2, 3 in a menu', correct: false, why: 'This is exactly the job for `switch`: there are a few constant values.'), QuizOption(text: 'When checking whether a character is \'Y\' or \'N\'', correct: false, why: '`switch` works here too, with `case \'Y\':` and `case \'N\':`.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print the result of `a` and `b` depending on the `op` character (`+`, `-`, `*`, `/`). For `op = \'*\'` the output should be 12.', code: '#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    char op = \'*\';\n    switch (op) {\n        case \'+\':\n            printf("%d\\n", a + b);\n            break;\n    }\n    return 0;\n}', expectedOutput: '12\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `switch (value)` jumps to the matching `case`; if none matches, `default` runs.\n- End every `case` with `break;`, or it falls through to the next one.\n- Use `if` for ranges and more complex conditions.'),
+    ]),
+  ]),
+  'ch2-t6': Lesson(cards: [
+    LessonCard(title: 'What is goto?', blocks: [
+      TextBlock('`goto` makes the program jump to a **label** in the same function. A label is a name followed by a colon: `start:`\n\nC has it, but it\'s rarely used: with many jumps, a program gets hard to read. Loops and `break` do almost everything more readably.'),
+    ]),
+    LessonCard(title: 'An example', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int i = 1;\nstart:\n    printf("%d\\n", i);\n    i++;\n    if (i <= 3) {\n        goto start;\n    }\n    printf("Done\\n");\n    return 0;\n}'),
+      TextBlock('This program counts from 1 to 3. Writing the same thing with a loop is easier to read:'),
+      CodeBlock('#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf("%d\\n", i);\n    }\n    printf("Done\\n");\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'The skipped line', blocks: [
+      TextBlock('`goto` can jump over some lines. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("A\\n");\n    goto end;\n    printf("B\\n");\nend:\n    printf("C\\n");\n    return 0;\n}', output: 'A\nC\n', options: ['A\nB\nC', 'A\nC', 'C']),
+    ]),
+    LessonCard(title: 'When?', blocks: [
+      QuizBlock(question: 'Which is the most sensible use of `goto`?', options: [QuizOption(text: 'Leaving several nested loops in one move', correct: true, why: 'Yes: `break` only leaves one loop. In this rare case `goto` is sometimes a readable solution.'), QuizOption(text: 'Instead of every loop', correct: false, why: 'Loops do the same job more readably; a loop written with `goto` is hard to follow.'), QuizOption(text: 'Jumping into another function', correct: false, why: '`goto` can only jump to a label inside the same function.')]),
+      SimplerBlock('`goto` is like teleporting: it works, but if you do it a lot, nobody knows where you are.'),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Without `goto`, count from 1 to 3 with a `while`, each number on its own line.', code: '#include <stdio.h>\n\nint main() {\n    int i = 1;\n    while (i < 3) {\n        printf("%d\\n", i);\n        i++;\n    }\n    return 0;\n}', expectedOutput: '1\n2\n3\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `goto label;` jumps to the `label:` line in the same function.\n- Most of the time a loop or `break` is more readable.\n- Recognize it when you see it in code you read; rarely use it in your own.'),
+    ]),
+  ]),
+  'ch2-t7': Lesson(practice: ['10', '8'], cards: [
+    LessonCard(title: 'Putting it all together', blocks: [
+      TextBlock('In real programs, loops and decisions are nested: in every round of a loop, an `if` makes a decision. In this lesson you\'ll use them together.'),
+    ]),
+    LessonCard(title: 'Count the even numbers', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            count++;\n        }\n    }\n    printf("%d even numbers\\n", count);\n    return 0;\n}'),
+      TextBlock('Change the program so it counts the numbers divisible by 3.'),
+    ]),
+    LessonCard(title: 'Find the largest', blocks: [
+      TextBlock('One way to find the largest of three numbers: treat the first as the largest, then compare the others with it.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 7, b = 12, c = 9;\n    int largest = a;\n    if (b > largest) {\n        largest = b;\n    }\n    if (c > largest) {\n        largest = c;\n    }\n    printf("%d\\n", largest);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9'})], note: 'Three numbers were created.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'largest': '7'})], note: 'For now, `a` is the largest.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'largest': '7'})], note: '12 > 7 is true.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'largest': '12'})]), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'largest': '12'})], note: '9 > 12 is false; the block is skipped.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'a': '7', 'b': '12', 'c': '9', 'largest': '12'})], out: '12\n')]),
+    ]),
+    LessonCard(title: 'Warming up for Fizz', refreshes: ['10'], blocks: [
+      TextBlock('What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 3 == 0) {\n            printf("Fizz\\n");\n        } else {\n            printf("%d\\n", i);\n        }\n    }\n    return 0;\n}', output: '1\n2\nFizz\n4\n5\nFizz\n', options: ['1\n2\nFizz\n4\n5\nFizz', '1\n2\n3\n4\n5\n6', 'Fizz\nFizz']),
+    ]),
+    LessonCard(title: 'Which path?', blocks: [
+      TextBlock('The order of the conditions matters: 15 is divisible by both 3 and 5. Since `% 15` is checked first, what\'s printed for 15? Change the number and try it.'),
+      IfFlowBlock(variable: 'number', min: 1, max: 30, value: 9, branches: [IfBranch('% 15 == 0', 'FizzBuzz'), IfBranch('% 3 == 0', 'Fizz'), IfBranch('% 5 == 0', 'Buzz')], otherwise: '(the number itself)'),
+    ]),
+    LessonCard(title: 'Build it nested', blocks: [
+      TextBlock('Build the program that prints only the numbers from 1 to 5 that are greater than 2. Watch the indentation: the `if` is inside the loop. One line doesn\'t belong in this program.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    for (int i = 1; i <= 5; i++) {', '        if (i > 2) {', '            printf("%d\\n", i);', '        }', '    }', '    return 0;', '}'], distractors: ['        if (i < 2) {'], indent: true),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print the numbers from 1 to 20 that are divisible by both 2 and 3, each on its own line.', code: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 20; i++) {\n        if (i % 2 == 0) {\n            printf("%d\\n", i);\n        }\n    }\n    return 0;\n}', expectedOutput: '6\n12\n18\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- A loop repeats, an `if` decides; together they solve most problems.\n- The order of conditions matters: check the more specific one first.\n- A variable like "the largest so far" is updated in a loop or step by step.'),
+      ReflectBlock('Why do we check for divisibility by 15 first in FizzBuzz? Explain it in your own words.'),
+    ]),
+  ]),
+  'ch3-t1': Lesson(practice: ['11', '12'], cards: [
+    LessonCard(title: 'Why functions?', blocks: [
+      TextBlock('A [[function]] is a piece of code with a name. You write it once and call it as often as you like. `main` is a function too: the program starts there.\n\nFunctions split long programs into small pieces that are easy to understand.'),
+      SimplerBlock('A function is like a recipe: when you say "bake a cake", you don\'t need to list every step; the recipe is already written down.'),
+    ]),
+    LessonCard(title: 'Your first function', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nvoid greet() {\n    printf("Hello!\\n");\n}\n\nint main() {\n    greet();\n    greet();\n    return 0;\n}'),
+      TextBlock('`void` says this function doesn\'t return a value. Add one more `greet();` line and run it.'),
+    ]),
+    LessonCard(title: 'Returning a value', blocks: [
+      TextBlock('A function can give back a value with `return`. The `int n` in the parentheses is a **parameter**: the value you pass when calling it is written into it.'),
+      RunnableBlock('#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = square(4);\n    printf("%d\\n", s);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Follow the call', blocks: [
+      TextBlock('What happens when `square(4)` is called? Every function call comes with its own variables; meanwhile `main` waits.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = square(4);\n    printf("%d\\n", s);\n    return 0;\n}', steps: [TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'s': '?'})], note: '`main` is running; `square(4)` is about to be called. `s` has no value yet.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'s': '?'}), TraceFrame(fn: 'square', vars: {'n': '4'})], note: '`square` was called: `n` became 4. `main` is waiting.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'s': '16'})], note: '`square` returned 16; the value was written into `s`. `square`\'s `n` is gone now.'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {'s': '16'})], out: '16\n'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'s': '16'})])]),
+    ]),
+    LessonCard(title: 'Nested calls', blocks: [
+      TextBlock('A function\'s result can be passed to another call. The inner one runs first. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    printf("%d\\n", twice(twice(3)));\n    return 0;\n}', output: '12\n', options: ['6', '12', '9']),
+    ]),
+    LessonCard(title: 'What does void mean?', blocks: [
+      QuizBlock(question: 'Which is true for a function declared as `void drawLine()`?', options: [QuizOption(text: 'It doesn\'t return a value; it only does a job.', correct: true, why: 'Yes: `void` means "empty"; it doesn\'t give back a value with `return`.'), QuizOption(text: 'It returns 0.', correct: false, why: 'It returns nothing; writing `int x = drawLine();` is an error.'), QuizOption(text: 'It can never be called.', correct: false, why: 'It can be called: just write `drawLine();`.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make the `cube` function return the cube of a number. For `cube(3)` the output should be 27.', code: '#include <stdio.h>\n\nint cube(int n) {\n    return n * n;\n}\n\nint main() {\n    printf("%d\\n", cube(3));\n    return 0;\n}', expectedOutput: '27\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Function: `return_type name(parameters) { ... }`\n- `return value;` gives back the result; a `void` function returns nothing.\n- Every call has its own variables; they\'re removed when the call ends.\n- In nested calls, the inner one runs first.'),
+    ]),
+  ]),
+  'ch3-t2': Lesson(practice: ['12'], cards: [
+    LessonCard(title: 'The parts of a function', blocks: [
+      TextBlock('```c\nint sum(int a, int b) {\n    return a + b;\n}\n```\n\n- `int`: the return type\n- `sum`: the name\n- `int a, int b`: the parameters\n- `{ ... }`: the body\n\nIf you want to write the function after `main`, you first write a **prototype** (a declaration): `int sum(int a, int b);`'),
+    ]),
+    LessonCard(title: 'Prototype', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint sum(int a, int b);\n\nint main() {\n    printf("%d\\n", sum(2, 3));\n    return 0;\n}\n\nint sum(int a, int b) {\n    return a + b;\n}'),
+      TextBlock('Delete the prototype line and try compiling: the compiler says it doesn\'t know `sum`.'),
+    ]),
+    LessonCard(title: 'Return the smaller one', refreshes: ['12'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint smaller(int a, int b) {\n    if (a < b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    printf("%d\\n", smaller(8, 3));\n    return 0;\n}'),
+      TextBlock('The function ends the moment `return` runs; that\'s why no `else` is needed.'),
+    ]),
+    LessonCard(title: 'A copy is passed', blocks: [
+      TextBlock('When you pass a variable to a function, a **copy** of its value is passed. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nvoid increase(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    increase(a);\n    printf("%d\\n", a);\n    return 0;\n}', output: '5\n', options: ['5', '6', '0']),
+    ]),
+    LessonCard(title: 'Follow the copy', blocks: [
+      TraceBlock(code: '#include <stdio.h>\n\nvoid increase(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    increase(a);\n    printf("%d\\n", a);\n    return 0;\n}', steps: [TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'a': '5'})], note: '`a` was created with 5.'), TraceStep(line: 3, frames: [TraceFrame(fn: 'main', vars: {'a': '5'}), TraceFrame(fn: 'increase', vars: {'x': '5'})], note: '`increase(a)`: `x` got 5 as a copy of `a`.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'a': '5'}), TraceFrame(fn: 'increase', vars: {'x': '6'})], note: '`x` became 6. `a` didn\'t change: they\'re separate boxes.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'a': '5'})], out: '5\n', note: '`increase` ended and `x` was removed. `a` is still 5.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'a': '5'})])]),
+      SimplerBlock('You give a friend a photocopy of your homework; whatever they write on the copy, your own notebook doesn\'t change.'),
+    ]),
+    LessonCard(title: 'Not double', blocks: [
+      TextBlock('`square(5)` gives 10 instead of 25. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint square(int n) {\n    return n * 2;\n}\n\nint main() {\n    printf("%d\\n", square(5));\n    return 0;\n}', bugLine: 4, explanation: '`n * 2` is double the number. For the square, multiply the number by itself: `n * n`.', lineHints: {8: 'The call is right: 5 is passed to `square`.'}),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make the `absolute` function return a number\'s absolute value. For `absolute(-7)` the output should be 7.', code: '#include <stdio.h>\n\nint absolute(int n) {\n    return n;\n}\n\nint main() {\n    printf("%d\\n", absolute(-7));\n    return 0;\n}', expectedOutput: '7\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Return type, name, parameters, body.\n- For a function defined after `main`, write a prototype first.\n- Parameters are copies: changing them inside the function doesn\'t change the caller\'s variable.\n- `return` ends the function immediately.'),
+    ]),
+  ]),
+  'ch3-t3': Lesson(practice: ['14'], cards: [
+    LessonCard(title: 'Four kinds', blocks: [
+      TextBlock('Functions come in four kinds, depending on whether they take something and whether they return something:\n\n- Takes nothing, returns nothing: `void line()`\n- Takes, returns nothing: `void show(int n)`\n- Takes nothing, returns: `int luckyNumber()`\n- Takes and returns: `int power(int base, int exponent)`'),
+    ]),
+    LessonCard(title: 'All together', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nvoid line() {\n    printf("----------\\n");\n}\n\nvoid show(int n) {\n    printf("Number: %d\\n", n);\n}\n\nint luckyNumber() {\n    return 7;\n}\n\nint main() {\n    line();\n    show(luckyNumber());\n    line();\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Raising to a power', refreshes: ['14'], blocks: [
+      TextBlock('A function that raises a number to a power with a loop. Follow the call `power(3, 2)` step by step.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint power(int base, int exponent) {\n    int result = 1;\n    for (int i = 0; i < exponent; i++) {\n        result *= base;\n    }\n    return result;\n}\n\nint main() {\n    printf("%d\\n", power(3, 2));\n    return 0;\n}', steps: [TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {})], note: '`power(3, 2)` is being called.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'power', vars: {'base': '3', 'exponent': '2', 'result': '1'})], note: '`base` is 3, `exponent` is 2. `result` starts at 1.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'power', vars: {'base': '3', 'exponent': '2', 'result': '3', 'i': '0'})], note: 'Round 1: result = 1 * 3.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'power', vars: {'base': '3', 'exponent': '2', 'result': '9', 'i': '1'})], note: 'Round 2: result = 3 * 3.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'power', vars: {'base': '3', 'exponent': '2', 'result': '9'})], note: '`i` became 2; 2 < 2 is false. `result` is returned.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {})], out: '9\n', note: '`power` returned 9; `printf` printed it.')]),
+    ]),
+    LessonCard(title: 'Which kind?', blocks: [
+      QuizBlock(question: 'A function takes a number and draws that many stars on the screen. Which kind is it?', options: [QuizOption(text: 'Takes, returns nothing: `void stars(int n)`', correct: true, why: 'Yes: it takes a number and its job is drawing on the screen; it doesn\'t need to give a value back.'), QuizOption(text: 'Takes nothing, returns: `int stars()`', correct: false, why: 'It needs a number to know how many stars to draw.'), QuizOption(text: 'Takes and returns: `int stars(int n)`', correct: false, why: 'Possible but unnecessary: drawing doesn\'t need to return a result.')]),
+    ]),
+    LessonCard(title: 'The dropped fraction', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint half(int n) {\n    return n / 2;\n}\n\nvoid show(int n) {\n    printf("%d\\n", n);\n}\n\nint main() {\n    show(half(7));\n    return 0;\n}', output: '3\n', options: ['3', '3.5', '4']),
+    ]),
+    LessonCard(title: 'Write the types', blocks: [
+      TextBlock('Write the return types of the two functions. When they\'re right, the program prints 7.'),
+      FillGapBlock(code: '#include <stdio.h>\n\n___ sum(int a, int b) {\n    return a + b;\n}\n\n___ printNumber(int n) {\n    printf("%d\\n", n);\n}\n\nint main() {\n    printNumber(sum(2, 5));\n    return 0;\n}', answers: [['int'], ['void']], hints: ['`sum` returns a whole number.', '`printNumber` only prints; it doesn\'t return anything.']),
+    ]),
+    LessonCard(title: 'Try it yourself', refreshes: ['15'], blocks: [
+      ChallengeBlock(goal: 'Make `average(4, 7)` return the decimal result: the output should be 5.50. (Hint: whole-number division.)', code: '#include <stdio.h>\n\ndouble average(int a, int b) {\n    return (a + b) / 2;\n}\n\nint main() {\n    printf("%.2f\\n", average(4, 7));\n    return 0;\n}', expectedOutput: '5.50\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- A function can take something (parameters) and return something (`return`).\n- A function that returns nothing has the type `void`.\n- To return a decimal result, use `double` and watch out for whole-number division.'),
+    ]),
+  ]),
+  'ch3-t4': Lesson(practice: ['11'], cards: [
+    LessonCard(title: 'A function that calls itself', blocks: [
+      TextBlock('A function can call itself: this is called **recursion**. Each call makes the problem a little smaller. In the end a **stopping condition** is reached and the calls return.\n\n```c\nint sum(int n) {\n    if (n == 0) {\n        return 0;      // stopping condition\n    }\n    return n + sum(n - 1);\n}\n```'),
+      SimplerBlock('Like nesting dolls: inside every doll there\'s a smaller one; when you reach the smallest, you stop opening.'),
+    ]),
+    LessonCard(title: 'Countdown', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nvoid countdown(int n) {\n    if (n == 0) {\n        printf("Liftoff!\\n");\n        return;\n    }\n    printf("%d\\n", n);\n    countdown(n - 1);\n}\n\nint main() {\n    countdown(3);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'The call stack', refreshes: ['11'], blocks: [
+      TextBlock('Each call adds a new copy to the stack and waits for the next one. When the stopping condition is reached, the copies return one by one.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint sum(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + sum(n - 1);\n}\n\nint main() {\n    printf("%d\\n", sum(3));\n    return 0;\n}', steps: [TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {})], note: '`sum(3)` is being called.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'})], note: 'n = 3: 3 == 0 is false.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'})], note: '3 + sum(2) needs working out: first `sum(2)` is called; this copy waits.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'})], note: 'A new copy: n = 2.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'})], note: '2 + sum(1): one more copy.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'}), TraceFrame(fn: 'sum', vars: {'n': '1'})], note: 'n = 1.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'}), TraceFrame(fn: 'sum', vars: {'n': '1'})], note: '1 + sum(0).'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'}), TraceFrame(fn: 'sum', vars: {'n': '1'}), TraceFrame(fn: 'sum', vars: {'n': '0'})], note: 'n = 0: the stopping condition is true.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'}), TraceFrame(fn: 'sum', vars: {'n': '1'}), TraceFrame(fn: 'sum', vars: {'n': '0'})], note: '0 is returned; now the calls start returning.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'}), TraceFrame(fn: 'sum', vars: {'n': '1'})], note: '1 + 0 = 1 is returned.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'}), TraceFrame(fn: 'sum', vars: {'n': '2'})], note: '2 + 1 = 3 is returned.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'sum', vars: {'n': '3'})], note: '3 + 3 = 6 is returned.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {})], out: '6\n', note: '`sum(3)` returned 6.')]),
+    ]),
+    LessonCard(title: 'What gets printed?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid show(int n) {\n    if (n == 0) {\n        return;\n    }\n    show(n - 1);\n    printf("%d\\n", n);\n}\n\nint main() {\n    show(3);\n    return 0;\n}', output: '1\n2\n3\n', options: ['3\n2\n1', '1\n2\n3', '3']),
+      SimplerBlock('The `printf` comes **after** the call: the deepest call (n = 1) prints first, then the others as they return.'),
+    ]),
+    LessonCard(title: 'A call that never stops', blocks: [
+      TextBlock('This program never ends (or it crashes). Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint sum(int n) {\n    return n + sum(n - 1);\n}\n\nint main() {\n    printf("%d\\n", sum(3));\n    return 0;\n}', bugLine: 4, explanation: 'There\'s no stopping condition: `sum` calls itself forever. Before this line you need `if (n == 0) { return 0; }`.', lineHints: {8: 'The call is right; the problem is inside the function.'}),
+    ]),
+    LessonCard(title: 'A must-have', blocks: [
+      QuizBlock(question: 'What must every recursive function have?', options: [QuizOption(text: 'A stopping condition where it returns without calling itself', correct: true, why: 'Yes: otherwise the calls never end and the program crashes.'), QuizOption(text: 'A loop', correct: false, why: 'Recursion takes the place of a loop; no extra loop is needed.'), QuizOption(text: 'A global variable', correct: false, why: 'Not needed: every call has its own parameters.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make `power(base, exponent)` work out the power with recursion: for `power(2, 10)` the output should be 1024.', code: '#include <stdio.h>\n\nint power(int base, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    return base + power(base, exponent - 1);\n}\n\nint main() {\n    printf("%d\\n", power(2, 10));\n    return 0;\n}', expectedOutput: '1024\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Recursion: a function calls itself with a smaller problem.\n- A stopping condition is a must.\n- Every call is added to the stack with its own copy; they return in reverse order.'),
+      ReflectBlock('Why does recursion need a stopping condition? Explain it with an example.'),
+    ]),
+  ]),
+  'ch3-t5': Lesson(cards: [
+    LessonCard(title: 'Where does a variable live?', blocks: [
+      TextBlock('A variable lives inside the [[block]] it\'s declared in:\n\n- A **local** variable: inside a function or a block. It\'s removed when the block ends.\n- A **global** variable: outside all functions. It lives as long as the program and can be seen from everywhere.\n\nC has four storage classes: `auto` (the default for locals), `static`, `extern` and `register`.'),
+    ]),
+    LessonCard(title: 'Local and global', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint counter = 0;\n\nvoid increase() {\n    counter++;\n}\n\nint main() {\n    increase();\n    increase();\n    printf("%d\\n", counter);\n    return 0;\n}'),
+      TextBlock('Because `counter` is global, `increase` can change it. Use global variables sparingly: it gets hard to track who changes them.'),
+    ]),
+    LessonCard(title: 'static: a local that remembers', blocks: [
+      TextBlock('A `static` local variable is created only once and keeps its value between calls.'),
+      TraceBlock(code: '#include <stdio.h>\n\nvoid count() {\n    static int times = 0;\n    times++;\n    printf("call %d\\n", times);\n}\n\nint main() {\n    count();\n    count();\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {})], note: '`count()` is called for the first time.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'count', vars: {'times': '1'})], note: '`static int times = 0;` runs only once; now `times` is 1.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'count', vars: {'times': '1'})], out: 'call 1\n'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {})], note: '`count()` ended, but `times` wasn\'t removed; it\'s called a second time.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'count', vars: {'times': '2'})], note: '`times` didn\'t go back to 0: it went from 1 to 2.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'count', vars: {'times': '2'})], out: 'call 2\n'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {})])]),
+    ]),
+    LessonCard(title: 'static or not?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid a() {\n    int x = 0;\n    x++;\n    printf("%d ", x);\n}\n\nvoid b() {\n    static int y = 0;\n    y++;\n    printf("%d ", y);\n}\n\nint main() {\n    a();\n    a();\n    a();\n    b();\n    b();\n    b();\n    printf("\\n");\n    return 0;\n}', output: '1 1 1 1 2 3 \n', options: ['1 1 1 1 2 3', '1 2 3 1 2 3', '1 1 1 1 1 1']),
+    ]),
+    LessonCard(title: 'Outside the block', blocks: [
+      TextBlock('This program doesn\'t compile. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int score = 80;\n    if (score > 50) {\n        int result = 1;\n    }\n    printf("%d\\n", result);\n    return 0;\n}', bugLine: 8, explanation: '`result` was declared inside the `if` block and removed when the block ended. To use it outside, declare it before the block.', lineHints: {6: '`result` is declared here; the problem is where you use it.'}),
+    ]),
+    LessonCard(title: 'The same name', blocks: [
+      QuizBlock(question: 'If there\'s a global `x` and you declare `int x = 3;` inside a function, which `x` is it in that function?', options: [QuizOption(text: 'The local one (3); it hides the global `x`', correct: true, why: 'Yes: the nearest declaration wins. The global `x` stays unchanged.'), QuizOption(text: 'The global one', correct: false, why: 'Once you declare a new variable with the same name inside, that one is used.'), QuizOption(text: 'The compiler gives an error', correct: false, why: 'It doesn\'t give an error, but it\'s confusing; choosing different names is a good habit.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Write `ticket()` so it returns the next ticket number on every call: three calls should print 1, 2, 3.', code: '#include <stdio.h>\n\nint ticket() {\n    int no = 0;\n    no++;\n    return no;\n}\n\nint main() {\n    printf("%d\\n", ticket());\n    printf("%d\\n", ticket());\n    printf("%d\\n", ticket());\n    return 0;\n}', expectedOutput: '1\n2\n3\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- A local variable lives in its block; it\'s removed when the block ends.\n- A global variable can be seen from everywhere; use it sparingly.\n- A `static` local keeps its value between calls.\n- `extern` declares a global from another file; `register` is hardly used today.'),
+    ]),
+  ]),
+  'ch3-t6': Lesson(practice: ['13', '15'], cards: [
+    LessonCard(title: 'Small pieces', blocks: [
+      TextBlock('A good function does one job and its name says what that job is: `isPrime`, `average`, `toUpper`. That way `main` reads like a story.'),
+    ]),
+    LessonCard(title: 'Prime numbers', refreshes: ['13'], blocks: [
+      TextBlock('`isPrime` returns 1 (true) or 0 (false). `main` uses it in a loop:'),
+      RunnableBlock('#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    for (int n = 2; n <= 20; n++) {\n        if (isPrime(n)) {\n            printf("%d ", n);\n        }\n    }\n    printf("\\n");\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'isPrime(9) step by step', blocks: [
+      TextBlock('`i * i <= n` is enough: if 9 has a divisor, it also has one that\'s no bigger than 3.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    printf("%d\\n", isPrime(9));\n    return 0;\n}', steps: [TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {})], note: '`isPrime(9)` is being called.'), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'isPrime', vars: {'n': '9'})], note: '9 < 2 is false.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'isPrime', vars: {'n': '9', 'i': '2'})], note: 'i = 2: 2 * 2 = 4 <= 9 is true.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'isPrime', vars: {'n': '9', 'i': '2'})], note: '9 % 2 = 1: not divisible.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'isPrime', vars: {'n': '9', 'i': '3'})], note: 'i = 3: 3 * 3 = 9 <= 9 is true.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'isPrime', vars: {'n': '9', 'i': '3'})], note: '9 % 3 = 0: divisible!'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}), TraceFrame(fn: 'isPrime', vars: {'n': '9', 'i': '3'})], note: 'Not a prime: 0 is returned, and the loop ends too.'), TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {})], out: '0\n')]),
+    ]),
+    LessonCard(title: 'Build the function', blocks: [
+      TextBlock('Build the function that returns the larger of two numbers, and the `main` that uses it. Indentation matters too.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int larger(int a, int b) {', '    if (a > b) {', '        return a;', '    }', '    return b;', '}', 'int main() {', '    printf("%d\\n", larger(3, 8));', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'How much water?', blocks: [
+      TextBlock('A function that takes a `double` and returns a `double`. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\ndouble waterNeeded(double kg) {\n    return kg * 0.035;\n}\n\nint main() {\n    printf("%.2f\\n", waterNeeded(60));\n    return 0;\n}', output: '2.10\n', options: ['2.10', '2', '21.00']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make `digitCount(4721)` return 4: count the digits by dividing the number by 10.', code: '#include <stdio.h>\n\nint digitCount(int n) {\n    int counter = 0;\n    while (n > 0) {\n        n = n / 10;\n    }\n    return counter;\n}\n\nint main() {\n    printf("%d\\n", digitCount(4721));\n    return 0;\n}', expectedOutput: '4\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Each function should do one job, and its name should say what.\n- Functions that return 1/0 can be used directly inside an `if`.\n- Write and test the small functions first, then put them together in `main`.'),
+      ReflectBlock('Why is it useful to split a program into functions? Explain it in your own words.'),
+    ]),
+  ]),
+  'ch4-t1': Lesson(practice: ['16', '17'], cards: [
+    LessonCard(title: 'Many values of the same type', blocks: [
+      TextBlock('An [[array]] keeps values of the same type side by side. You reach each element with an [[index]], and the index starts at **0**:\n\n```c\nint grades[5] = {70, 85, 90, 60, 75};\nprintf("%d\\n", grades[0]);   // 70\nprintf("%d\\n", grades[4]);   // 75\n```\n\nIn an array of 5 elements, the last index is 4.'),
+      SimplerBlock('An array is like a row of numbered lockers. The first locker is number 0.'),
+    ]),
+    LessonCard(title: 'Print them all', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int grades[5] = {70, 85, 90, 60, 75};\n    for (int i = 0; i < 5; i++) {\n        printf("Grade %d: %d\\n", i, grades[i]);\n    }\n    return 0;\n}'),
+      TextBlock('The loop\'s `i` is used as the array index. Add one more grade (don\'t forget to change the array size and the loop too).'),
+    ]),
+    LessonCard(title: 'Side by side in memory', blocks: [
+      TextBlock('An array\'s elements sit one after another in memory. Because an `int` is 4 bytes, each box\'s [[address]] is 4 more than the one before.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {10, 20, 30};\n    a[1] = 25;\n    printf("%d\\n", a[0] + a[1]);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['10', '20', '30'])])], note: 'Three boxes side by side: `a[0]` at 0x20, `a[1]` at 0x24, `a[2]` at 0x28.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['10', '25', '30'])])], note: 'Only `a[1]` changed.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['10', '25', '30'])])], out: '35\n', note: '10 + 25 = 35.')]),
+    ]),
+    LessonCard(title: 'Which element?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    printf("%d\\n", a[2]);\n    return 0;\n}', output: '2\n', options: ['8', '2', '9']),
+    ]),
+    LessonCard(title: 'How many times?', refreshes: ['17'], blocks: [
+      TextBlock('To look for a value in an array, you check every element. This program counts how many times 3 appears:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int numbers[6] = {3, 1, 3, 7, 3, 2};\n    int times = 0;\n    for (int i = 0; i < 6; i++) {\n        if (numbers[i] == 3) {\n            times++;\n        }\n    }\n    printf("%d times\\n", times);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'One too many', blocks: [
+      TextBlock('While printing a 5-element array, this program also prints a strange number at the end. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i <= 5; i++) {\n        printf("%d\\n", a[i]);\n    }\n    return 0;\n}', bugLine: 5, explanation: 'The indexes go from 0 to 4. `i <= 5` also reads `a[5]`, which is outside the array. It should be `i < 5`.', lineHints: {4: 'The array is declared correctly: 5 elements.'}),
+    ]),
+    LessonCard(title: 'Find the total', blocks: [
+      TextBlock('Finish the program that adds up the array. When it\'s right, it prints 15.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int numbers[5] = {1, 2, 3, 4, 5};\n    int sum = 0;\n    for (int i = 0; i < ___; i++) {\n        sum += numbers[___];\n    }\n    printf("%d\\n", sum);\n    return 0;\n}', answers: [['5'], ['i']], hints: ['How many elements are in the array?', 'Which index should you add in each round?']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print the array from the end to the start, each number on its own line.', code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    for (int i = 0; i < 4; i++) {\n        printf("%d\\n", a[i]);\n    }\n    return 0;\n}', expectedOutput: '9\n2\n8\n5\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `type name[size] = {...};`\n- The index starts at 0; the last index is `size - 1`.\n- The elements sit side by side in memory.\n- Going outside the array (for example `a[5]`) is a mistake, and the compiler won\'t stop you.'),
+    ]),
+  ]),
+  'ch4-t2': Lesson(practice: ['20'], cards: [
+    LessonCard(title: 'Rows and columns', blocks: [
+      TextBlock('A two-dimensional array is like a table: `int t[2][3]` has 2 rows and 3 columns. You reach a cell with `t[row][column]`.\n\n```c\nint t[2][3] = {\n    {1, 2, 3},\n    {4, 5, 6}\n};\nprintf("%d\\n", t[1][2]);   // 6\n```'),
+    ]),
+    LessonCard(title: 'Print the table', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 3; j++) {\n            printf("%d ", t[i][j]);\n        }\n        printf("\\n");\n    }\n    return 0;\n}'),
+      TextBlock('The outer loop goes through the rows, the inner loop through the columns.'),
+    ]),
+    LessonCard(title: 'One row in memory', blocks: [
+      TextBlock('There are no tables in memory: the rows are laid out one after another. Counting from 0, `t[1][0]` is box 3.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    t[1][0] = 9;\n    printf("%d\\n", t[1][0] + t[0][2]);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 't', addr: '0x10', type: 'int[2][3]', size: 4, cells: ['1', '2', '3', '4', '5', '6'])])], note: 'First row 0 (1, 2, 3), straight after it row 1 (4, 5, 6).'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 't', addr: '0x10', type: 'int[2][3]', size: 4, cells: ['1', '2', '3', '9', '5', '6'])])], note: '`t[1][0]`: the start of row 1, that is, box 3.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 't', addr: '0x10', type: 'int[2][3]', size: 4, cells: ['1', '2', '3', '9', '5', '6'])])], out: '12\n', note: '`t[1][0]` + `t[0][2]` = 9 + 3.')]),
+    ]),
+    LessonCard(title: 'The diagonal', blocks: [
+      TextBlock('`m[i][i]` are the cells whose row and column numbers are the same: the diagonal. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        sum += m[i][i];\n    }\n    printf("%d\\n", sum);\n    return 0;\n}', output: '15\n', options: ['15', '45', '12']),
+    ]),
+    LessonCard(title: 'How many cells?', blocks: [
+      QuizBlock(question: 'How many whole numbers does `int x[3][4];` hold?', options: [QuizOption(text: '12', correct: true, why: 'Yes: 3 rows × 4 columns.'), QuizOption(text: '7', correct: false, why: 'The sizes aren\'t added, they\'re multiplied: 3 × 4.'), QuizOption(text: '20', correct: false, why: 'Even though the indexes start at 0, the number of cells is 3 × 4.')]),
+    ]),
+    LessonCard(title: 'A square of stars', blocks: [
+      TextBlock('Build the program that draws a 3×3 square of stars. The inner loop draws one row; when the row is done, it moves to the next line.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    for (int i = 0; i < 3; i++) {', '        for (int j = 0; j < 3; j++) {', '            printf("*");', '        }', '        printf("\\n");', '    }', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'A small board', refreshes: ['20'], blocks: [
+      TextBlock('A game board is also a two-dimensional array of characters. Put the piece on another cell and run it again.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char board[4][4];\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            board[i][j] = \'.\';\n        }\n    }\n    board[1][2] = \'P\';\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            printf("%c", board[i][j]);\n        }\n        printf("\\n");\n    }\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print the total of each row on its own line: 6, 15 and 24.', code: '#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            sum += m[i][j];\n        }\n    }\n    printf("%d\\n", sum);\n    return 0;\n}', expectedOutput: '6\n15\n24\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `type name[rows][columns]`; a cell is `name[i][j]`.\n- You go through it with nested loops: the outer for rows, the inner for columns.\n- In memory, the rows sit one after another.'),
+    ]),
+  ]),
+  'ch4-t3': Lesson(practice: ['18'], cards: [
+    LessonCard(title: 'Passing an array to a function', blocks: [
+      TextBlock('When you pass an array to a function, you pass its size separately too:\n\n```c\nint sum(int arr[], int n) { ... }\n```\n\nAn important difference: a single value like an `int` is copied, but **no copy** of the array is made. The function gets the array\'s [[address]]; if it changes the elements, the original array changes.'),
+    ]),
+    LessonCard(title: 'Total', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint sum(int arr[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        t += arr[i];\n    }\n    return t;\n}\n\nint main() {\n    int grades[4] = {70, 80, 90, 60};\n    printf("%d\\n", sum(grades, 4));\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'The original array changes', blocks: [
+      TextBlock('`arr` isn\'t a copy; it\'s an address pointing to `a` in `main`. The arrow shows where it points.'),
+      TraceBlock(code: '#include <stdio.h>\n\nvoid doubleAll(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        arr[i] = arr[i] * 2;\n    }\n}\n\nint main() {\n    int a[3] = {1, 2, 3};\n    doubleAll(a, 3);\n    printf("%d %d %d\\n", a[0], a[1], a[2]);\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['1', '2', '3'])])], note: '`a` was created in `main`.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '2', '3'])]), TraceFrame(fn: 'doubleAll', vars: {}, boxes: [MemBox(name: 'arr', addr: '0x40', type: 'int *', points: 'a'), MemBox(name: 'n', addr: '0x48', type: 'int', size: 4, value: '3'), MemBox(name: 'i', addr: '0x4c', type: 'int', size: 4, value: '0')])], note: '`arr` holds the address of `a` (0x10). When `arr[0]` changed, `a[0]` changed.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '4', '3'])]), TraceFrame(fn: 'doubleAll', vars: {}, boxes: [MemBox(name: 'arr', addr: '0x40', type: 'int *', points: 'a'), MemBox(name: 'n', addr: '0x48', type: 'int', size: 4, value: '3'), MemBox(name: 'i', addr: '0x4c', type: 'int', size: 4, value: '1')])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '4', '6'])]), TraceFrame(fn: 'doubleAll', vars: {}, boxes: [MemBox(name: 'arr', addr: '0x40', type: 'int *', points: 'a'), MemBox(name: 'n', addr: '0x48', type: 'int', size: 4, value: '3'), MemBox(name: 'i', addr: '0x4c', type: 'int', size: 4, value: '2')])]), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['2', '4', '6'])])], out: '2 4 6\n', note: 'The function ended; the changes in `a` stayed.')]),
+    ]),
+    LessonCard(title: 'What gets printed?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid reset(int d[]) {\n    d[0] = 0;\n}\n\nint main() {\n    int x[2] = {7, 8};\n    reset(x);\n    printf("%d %d\\n", x[0], x[1]);\n    return 0;\n}', output: '0 8\n', options: ['7 8', '0 8', '0 0']),
+    ]),
+    LessonCard(title: 'Why is the size separate?', blocks: [
+      QuizBlock(question: 'Why is `n` needed in the function `int sum(int arr[], int n)`?', options: [QuizOption(text: 'The function only gets the array\'s address; it can\'t know how many elements there are.', correct: true, why: 'Yes: `arr` is an address. Nothing says where the array ends, so you pass the size.'), QuizOption(text: 'Every function in C has to take two parameters.', correct: false, why: 'There\'s no such rule.'), QuizOption(text: 'Without `n`, the array is copied.', correct: false, why: 'The array is never copied; `n` only tells the length.')]),
+    ]),
+    LessonCard(title: 'Swapping', refreshes: ['18'], blocks: [
+      TextBlock('The basic move of sorting: swapping two elements. You need a temporary box for it; otherwise a value is lost.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {7, 3, 5};\n    if (a[0] > a[1]) {\n        int temp = a[0];\n        a[0] = a[1];\n        a[1] = temp;\n    }\n    printf("%d %d %d\\n", a[0], a[1], a[2]);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['7', '3', '5'])])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['7', '3', '5'])])], note: '7 > 3 is true: they\'ll be swapped.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['7', '3', '5']), MemBox(name: 'temp', addr: '0x1c', type: 'int', size: 4, value: '7')])], note: '7 was copied into `temp`.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['3', '3', '5']), MemBox(name: 'temp', addr: '0x1c', type: 'int', size: 4, value: '7')])], note: '3 was written into `a[0]`. The 7 wasn\'t lost: it\'s waiting in `temp`.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['3', '7', '5']), MemBox(name: 'temp', addr: '0x1c', type: 'int', size: 4, value: '7')])], note: '7 was written into `a[1]`.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'int[3]', size: 4, cells: ['3', '7', '5'])])], out: '3 7 5\n', note: 'The block ended and `temp` was removed.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make the `smallest` function return the smallest element of the array. The output should be 1.', code: '#include <stdio.h>\n\nint smallest(int arr[], int n) {\n    int k = arr[0];\n    return k;\n}\n\nint main() {\n    int a[4] = {4, 9, 1, 7};\n    printf("%d\\n", smallest(a, 4));\n    return 0;\n}', expectedOutput: '1\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Array parameter: `type name[]`, with the size next to it.\n- The function gets the array\'s address; if it changes the elements, the original array changes.\n- To swap two elements, use a temporary variable.'),
+    ]),
+  ]),
+  'ch4-t4': Lesson(practice: ['19', '16'], cards: [
+    LessonCard(title: 'Text is an array of characters', blocks: [
+      TextBlock('In C, a [[string]] is a `char` array with an invisible [[null-terminator|`\'\\0\'`]] character at the end. `"Ali"` has 3 letters but takes 4 boxes.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    char name[4] = "Ali";\n    name[0] = \'V\';\n    printf("%s\\n", name);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'name', addr: '0x30', type: 'char[4]', size: 1, chars: 'Ali')])], note: '\'A\', \'l\', \'i\' and \'\\0\' at the end: four boxes.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'name', addr: '0x30', type: 'char[4]', size: 1, chars: 'Vli')])], note: 'The first letter changed; because text is an array, you can change its letters one by one.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'name', addr: '0x30', type: 'char[4]', size: 1, chars: 'Vli')])], out: 'Vli\n', note: '`%s` prints until it sees \'\\0\'.')]),
+    ]),
+    LessonCard(title: 'Count the length', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "Hello";\n    int n = 0;\n    while (s[n] != \'\\0\') {\n        n++;\n    }\n    printf("%d\\n", n);\n    return 0;\n}'),
+      TextBlock('We count until `\'\\0\'` comes. When you write `char s[] = ...`, the compiler works out the size itself.'),
+    ]),
+    LessonCard(title: 'Pick the letters', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    char s[] = "cat";\n    printf("%c%c\\n", s[2], s[0]);\n    return 0;\n}', output: 'tc\n', options: ['tc', 'ca', 'ct']),
+    ]),
+    LessonCard(title: 'To upper case', refreshes: ['19'], blocks: [
+      TextBlock('In ASCII, a lower-case letter is 32 more than its upper-case one. We go through the text letter by letter and convert it:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "hello";\n    for (int i = 0; s[i] != \'\\0\'; i++) {\n        if (s[i] >= \'a\' && s[i] <= \'z\') {\n            s[i] = s[i] - 32;\n        }\n    }\n    printf("%s\\n", s);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Print it letter by letter', blocks: [
+      TextBlock('Build the program that prints each letter of the text on its own line. One line doesn\'t belong in this program.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    char s[] = "abc";', '    for (int i = 0; s[i] != \'\\0\'; i++) {', '        printf("%c\\n", s[i]);', '    }', '    return 0;', '}'], distractors: ['    for (int i = 0; i <= 3; i++) {'], indent: true),
+    ]),
+    LessonCard(title: 'One box short', blocks: [
+      TextBlock('This program sometimes prints strange characters after "Ali". Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    char name[3] = "Ali";\n    printf("%s\\n", name);\n    return 0;\n}', bugLine: 4, explanation: '"Ali" needs 3 letters and a `\'\\0\'`, so 4 boxes. In `name[3]` there\'s no room for `\'\\0\'`, so `%s` can\'t tell where to stop. It should be `char name[4]` (or `char name[]`).', lineHints: {5: '`%s` is right; but it needs to find the end of the text.'}),
+    ]),
+    LessonCard(title: 'Try it yourself', refreshes: ['16'], blocks: [
+      ChallengeBlock(goal: 'Print how many even numbers are in the array. The output should be 3.', code: '#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 8, 6, 1, 4};\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        count++;\n    }\n    printf("%d\\n", count);\n    return 0;\n}', expectedOutput: '3\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Text is a `char` array that ends with `\'\\0\'`.\n- `"Ali"` needs 4 boxes.\n- When going through text, use the condition `s[i] != \'\\0\'`.\n- Letters are numbers: `\'a\' - 32` is upper-case `\'A\'`.'),
+      ReflectBlock('Why is there a `\'\\0\'` at the end of a string? What would happen without it?'),
+    ]),
+  ]),
+  'ch5-t1': Lesson(practice: ['21'], cards: [
+    LessonCard(title: 'A variable that holds an address', blocks: [
+      TextBlock('Every variable has an [[address]] in memory. A [[pointer]] is a variable that holds the address of another variable.\n\n- `&x`: the address of `x`\n- `int *p = &x;`: `p` is an `int` pointer and points to `x`\n- `*p`: the value at the place `p` points to'),
+      SimplerBlock('A pointer is like a piece of paper with a house\'s address on it. If you paint the house at that address (`*p`), not the paper (`p`), the house (`x`) changes.'),
+    ]),
+    LessonCard(title: 'Follow the arrow', refreshes: ['21'], blocks: [
+      TextBlock('The arrow shows which box `p` points to. When you write to `*p`, which box changes?'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    *p = 8;\n    printf("%d\\n", x);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '5')])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '5'), MemBox(name: 'p', addr: '0x18', type: 'int *', size: 8, points: 'x')])], note: '`&x` is the address of `x` (0x10). `p` holds this address.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'p', addr: '0x18', type: 'int *', size: 8, points: 'x')])], note: '`*p = 8`: 8 was written into the box `p` points to. `x` changed!'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'p', addr: '0x18', type: 'int *', size: 8, points: 'x')])], out: '8\n')]),
+    ]),
+    LessonCard(title: 'Real addresses', blocks: [
+      TextBlock('Real addresses are long and can change every time you run the program. `%p` prints an address:'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    printf("address of x: %p\\n", (void *)&x);\n    printf("p holds: %p\\n", (void *)p);\n    printf("*p: %d\\n", *p);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'What gets printed?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int *p = &a;\n    *p = *p + 4;\n    printf("%d %d\\n", a, *p);\n    return 0;\n}', output: '7 7\n', options: ['3 7', '7 7', '3 3']),
+    ]),
+    LessonCard(title: 'The null pointer', blocks: [
+      TextBlock('`NULL` is a pointer that points nowhere. If you haven\'t connected a pointer to anything yet, setting it to `NULL` is a good habit. But you can\'t write to where `NULL` points. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    *p = 10;\n    printf("%d\\n", *p);\n    return 0;\n}', bugLine: 5, explanation: '`p` is `NULL`: it doesn\'t point to any box. `*p = 10` tries to write somewhere that doesn\'t exist, and the program crashes. First give it a valid address, like `p = &x;`.', lineHints: {4: 'Starting with `NULL` is safe; the problem comes later.'}),
+    ]),
+    LessonCard(title: 'No starting value', blocks: [
+      QuizBlock(question: 'You wrote `int *p;` and did nothing else. Which is true for `p`?', options: [QuizOption(text: 'It may point anywhere at random; using `*p` is dangerous.', correct: true, why: 'Yes: a pointer without a starting value holds an unknown address. Start it with `NULL` or a valid address.'), QuizOption(text: 'It\'s automatically `NULL`.', correct: false, why: 'Local variables aren\'t set to zero for you; what\'s in them is unknown.'), QuizOption(text: 'It points to an `int` that holds 0.', correct: false, why: 'It doesn\'t knowingly point to anything.')]),
+    ]),
+    LessonCard(title: '& and *', blocks: [
+      TextBlock('Put `&` or `*` in the gaps. When it\'s right, the program prints 12.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    int x = 12;\n    int *p = ___x;\n    printf("%d\\n", ___p);\n    return 0;\n}', answers: [['&'], ['*']], hints: ['`p` needs the address of `x`.', 'You want the value `p` points to.']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Without touching `x` directly, double `x` through `p`. The output should be 14.', code: '#include <stdio.h>\n\nint main() {\n    int x = 7;\n    int *p = &x;\n    printf("%d\\n", x);\n    return 0;\n}', expectedOutput: '14\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `&x`: the address; `*p`: the value at the address.\n- `int *p = &x;` connects `p` to `x`.\n- Writing to `*p` changes `x`.\n- `NULL` points nowhere; don\'t read or write through it.'),
+    ]),
+  ]),
+  'ch5-t2': Lesson(practice: ['23', '22'], cards: [
+    LessonCard(title: 'An array\'s name is an address', blocks: [
+      TextBlock('An array\'s name is the address of its first element: with `int *p = a;`, `p` points to `a[0]`.\n\n`p + 1` is the address of the next **element**: 4 bytes on for an `int`. That\'s why `*(p + i)` and `a[i]` are the same thing.'),
+    ]),
+    LessonCard(title: 'Moving on with p++', blocks: [
+      TextBlock('`p++` moves the pointer one element on. At each step the arrow slides to the next box.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {4, 7, 9};\n    int *p = a;\n    p++;\n    printf("%d\\n", *p);\n    p++;\n    printf("%d\\n", *p);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9'])])]), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[0]')])], note: '`p = a`: the array\'s name is the address of the first element (0x20).'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[1]')])], note: '`p++`: one `int` on, that is 4 bytes: 0x24.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[1]')])], out: '7\n'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[2]')])], note: 'One more element: 0x28.'), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x20', type: 'int[3]', size: 4, cells: ['4', '7', '9']), MemBox(name: 'p', addr: '0x30', type: 'int *', size: 8, points: 'a[2]')])], out: '9\n')]),
+    ]),
+    LessonCard(title: 'Letter by letter', refreshes: ['22'], blocks: [
+      TextBlock('A `char` pointer can also go through the letters of a string one by one: keep moving until `\'\\0\'` comes.'),
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "cat";\n    char *p = s;\n    while (*p != \'\\0\') {\n        printf("%c-", *p);\n        p++;\n    }\n    printf("\\n");\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Two steps on', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a + 1;\n    printf("%d %d\\n", *p, *(p + 2));\n    return 0;\n}', output: '20 40\n', options: ['20 40', '10 30', '20 30']),
+    ]),
+    LessonCard(title: 'The same?', blocks: [
+      QuizBlock(question: 'For `int a[5];`, which is true about `a[2]` and `*(a + 2)`?', options: [QuizOption(text: 'Both give the same element.', correct: true, why: 'Yes: `a[i]` is really just a short way of writing `*(a + i)`.'), QuizOption(text: '`*(a + 2)` means `a[0] + 2`.', correct: false, why: 'That would be `*a + 2`: first `*`, then `+`. Here the parentheses change the order.'), QuizOption(text: '`a + 2` goes 2 bytes on.', correct: false, why: 'It goes 2 **elements** on: 8 bytes for an `int`.')]),
+    ]),
+    LessonCard(title: 'Backwards, with a pointer', blocks: [
+      TextBlock('Build the program that prints the array from the end to the start with `*(a + i)`. One line doesn\'t belong in this program: watch the precedence!'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    int a[3] = {1, 2, 3};', '    for (int i = 2; i >= 0; i--) {', '        printf("%d\\n", *(a + i));', '    }', '    return 0;', '}'], distractors: ['        printf("%d\\n", *a + i);'], indent: true),
+    ]),
+    LessonCard(title: 'Try it yourself', refreshes: ['23'], blocks: [
+      ChallengeBlock(goal: 'Move through the array with `p` and find the **product** of the elements. The output should be 24.', code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {2, 3, 4};\n    int *p = a;\n    int result = 0;\n    for (int i = 0; i < 3; i++) {\n        result += *p;\n        p++;\n    }\n    printf("%d\\n", result);\n    return 0;\n}', expectedOutput: '24\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- An array\'s name is the address of its first element.\n- `p + i` is `i` elements on; `*(p + i)` and `p[i]` are the same.\n- `p++` moves the pointer one element on.\n- `*a + i` and `*(a + i)` are different: the parentheses matter.'),
+    ]),
+  ]),
+  'ch5-t3': Lesson(practice: ['25'], cards: [
+    LessonCard(title: 'An address instead of a copy', blocks: [
+      TextBlock('If you pass a variable itself to a function, a copy is passed; the function can\'t change the original. If you pass its **address**, the function reaches the original variable through a pointer:\n\n```c\nvoid reset(int *p) {\n    *p = 0;\n}\n...\nreset(&x);\n```'),
+    ]),
+    LessonCard(title: 'Swapping', refreshes: ['25'], blocks: [
+      TextBlock('`swap`\'s `a` and `b` point to `x` and `y` in `main`. The arrows reach from inside the function to `main`\'s boxes.'),
+      TraceBlock(code: '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x = 3, y = 8;\n    swap(&x, &y);\n    printf("%d %d\\n", x, y);\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '3'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '8')])]), TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '3'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '8')]), TraceFrame(fn: 'swap', vars: {}, boxes: [MemBox(name: 'a', addr: '0x40', type: 'int *', size: 8, points: 'x'), MemBox(name: 'b', addr: '0x48', type: 'int *', size: 8, points: 'y'), MemBox(name: 'temp', addr: '0x50', type: 'int', size: 4, value: '3')])], note: '`a` holds the address of `x`, `b` that of `y`. `*a` (3) was copied into `temp`.'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '8')]), TraceFrame(fn: 'swap', vars: {}, boxes: [MemBox(name: 'a', addr: '0x40', type: 'int *', size: 8, points: 'x'), MemBox(name: 'b', addr: '0x48', type: 'int *', size: 8, points: 'y'), MemBox(name: 'temp', addr: '0x50', type: 'int', size: 4, value: '3')])], note: '`*a = *b`: the 8 from `y` was written into `x`, which `a` points to.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '3')]), TraceFrame(fn: 'swap', vars: {}, boxes: [MemBox(name: 'a', addr: '0x40', type: 'int *', size: 8, points: 'x'), MemBox(name: 'b', addr: '0x48', type: 'int *', size: 8, points: 'y'), MemBox(name: 'temp', addr: '0x50', type: 'int', size: 4, value: '3')])], note: '`*b = temp`: 3 was written into `y`.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'x', addr: '0x10', type: 'int', size: 4, value: '8'), MemBox(name: 'y', addr: '0x14', type: 'int', size: 4, value: '3')])], out: '8 3\n', note: 'The function ended; the changes in `x` and `y` stayed.')]),
+    ]),
+    LessonCard(title: 'A copy or an address?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nvoid a(int x) {\n    x = 0;\n}\n\nvoid b(int *x) {\n    *x = 0;\n}\n\nint main() {\n    int m = 5, n = 5;\n    a(m);\n    b(&n);\n    printf("%d %d\\n", m, n);\n    return 0;\n}', output: '5 0\n', options: ['5 0', '0 0', '5 5']),
+    ]),
+    LessonCard(title: 'Two results at once', blocks: [
+      TextBlock('A function can only return one value. For more results, addresses are used:'),
+      RunnableBlock('#include <stdio.h>\n\nvoid divide(int a, int b, int *quot, int *rem) {\n    *quot = a / b;\n    *rem = a % b;\n}\n\nint main() {\n    int q, r;\n    divide(17, 5, &q, &r);\n    printf("Quotient: %d, Remainder: %d\\n", q, r);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'If you forget &', blocks: [
+      TextBlock('This program doesn\'t compile. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nvoid reset(int *p) {\n    *p = 0;\n}\n\nint main() {\n    int x = 9;\n    reset(x);\n    printf("%d\\n", x);\n    return 0;\n}', bugLine: 9, explanation: '`reset` expects an address, but the value of `x` (9) is passed. It should be `reset(&x);`.', lineHints: {4: 'The function is right: it writes 0 where it points.'}),
+    ]),
+    LessonCard(title: 'The & in scanf', blocks: [
+      QuizBlock(question: 'Why is there a `&` in the line `scanf("%d", &age);`?', options: [QuizOption(text: '`scanf` takes the address so it can write the value it reads into `age`.', correct: true, why: 'Yes: you give the box\'s address, not its value; `scanf` writes to that address.'), QuizOption(text: '`&` turns the text into a number.', correct: false, why: '`%d` does the converting; `&` only gives the address.'), QuizOption(text: 'It\'s decoration; it works without it.', correct: false, why: 'Without it, `scanf` takes a value for an address and the program can crash.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make the `reset` function set the value `p` points to to 0. The output should be 0.', code: '#include <stdio.h>\n\nvoid reset(int *p) {\n    p = 0;\n}\n\nint main() {\n    int x = 42;\n    reset(&x);\n    printf("%d\\n", x);\n    return 0;\n}', expectedOutput: '0\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- For a function to change the original variable, pass its address (`&x`).\n- In the function, `*p = ...` writes to the place pointed to; `p = ...` only changes the pointer\'s own copy.\n- For several results, you can use several pointer parameters.'),
+    ]),
+  ]),
+  'ch5-t4': Lesson(cards: [
+    LessonCard(title: 'The stack and the heap', blocks: [
+      TextBlock('So far, your variables have lived on the **stack**: they\'re removed when their function ends, and their sizes are known in advance.\n\n`malloc`, on the other hand, sets aside as much [[memory]] as you ask for on the **heap** while the program runs, and returns its address. When you\'re done, you give it back with `free`. Both are in `<stdlib.h>`.'),
+      SimplerBlock('The stack is like the drawers in your desk: ready to use, but there\'s a fixed number of them. The heap is like borrowing as many boxes as you want from a storeroom; when you\'re done, you have to take them back.'),
+    ]),
+    LessonCard(title: 'malloc and free', blocks: [
+      TextBlock('`malloc` sets aside a block on the heap; `p` points to it. Watch what happens after `free`.'),
+      TraceBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(3 * sizeof(int));\n    p[0] = 10;\n    p[1] = 20;\n    p[2] = 30;\n    printf("%d\\n", p[0] + p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}', steps: [TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['?', '?', '?'])], note: '`malloc` set aside room for 3 `int`s (12 bytes) on the heap and returned its address. What\'s inside is still unknown.'), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '?', '?'])], note: '`p[0]`: the block\'s first box.'), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '?'])]), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'])]), TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'])], out: '40\n'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: '#1')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'], freed: true)], note: '`free`: the block was given back. But `p` still holds the old address: using it is dangerous!'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'int *', size: 8, points: 'NULL')])], heap: [MemBox(name: '#1', addr: '0x80', type: 'int[3]', size: 4, cells: ['10', '20', '30'], freed: true)], note: '`p = NULL`: now it points nowhere. Safe.')]),
+    ]),
+    LessonCard(title: 'You choose the size', blocks: [
+      TextBlock('The real power of `malloc`: the size can be decided while the program runs. If `malloc` can\'t find room, it returns `NULL`; checking for it is a good habit.'),
+      RunnableBlock('#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 5;\n    int *squares = malloc(n * sizeof(int));\n    if (squares == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        squares[i] = i * i;\n    }\n    for (int i = 0; i < n; i++) {\n        printf("%d ", squares[i]);\n    }\n    printf("\\n");\n    free(squares);\n    return 0;\n}'),
+      TextBlock('Change `n` and run it again.'),
+    ]),
+    LessonCard(title: 'Two pointers, one block', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 7;\n    int *q = p;\n    *q = 9;\n    printf("%d\\n", *p);\n    free(p);\n    return 0;\n}', output: '9\n', options: ['7', '9', '0']),
+      SimplerBlock('`q = p` doesn\'t set aside a new block: the two pointers point to the same box.'),
+    ]),
+    LessonCard(title: 'Memory that\'s given back', blocks: [
+      QuizBlock(question: 'When is memory set aside with `malloc` given back?', options: [QuizOption(text: 'When you call `free` (or when the program ends)', correct: true, why: 'Yes: unlike variables on the stack, it isn\'t removed by itself.'), QuizOption(text: 'When the function that set it aside ends', correct: false, why: 'A block on the heap lives on after the function ends; that\'s why it can be returned from a function.'), QuizOption(text: 'Right on the next line', correct: false, why: 'No; it\'s yours until you call `free`.')]),
+    ]),
+    LessonCard(title: 'Using it after giving it back', blocks: [
+      TextBlock('There\'s a problem on the last line of this program. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 5;\n    free(p);\n    printf("%d\\n", *p);\n    return 0;\n}', bugLine: 8, explanation: 'After `free(p)` the block isn\'t yours any more. Reading `*p` is undefined behavior: sometimes it seems to work, sometimes it crashes. Use the value before `free`.', lineHints: {7: '`free` is right; the problem is touching the block after it.'}),
+    ]),
+    LessonCard(title: 'Finish the malloc', blocks: [
+      TextBlock('Fill in the gaps. When it\'s right, the program prints 9.'),
+      FillGapBlock(code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * ___(int));\n    for (int i = 0; i < 4; i++) {\n        d[i] = i * i;\n    }\n    printf("%d\\n", d[3]);\n    ___(d);\n    return 0;\n}', answers: [['sizeof'], ['free']], hints: ['The operator that tells you how many bytes an `int` is.', 'Give the block back when you\'re done.']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Set aside a 4-element array on the heap, write 1, 2, 3, 4 into it and print their total. The output should be 10.', code: '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n        d[i] = i + 1;\n        total += 1;\n    }\n    printf("%d\\n", total);\n    free(d);\n    return 0;\n}', expectedOutput: '10\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `malloc(bytes)` sets aside room on the heap and returns its address; `NULL` if it can\'t.\n- For the size, write `n * sizeof(type)`.\n- When you\'re done, `free(p);`, then `p = NULL;`.\n- Don\'t touch the block after `free`.'),
+      ReflectBlock('Explain the difference between the stack and the heap in your own words. When do you need `malloc`?'),
+    ]),
+  ]),
+  'ch5-t5': Lesson(practice: ['22', '24', '23'], cards: [
+    LessonCard(title: 'Thinking in pointers', blocks: [
+      TextBlock('When working with pointers, ask two questions: **what** does the pointer point to, and **when** does it move on? In this lesson you\'ll use both together.'),
+    ]),
+    LessonCard(title: 'Vowels', refreshes: ['24'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    char s[] = "programming";\n    int vowels = 0;\n    for (char *p = s; *p != \'\\0\'; p++) {\n        if (*p == \'a\' || *p == \'e\' || *p == \'i\' || *p == \'o\' || *p == \'u\') {\n            vowels++;\n        }\n    }\n    printf("%d\\n", vowels);\n    return 0;\n}'),
+      TextBlock('The `for` loop\'s variable is a pointer: it moves one letter on each round.'),
+    ]),
+    LessonCard(title: '*p++', blocks: [
+      TextBlock('`*p++` uses `*p` first and **then** moves `p` on. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    int a[3] = {5, 6, 7};\n    int *p = a;\n    printf("%d\\n", *p++);\n    printf("%d\\n", *p);\n    return 0;\n}', output: '5\n6\n', options: ['5\n6', '6\n6', '5\n5']),
+    ]),
+    LessonCard(title: 'Up to 0', blocks: [
+      TextBlock('Build the program that prints the numbers in the array until it sees 0. One line doesn\'t belong in this program.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'int main() {', '    int a[4] = {3, 6, 9, 0};', '    int *p = a;', '    while (*p != 0) {', '        printf("%d\\n", *p);', '        p++;', '    }', '    return 0;', '}'], distractors: ['        (*p)++;'], indent: true),
+    ]),
+    LessonCard(title: 'A pointer that doesn\'t move', refreshes: ['22'], blocks: [
+      TextBlock('This program should print "cat", but it keeps printing the same letter and never stops. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    char s[] = "cat";\n    char *p = s;\n    while (*p != \'\\0\') {\n        printf("%c", *p);\n    }\n    printf("\\n");\n    return 0;\n}', bugLine: 7, explanation: '`p` never moves on: it always points to \'c\', so the condition is always true. A `p++;` is needed after this line.', lineHints: {6: 'The condition is right: loop until `\'\\0\'` comes.'}),
+    ]),
+    LessonCard(title: 'Try it yourself', refreshes: ['23'], blocks: [
+      ChallengeBlock(goal: 'Move through the array with `p` and find the largest element. The output should be 11.', code: '#include <stdio.h>\n\nint main() {\n    int a[4] = {4, 11, 7, 2};\n    int *p = a;\n    int largest = *p;\n    printf("%d\\n", largest);\n    return 0;\n}', expectedOutput: '11\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- With a `char *` you can go through a string up to `\'\\0\'`.\n- `*p++`: value first, then move on. `(*p)++`: increases the value; `p` stays where it is.\n- Don\'t forget to move the pointer on in a loop.'),
+      ReflectBlock('Explain the difference between `*p++` and `(*p)++` with an example.'),
+    ]),
+  ]),
+  'ch6-t1': Lesson(practice: ['26', '27'], cards: [
+    LessonCard(title: 'Keeping different types together', blocks: [
+      TextBlock('A [[struct]] gathers related values of different types under one name:\n\n```c\nstruct student {\n    char name[20];\n    int age;\n    double average;\n};\n```\n\nThis defines a new type. You reach the fields with a dot: `s.age`.'),
+      SimplerBlock('A struct is like an ID card: the name, the age and the photo are different kinds of information, but they\'re all on the same card.'),
+    ]),
+    LessonCard(title: 'Your first struct', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nstruct student {\n    char name[20];\n    int age;\n    double average;\n};\n\nint main() {\n    struct student s = {"Deniz", 19, 3.4};\n    printf("%s, %d years old, average %.1f\\n", s.name, s.age, s.average);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'A struct in memory', refreshes: ['26'], blocks: [
+      TextBlock('A struct variable is a single box that carries its fields inside it.'),
+      TraceBlock(code: '#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point p = {3, 4};\n    p.x = 7;\n    printf("%d %d\\n", p.x, p.y);\n    return 0;\n}', steps: [TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '3', 'y': '4'})])], note: '`p` was created together with its two fields: `x` is 3, `y` is 4.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '7', 'y': '4'})])], note: '`p.x = 7`: only the `x` field changed.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'p', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '7', 'y': '4'})])], out: '7 4\n')]),
+    ]),
+    LessonCard(title: 'Where the fields go', blocks: [
+      TextBlock('The compiler puts each field at an address its type likes; **gaps** (padding) can be left in between. Change the order of the fields and watch how `sizeof` changes.'),
+      StructLayoutBlock(name: 'record', fields: [StructField('char', 'letter'), StructField('int', 'age'), StructField('char', 'group')]),
+    ]),
+    LessonCard(title: 'A struct is copied', blocks: [
+      TextBlock('When you assign one struct to another, all of its fields are copied. What does this program print?'),
+      PredictBlock(code: '#include <stdio.h>\n\nstruct counter {\n    int n;\n};\n\nint main() {\n    struct counter a = {5};\n    struct counter b = a;\n    b.n = 9;\n    printf("%d %d\\n", a.n, b.n);\n    return 0;\n}', output: '5 9\n', options: ['5 9', '9 9', '5 5']),
+    ]),
+    LessonCard(title: 'The semicolon', blocks: [
+      TextBlock('This program doesn\'t compile. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nstruct book {\n    int pages;\n}\n\nint main() {\n    struct book k = {320};\n    printf("%d\\n", k.pages);\n    return 0;\n}', bugLine: 5, explanation: 'A struct definition ends with `};`: you need a semicolon after the closing curly brace.', lineHints: {8: 'The variable is declared correctly.'}),
+    ]),
+    LessonCard(title: 'Use the struct', blocks: [
+      TextBlock('Fill in the gaps. When it\'s right, the program prints 320.'),
+      FillGapBlock(code: '#include <stdio.h>\n\nstruct book {\n    int pages;\n    int year;\n};\n\nint main() {\n    ___ book k = {320, 2020};\n    printf("%d\\n", k.___);\n    return 0;\n}', answers: [['struct'], ['pages']], hints: ['The struct type\'s name is two words.', 'Which field holds 320?']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Print the area of the rectangle (`width` × `height`). The output should be 20.', code: '#include <stdio.h>\n\nstruct rect {\n    int width;\n    int height;\n};\n\nint main() {\n    struct rect d = {4, 5};\n    printf("%d\\n", d.width + d.height);\n    return 0;\n}', expectedOutput: '20\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `struct name { fields };` defines a new type; there\'s a `;` at the end.\n- `struct name variable = {...};` and `variable.field`.\n- Assignment copies all the fields.\n- There can be gaps between fields; `sizeof` can be bigger than the sum.'),
+    ]),
+  ]),
+  'ch6-t2': Lesson(practice: ['28'], cards: [
+    LessonCard(title: 'A pointer to a struct', blocks: [
+      TextBlock('You can keep a struct\'s address in a pointer: `struct point *p = &a;`\n\nTo reach the fields through a pointer, you use `->`: `p->x` is short for `(*p).x`.'),
+    ]),
+    LessonCard(title: 'A field through an arrow', blocks: [
+      TraceBlock(code: '#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {1, 2};\n    struct point *p = &a;\n    p->y = 10;\n    printf("%d %d\\n", a.x, a.y);\n    return 0;\n}', steps: [TraceStep(line: 9, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '1', 'y': '2'})])]), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '1', 'y': '2'}), MemBox(name: 'p', addr: '0x18', type: 'struct point *', size: 8, points: 'a')])], note: '`p` holds the address of `a`.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '1', 'y': '10'}), MemBox(name: 'p', addr: '0x18', type: 'struct point *', size: 8, points: 'a')])], note: '`p->y = 10`: the `y` field of the struct `p` points to changed.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct point', size: 8, fields: {'x': '1', 'y': '10'}), MemBox(name: 'p', addr: '0x18', type: 'struct point *', size: 8, points: 'a')])], out: '1 10\n')]),
+    ]),
+    LessonCard(title: 'Two points', refreshes: ['28'], blocks: [
+      TextBlock('The x and y differences of two points are the basis of the distance between them. This program works out the **square** of the distance:'),
+      RunnableBlock('#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint distSquared(struct point *a, struct point *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct point p = {1, 1};\n    struct point q = {7, 9};\n    printf("%d\\n", distSquared(&p, &q));\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Two ways to write it', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {3, 4};\n    struct point *p = &a;\n    printf("%d\\n", (*p).x + p->y);\n    return 0;\n}', output: '7\n', options: ['7', '3', '34']),
+    ]),
+    LessonCard(title: 'Why the parentheses?', blocks: [
+      QuizBlock(question: 'Why doesn\'t `*p.x` work?', options: [QuizOption(text: '`.` is applied first: it becomes `*(p.x)`, but `p` isn\'t a struct, it\'s a pointer.', correct: true, why: 'Yes: `.` has higher precedence than `*`. That\'s why you write `(*p).x`, or simply `p->x`.'), QuizOption(text: '`*` can never be used with structs.', correct: false, why: 'It can: `(*p).x` is valid.'), QuizOption(text: 'It works; it\'s the same as `p->x`.', correct: false, why: 'Without the parentheses the meaning changes and it doesn\'t compile.')]),
+    ]),
+    LessonCard(title: 'A struct on the heap', blocks: [
+      TextBlock('You can set aside room for a struct with `malloc` too:'),
+      RunnableBlock('#include <stdio.h>\n#include <stdlib.h>\n\nstruct product {\n    int stock;\n    double price;\n};\n\nint main() {\n    struct product *u = malloc(sizeof(struct product));\n    if (u == NULL) {\n        return 1;\n    }\n    u->stock = 12;\n    u->price = 4.5;\n    printf("%d items, total %.2f\\n", u->stock, u->stock * u->price);\n    free(u);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Through `p`, move the point by 2 in x and 3 in y. The output should be "5 7".', code: '#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {3, 4};\n    struct point *p = &a;\n    printf("%d %d\\n", a.x, a.y);\n    return 0;\n}', expectedOutput: '5 7\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `struct type *p = &variable;`\n- `p->field` and `(*p).field` are the same.\n- `*p.field` is wrong: `.` is applied first.\n- A struct on the heap: `malloc(sizeof(struct type))`, then `free`.'),
+    ]),
+  ]),
+  'ch6-t3': Lesson(cards: [
+    LessonCard(title: 'A copy or an address', blocks: [
+      TextBlock('If you pass a struct straight to a function, a **copy** is passed; the function can\'t change the original. If you pass its address, it can. For big structs, passing the address is also faster than copying.'),
+    ]),
+    LessonCard(title: 'Two functions, two results', blocks: [
+      TextBlock('`deposit` puts money into a copy, `depositReal` into the real account. Follow it step by step.'),
+      TraceBlock(code: '#include <stdio.h>\n\nstruct account {\n    int balance;\n};\n\nvoid deposit(struct account h) {\n    h.balance += 50;\n}\n\nvoid depositReal(struct account *h) {\n    h->balance += 50;\n}\n\nint main() {\n    struct account a = {100};\n    deposit(a);\n    depositReal(&a);\n    printf("%d\\n", a.balance);\n    return 0;\n}', steps: [TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct account', size: 4, fields: {'balance': '100'})])]), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct account', size: 4, fields: {'balance': '100'})]), TraceFrame(fn: 'deposit', vars: {}, boxes: [MemBox(name: 'h', addr: '0x40', type: 'struct account', size: 4, fields: {'balance': '150'})])], note: '`h` is a copy of `a`; 50 was added to the copy. `a` is still 100.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct account', size: 4, fields: {'balance': '150'})]), TraceFrame(fn: 'depositReal', vars: {}, boxes: [MemBox(name: 'h', addr: '0x40', type: 'struct account *', size: 8, points: 'a')])], note: 'This time `h` holds the address of `a`: 50 was added to the real account.'), TraceStep(line: 19, frames: [TraceFrame(fn: 'main', vars: {}, boxes: [MemBox(name: 'a', addr: '0x10', type: 'struct account', size: 4, fields: {'balance': '150'})])], out: '150\n')]),
+    ]),
+    LessonCard(title: 'Returning a struct', blocks: [
+      TextBlock('A function can return a struct too:'),
+      RunnableBlock('#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nstruct point middle(struct point a, struct point b) {\n    struct point m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct point p = {0, 0};\n    struct point q = {8, 6};\n    struct point m = middle(p, q);\n    printf("(%d, %d)\\n", m.x, m.y);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Which one changed?', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nstruct s {\n    int n;\n};\n\nvoid f(struct s x) {\n    x.n = 0;\n}\n\nvoid g(struct s *x) {\n    x->n = 0;\n}\n\nint main() {\n    struct s a = {4}, b = {4};\n    f(a);\n    g(&b);\n    printf("%d %d\\n", a.n, b.n);\n    return 0;\n}', output: '4 0\n', options: ['4 0', '0 0', '4 4']),
+    ]),
+    LessonCard(title: 'Print the point', blocks: [
+      TextBlock('Build the function that takes a point through a pointer and prints it, and the `main` that uses it.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'struct point {', '    int x;', '    int y;', '};', 'void show(struct point *p) {', '    printf("(%d, %d)\\n", p->x, p->y);', '}', 'int main() {', '    struct point a = {2, 5};', '    show(&a);', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Why an address?', blocks: [
+      QuizBlock(question: 'Why is it a good idea to pass the address of a big struct with 100 fields to a function that only reads it?', options: [QuizOption(text: 'Only an address is passed instead of copying every field; it\'s faster.', correct: true, why: 'Yes. If it won\'t change it, you can say so clearly by writing `const struct type *p`.'), QuizOption(text: 'There\'s no other way to pass a struct to a function.', correct: false, why: 'There is; it\'s passed as a copy.'), QuizOption(text: 'Passing the address makes the struct smaller.', correct: false, why: 'The struct stays the same; it just isn\'t copied.')]),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Make `enlarge` double the rectangle\'s width and height. The output should be "8 10".', code: '#include <stdio.h>\n\nstruct rect {\n    int width;\n    int height;\n};\n\nvoid enlarge(struct rect d) {\n    d.width = d.width * 2;\n    d.height = d.height * 2;\n}\n\nint main() {\n    struct rect r = {4, 5};\n    enlarge(r);\n    printf("%d %d\\n", r.width, r.height);\n    return 0;\n}', expectedOutput: '8 10\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Passing a struct directly: a copy is passed and the original doesn\'t change.\n- Passing its address (`&a`, `struct type *p`): the function can change the original.\n- Functions can return structs.'),
+    ]),
+  ]),
+  'ch6-t4': Lesson(cards: [
+    LessonCard(title: 'Fields that share the same place', blocks: [
+      TextBlock('A `union` looks like a struct, but all its fields share **the same memory**. Its size is that of its largest field, and only one field means anything at a time: the one you wrote last.\n\n```c\nunion box {\n    int i;\n    double d;\n};\n```'),
+      SimplerBlock('Think of a locker with room for one thing: you can put a coat or an umbrella in it, but not both.'),
+    ]),
+    LessonCard(title: 'Compare the sizes', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf("struct: %zu bytes\\n", sizeof(struct s));\n    printf("union: %zu bytes\\n", sizeof(union u));\n    return 0;\n}'),
+      TextBlock('A `struct` keeps both fields side by side; a `union` only takes as much room as its largest field.'),
+    ]),
+    LessonCard(title: 'The last one written wins', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nunion box {\n    int i;\n    double d;\n};\n\nint main() {\n    union box k;\n    k.i = 3;\n    k.d = 2.5;\n    printf("%.1f\\n", k.d);\n    return 0;\n}', output: '2.5\n', options: ['3', '2.5', '5.5']),
+      TextBlock('When `k.d = 2.5` was written, it overwrote the 3 in `k.i`. Now `k.i` holds a meaningless value.'),
+    ]),
+    LessonCard(title: 'How many bytes?', blocks: [
+      QuizBlock(question: 'How many bytes does `union { char c; int i; double d; }` take?', options: [QuizOption(text: 'As many as the largest field: 8', correct: true, why: 'Yes: the fields share the same place; the largest is the `double` (8 bytes).'), QuizOption(text: 'All of them added up: 13', correct: false, why: 'Adding up would apply to a `struct` (even bigger, with the gaps).'), QuizOption(text: 'As many as the smallest: 1', correct: false, why: 'The largest field has to fit.')]),
+    ]),
+    LessonCard(title: 'A tagged union', blocks: [
+      TextBlock('To remember which field is valid, a union is usually used together with a **tag**:'),
+      RunnableBlock('#include <stdio.h>\n\nstruct value {\n    char kind;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid show(struct value x) {\n    if (x.kind == \'i\') {\n        printf("%d\\n", x.v.i);\n    } else {\n        printf("%.2f\\n", x.v.d);\n    }\n}\n\nint main() {\n    struct value a = {\'i\', {.i = 42}};\n    struct value b = {\'d\', {.d = 3.75}};\n    show(a);\n    show(b);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'The wrong field', blocks: [
+      TextBlock('This program prints a meaningless number. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nunion box {\n    int i;\n    double d;\n};\n\nint main() {\n    union box k;\n    k.d = 1.5;\n    printf("%d\\n", k.i);\n    return 0;\n}', bugLine: 11, explanation: 'The last write was to `d`; `i` reads the same bytes as if they were a whole number and gives a meaningless value. It should be `printf("%.1f\\n", k.d);`.', lineHints: {10: 'Writing to `d` is right; the problem is which field is read afterwards.'}),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'When `kind` is \'d\', print the `d` field with two decimal places. The output should be 2.50.', code: '#include <stdio.h>\n\nint main() {\n    char kind = \'d\';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (kind == \'i\') {\n        printf("%d\\n", v.i);\n    }\n    return 0;\n}', expectedOutput: '2.50\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- A `union`\'s fields share the same memory; its size is that of the largest field.\n- Only the field written last means anything.\n- Keep track of which field is valid with a tag (`kind`).'),
+    ]),
+  ]),
+  'ch6-t5': Lesson(practice: ['26', '27', '28'], cards: [
+    LessonCard(title: 'Arrays of structs', blocks: [
+      TextBlock('The students in a class, the products in a shop… You keep many records of the same kind in an **array of structs**: `s[i].score` is the score of record `i`.'),
+    ]),
+    LessonCard(title: 'The class average', refreshes: ['27'], blocks: [
+      RunnableBlock('#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[3] = {{"Ece", 70}, {"Can", 90}, {"Ada", 80}};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        printf("%s: %d\\n", s[i].name, s[i].score);\n        total += s[i].score;\n    }\n    printf("Average: %.1f\\n", total / 3.0);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Find the best', blocks: [
+      TextBlock('We keep the **index** of the best so far and compare every record with it.'),
+      TraceBlock(code: '#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[3] = {{"Ece", 70}, {"Can", 90}, {"Ada", 80}};\n    int best = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].score > s[best].score) {\n            best = i;\n        }\n    }\n    printf("%s\\n", s[best].name);\n    return 0;\n}', steps: [TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'best': '0'})], note: 'For now, the best is record 0: Ece (70).'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'best': '0', 'i': '1'})]), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'best': '0', 'i': '1'})], note: 'Can\'s 90 > Ece\'s 70: true.'), TraceStep(line: 13, frames: [TraceFrame(fn: 'main', vars: {'best': '1', 'i': '1'})]), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'best': '1', 'i': '2'})]), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'best': '1', 'i': '2'})], note: 'Ada\'s 80 > Can\'s 90: false.'), TraceStep(line: 16, frames: [TraceFrame(fn: 'main', vars: {'best': '1'})], out: 'Can\n')]),
+    ]),
+    LessonCard(title: 'Reorder the fields', blocks: [
+      TextBlock('Ordering a record\'s fields from largest to smallest reduces the gaps. Try it: how low does `sizeof` go?'),
+      StructLayoutBlock(name: 'record', fields: [StructField('char', 'letter'), StructField('double', 'average'), StructField('char', 'group'), StructField('int', 'age')]),
+    ]),
+    LessonCard(title: 'The first letter', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[2] = {{"Ece", 70}, {"Can", 90}};\n    printf("%c %d\\n", s[1].name[0], s[0].score);\n    return 0;\n}', output: 'C 70\n', options: ['C 70', 'E 90', 'Can 70']),
+    ]),
+    LessonCard(title: 'Print the products', refreshes: ['26'], blocks: [
+      TextBlock('Build the program that prints the products in an array of structs.'),
+      ParsonsBlock(lines: ['#include <stdio.h>', 'struct product {', '    char name[10];', '    int price;', '};', 'int main() {', '    struct product u[2] = {{"Pen", 5}, {"Notebook", 12}};', '    for (int i = 0; i < 2; i++) {', '        printf("%s: %d\\n", u[i].name, u[i].price);', '    }', '    return 0;', '}'], indent: true),
+    ]),
+    LessonCard(title: 'Try it yourself', refreshes: ['28'], blocks: [
+      ChallengeBlock(goal: 'Print the total price of the products. The output should be 17.', code: '#include <stdio.h>\n\nstruct product {\n    char name[10];\n    int price;\n};\n\nint main() {\n    struct product u[2] = {{"Pen", 5}, {"Notebook", 12}};\n    int total = 0;\n    for (int i = 0; i < 2; i++) {\n        total++;\n    }\n    printf("%d\\n", total);\n    return 0;\n}', expectedOutput: '17\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- An array of structs: `struct type name[n]`, element `name[i].field`.\n- For searches like "the best", keeping the index rather than the value is useful.\n- Ordering the fields from largest to smallest reduces the gaps.'),
+    ]),
+  ]),
+  'ch6-t6': Lesson(practice: ['29', '30'], cards: [
+    LessonCard(title: 'Files', blocks: [
+      TextBlock('When a program ends, its variables are gone; for something that lasts, you write to a [[file]].\n\n- `FILE *f = fopen("name.txt", "w");` opens it. Modes: `"w"` write (empties it, or creates it if it doesn\'t exist), `"r"` read, `"a"` append to the end.\n- `fprintf(f, ...)` writes; `fscanf(f, ...)` or `fgets` reads.\n- `fclose(f);` closes it.\n\nIf it can\'t be opened, `fopen` returns `NULL`.'),
+    ]),
+    LessonCard(title: 'Write, then read', refreshes: ['29'], blocks: [
+      TextBlock('The file pane shows what\'s in the file as the program goes on.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("grades.txt", "w");\n    fprintf(f, "Ali 85\\n");\n    fprintf(f, "Ece 92\\n");\n    fclose(f);\n    f = fopen("grades.txt", "r");\n    char name[10];\n    int score;\n    fscanf(f, "%s %d", name, &score);\n    printf("%s: %d\\n", name, score);\n    fclose(f);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (w)'})], files: {'grades.txt': ''}, note: '`"w"`: the file was opened empty (or created if it didn\'t exist).'), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (w)'})], files: {'grades.txt': 'Ali 85\n'}), TraceStep(line: 6, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (w)'})], files: {'grades.txt': 'Ali 85\nEce 92\n'}), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (w)'})], files: {'grades.txt': 'Ali 85\nEce 92\n'}, note: '`fclose`: what was written is saved.'), TraceStep(line: 8, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (r)'})], files: {'grades.txt': 'Ali 85\nEce 92\n'}, note: 'Now it\'s opened for reading; reading starts at the beginning of the file.'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (r)', 'name': '"Ali"', 'score': '85'})], files: {'grades.txt': 'Ali 85\nEce 92\n'}, note: '`fscanf` read a word and a number: the first line.'), TraceStep(line: 12, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (r)', 'name': '"Ali"', 'score': '85'})], files: {'grades.txt': 'Ali 85\nEce 92\n'}, out: 'Ali: 85\n'), TraceStep(line: 13, frames: [TraceFrame(fn: 'main', vars: {'f': 'grades.txt (r)', 'name': '"Ali"', 'score': '85'})], files: {'grades.txt': 'Ali 85\nEce 92\n'})]),
+    ]),
+    LessonCard(title: 'Append to the end', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("diary.txt", "w");\n    fprintf(f, "Monday: 2 hours\\n");\n    fclose(f);\n\n    f = fopen("diary.txt", "a");\n    fprintf(f, "Tuesday: 1 hour\\n");\n    fclose(f);\n\n    f = fopen("diary.txt", "r");\n    char line[50];\n    while (fgets(line, 50, f) != NULL) {\n        printf("%s", line);\n    }\n    fclose(f);\n    return 0;\n}'),
+      TextBlock('Write `"w"` instead of `"a"` and run it: the Monday line disappears.'),
+    ]),
+    LessonCard(title: 'w again', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("a.txt", "w");\n    fprintf(f, "one\\n");\n    fclose(f);\n    f = fopen("a.txt", "w");\n    fprintf(f, "two\\n");\n    fclose(f);\n    f = fopen("a.txt", "r");\n    char s[10];\n    fgets(s, 10, f);\n    printf("%s", s);\n    fclose(f);\n    return 0;\n}', output: 'two\n', options: ['one', 'two', 'one\ntwo']),
+    ]),
+    LessonCard(title: 'Which mode?', blocks: [
+      QuizBlock(question: 'You want to add a new line to the end of a log file without deleting the old ones. Which mode?', options: [QuizOption(text: '`"a"`', correct: true, why: 'Yes: "append", that is, add to the end.'), QuizOption(text: '`"w"`', correct: false, why: '`"w"` empties the file when it opens it.'), QuizOption(text: '`"r"`', correct: false, why: '`"r"` only reads; you can\'t write.')]),
+    ]),
+    LessonCard(title: 'A file that isn\'t there', refreshes: ['30'], blocks: [
+      TextBlock('If there\'s no file called `missing.txt`, this program crashes. Find the wrong line.'),
+      SpotBugBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("missing.txt", "r");\n    char s[20];\n    fgets(s, 20, f);\n    printf("%s", s);\n    fclose(f);\n    return 0;\n}', bugLine: 6, explanation: 'If the file can\'t be opened, `f` is `NULL` and `fgets` tries to read from a file that doesn\'t exist. Check first with `if (f == NULL) { ... }`.', lineHints: {4: '`fopen` is right, but it can fail. When do you check the result?'}),
+    ]),
+    LessonCard(title: 'Open and close', blocks: [
+      TextBlock('Fill in the gaps. When it\'s right, the program prints "Written".'),
+      FillGapBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("numbers.txt", "___");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, "%d\\n", i);\n    }\n    ___(f);\n    printf("Written\\n");\n    return 0;\n}', answers: [['w'], ['fclose']], hints: ['You\'re opening it to write.', 'Close the file when you\'re done.']),
+    ]),
+    LessonCard(title: 'Try it yourself', blocks: [
+      ChallengeBlock(goal: 'Read the three numbers written to the file and print their total. The output should be 6.', code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("s.txt", "w");\n    fprintf(f, "1 2 3\\n");\n    fclose(f);\n    f = fopen("s.txt", "r");\n    int x, total = 0;\n    fscanf(f, "%d", &x);\n    total += x;\n    fclose(f);\n    printf("%d\\n", total);\n    return 0;\n}', expectedOutput: '6\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- `fopen(name, mode)` → `FILE *`; `NULL` if it fails.\n- `"w"` empties and writes, `"a"` appends to the end, `"r"` reads.\n- `fprintf` writes; `fscanf` and `fgets` read.\n- Every `fopen` should have an `fclose`.'),
+    ]),
+  ]),
+  'ch6-t7': Lesson(practice: ['30', '29'], cards: [
+    LessonCard(title: 'Reading a file to the end', blocks: [
+      TextBlock('You often don\'t know how many lines a file has. Two common patterns:\n\n- `while (fgets(line, size, f) != NULL)`: line by line; `NULL` when the file ends.\n- `while (fscanf(f, "%d", &x) == 1)`: `fscanf` returns how many items it could read; when the file ends, that isn\'t 1.'),
+    ]),
+    LessonCard(title: 'Find the average', blocks: [
+      RunnableBlock('#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("scores.txt", "w");\n    fprintf(f, "70 85 90 60\\n");\n    fclose(f);\n\n    f = fopen("scores.txt", "r");\n    int x, total = 0, count = 0;\n    while (fscanf(f, "%d", &x) == 1) {\n        total += x;\n        count++;\n    }\n    fclose(f);\n    printf("%d scores, average %.2f\\n", count, (double)total / count);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Count the lines', refreshes: ['30'], blocks: [
+      TextBlock('`fgets` reads one line each round; when the file ends, it returns `NULL`.'),
+      TraceBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("list.txt", "w");\n    fprintf(f, "apple\\narmut\\n");\n    fclose(f);\n    f = fopen("list.txt", "r");\n    char line[20];\n    int n = 0;\n    while (fgets(line, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf("%d lines\\n", n);\n    return 0;\n}', steps: [TraceStep(line: 4, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (w)'})], files: {'list.txt': ''}), TraceStep(line: 5, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (w)'})], files: {'list.txt': 'apple\npear\n'}), TraceStep(line: 7, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)'})], files: {'list.txt': 'apple\npear\n'}, note: 'It was opened again for reading.'), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)', 'line': '"apple"', 'n': '0'})], files: {'list.txt': 'apple\npear\n'}, note: '`fgets` read the first line (with the line break at its end).'), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)', 'line': '"apple"', 'n': '1'})], files: {'list.txt': 'apple\npear\n'}), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)', 'line': '"pear"', 'n': '1'})], files: {'list.txt': 'apple\npear\n'}), TraceStep(line: 11, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)', 'line': '"pear"', 'n': '2'})], files: {'list.txt': 'apple\npear\n'}), TraceStep(line: 10, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)', 'line': '"pear"', 'n': '2'})], files: {'list.txt': 'apple\npear\n'}, note: 'No lines left to read: `fgets` returned `NULL` and the loop ended.'), TraceStep(line: 14, frames: [TraceFrame(fn: 'main', vars: {'f': 'list.txt (r)', 'line': '"pear"', 'n': '2'})], files: {'list.txt': 'apple\npear\n'}, out: '2 lines\n')]),
+    ]),
+    LessonCard(title: 'w, then a', blocks: [
+      PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("g.txt", "w");\n    fprintf(f, "A\\n");\n    fclose(f);\n    f = fopen("g.txt", "a");\n    fprintf(f, "B\\n");\n    fclose(f);\n    f = fopen("g.txt", "r");\n    char s[5];\n    while (fgets(s, 5, f) != NULL) {\n        printf("%s", s);\n    }\n    fclose(f);\n    return 0;\n}', output: 'A\nB\n', options: ['A\nB', 'B', 'A']),
+    ]),
+    LessonCard(title: 'What does fscanf return?', blocks: [
+      QuizBlock(question: 'What does `fscanf(f, "%d %d", &a, &b)` return if it\'s called at the end of the file?', options: [QuizOption(text: 'Fewer than the number of items it should read (`EOF` when the file has ended)', correct: true, why: 'Yes: on a successful read it returns 2. That\'s why you check `== 2` in the loop.'), QuizOption(text: 'Always 0', correct: false, why: 'On a successful read it returns how many items were read.'), QuizOption(text: 'The total of the numbers it read', correct: false, why: 'It writes the numbers into the variables; what it returns is how many it read.')]),
+    ]),
+    LessonCard(title: 'Saving records', blocks: [
+      TextBlock('Structs and files together: write the records to a file, then read them back.'),
+      RunnableBlock('#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[2] = {{"Ece", 70}, {"Can", 90}};\n    FILE *f = fopen("group.txt", "w");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, "%s %d\\n", s[i].name, s[i].score);\n    }\n    fclose(f);\n\n    f = fopen("group.txt", "r");\n    struct student o;\n    while (fscanf(f, "%s %d", o.name, &o.score) == 2) {\n        printf("%s -> %d\\n", o.name, o.score);\n    }\n    fclose(f);\n    return 0;\n}'),
+    ]),
+    LessonCard(title: 'Try it yourself', refreshes: ['29'], blocks: [
+      ChallengeBlock(goal: 'Print the largest of the numbers in the file. The output should be 9.', code: '#include <stdio.h>\n\nint main() {\n    FILE *f = fopen("n.txt", "w");\n    fprintf(f, "4 9 2\\n");\n    fclose(f);\n    f = fopen("n.txt", "r");\n    int x, largest = 0;\n    while (fscanf(f, "%d", &x) == 1) {\n        largest = x;\n    }\n    fclose(f);\n    printf("%d\\n", largest);\n    return 0;\n}', expectedOutput: '9\n'),
+    ]),
+    LessonCard(title: 'Summary', blocks: [
+      TextBlock('- Line by line: `while (fgets(...) != NULL)`.\n- Value by value: `while (fscanf(...) == items_to_read)`.\n- You can write structs line by line with `fprintf` and read them back with `fscanf`.'),
+      ReflectBlock('Why does it matter that a program can write its data to a file? Give an example from your own life.'),
+    ]),
+  ]),
 };

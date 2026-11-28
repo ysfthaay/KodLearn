@@ -2,7 +2,6 @@
   "chapter": "ch4",
   "topics": {
     "ch4-t1": {
-      "pendingTranslation": true,
       "practice": [
         "16",
         "17"
@@ -198,7 +197,6 @@
       ]
     },
     "ch4-t2": {
-      "pendingTranslation": true,
       "practice": [
         "20"
       ],
@@ -410,7 +408,6 @@
       ]
     },
     "ch4-t3": {
-      "pendingTranslation": true,
       "practice": [
         "18"
       ],
@@ -837,7 +834,6 @@
       ]
     },
     "ch4-t4": {
-      "pendingTranslation": true,
       "practice": [
         "19",
         "16"

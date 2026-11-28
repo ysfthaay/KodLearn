@@ -127,7 +127,16 @@ class _LessonTraceState extends State<LessonTrace> {
                   ),
                 ),
               ),
-              Text(l.traceStepOf(_i + 1, _steps.length), style: TextStyle(fontSize: 12, color: kod.inkMuted)),
+              const SizedBox(width: 8),
+              // Shares the row with the title, so long labels (German) wrap
+              // instead of pushing past the edge on a narrow phone.
+              Flexible(
+                child: Text(
+                  l.traceStepOf(_i + 1, _steps.length),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(fontSize: 12, color: kod.inkMuted),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),

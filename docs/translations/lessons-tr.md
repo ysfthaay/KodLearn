@@ -154,7 +154,7 @@ Sıradaki adım: ilk problemi çözerek kendi `printf` satırını yaz.
 
 ---
 
-## ch1-t2 · C Anahtar Kelimeler ve Tanımlayıcılar — *draft, waiting for review; English and German follow*
+## ch1-t2 · C Anahtar Kelimeler ve Tanımlayıcılar
 
 ### Kart 1: C'nin ayrılmış kelimeleri
 
@@ -273,7 +273,7 @@ Kurallara uyan her isim çalışır, ama iyi bir isim kodu okumayı kolaylaştı
 
 ---
 
-## ch1-t3 · Değişkenler ve Sabitler — *draft, waiting for review; English and German follow*
+## ch1-t3 · Değişkenler ve Sabitler
 
 ### Kart 1: Değişken nedir?
 
@@ -456,7 +456,7 @@ int main() {
 
 ---
 
-## ch1-t4 · C Veri Tipleri — *draft, waiting for review; English and German follow*
+## ch1-t4 · C Veri Tipleri
 
 ### Kart 1: Neden tipler var?
 
@@ -593,7 +593,7 @@ int main() {
 
 ---
 
-## ch1-t5 · C Giriş / Çıkış — *draft, waiting for review; English and German follow*
+## ch1-t5 · C Giriş / Çıkış
 
 ### Kart 1: printf ile yazdırmak
 
@@ -743,7 +743,7 @@ int main() {
 
 ---
 
-## ch1-t6 · C Operatörleri — *draft, waiting for review; English and German follow*
+## ch1-t6 · C Operatörleri
 
 ### Kart 1: Aritmetik operatörler
 
@@ -922,7 +922,7 @@ int main() {
 
 ---
 
-## ch1-t7 · C Programlamaya Giriş Örnekleri — *draft, waiting for review; English and German follow*
+## ch1-t7 · C Programlamaya Giriş Örnekleri
 
 ### Kart 1: Öğrendiklerini birleştir
 
@@ -1079,7 +1079,7 @@ int main() {
 
 ---
 
-## ch2-t1 · C if else — *draft, waiting for review; English and German follow*
+## ch2-t1 · C if else
 
 ### Kart 1: Karar vermek
 
@@ -1238,7 +1238,7 @@ int main() {
 
 ---
 
-## ch2-t2 · C For Döngüsü — *draft, waiting for review; English and German follow*
+## ch2-t2 · C For Döngüsü
 
 ### Kart 1: Tekrar etmek
 
@@ -1390,7 +1390,7 @@ int main() {
 
 ---
 
-## ch2-t3 · C While ve do…While — *draft, waiting for review; English and German follow*
+## ch2-t3 · C While ve do…While
 
 ### Kart 1: Koşul doğru oldukça
 
@@ -1552,7 +1552,7 @@ int main() {
 
 ---
 
-## ch2-t4 · C break ve continue — *draft, waiting for review; English and German follow*
+## ch2-t4 · C break ve continue
 
 ### Kart 1: break: döngüden çık
 
@@ -1704,7 +1704,7 @@ int main() {
 
 ---
 
-## ch2-t5 · C switch … case — *draft, waiting for review; English and German follow*
+## ch2-t5 · C switch … case
 
 ### Kart 1: Birçok seçenek
 
@@ -1871,7 +1871,7 @@ int main() {
 
 ---
 
-## ch2-t6 · C goto — *draft, waiting for review; English and German follow*
+## ch2-t6 · C goto
 
 ### Kart 1: goto nedir?
 
@@ -1971,7 +1971,7 @@ int main() {
 
 ---
 
-## ch2-t7 · Karar Verme Yapıları ve Örnekler — *draft, waiting for review; English and German follow*
+## ch2-t7 · Karar Verme Yapıları ve Örnekler
 
 ### Kart 1: Hepsini birleştir
 
@@ -2104,7 +2104,7 @@ int main() {
 
 ---
 
-## ch3-t1 · C ile Fonksiyonlara Giriş — *draft, waiting for review; English and German follow*
+## ch3-t1 · C ile Fonksiyonlara Giriş
 
 ### Kart 1: Neden fonksiyon?
 
@@ -2237,7 +2237,7 @@ int main() {
 
 ---
 
-## ch3-t2 · C ile Kullanıcı tanımlı fonksiyonlar — *draft, waiting for review; English and German follow*
+## ch3-t2 · C ile Kullanıcı tanımlı fonksiyonlar
 
 ### Kart 1: Bir fonksiyonun parçaları
 
@@ -2396,7 +2396,7 @@ int main() {
 
 ---
 
-## ch3-t3 · C Fonksiyon Türleri — *draft, waiting for review; English and German follow*
+## ch3-t3 · C Fonksiyon Türleri
 
 ### Kart 1: Dört tür
 
@@ -2547,7 +2547,7 @@ int main() {
 
 ---
 
-## ch3-t4 · C Özyineleme — *draft, waiting for review; English and German follow*
+## ch3-t4 · C Özyineleme
 
 ### Kart 1: Kendini çağıran fonksiyon
 
@@ -2708,7 +2708,7 @@ int main() {
 
 ---
 
-## ch3-t5 · C Depolama Sınıfı — *draft, waiting for review; English and German follow*
+## ch3-t5 · C Depolama Sınıfı
 
 ### Kart 1: Değişken nerede yaşar?
 
@@ -2866,7 +2866,7 @@ int main() {
 
 ---
 
-## ch3-t6 · C Fonksiyon Örnekleri — *draft, waiting for review; English and German follow*
+## ch3-t6 · C Fonksiyon Örnekleri
 
 ### Kart 1: Küçük parçalar
 
@@ -3014,7 +3014,7 @@ int main() {
 
 ---
 
-## ch4-t1 · Diziler — *draft, waiting for review; English and German follow*
+## ch4-t1 · Diziler
 
 ### Kart 1: Aynı tipten birçok değer
 
@@ -3176,7 +3176,7 @@ int main() {
 
 ---
 
-## ch4-t2 · Çok Boyutlu Diziler — *draft, waiting for review; English and German follow*
+## ch4-t2 · Çok Boyutlu Diziler
 
 ### Kart 1: Satırlar ve sütunlar
 
@@ -3338,7 +3338,7 @@ int main() {
 
 ---
 
-## ch4-t3 · Diziler ve Fonksiyonlar — *draft, waiting for review; English and German follow*
+## ch4-t3 · Diziler ve Fonksiyonlar
 
 ### Kart 1: Diziyi fonksiyona vermek
 
@@ -3487,7 +3487,7 @@ int main() {
 
 ---
 
-## ch4-t4 · Dizi Örnekleri — *draft, waiting for review; English and German follow*
+## ch4-t4 · Dizi Örnekleri
 
 ### Kart 1: Metin bir karakter dizisidir
 
@@ -3633,7 +3633,7 @@ int main() {
 
 ---
 
-## ch5-t1 · C İşaretçiler (Pointers) — *draft, waiting for review; English and German follow*
+## ch5-t1 · C İşaretçiler (Pointers)
 
 ### Kart 1: Adres tutan değişken
 
@@ -3777,7 +3777,7 @@ int main() {
 
 ---
 
-## ch5-t2 · C İşaretçiler ve Diziler — *draft, waiting for review; English and German follow*
+## ch5-t2 · C İşaretçiler ve Diziler
 
 ### Kart 1: Dizinin adı bir adrestir
 
@@ -3906,7 +3906,7 @@ int main() {
 
 ---
 
-## ch5-t3 · C İşaretçiler ve Fonksiyonlar — *draft, waiting for review; English and German follow*
+## ch5-t3 · C İşaretçiler ve Fonksiyonlar
 
 ### Kart 1: Kopya yerine adres
 
@@ -4057,7 +4057,7 @@ int main() {
 
 ---
 
-## ch5-t4 · C Bellek Ayırma — *draft, waiting for review; English and German follow*
+## ch5-t4 · C Bellek Ayırma
 
 ### Kart 1: Stack ve heap
 
@@ -4236,7 +4236,7 @@ int main() {
 
 ---
 
-## ch5-t5 · C İşaretçi Örnekler — *draft, waiting for review; English and German follow*
+## ch5-t5 · C İşaretçi Örnekler
 
 ### Kart 1: İşaretçilerle düşün
 
@@ -4353,7 +4353,7 @@ int main() {
 
 ---
 
-## ch6-t1 · C Yapılar — *draft, waiting for review; English and German follow*
+## ch6-t1 · C Yapılar
 
 ### Kart 1: Farklı tipleri bir arada tutmak
 
@@ -4522,7 +4522,7 @@ int main() {
 
 ---
 
-## ch6-t2 · C Yapılar ve İşaretçiler — *draft, waiting for review; English and German follow*
+## ch6-t2 · C Yapılar ve İşaretçiler
 
 ### Kart 1: Yapıyı gösteren işaretçi
 
@@ -4673,7 +4673,7 @@ int main() {
 
 ---
 
-## ch6-t3 · C Yapılar ve Fonksiyonlar — *draft, waiting for review; English and German follow*
+## ch6-t3 · C Yapılar ve Fonksiyonlar
 
 ### Kart 1: Kopya ya da adres
 
@@ -4837,7 +4837,7 @@ int main() {
 
 ---
 
-## ch6-t4 · C Unions — *draft, waiting for review; English and German follow*
+## ch6-t4 · C Unions
 
 ### Kart 1: Aynı yeri paylaşan alanlar
 
@@ -5000,7 +5000,7 @@ int main() {
 
 ---
 
-## ch6-t5 · C Yapı (Struct) Örnekleri — *draft, waiting for review; English and German follow*
+## ch6-t5 · C Yapı (Struct) Örnekleri
 
 ### Kart 1: Yapı dizileri
 
@@ -5146,7 +5146,7 @@ int main() {
 
 ---
 
-## ch6-t6 · C Dosya İşleme — *draft, waiting for review; English and German follow*
+## ch6-t6 · C Dosya İşleme
 
 ### Kart 1: Dosyalar
 
@@ -5327,7 +5327,7 @@ int main() {
 
 ---
 
-## ch6-t7 · C Dosya Örnekleri — *draft, waiting for review; English and German follow*
+## ch6-t7 · C Dosya Örnekleri
 
 ### Kart 1: Dosyayı sonuna kadar oku
 

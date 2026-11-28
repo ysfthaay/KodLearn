@@ -2,7 +2,6 @@
   "chapter": "ch3",
   "topics": {
     "ch3-t1": {
-      "pendingTranslation": true,
       "practice": [
         "11",
         "12"
@@ -195,7 +194,6 @@
       ]
     },
     "ch3-t2": {
-      "pendingTranslation": true,
       "practice": [
         "12"
       ],
@@ -385,7 +383,6 @@
       ]
     },
     "ch3-t3": {
-      "pendingTranslation": true,
       "practice": [
         "14"
       ],
@@ -613,7 +610,6 @@
       ]
     },
     "ch3-t4": {
-      "pendingTranslation": true,
       "practice": [
         "11"
       ],
@@ -1035,7 +1031,6 @@
       ]
     },
     "ch3-t5": {
-      "pendingTranslation": true,
       "cards": [
         {
           "title": "Değişken nerede yaşar?",
@@ -1249,7 +1244,6 @@
       ]
     },
     "ch3-t6": {
-      "pendingTranslation": true,
       "practice": [
         "13",
         "15"

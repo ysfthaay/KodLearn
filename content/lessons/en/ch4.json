@@ -1,0 +1,986 @@
+{
+  "chapter": "ch4",
+  "topics": {
+    "ch4-t1": {
+      "cards": [
+        {
+          "title": "Many values of the same type",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An [[array]] keeps values of the same type side by side. You reach each element with an [[index]], and the index starts at **0**:\n\n```c\nint grades[5] = {70, 85, 90, 60, 75};\nprintf(\"%d\\n\", grades[0]);   // 70\nprintf(\"%d\\n\", grades[4]);   // 75\n```\n\nIn an array of 5 elements, the last index is 4."
+            },
+            {
+              "type": "simpler",
+              "text": "An array is like a row of numbered lockers. The first locker is number 0."
+            }
+          ]
+        },
+        {
+          "title": "Print them all",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int grades[5] = {70, 85, 90, 60, 75};\n    for (int i = 0; i < 5; i++) {\n        printf(\"Grade %d: %d\\n\", i, grades[i]);\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "The loop's `i` is used as the array index. Add one more grade (don't forget to change the array size and the loop too)."
+            }
+          ]
+        },
+        {
+          "title": "Side by side in memory",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An array's elements sit one after another in memory. Because an `int` is 4 bytes, each box's [[address]] is 4 more than the one before."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {10, 20, 30};\n    a[1] = 25;\n    printf(\"%d\\n\", a[0] + a[1]);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "10",
+                        "20",
+                        "30"
+                      ]
+                    }
+                  ],
+                  "note": "Three boxes side by side: `a[0]` at 0x20, `a[1]` at 0x24, `a[2]` at 0x28."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "10",
+                        "25",
+                        "30"
+                      ]
+                    }
+                  ],
+                  "note": "Only `a[1]` changed."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "10",
+                        "25",
+                        "30"
+                      ]
+                    }
+                  ],
+                  "out": "35\n",
+                  "note": "10 + 25 = 35."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Which element?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    printf(\"%d\\n\", a[2]);\n    return 0;\n}",
+              "output": "2\n",
+              "options": [
+                "8",
+                "2",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How many times?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "To look for a value in an array, you check every element. This program counts how many times 3 appears:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int numbers[6] = {3, 1, 3, 7, 3, 2};\n    int times = 0;\n    for (int i = 0; i < 6; i++) {\n        if (numbers[i] == 3) {\n            times++;\n        }\n    }\n    printf(\"%d times\\n\", times);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "One too many",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "While printing a 5-element array, this program also prints a strange number at the end. Find the wrong line."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i <= 5; i++) {\n        printf(\"%d\\n\", a[i]);\n    }\n    return 0;\n}",
+              "bugLine": 5,
+              "explanation": "The indexes go from 0 to 4. `i <= 5` also reads `a[5]`, which is outside the array. It should be `i < 5`.",
+              "lineHints": {
+                "4": "The array is declared correctly: 5 elements."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Find the total",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Finish the program that adds up the array. When it's right, it prints 15."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    int numbers[5] = {1, 2, 3, 4, 5};\n    int sum = 0;\n    for (int i = 0; i < ___; i++) {\n        sum += numbers[___];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+              "answers": [
+                [
+                  "5"
+                ],
+                [
+                  "i"
+                ]
+              ],
+              "hints": [
+                "How many elements are in the array?",
+                "Which index should you add in each round?"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Print the array from the end to the start, each number on its own line.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 8, 2, 9};\n    for (int i = 0; i < 4; i++) {\n        printf(\"%d\\n\", a[i]);\n    }\n    return 0;\n}",
+              "expectedOutput": "9\n2\n8\n5\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `type name[size] = {...};`\n- The index starts at 0; the last index is `size - 1`.\n- The elements sit side by side in memory.\n- Going outside the array (for example `a[5]`) is a mistake, and the compiler won't stop you."
+            }
+          ]
+        }
+      ]
+    },
+    "ch4-t2": {
+      "cards": [
+        {
+          "title": "Rows and columns",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A two-dimensional array is like a table: `int t[2][3]` has 2 rows and 3 columns. You reach a cell with `t[row][column]`.\n\n```c\nint t[2][3] = {\n    {1, 2, 3},\n    {4, 5, 6}\n};\nprintf(\"%d\\n\", t[1][2]);   // 6\n```"
+            }
+          ]
+        },
+        {
+          "title": "Print the table",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 3; j++) {\n            printf(\"%d \", t[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "The outer loop goes through the rows, the inner loop through the columns."
+            }
+          ]
+        },
+        {
+          "title": "One row in memory",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "There are no tables in memory: the rows are laid out one after another. Counting from 0, `t[1][0]` is box 3."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int t[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    t[1][0] = 9;\n    printf(\"%d\\n\", t[1][0] + t[0][2]);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "t",
+                      "type": "int[2][3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6"
+                      ]
+                    }
+                  ],
+                  "note": "First row 0 (1, 2, 3), straight after it row 1 (4, 5, 6)."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "t",
+                      "type": "int[2][3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "1",
+                        "2",
+                        "3",
+                        "9",
+                        "5",
+                        "6"
+                      ]
+                    }
+                  ],
+                  "note": "`t[1][0]`: the start of row 1, that is, box 3."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "t",
+                      "type": "int[2][3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "1",
+                        "2",
+                        "3",
+                        "9",
+                        "5",
+                        "6"
+                      ]
+                    }
+                  ],
+                  "out": "12\n",
+                  "note": "`t[1][0]` + `t[0][2]` = 9 + 3."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "The diagonal",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`m[i][i]` are the cells whose row and column numbers are the same: the diagonal. What does this program print?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        sum += m[i][i];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+              "output": "15\n",
+              "options": [
+                "15",
+                "45",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How many cells?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "How many whole numbers does `int x[3][4];` hold?",
+              "options": [
+                {
+                  "text": "12",
+                  "correct": true,
+                  "why": "Yes: 3 rows × 4 columns."
+                },
+                {
+                  "text": "7",
+                  "correct": false,
+                  "why": "The sizes aren't added, they're multiplied: 3 × 4."
+                },
+                {
+                  "text": "20",
+                  "correct": false,
+                  "why": "Even though the indexes start at 0, the number of cells is 3 × 4."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A square of stars",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Build the program that draws a 3×3 square of stars. The inner loop draws one row; when the row is done, it moves to the next line."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    for (int i = 0; i < 3; i++) {",
+                "        for (int j = 0; j < 3; j++) {",
+                "            printf(\"*\");",
+                "        }",
+                "        printf(\"\\n\");",
+                "    }",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A small board",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A game board is also a two-dimensional array of characters. Put the piece on another cell and run it again."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    char board[4][4];\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            board[i][j] = '.';\n        }\n    }\n    board[1][2] = 'P';\n    for (int i = 0; i < 4; i++) {\n        for (int j = 0; j < 4; j++) {\n            printf(\"%c\", board[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Print the total of each row on its own line: 6, 15 and 24.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            sum += m[i][j];\n        }\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+              "expectedOutput": "6\n15\n24\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `type name[rows][columns]`; a cell is `name[i][j]`.\n- You go through it with nested loops: the outer for rows, the inner for columns.\n- In memory, the rows sit one after another."
+            }
+          ]
+        }
+      ]
+    },
+    "ch4-t3": {
+      "cards": [
+        {
+          "title": "Passing an array to a function",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When you pass an array to a function, you pass its size separately too:\n\n```c\nint sum(int arr[], int n) { ... }\n```\n\nAn important difference: a single value like an `int` is copied, but **no copy** of the array is made. The function gets the array's [[address]]; if it changes the elements, the original array changes."
+            }
+          ]
+        },
+        {
+          "title": "Total",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint sum(int arr[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) {\n        t += arr[i];\n    }\n    return t;\n}\n\nint main() {\n    int grades[4] = {70, 80, 90, 60};\n    printf(\"%d\\n\", sum(grades, 4));\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "The original array changes",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`arr` isn't a copy; it's an address pointing to `a` in `main`. The arrow shows where it points."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nvoid doubleAll(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        arr[i] = arr[i] * 2;\n    }\n}\n\nint main() {\n    int a[3] = {1, 2, 3};\n    doubleAll(a, 3);\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 10,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int[3]",
+                          "size": 4,
+                          "addr": "0x10",
+                          "cells": [
+                            "1",
+                            "2",
+                            "3"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`a` was created in `main`."
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int[3]",
+                          "size": 4,
+                          "addr": "0x10",
+                          "cells": [
+                            "2",
+                            "2",
+                            "3"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "doubleAll",
+                      "boxes": [
+                        {
+                          "name": "arr",
+                          "type": "int *",
+                          "addr": "0x40",
+                          "points": "a"
+                        },
+                        {
+                          "name": "n",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x48",
+                          "value": "3"
+                        },
+                        {
+                          "name": "i",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x4c",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`arr` holds the address of `a` (0x10). When `arr[0]` changed, `a[0]` changed."
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int[3]",
+                          "size": 4,
+                          "addr": "0x10",
+                          "cells": [
+                            "2",
+                            "4",
+                            "3"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "doubleAll",
+                      "boxes": [
+                        {
+                          "name": "arr",
+                          "type": "int *",
+                          "addr": "0x40",
+                          "points": "a"
+                        },
+                        {
+                          "name": "n",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x48",
+                          "value": "3"
+                        },
+                        {
+                          "name": "i",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x4c",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int[3]",
+                          "size": 4,
+                          "addr": "0x10",
+                          "cells": [
+                            "2",
+                            "4",
+                            "6"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "doubleAll",
+                      "boxes": [
+                        {
+                          "name": "arr",
+                          "type": "int *",
+                          "addr": "0x40",
+                          "points": "a"
+                        },
+                        {
+                          "name": "n",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x48",
+                          "value": "3"
+                        },
+                        {
+                          "name": "i",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x4c",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int[3]",
+                          "size": 4,
+                          "addr": "0x10",
+                          "cells": [
+                            "2",
+                            "4",
+                            "6"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "out": "2 4 6\n",
+                  "note": "The function ended; the changes in `a` stayed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "What gets printed?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nvoid reset(int d[]) {\n    d[0] = 0;\n}\n\nint main() {\n    int x[2] = {7, 8};\n    reset(x);\n    printf(\"%d %d\\n\", x[0], x[1]);\n    return 0;\n}",
+              "output": "0 8\n",
+              "options": [
+                "7 8",
+                "0 8",
+                "0 0"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Why is the size separate?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Why is `n` needed in the function `int sum(int arr[], int n)`?",
+              "options": [
+                {
+                  "text": "The function only gets the array's address; it can't know how many elements there are.",
+                  "correct": true,
+                  "why": "Yes: `arr` is an address. Nothing says where the array ends, so you pass the size."
+                },
+                {
+                  "text": "Every function in C has to take two parameters.",
+                  "correct": false,
+                  "why": "There's no such rule."
+                },
+                {
+                  "text": "Without `n`, the array is copied.",
+                  "correct": false,
+                  "why": "The array is never copied; `n` only tells the length."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Swapping",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The basic move of sorting: swapping two elements. You need a temporary box for it; otherwise a value is lost."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {7, 3, 5};\n    if (a[0] > a[1]) {\n        int temp = a[0];\n        a[0] = a[1];\n        a[1] = temp;\n    }\n    printf(\"%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "7",
+                        "3",
+                        "5"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "7",
+                        "3",
+                        "5"
+                      ]
+                    }
+                  ],
+                  "note": "7 > 3 is true: they'll be swapped."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "7",
+                        "3",
+                        "5"
+                      ]
+                    },
+                    {
+                      "name": "temp",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x1c",
+                      "value": "7"
+                    }
+                  ],
+                  "note": "7 was copied into `temp`."
+                },
+                {
+                  "line": 7,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "3",
+                        "3",
+                        "5"
+                      ]
+                    },
+                    {
+                      "name": "temp",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x1c",
+                      "value": "7"
+                    }
+                  ],
+                  "note": "3 was written into `a[0]`. The 7 wasn't lost: it's waiting in `temp`."
+                },
+                {
+                  "line": 8,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "3",
+                        "7",
+                        "5"
+                      ]
+                    },
+                    {
+                      "name": "temp",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x1c",
+                      "value": "7"
+                    }
+                  ],
+                  "note": "7 was written into `a[1]`."
+                },
+                {
+                  "line": 10,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x10",
+                      "cells": [
+                        "3",
+                        "7",
+                        "5"
+                      ]
+                    }
+                  ],
+                  "out": "3 7 5\n",
+                  "note": "The block ended and `temp` was removed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Make the `smallest` function return the smallest element of the array. The output should be 1.",
+              "code": "#include <stdio.h>\n\nint smallest(int arr[], int n) {\n    int k = arr[0];\n    return k;\n}\n\nint main() {\n    int a[4] = {4, 9, 1, 7};\n    printf(\"%d\\n\", smallest(a, 4));\n    return 0;\n}",
+              "expectedOutput": "1\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Array parameter: `type name[]`, with the size next to it.\n- The function gets the array's address; if it changes the elements, the original array changes.\n- To swap two elements, use a temporary variable."
+            }
+          ]
+        }
+      ]
+    },
+    "ch4-t4": {
+      "cards": [
+        {
+          "title": "Text is an array of characters",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In C, a [[string]] is a `char` array with an invisible [[null-terminator|`'\\0'`]] character at the end. `\"Ali\"` has 3 letters but takes 4 boxes."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    char name[4] = \"Ali\";\n    name[0] = 'V';\n    printf(\"%s\\n\", name);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "name",
+                      "type": "char[4]",
+                      "size": 1,
+                      "addr": "0x30",
+                      "chars": "Ali"
+                    }
+                  ],
+                  "note": "'A', 'l', 'i' and '\\0' at the end: four boxes."
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "name",
+                      "type": "char[4]",
+                      "size": 1,
+                      "addr": "0x30",
+                      "chars": "Vli"
+                    }
+                  ],
+                  "note": "The first letter changed; because text is an array, you can change its letters one by one."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "name",
+                      "type": "char[4]",
+                      "size": 1,
+                      "addr": "0x30",
+                      "chars": "Vli"
+                    }
+                  ],
+                  "out": "Vli\n",
+                  "note": "`%s` prints until it sees '\\0'."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Count the length",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hello\";\n    int n = 0;\n    while (s[n] != '\\0') {\n        n++;\n    }\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "We count until `'\\0'` comes. When you write `char s[] = ...`, the compiler works out the size itself."
+            }
+          ]
+        },
+        {
+          "title": "Pick the letters",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"cat\";\n    printf(\"%c%c\\n\", s[2], s[0]);\n    return 0;\n}",
+              "output": "tc\n",
+              "options": [
+                "tc",
+                "ca",
+                "ct"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "To upper case",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In ASCII, a lower-case letter is 32 more than its upper-case one. We go through the text letter by letter and convert it:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"hello\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') {\n            s[i] = s[i] - 32;\n        }\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Print it letter by letter",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Build the program that prints each letter of the text on its own line. One line doesn't belong in this program."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    char s[] = \"abc\";",
+                "    for (int i = 0; s[i] != '\\0'; i++) {",
+                "        printf(\"%c\\n\", s[i]);",
+                "    }",
+                "    return 0;",
+                "}"
+              ],
+              "distractors": [
+                "    for (int i = 0; i <= 3; i++) {"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "One box short",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "This program sometimes prints strange characters after \"Ali\". Find the wrong line."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    char name[3] = \"Ali\";\n    printf(\"%s\\n\", name);\n    return 0;\n}",
+              "bugLine": 4,
+              "explanation": "\"Ali\" needs 3 letters and a `'\\0'`, so 4 boxes. In `name[3]` there's no room for `'\\0'`, so `%s` can't tell where to stop. It should be `char name[4]` (or `char name[]`).",
+              "lineHints": {
+                "5": "`%s` is right; but it needs to find the end of the text."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Print how many even numbers are in the array. The output should be 3.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 8, 6, 1, 4};\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+              "expectedOutput": "3\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Text is a `char` array that ends with `'\\0'`.\n- `\"Ali\"` needs 4 boxes.\n- When going through text, use the condition `s[i] != '\\0'`.\n- Letters are numbers: `'a' - 32` is upper-case `'A'`."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Why is there a `'\\0'` at the end of a string? What would happen without it?"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

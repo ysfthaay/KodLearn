@@ -1,0 +1,1380 @@
+{
+  "chapter": "ch6",
+  "topics": {
+    "ch6-t1": {
+      "cards": [
+        {
+          "title": "Keeping different types together",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A [[struct]] gathers related values of different types under one name:\n\n```c\nstruct student {\n    char name[20];\n    int age;\n    double average;\n};\n```\n\nThis defines a new type. You reach the fields with a dot: `s.age`."
+            },
+            {
+              "type": "simpler",
+              "text": "A struct is like an ID card: the name, the age and the photo are different kinds of information, but they're all on the same card."
+            }
+          ]
+        },
+        {
+          "title": "Your first struct",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct student {\n    char name[20];\n    int age;\n    double average;\n};\n\nint main() {\n    struct student s = {\"Deniz\", 19, 3.4};\n    printf(\"%s, %d years old, average %.1f\\n\", s.name, s.age, s.average);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "A struct in memory",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A struct variable is a single box that carries its fields inside it."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point p = {3, 4};\n    p.x = 7;\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 9,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "3",
+                        "y": "4"
+                      }
+                    }
+                  ],
+                  "note": "`p` was created together with its two fields: `x` is 3, `y` is 4."
+                },
+                {
+                  "line": 10,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "7",
+                        "y": "4"
+                      }
+                    }
+                  ],
+                  "note": "`p.x = 7`: only the `x` field changed."
+                },
+                {
+                  "line": 11,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "7",
+                        "y": "4"
+                      }
+                    }
+                  ],
+                  "out": "7 4\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Where the fields go",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The compiler puts each field at an address its type likes; **gaps** (padding) can be left in between. Change the order of the fields and watch how `sizeof` changes."
+            },
+            {
+              "type": "structLayout",
+              "name": "record",
+              "fields": [
+                {
+                  "type": "char",
+                  "name": "letter"
+                },
+                {
+                  "type": "int",
+                  "name": "age"
+                },
+                {
+                  "type": "char",
+                  "name": "group"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A struct is copied",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When you assign one struct to another, all of its fields are copied. What does this program print?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct counter {\n    int n;\n};\n\nint main() {\n    struct counter a = {5};\n    struct counter b = a;\n    b.n = 9;\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+              "output": "5 9\n",
+              "options": [
+                "5 9",
+                "9 9",
+                "5 5"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "The semicolon",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "This program doesn't compile. Find the wrong line."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nstruct book {\n    int pages;\n}\n\nint main() {\n    struct book k = {320};\n    printf(\"%d\\n\", k.pages);\n    return 0;\n}",
+              "bugLine": 5,
+              "explanation": "A struct definition ends with `};`: you need a semicolon after the closing curly brace.",
+              "lineHints": {
+                "8": "The variable is declared correctly."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Use the struct",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Fill in the gaps. When it's right, the program prints 320."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nstruct book {\n    int pages;\n    int year;\n};\n\nint main() {\n    ___ book k = {320, 2020};\n    printf(\"%d\\n\", k.___);\n    return 0;\n}",
+              "answers": [
+                [
+                  "struct"
+                ],
+                [
+                  "pages"
+                ]
+              ],
+              "hints": [
+                "The struct type's name is two words.",
+                "Which field holds 320?"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Print the area of the rectangle (`width` × `height`). The output should be 20.",
+              "code": "#include <stdio.h>\n\nstruct rect {\n    int width;\n    int height;\n};\n\nint main() {\n    struct rect d = {4, 5};\n    printf(\"%d\\n\", d.width + d.height);\n    return 0;\n}",
+              "expectedOutput": "20\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `struct name { fields };` defines a new type; there's a `;` at the end.\n- `struct name variable = {...};` and `variable.field`.\n- Assignment copies all the fields.\n- There can be gaps between fields; `sizeof` can be bigger than the sum."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t2": {
+      "cards": [
+        {
+          "title": "A pointer to a struct",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "You can keep a struct's address in a pointer: `struct point *p = &a;`\n\nTo reach the fields through a pointer, you use `->`: `p->x` is short for `(*p).x`."
+            }
+          ]
+        },
+        {
+          "title": "A field through an arrow",
+          "blocks": [
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {1, 2};\n    struct point *p = &a;\n    p->y = 10;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 9,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "line": 10,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "2"
+                      }
+                    },
+                    {
+                      "name": "p",
+                      "type": "struct point *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "a"
+                    }
+                  ],
+                  "note": "`p` holds the address of `a`."
+                },
+                {
+                  "line": 11,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "10"
+                      }
+                    },
+                    {
+                      "name": "p",
+                      "type": "struct point *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "a"
+                    }
+                  ],
+                  "note": "`p->y = 10`: the `y` field of the struct `p` points to changed."
+                },
+                {
+                  "line": 12,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct point",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "10"
+                      }
+                    },
+                    {
+                      "name": "p",
+                      "type": "struct point *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "a"
+                    }
+                  ],
+                  "out": "1 10\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Two points",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The x and y differences of two points are the basis of the distance between them. This program works out the **square** of the distance:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint distSquared(struct point *a, struct point *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct point p = {1, 1};\n    struct point q = {7, 9};\n    printf(\"%d\\n\", distSquared(&p, &q));\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Two ways to write it",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {3, 4};\n    struct point *p = &a;\n    printf(\"%d\\n\", (*p).x + p->y);\n    return 0;\n}",
+              "output": "7\n",
+              "options": [
+                "7",
+                "3",
+                "34"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Why the parentheses?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Why doesn't `*p.x` work?",
+              "options": [
+                {
+                  "text": "`.` is applied first: it becomes `*(p.x)`, but `p` isn't a struct, it's a pointer.",
+                  "correct": true,
+                  "why": "Yes: `.` has higher precedence than `*`. That's why you write `(*p).x`, or simply `p->x`."
+                },
+                {
+                  "text": "`*` can never be used with structs.",
+                  "correct": false,
+                  "why": "It can: `(*p).x` is valid."
+                },
+                {
+                  "text": "It works; it's the same as `p->x`.",
+                  "correct": false,
+                  "why": "Without the parentheses the meaning changes and it doesn't compile."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A struct on the heap",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "You can set aside room for a struct with `malloc` too:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct product {\n    int stock;\n    double price;\n};\n\nint main() {\n    struct product *u = malloc(sizeof(struct product));\n    if (u == NULL) {\n        return 1;\n    }\n    u->stock = 12;\n    u->price = 4.5;\n    printf(\"%d items, total %.2f\\n\", u->stock, u->stock * u->price);\n    free(u);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Through `p`, move the point by 2 in x and 3 in y. The output should be \"5 7\".",
+              "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct point a = {3, 4};\n    struct point *p = &a;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+              "expectedOutput": "5 7\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `struct type *p = &variable;`\n- `p->field` and `(*p).field` are the same.\n- `*p.field` is wrong: `.` is applied first.\n- A struct on the heap: `malloc(sizeof(struct type))`, then `free`."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t3": {
+      "cards": [
+        {
+          "title": "A copy or an address",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "If you pass a struct straight to a function, a **copy** is passed; the function can't change the original. If you pass its address, it can. For big structs, passing the address is also faster than copying."
+            }
+          ]
+        },
+        {
+          "title": "Two functions, two results",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`deposit` puts money into a copy, `depositReal` into the real account. Follow it step by step."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct account {\n    int balance;\n};\n\nvoid deposit(struct account h) {\n    h.balance += 50;\n}\n\nvoid depositReal(struct account *h) {\n    h->balance += 50;\n}\n\nint main() {\n    struct account a = {100};\n    deposit(a);\n    depositReal(&a);\n    printf(\"%d\\n\", a.balance);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 16,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct account",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "balance": "100"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct account",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "balance": "100"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "deposit",
+                      "boxes": [
+                        {
+                          "name": "h",
+                          "type": "struct account",
+                          "size": 4,
+                          "addr": "0x40",
+                          "fields": {
+                            "balance": "150"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`h` is a copy of `a`; 50 was added to the copy. `a` is still 100."
+                },
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct account",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "balance": "150"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "depositReal",
+                      "boxes": [
+                        {
+                          "name": "h",
+                          "type": "struct account *",
+                          "size": 8,
+                          "addr": "0x40",
+                          "points": "a"
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "This time `h` holds the address of `a`: 50 was added to the real account."
+                },
+                {
+                  "line": 19,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct account",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "balance": "150"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "out": "150\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Returning a struct",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A function can return a struct too:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n    int y;\n};\n\nstruct point middle(struct point a, struct point b) {\n    struct point m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct point p = {0, 0};\n    struct point q = {8, 6};\n    struct point m = middle(p, q);\n    printf(\"(%d, %d)\\n\", m.x, m.y);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Which one changed?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct s {\n    int n;\n};\n\nvoid f(struct s x) {\n    x.n = 0;\n}\n\nvoid g(struct s *x) {\n    x->n = 0;\n}\n\nint main() {\n    struct s a = {4}, b = {4};\n    f(a);\n    g(&b);\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+              "output": "4 0\n",
+              "options": [
+                "4 0",
+                "0 0",
+                "4 4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Print the point",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Build the function that takes a point through a pointer and prints it, and the `main` that uses it."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "struct point {",
+                "    int x;",
+                "    int y;",
+                "};",
+                "void show(struct point *p) {",
+                "    printf(\"(%d, %d)\\n\", p->x, p->y);",
+                "}",
+                "int main() {",
+                "    struct point a = {2, 5};",
+                "    show(&a);",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Why an address?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Why is it a good idea to pass the address of a big struct with 100 fields to a function that only reads it?",
+              "options": [
+                {
+                  "text": "Only an address is passed instead of copying every field; it's faster.",
+                  "correct": true,
+                  "why": "Yes. If it won't change it, you can say so clearly by writing `const struct type *p`."
+                },
+                {
+                  "text": "There's no other way to pass a struct to a function.",
+                  "correct": false,
+                  "why": "There is; it's passed as a copy."
+                },
+                {
+                  "text": "Passing the address makes the struct smaller.",
+                  "correct": false,
+                  "why": "The struct stays the same; it just isn't copied."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Make `enlarge` double the rectangle's width and height. The output should be \"8 10\".",
+              "code": "#include <stdio.h>\n\nstruct rect {\n    int width;\n    int height;\n};\n\nvoid enlarge(struct rect d) {\n    d.width = d.width * 2;\n    d.height = d.height * 2;\n}\n\nint main() {\n    struct rect r = {4, 5};\n    enlarge(r);\n    printf(\"%d %d\\n\", r.width, r.height);\n    return 0;\n}",
+              "expectedOutput": "8 10\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Passing a struct directly: a copy is passed and the original doesn't change.\n- Passing its address (`&a`, `struct type *p`): the function can change the original.\n- Functions can return structs."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t4": {
+      "cards": [
+        {
+          "title": "Fields that share the same place",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A `union` looks like a struct, but all its fields share **the same memory**. Its size is that of its largest field, and only one field means anything at a time: the one you wrote last.\n\n```c\nunion box {\n    int i;\n    double d;\n};\n```"
+            },
+            {
+              "type": "simpler",
+              "text": "Think of a locker with room for one thing: you can put a coat or an umbrella in it, but not both."
+            }
+          ]
+        },
+        {
+          "title": "Compare the sizes",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf(\"struct: %zu bytes\\n\", sizeof(struct s));\n    printf(\"union: %zu bytes\\n\", sizeof(union u));\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "A `struct` keeps both fields side by side; a `union` only takes as much room as its largest field."
+            }
+          ]
+        },
+        {
+          "title": "The last one written wins",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nunion box {\n    int i;\n    double d;\n};\n\nint main() {\n    union box k;\n    k.i = 3;\n    k.d = 2.5;\n    printf(\"%.1f\\n\", k.d);\n    return 0;\n}",
+              "output": "2.5\n",
+              "options": [
+                "3",
+                "2.5",
+                "5.5"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "When `k.d = 2.5` was written, it overwrote the 3 in `k.i`. Now `k.i` holds a meaningless value."
+            }
+          ]
+        },
+        {
+          "title": "How many bytes?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "How many bytes does `union { char c; int i; double d; }` take?",
+              "options": [
+                {
+                  "text": "As many as the largest field: 8",
+                  "correct": true,
+                  "why": "Yes: the fields share the same place; the largest is the `double` (8 bytes)."
+                },
+                {
+                  "text": "All of them added up: 13",
+                  "correct": false,
+                  "why": "Adding up would apply to a `struct` (even bigger, with the gaps)."
+                },
+                {
+                  "text": "As many as the smallest: 1",
+                  "correct": false,
+                  "why": "The largest field has to fit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A tagged union",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "To remember which field is valid, a union is usually used together with a **tag**:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct value {\n    char kind;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid show(struct value x) {\n    if (x.kind == 'i') {\n        printf(\"%d\\n\", x.v.i);\n    } else {\n        printf(\"%.2f\\n\", x.v.d);\n    }\n}\n\nint main() {\n    struct value a = {'i', {.i = 42}};\n    struct value b = {'d', {.d = 3.75}};\n    show(a);\n    show(b);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "The wrong field",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "This program prints a meaningless number. Find the wrong line."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nunion box {\n    int i;\n    double d;\n};\n\nint main() {\n    union box k;\n    k.d = 1.5;\n    printf(\"%d\\n\", k.i);\n    return 0;\n}",
+              "bugLine": 11,
+              "explanation": "The last write was to `d`; `i` reads the same bytes as if they were a whole number and gives a meaningless value. It should be `printf(\"%.1f\\n\", k.d);`.",
+              "lineHints": {
+                "10": "Writing to `d` is right; the problem is which field is read afterwards."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "When `kind` is 'd', print the `d` field with two decimal places. The output should be 2.50.",
+              "code": "#include <stdio.h>\n\nint main() {\n    char kind = 'd';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (kind == 'i') {\n        printf(\"%d\\n\", v.i);\n    }\n    return 0;\n}",
+              "expectedOutput": "2.50\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- A `union`'s fields share the same memory; its size is that of the largest field.\n- Only the field written last means anything.\n- Keep track of which field is valid with a tag (`kind`)."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t5": {
+      "cards": [
+        {
+          "title": "Arrays of structs",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The students in a class, the products in a shop… You keep many records of the same kind in an **array of structs**: `s[i].score` is the score of record `i`."
+            }
+          ]
+        },
+        {
+          "title": "The class average",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%s: %d\\n\", s[i].name, s[i].score);\n        total += s[i].score;\n    }\n    printf(\"Average: %.1f\\n\", total / 3.0);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Find the best",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "We keep the **index** of the best so far and compare every record with it."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int best = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].score > s[best].score) {\n            best = i;\n        }\n    }\n    printf(\"%s\\n\", s[best].name);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 10,
+                  "vars": {
+                    "best": "0"
+                  },
+                  "note": "For now, the best is record 0: Ece (70)."
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "best": "0",
+                    "i": "1"
+                  }
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "best": "0",
+                    "i": "1"
+                  },
+                  "note": "Can's 90 > Ece's 70: true."
+                },
+                {
+                  "line": 13,
+                  "vars": {
+                    "best": "1",
+                    "i": "1"
+                  }
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "best": "1",
+                    "i": "2"
+                  }
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "best": "1",
+                    "i": "2"
+                  },
+                  "note": "Ada's 80 > Can's 90: false."
+                },
+                {
+                  "line": 16,
+                  "vars": {
+                    "best": "1"
+                  },
+                  "out": "Can\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reorder the fields",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Ordering a record's fields from largest to smallest reduces the gaps. Try it: how low does `sizeof` go?"
+            },
+            {
+              "type": "structLayout",
+              "name": "record",
+              "fields": [
+                {
+                  "type": "char",
+                  "name": "letter"
+                },
+                {
+                  "type": "double",
+                  "name": "average"
+                },
+                {
+                  "type": "char",
+                  "name": "group"
+                },
+                {
+                  "type": "int",
+                  "name": "age"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "The first letter",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    printf(\"%c %d\\n\", s[1].name[0], s[0].score);\n    return 0;\n}",
+              "output": "C 70\n",
+              "options": [
+                "C 70",
+                "E 90",
+                "Can 70"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Print the products",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Build the program that prints the products in an array of structs."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "struct product {",
+                "    char name[10];",
+                "    int price;",
+                "};",
+                "int main() {",
+                "    struct product u[2] = {{\"Pen\", 5}, {\"Notebook\", 12}};",
+                "    for (int i = 0; i < 2; i++) {",
+                "        printf(\"%s: %d\\n\", u[i].name, u[i].price);",
+                "    }",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Print the total price of the products. The output should be 17.",
+              "code": "#include <stdio.h>\n\nstruct product {\n    char name[10];\n    int price;\n};\n\nint main() {\n    struct product u[2] = {{\"Pen\", 5}, {\"Notebook\", 12}};\n    int total = 0;\n    for (int i = 0; i < 2; i++) {\n        total++;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+              "expectedOutput": "17\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- An array of structs: `struct type name[n]`, element `name[i].field`.\n- For searches like \"the best\", keeping the index rather than the value is useful.\n- Ordering the fields from largest to smallest reduces the gaps."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t6": {
+      "cards": [
+        {
+          "title": "Files",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When a program ends, its variables are gone; for something that lasts, you write to a [[file]].\n\n- `FILE *f = fopen(\"name.txt\", \"w\");` opens it. Modes: `\"w\"` write (empties it, or creates it if it doesn't exist), `\"r\"` read, `\"a\"` append to the end.\n- `fprintf(f, ...)` writes; `fscanf(f, ...)` or `fgets` reads.\n- `fclose(f);` closes it.\n\nIf it can't be opened, `fopen` returns `NULL`."
+            }
+          ]
+        },
+        {
+          "title": "Write, then read",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The file pane shows what's in the file as the program goes on."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"grades.txt\", \"w\");\n    fprintf(f, \"Ali 85\\n\");\n    fprintf(f, \"Ece 92\\n\");\n    fclose(f);\n    f = fopen(\"grades.txt\", \"r\");\n    char name[10];\n    int score;\n    fscanf(f, \"%s %d\", name, &score);\n    printf(\"%s: %d\\n\", name, score);\n    fclose(f);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "f": "grades.txt (w)"
+                  },
+                  "files": {
+                    "grades.txt": ""
+                  },
+                  "note": "`\"w\"`: the file was opened empty (or created if it didn't exist)."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "f": "grades.txt (w)"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\n"
+                  }
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "f": "grades.txt (w)"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\nEce 92\n"
+                  }
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "f": "grades.txt (w)"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\nEce 92\n"
+                  },
+                  "note": "`fclose`: what was written is saved."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "f": "grades.txt (r)"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\nEce 92\n"
+                  },
+                  "note": "Now it's opened for reading; reading starts at the beginning of the file."
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "f": "grades.txt (r)",
+                    "name": "\"Ali\"",
+                    "score": "85"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\nEce 92\n"
+                  },
+                  "note": "`fscanf` read a word and a number: the first line."
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "f": "grades.txt (r)",
+                    "name": "\"Ali\"",
+                    "score": "85"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\nEce 92\n"
+                  },
+                  "out": "Ali: 85\n"
+                },
+                {
+                  "line": 13,
+                  "vars": {
+                    "f": "grades.txt (r)",
+                    "name": "\"Ali\"",
+                    "score": "85"
+                  },
+                  "files": {
+                    "grades.txt": "Ali 85\nEce 92\n"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Append to the end",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"diary.txt\", \"w\");\n    fprintf(f, \"Monday: 2 hours\\n\");\n    fclose(f);\n\n    f = fopen(\"diary.txt\", \"a\");\n    fprintf(f, \"Tuesday: 1 hour\\n\");\n    fclose(f);\n\n    f = fopen(\"diary.txt\", \"r\");\n    char line[50];\n    while (fgets(line, 50, f) != NULL) {\n        printf(\"%s\", line);\n    }\n    fclose(f);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Write `\"w\"` instead of `\"a\"` and run it: the Monday line disappears."
+            }
+          ]
+        },
+        {
+          "title": "w again",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"one\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"two\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+              "output": "two\n",
+              "options": [
+                "one",
+                "two",
+                "one\ntwo"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Which mode?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "You want to add a new line to the end of a log file without deleting the old ones. Which mode?",
+              "options": [
+                {
+                  "text": "`\"a\"`",
+                  "correct": true,
+                  "why": "Yes: \"append\", that is, add to the end."
+                },
+                {
+                  "text": "`\"w\"`",
+                  "correct": false,
+                  "why": "`\"w\"` empties the file when it opens it."
+                },
+                {
+                  "text": "`\"r\"`",
+                  "correct": false,
+                  "why": "`\"r\"` only reads; you can't write."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A file that isn't there",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "If there's no file called `missing.txt`, this program crashes. Find the wrong line."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"missing.txt\", \"r\");\n    char s[20];\n    fgets(s, 20, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+              "bugLine": 6,
+              "explanation": "If the file can't be opened, `f` is `NULL` and `fgets` tries to read from a file that doesn't exist. Check first with `if (f == NULL) { ... }`.",
+              "lineHints": {
+                "4": "`fopen` is right, but it can fail. When do you check the result?"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Open and close",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Fill in the gaps. When it's right, the program prints \"Written\"."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"numbers.txt\", \"___\");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, \"%d\\n\", i);\n    }\n    ___(f);\n    printf(\"Written\\n\");\n    return 0;\n}",
+              "answers": [
+                [
+                  "w"
+                ],
+                [
+                  "fclose"
+                ]
+              ],
+              "hints": [
+                "You're opening it to write.",
+                "Close the file when you're done."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Read the three numbers written to the file and print their total. The output should be 6.",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"s.txt\", \"w\");\n    fprintf(f, \"1 2 3\\n\");\n    fclose(f);\n    f = fopen(\"s.txt\", \"r\");\n    int x, total = 0;\n    fscanf(f, \"%d\", &x);\n    total += x;\n    fclose(f);\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+              "expectedOutput": "6\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `fopen(name, mode)` → `FILE *`; `NULL` if it fails.\n- `\"w\"` empties and writes, `\"a\"` appends to the end, `\"r\"` reads.\n- `fprintf` writes; `fscanf` and `fgets` read.\n- Every `fopen` should have an `fclose`."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t7": {
+      "cards": [
+        {
+          "title": "Reading a file to the end",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "You often don't know how many lines a file has. Two common patterns:\n\n- `while (fgets(line, size, f) != NULL)`: line by line; `NULL` when the file ends.\n- `while (fscanf(f, \"%d\", &x) == 1)`: `fscanf` returns how many items it could read; when the file ends, that isn't 1."
+            }
+          ]
+        },
+        {
+          "title": "Find the average",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"scores.txt\", \"w\");\n    fprintf(f, \"70 85 90 60\\n\");\n    fclose(f);\n\n    f = fopen(\"scores.txt\", \"r\");\n    int x, total = 0, count = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        total += x;\n        count++;\n    }\n    fclose(f);\n    printf(\"%d scores, average %.2f\\n\", count, (double)total / count);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Count the lines",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`fgets` reads one line each round; when the file ends, it returns `NULL`."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"list.txt\", \"w\");\n    fprintf(f, \"apple\\narmut\\n\");\n    fclose(f);\n    f = fopen(\"list.txt\", \"r\");\n    char line[20];\n    int n = 0;\n    while (fgets(line, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf(\"%d lines\\n\", n);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "f": "list.txt (w)"
+                  },
+                  "files": {
+                    "list.txt": ""
+                  }
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "f": "list.txt (w)"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  }
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "f": "list.txt (r)"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  },
+                  "note": "It was opened again for reading."
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "f": "list.txt (r)",
+                    "line": "\"apple\"",
+                    "n": "0"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  },
+                  "note": "`fgets` read the first line (with the line break at its end)."
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "f": "list.txt (r)",
+                    "line": "\"apple\"",
+                    "n": "1"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  }
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "f": "list.txt (r)",
+                    "line": "\"pear\"",
+                    "n": "1"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  }
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "f": "list.txt (r)",
+                    "line": "\"pear\"",
+                    "n": "2"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  }
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "f": "list.txt (r)",
+                    "line": "\"pear\"",
+                    "n": "2"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  },
+                  "note": "No lines left to read: `fgets` returned `NULL` and the loop ended."
+                },
+                {
+                  "line": 14,
+                  "vars": {
+                    "f": "list.txt (r)",
+                    "line": "\"pear\"",
+                    "n": "2"
+                  },
+                  "files": {
+                    "list.txt": "apple\npear\n"
+                  },
+                  "out": "2 lines\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "w, then a",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"g.txt\", \"w\");\n    fprintf(f, \"A\\n\");\n    fclose(f);\n    f = fopen(\"g.txt\", \"a\");\n    fprintf(f, \"B\\n\");\n    fclose(f);\n    f = fopen(\"g.txt\", \"r\");\n    char s[5];\n    while (fgets(s, 5, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+              "output": "A\nB\n",
+              "options": [
+                "A\nB",
+                "B",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "What does fscanf return?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "What does `fscanf(f, \"%d %d\", &a, &b)` return if it's called at the end of the file?",
+              "options": [
+                {
+                  "text": "Fewer than the number of items it should read (`EOF` when the file has ended)",
+                  "correct": true,
+                  "why": "Yes: on a successful read it returns 2. That's why you check `== 2` in the loop."
+                },
+                {
+                  "text": "Always 0",
+                  "correct": false,
+                  "why": "On a successful read it returns how many items were read."
+                },
+                {
+                  "text": "The total of the numbers it read",
+                  "correct": false,
+                  "why": "It writes the numbers into the variables; what it returns is how many it read."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Saving records",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Structs and files together: write the records to a file, then read them back."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int score;\n};\n\nint main() {\n    struct student s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    FILE *f = fopen(\"group.txt\", \"w\");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, \"%s %d\\n\", s[i].name, s[i].score);\n    }\n    fclose(f);\n\n    f = fopen(\"group.txt\", \"r\");\n    struct student o;\n    while (fscanf(f, \"%s %d\", o.name, &o.score) == 2) {\n        printf(\"%s -> %d\\n\", o.name, o.score);\n    }\n    fclose(f);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Try it yourself",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Print the largest of the numbers in the file. The output should be 9.",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"n.txt\", \"w\");\n    fprintf(f, \"4 9 2\\n\");\n    fclose(f);\n    f = fopen(\"n.txt\", \"r\");\n    int x, largest = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        largest = x;\n    }\n    fclose(f);\n    printf(\"%d\\n\", largest);\n    return 0;\n}",
+              "expectedOutput": "9\n"
+            }
+          ]
+        },
+        {
+          "title": "Summary",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Line by line: `while (fgets(...) != NULL)`.\n- Value by value: `while (fscanf(...) == items_to_read)`.\n- You can write structs line by line with `fprintf` and read them back with `fscanf`."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Why does it matter that a program can write its data to a file? Give an example from your own life."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

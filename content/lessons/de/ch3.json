@@ -1,0 +1,1453 @@
+{
+  "chapter": "ch3",
+  "topics": {
+    "ch3-t1": {
+      "cards": [
+        {
+          "title": "Warum Funktionen?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine [[function|Funktion]] ist ein Stück Code mit einem Namen. Du schreibst sie einmal und rufst sie so oft auf, wie du willst. Auch `main` ist eine Funktion: Dort beginnt das Programm.\n\nFunktionen teilen lange Programme in kleine, verständliche Teile."
+            },
+            {
+              "type": "simpler",
+              "text": "Eine Funktion ist wie ein Rezept: Wenn du sagst „Kuchen backen“, musst du nicht jeden Schritt aufzählen; das Rezept steht schon da."
+            }
+          ]
+        },
+        {
+          "title": "Deine erste Funktion",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nvoid gruesse() {\n    printf(\"Hallo!\\n\");\n}\n\nint main() {\n    gruesse();\n    gruesse();\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "`void` sagt, dass diese Funktion keinen Wert zurückgibt. Füge noch eine Zeile `gruesse();` hinzu und führe es aus."
+            }
+          ]
+        },
+        {
+          "title": "Einen Wert zurückgeben",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Funktion kann mit `return` einen Wert zurückgeben. Das `int n` in den Klammern ist ein **Parameter**: Der Wert, den du beim Aufruf übergibst, wird dort hineingeschrieben."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint quadrat(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = quadrat(4);\n    printf(\"%d\\n\", s);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Den Aufruf verfolgen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Was passiert, wenn `quadrat(4)` aufgerufen wird? Jeder Funktionsaufruf bringt eigene Variablen mit; `main` wartet solange."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint quadrat(int n) {\n    return n * n;\n}\n\nint main() {\n    int s = quadrat(4);\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "s": "?"
+                      }
+                    }
+                  ],
+                  "note": "`main` läuft; gleich wird `quadrat(4)` aufgerufen. `s` hat noch keinen Wert."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "s": "?"
+                      }
+                    },
+                    {
+                      "fn": "quadrat",
+                      "vars": {
+                        "n": "4"
+                      }
+                    }
+                  ],
+                  "note": "`quadrat` wurde aufgerufen: `n` ist 4. `main` wartet."
+                },
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "s": "16"
+                      }
+                    }
+                  ],
+                  "note": "`quadrat` hat 16 zurückgegeben; der Wert wurde in `s` geschrieben. Das `n` von `quadrat` gibt es nicht mehr."
+                },
+                {
+                  "line": 9,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "s": "16"
+                      }
+                    }
+                  ],
+                  "out": "16\n"
+                },
+                {
+                  "line": 10,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "s": "16"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Verschachtelte Aufrufe",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Das Ergebnis einer Funktion kann an einen anderen Aufruf übergeben werden. Der innere läuft zuerst. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint doppelt(int x) {\n    return x * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", doppelt(doppelt(3)));\n    return 0;\n}",
+              "output": "12\n",
+              "options": [
+                "6",
+                "12",
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Was bedeutet void?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Was stimmt für eine Funktion, die als `void zeichneLinie()` deklariert ist?",
+              "options": [
+                {
+                  "text": "Sie gibt keinen Wert zurück; sie erledigt nur eine Aufgabe.",
+                  "correct": true,
+                  "why": "Ja: `void` bedeutet „leer“; sie gibt mit `return` keinen Wert zurück."
+                },
+                {
+                  "text": "Sie gibt 0 zurück.",
+                  "correct": false,
+                  "why": "Sie gibt nichts zurück; `int x = zeichneLinie();` ist ein Fehler."
+                },
+                {
+                  "text": "Sie kann nie aufgerufen werden.",
+                  "correct": false,
+                  "why": "Sie kann aufgerufen werden: Schreib einfach `zeichneLinie();`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Die Funktion `kubik` soll die dritte Potenz einer Zahl zurückgeben. Für `kubik(3)` soll 27 herauskommen.",
+              "code": "#include <stdio.h>\n\nint kubik(int n) {\n    return n * n;\n}\n\nint main() {\n    printf(\"%d\\n\", kubik(3));\n    return 0;\n}",
+              "expectedOutput": "27\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Funktion: `rueckgabetyp name(parameter) { ... }`\n- `return wert;` gibt das Ergebnis zurück; eine `void`-Funktion gibt nichts zurück.\n- Jeder Aufruf hat eigene Variablen; sie werden gelöscht, wenn der Aufruf endet.\n- Bei verschachtelten Aufrufen läuft der innere zuerst."
+            }
+          ]
+        }
+      ]
+    },
+    "ch3-t2": {
+      "cards": [
+        {
+          "title": "Die Teile einer Funktion",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "```c\nint summe(int a, int b) {\n    return a + b;\n}\n```\n\n- `int`: der Rückgabetyp\n- `summe`: der Name\n- `int a, int b`: die Parameter\n- `{ ... }`: der Rumpf\n\nWillst du die Funktion nach `main` schreiben, schreibst du vorher einen **Prototyp** (eine Deklaration): `int summe(int a, int b);`"
+            }
+          ]
+        },
+        {
+          "title": "Prototyp",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint summe(int a, int b);\n\nint main() {\n    printf(\"%d\\n\", summe(2, 3));\n    return 0;\n}\n\nint summe(int a, int b) {\n    return a + b;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Lösche die Prototyp-Zeile und versuche zu kompilieren: Der Compiler meldet, dass er `summe` nicht kennt."
+            }
+          ]
+        },
+        {
+          "title": "Die kleinere zurückgeben",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint kleiner(int a, int b) {\n    if (a < b) {\n        return a;\n    }\n    return b;\n}\n\nint main() {\n    printf(\"%d\\n\", kleiner(8, 3));\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Die Funktion endet in dem Moment, in dem `return` ausgeführt wird; deshalb braucht es kein `else`."
+            }
+          ]
+        },
+        {
+          "title": "Eine Kopie wird übergeben",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Wenn du einer Funktion eine Variable übergibst, wird eine **Kopie** ihres Werts übergeben. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nvoid erhoehe(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    erhoehe(a);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+              "output": "5\n",
+              "options": [
+                "5",
+                "6",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Kopie verfolgen",
+          "blocks": [
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nvoid erhoehe(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int a = 5;\n    erhoehe(a);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "a": "5"
+                      }
+                    }
+                  ],
+                  "note": "`a` wurde mit 5 angelegt."
+                },
+                {
+                  "line": 3,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "a": "5"
+                      }
+                    },
+                    {
+                      "fn": "erhoehe",
+                      "vars": {
+                        "x": "5"
+                      }
+                    }
+                  ],
+                  "note": "`erhoehe(a)`: `x` hat als Kopie von `a` den Wert 5 bekommen."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "a": "5"
+                      }
+                    },
+                    {
+                      "fn": "erhoehe",
+                      "vars": {
+                        "x": "6"
+                      }
+                    }
+                  ],
+                  "note": "`x` wurde 6. `a` hat sich nicht geändert: Es sind zwei getrennte Kästen."
+                },
+                {
+                  "line": 10,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "a": "5"
+                      }
+                    }
+                  ],
+                  "out": "5\n",
+                  "note": "`erhoehe` ist fertig, `x` wurde gelöscht. `a` ist immer noch 5."
+                },
+                {
+                  "line": 11,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {
+                        "a": "5"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "Du gibst einer Freundin eine Fotokopie deiner Hausaufgabe; was sie auch auf die Kopie schreibt, dein Heft ändert sich nicht."
+            }
+          ]
+        },
+        {
+          "title": "Nicht das Doppelte",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`quadrat(5)` liefert 10 statt 25. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint quadrat(int n) {\n    return n * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", quadrat(5));\n    return 0;\n}",
+              "bugLine": 4,
+              "explanation": "`n * 2` ist das Doppelte der Zahl. Für das Quadrat multipliziere die Zahl mit sich selbst: `n * n`.",
+              "lineHints": {
+                "8": "Der Aufruf ist richtig: `quadrat` bekommt 5."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Die Funktion `betrag` soll den Betrag einer Zahl zurückgeben. Für `betrag(-7)` soll 7 herauskommen.",
+              "code": "#include <stdio.h>\n\nint betrag(int n) {\n    return n;\n}\n\nint main() {\n    printf(\"%d\\n\", betrag(-7));\n    return 0;\n}",
+              "expectedOutput": "7\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Rückgabetyp, Name, Parameter, Rumpf.\n- Für eine Funktion, die nach `main` definiert wird, schreib vorher einen Prototyp.\n- Parameter sind Kopien: Änderungen in der Funktion ändern die Variable des Aufrufers nicht.\n- `return` beendet die Funktion sofort."
+            }
+          ]
+        }
+      ]
+    },
+    "ch3-t3": {
+      "cards": [
+        {
+          "title": "Vier Arten",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Je nachdem, ob sie etwas bekommen und ob sie etwas zurückgeben, gibt es vier Arten von Funktionen:\n\n- Bekommt nichts, gibt nichts zurück: `void linie()`\n- Bekommt etwas, gibt nichts zurück: `void zeige(int n)`\n- Bekommt nichts, gibt etwas zurück: `int glueckszahl()`\n- Bekommt und gibt zurück: `int potenz(int basis, int exponent)`"
+            }
+          ]
+        },
+        {
+          "title": "Alle zusammen",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nvoid linie() {\n    printf(\"----------\\n\");\n}\n\nvoid zeige(int n) {\n    printf(\"Zahl: %d\\n\", n);\n}\n\nint glueckszahl() {\n    return 7;\n}\n\nint main() {\n    linie();\n    zeige(glueckszahl());\n    linie();\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Potenzieren",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Funktion, die mit einer Schleife potenziert. Verfolge den Aufruf `potenz(3, 2)` Schritt für Schritt."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint potenz(int basis, int exponent) {\n    int ergebnis = 1;\n    for (int i = 0; i < exponent; i++) {\n        ergebnis *= basis;\n    }\n    return ergebnis;\n}\n\nint main() {\n    printf(\"%d\\n\", potenz(3, 2));\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "note": "`potenz(3, 2)` wird aufgerufen."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "potenz",
+                      "vars": {
+                        "basis": "3",
+                        "exponent": "2",
+                        "ergebnis": "1"
+                      }
+                    }
+                  ],
+                  "note": "`basis` ist 3, `exponent` ist 2. `ergebnis` beginnt bei 1."
+                },
+                {
+                  "line": 6,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "potenz",
+                      "vars": {
+                        "basis": "3",
+                        "exponent": "2",
+                        "ergebnis": "3",
+                        "i": "0"
+                      }
+                    }
+                  ],
+                  "note": "Runde 1: ergebnis = 1 * 3."
+                },
+                {
+                  "line": 6,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "potenz",
+                      "vars": {
+                        "basis": "3",
+                        "exponent": "2",
+                        "ergebnis": "9",
+                        "i": "1"
+                      }
+                    }
+                  ],
+                  "note": "Runde 2: ergebnis = 3 * 3."
+                },
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "potenz",
+                      "vars": {
+                        "basis": "3",
+                        "exponent": "2",
+                        "ergebnis": "9"
+                      }
+                    }
+                  ],
+                  "note": "`i` wurde 2; 2 < 2 ist falsch. `ergebnis` wird zurückgegeben."
+                },
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "out": "9\n",
+                  "note": "`potenz` hat 9 zurückgegeben; `printf` hat es ausgegeben."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Welche Art?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Eine Funktion bekommt eine Zahl und zeichnet so viele Sterne auf den Bildschirm. Welche Art ist das?",
+              "options": [
+                {
+                  "text": "Bekommt etwas, gibt nichts zurück: `void sterne(int n)`",
+                  "correct": true,
+                  "why": "Ja: Sie bekommt eine Zahl, ihre Aufgabe ist das Zeichnen; sie muss keinen Wert zurückgeben."
+                },
+                {
+                  "text": "Bekommt nichts, gibt etwas zurück: `int sterne()`",
+                  "correct": false,
+                  "why": "Sie braucht eine Zahl, um zu wissen, wie viele Sterne sie zeichnen soll."
+                },
+                {
+                  "text": "Bekommt und gibt zurück: `int sterne(int n)`",
+                  "correct": false,
+                  "why": "Möglich, aber unnötig: Zum Zeichnen muss sie kein Ergebnis zurückgeben."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die verlorenen Kommastellen",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint haelfte(int n) {\n    return n / 2;\n}\n\nvoid zeige(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    zeige(haelfte(7));\n    return 0;\n}",
+              "output": "3\n",
+              "options": [
+                "3",
+                "3.5",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Typen eintragen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Trage die Rückgabetypen der beiden Funktionen ein. Wenn sie stimmen, gibt das Programm 7 aus."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\n___ summe(int a, int b) {\n    return a + b;\n}\n\n___ gibAus(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    gibAus(summe(2, 5));\n    return 0;\n}",
+              "answers": [
+                [
+                  "int"
+                ],
+                [
+                  "void"
+                ]
+              ],
+              "hints": [
+                "`summe` gibt eine ganze Zahl zurück.",
+                "`gibAus` gibt nur etwas aus; es gibt nichts zurück."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "`schnitt(4, 7)` soll das Ergebnis mit Kommastellen zurückgeben: Die Ausgabe soll 5.50 sein. (Tipp: Ganzzahldivision.)",
+              "code": "#include <stdio.h>\n\ndouble schnitt(int a, int b) {\n    return (a + b) / 2;\n}\n\nint main() {\n    printf(\"%.2f\\n\", schnitt(4, 7));\n    return 0;\n}",
+              "expectedOutput": "5.50\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Eine Funktion kann etwas bekommen (Parameter) und etwas zurückgeben (`return`).\n- Eine Funktion, die nichts zurückgibt, hat den Typ `void`.\n- Für ein Ergebnis mit Kommastellen nimm `double` und achte auf die Ganzzahldivision."
+            }
+          ]
+        }
+      ]
+    },
+    "ch3-t4": {
+      "cards": [
+        {
+          "title": "Eine Funktion, die sich selbst aufruft",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Funktion kann sich selbst aufrufen: Das nennt man **Rekursion**. Jeder Aufruf macht das Problem ein bisschen kleiner. Schließlich ist eine **Abbruchbedingung** erreicht, und die Aufrufe kehren zurück.\n\n```c\nint summe(int n) {\n    if (n == 0) {\n        return 0;      // Abbruchbedingung\n    }\n    return n + summe(n - 1);\n}\n```"
+            },
+            {
+              "type": "simpler",
+              "text": "Wie Matroschka-Puppen: In jeder Puppe steckt eine kleinere; bei der kleinsten hörst du auf zu öffnen."
+            }
+          ]
+        },
+        {
+          "title": "Countdown",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nvoid countdown(int n) {\n    if (n == 0) {\n        printf(\"Start!\\n\");\n        return;\n    }\n    printf(\"%d\\n\", n);\n    countdown(n - 1);\n}\n\nint main() {\n    countdown(3);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Der Aufrufstapel",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jeder Aufruf legt eine neue Kopie auf den Stapel und wartet auf die nächste. Ist die Abbruchbedingung erreicht, kehren die Kopien der Reihe nach zurück."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint summe(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + summe(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", summe(3));\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 11,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "note": "`summe(3)` wird aufgerufen."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    }
+                  ],
+                  "note": "n = 3: 3 == 0 ist falsch."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    }
+                  ],
+                  "note": "3 + summe(2) muss berechnet werden: Zuerst wird `summe(2)` aufgerufen; diese Kopie wartet."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    }
+                  ],
+                  "note": "Eine neue Kopie: n = 2."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    }
+                  ],
+                  "note": "2 + summe(1): noch eine Kopie."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "1"
+                      }
+                    }
+                  ],
+                  "note": "n = 1."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "1"
+                      }
+                    }
+                  ],
+                  "note": "1 + summe(0)."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "1"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "0"
+                      }
+                    }
+                  ],
+                  "note": "n = 0: Die Abbruchbedingung ist wahr."
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "1"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "0"
+                      }
+                    }
+                  ],
+                  "note": "0 wird zurückgegeben; jetzt beginnen die Aufrufe zurückzukehren."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "1"
+                      }
+                    }
+                  ],
+                  "note": "1 + 0 = 1 wird zurückgegeben."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "2"
+                      }
+                    }
+                  ],
+                  "note": "2 + 1 = 3 wird zurückgegeben."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "summe",
+                      "vars": {
+                        "n": "3"
+                      }
+                    }
+                  ],
+                  "note": "3 + 3 = 6 wird zurückgegeben."
+                },
+                {
+                  "line": 11,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "out": "6\n",
+                  "note": "`summe(3)` hat 6 zurückgegeben."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Was wird ausgegeben?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nvoid zeige(int n) {\n    if (n == 0) {\n        return;\n    }\n    zeige(n - 1);\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    zeige(3);\n    return 0;\n}",
+              "output": "1\n2\n3\n",
+              "options": [
+                "3\n2\n1",
+                "1\n2\n3",
+                "3"
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "Das `printf` kommt **nach** dem Aufruf: Zuerst gibt der tiefste Aufruf (n = 1) aus, dann die anderen beim Zurückkehren."
+            }
+          ]
+        },
+        {
+          "title": "Ein Aufruf ohne Ende",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm endet nie (oder es stürzt ab). Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint summe(int n) {\n    return n + summe(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", summe(3));\n    return 0;\n}",
+              "bugLine": 4,
+              "explanation": "Es gibt keine Abbruchbedingung: `summe` ruft sich endlos selbst auf. Vor dieser Zeile fehlt `if (n == 0) { return 0; }`.",
+              "lineHints": {
+                "8": "Der Aufruf ist richtig; das Problem steckt in der Funktion."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Unverzichtbar",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Was muss jede rekursive Funktion unbedingt haben?",
+              "options": [
+                {
+                  "text": "Eine Abbruchbedingung, bei der sie zurückkehrt, ohne sich selbst aufzurufen",
+                  "correct": true,
+                  "why": "Ja: Sonst enden die Aufrufe nie, und das Programm stürzt ab."
+                },
+                {
+                  "text": "Eine Schleife",
+                  "correct": false,
+                  "why": "Rekursion ersetzt die Schleife; eine zusätzliche Schleife ist nicht nötig."
+                },
+                {
+                  "text": "Eine globale Variable",
+                  "correct": false,
+                  "why": "Nicht nötig: Jeder Aufruf hat seine eigenen Parameter."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "`potenz(basis, exponent)` soll die Potenz rekursiv berechnen: Für `potenz(2, 10)` soll 1024 herauskommen.",
+              "code": "#include <stdio.h>\n\nint potenz(int basis, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    return basis + potenz(basis, exponent - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", potenz(2, 10));\n    return 0;\n}",
+              "expectedOutput": "1024\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Rekursion: Eine Funktion ruft sich selbst mit einem kleineren Problem auf.\n- Eine Abbruchbedingung ist Pflicht.\n- Jeder Aufruf kommt mit einer eigenen Kopie auf den Stapel; zurückgekehrt wird in umgekehrter Reihenfolge."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Warum braucht Rekursion eine Abbruchbedingung? Erkläre es an einem Beispiel."
+            }
+          ]
+        }
+      ]
+    },
+    "ch3-t5": {
+      "cards": [
+        {
+          "title": "Wo lebt eine Variable?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Variable lebt in dem [[block|Block]], in dem sie deklariert wurde:\n\n- **Lokale** Variable: in einer Funktion oder einem Block. Sie wird gelöscht, wenn der Block endet.\n- **Globale** Variable: außerhalb aller Funktionen. Sie lebt, solange das Programm läuft, und ist überall sichtbar.\n\nC hat vier Speicherklassen: `auto` (Standard für lokale Variablen), `static`, `extern` und `register`."
+            }
+          ]
+        },
+        {
+          "title": "Lokal und global",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint zaehler = 0;\n\nvoid erhoehe() {\n    zaehler++;\n}\n\nint main() {\n    erhoehe();\n    erhoehe();\n    printf(\"%d\\n\", zaehler);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Weil `zaehler` global ist, kann `erhoehe` sie ändern. Verwende globale Variablen sparsam: Es wird schwer nachzuverfolgen, wer sie ändert."
+            }
+          ]
+        },
+        {
+          "title": "static: eine lokale Variable mit Gedächtnis",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine lokale `static`-Variable wird nur einmal angelegt und behält ihren Wert zwischen den Aufrufen."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nvoid zaehle() {\n    static int mal = 0;\n    mal++;\n    printf(\"Aufruf %d\\n\", mal);\n}\n\nint main() {\n    zaehle();\n    zaehle();\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 10,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "note": "`zaehle()` wird zum ersten Mal aufgerufen."
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "zaehle",
+                      "vars": {
+                        "mal": "1"
+                      }
+                    }
+                  ],
+                  "note": "`static int mal = 0;` läuft nur einmal; jetzt ist `mal` 1."
+                },
+                {
+                  "line": 6,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "zaehle",
+                      "vars": {
+                        "mal": "1"
+                      }
+                    }
+                  ],
+                  "out": "Aufruf 1\n"
+                },
+                {
+                  "line": 11,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "note": "`zaehle()` ist fertig, aber `mal` wurde nicht gelöscht; es wird ein zweites Mal aufgerufen."
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "zaehle",
+                      "vars": {
+                        "mal": "2"
+                      }
+                    }
+                  ],
+                  "note": "`mal` wurde nicht wieder 0: Es ging von 1 auf 2."
+                },
+                {
+                  "line": 6,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "zaehle",
+                      "vars": {
+                        "mal": "2"
+                      }
+                    }
+                  ],
+                  "out": "Aufruf 2\n"
+                },
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "static oder nicht?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nvoid a() {\n    int x = 0;\n    x++;\n    printf(\"%d \", x);\n}\n\nvoid b() {\n    static int y = 0;\n    y++;\n    printf(\"%d \", y);\n}\n\nint main() {\n    a();\n    a();\n    a();\n    b();\n    b();\n    b();\n    printf(\"\\n\");\n    return 0;\n}",
+              "output": "1 1 1 1 2 3 \n",
+              "options": [
+                "1 1 1 1 2 3",
+                "1 2 3 1 2 3",
+                "1 1 1 1 1 1"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Außerhalb des Blocks",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm lässt sich nicht kompilieren. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 80;\n    if (punkte > 50) {\n        int ergebnis = 1;\n    }\n    printf(\"%d\\n\", ergebnis);\n    return 0;\n}",
+              "bugLine": 8,
+              "explanation": "`ergebnis` wurde im `if`-Block deklariert und am Ende des Blocks gelöscht. Um es außerhalb zu benutzen, deklariere es vor dem Block.",
+              "lineHints": {
+                "6": "Hier wird `ergebnis` deklariert; das Problem ist, wo du es benutzt."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Derselbe Name",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Es gibt ein globales `x`, und du deklarierst in einer Funktion `int x = 3;`. Welches `x` gilt in dieser Funktion?",
+              "options": [
+                {
+                  "text": "Das lokale (3); es verdeckt das globale `x`",
+                  "correct": true,
+                  "why": "Ja: Die nächstgelegene Deklaration gewinnt. Das globale `x` bleibt unverändert."
+                },
+                {
+                  "text": "Das globale",
+                  "correct": false,
+                  "why": "Sobald du innen eine neue Variable mit demselben Namen deklarierst, wird diese benutzt."
+                },
+                {
+                  "text": "Der Compiler meldet einen Fehler",
+                  "correct": false,
+                  "why": "Er meldet keinen Fehler, aber es verwirrt; unterschiedliche Namen sind eine gute Gewohnheit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Schreibe `ticket()` so, dass es bei jedem Aufruf die nächste Ticketnummer zurückgibt: Drei Aufrufe sollen 1, 2, 3 ausgeben.",
+              "code": "#include <stdio.h>\n\nint ticket() {\n    int nr = 0;\n    nr++;\n    return nr;\n}\n\nint main() {\n    printf(\"%d\\n\", ticket());\n    printf(\"%d\\n\", ticket());\n    printf(\"%d\\n\", ticket());\n    return 0;\n}",
+              "expectedOutput": "1\n2\n3\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Eine lokale Variable lebt in ihrem Block; sie wird gelöscht, wenn der Block endet.\n- Eine globale Variable ist überall sichtbar; verwende sie sparsam.\n- Eine lokale `static`-Variable behält ihren Wert zwischen den Aufrufen.\n- `extern` deklariert eine globale Variable aus einer anderen Datei; `register` wird heute kaum benutzt."
+            }
+          ]
+        }
+      ]
+    },
+    "ch3-t6": {
+      "cards": [
+        {
+          "title": "Kleine Teile",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine gute Funktion erledigt eine Aufgabe, und ihr Name sagt, welche: `istPrim`, `schnitt`, `inGross`. So liest sich `main` wie eine Geschichte."
+            }
+          ]
+        },
+        {
+          "title": "Primzahlen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`istPrim` gibt 1 (wahr) oder 0 (falsch) zurück. `main` benutzt sie in einer Schleife:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint istPrim(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    for (int n = 2; n <= 20; n++) {\n        if (istPrim(n)) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "istPrim(9) Schritt für Schritt",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`i * i <= n` reicht: Hat 9 einen Teiler, dann auch einen, der nicht größer als 3 ist."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint istPrim(int n) {\n    if (n < 2) {\n        return 0;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    printf(\"%d\\n\", istPrim(9));\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 16,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "note": "`istPrim(9)` wird aufgerufen."
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "istPrim",
+                      "vars": {
+                        "n": "9"
+                      }
+                    }
+                  ],
+                  "note": "9 < 2 ist falsch."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "istPrim",
+                      "vars": {
+                        "n": "9",
+                        "i": "2"
+                      }
+                    }
+                  ],
+                  "note": "i = 2: 2 * 2 = 4 <= 9 ist wahr."
+                },
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "istPrim",
+                      "vars": {
+                        "n": "9",
+                        "i": "2"
+                      }
+                    }
+                  ],
+                  "note": "9 % 2 = 1: nicht teilbar."
+                },
+                {
+                  "line": 7,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "istPrim",
+                      "vars": {
+                        "n": "9",
+                        "i": "3"
+                      }
+                    }
+                  ],
+                  "note": "i = 3: 3 * 3 = 9 <= 9 ist wahr."
+                },
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "istPrim",
+                      "vars": {
+                        "n": "9",
+                        "i": "3"
+                      }
+                    }
+                  ],
+                  "note": "9 % 3 = 0: teilbar!"
+                },
+                {
+                  "line": 9,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    },
+                    {
+                      "fn": "istPrim",
+                      "vars": {
+                        "n": "9",
+                        "i": "3"
+                      }
+                    }
+                  ],
+                  "note": "Keine Primzahl: 0 wird zurückgegeben, und auch die Schleife endet."
+                },
+                {
+                  "line": 16,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "vars": {}
+                    }
+                  ],
+                  "out": "0\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Funktion aufbauen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Baue die Funktion, die die größere von zwei Zahlen zurückgibt, und das `main`, das sie benutzt. Auch die Einrückung zählt."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int groesser(int a, int b) {",
+                "    if (a > b) {",
+                "        return a;",
+                "    }",
+                "    return b;",
+                "}",
+                "int main() {",
+                "    printf(\"%d\\n\", groesser(3, 8));",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Wie viel Wasser?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Funktion, die ein `double` bekommt und ein `double` zurückgibt. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\ndouble wasserbedarf(double kg) {\n    return kg * 0.035;\n}\n\nint main() {\n    printf(\"%.2f\\n\", wasserbedarf(60));\n    return 0;\n}",
+              "output": "2.10\n",
+              "options": [
+                "2.10",
+                "2",
+                "21.00"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "`stellen(4721)` soll 4 zurückgeben: Zähle die Stellen, indem du die Zahl durch 10 teilst.",
+              "code": "#include <stdio.h>\n\nint stellen(int n) {\n    int zaehler = 0;\n    while (n > 0) {\n        n = n / 10;\n    }\n    return zaehler;\n}\n\nint main() {\n    printf(\"%d\\n\", stellen(4721));\n    return 0;\n}",
+              "expectedOutput": "4\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Jede Funktion soll eine Aufgabe erledigen, und ihr Name soll sie nennen.\n- Funktionen, die 1/0 zurückgeben, kannst du direkt in einem `if` verwenden.\n- Schreibe und teste zuerst die kleinen Funktionen, dann setze sie in `main` zusammen."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Warum ist es nützlich, ein Programm in Funktionen aufzuteilen? Erkläre es in deinen eigenen Worten."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
