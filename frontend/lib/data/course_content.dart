@@ -5,6 +5,8 @@
 /// a topic's [title] should never change its id (URLs out in the wild
 /// would break otherwise).
 
+import 'content_translation.dart';
+
 class CourseTopic {
   final String id;
   final String title;
@@ -19,7 +21,8 @@ class CourseChapter {
   const CourseChapter({required this.title, required this.topics});
 }
 
-const List<CourseChapter> kCourseContent = [
+/// Turkish source. Read [kCourseContent] for the app's language.
+const List<CourseChapter> kCourseContentTr = [
   CourseChapter(
     title: '1. Bölüm : C Diline Giriş',
     topics: [
@@ -87,6 +90,9 @@ const List<CourseChapter> kCourseContent = [
     ],
   ),
 ];
+
+/// Chapters and topics in the app's language (see content_translation.dart).
+List<CourseChapter> get kCourseContent => localizedCourse();
 
 /// Look up a topic by its id. Returns the [CourseTopic] and its parent
 /// [CourseChapter], or `null` if no match exists.

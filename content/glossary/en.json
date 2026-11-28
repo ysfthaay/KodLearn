@@ -1,0 +1,177 @@
+{
+  "language": "en",
+  "terms": {
+    "keyword": {
+      "term": "keyword",
+      "definition": "A word reserved by C with a fixed meaning (`int`, `if`, `return`). It can't be used as a name."
+    },
+    "identifier": {
+      "term": "identifier",
+      "definition": "A name you choose: the name of a variable or a function (`age`, `total`)."
+    },
+    "variable": {
+      "term": "variable",
+      "definition": "A named box in memory that holds a value of a given type. Its value can change."
+    },
+    "constant": {
+      "term": "constant",
+      "definition": "A value that can't change: `const int WEEK = 7;` or `#define PI 3.14`."
+    },
+    "data-type": {
+      "term": "data type",
+      "definition": "The kind of a value: whole number, decimal or character. It also decides how much memory it takes."
+    },
+    "int": {
+      "term": "int",
+      "definition": "Whole-number type: `42`, `-7`. Printed with `%d`."
+    },
+    "float": {
+      "term": "float",
+      "definition": "Decimal-number type: `1.75`. Printed with `%f`."
+    },
+    "double": {
+      "term": "double",
+      "definition": "A more precise decimal type than `float`. Read with `%lf` in `scanf`."
+    },
+    "char": {
+      "term": "char",
+      "definition": "Type for a single character, written in single quotes: `'A'`. Printed with `%c`."
+    },
+    "compiler": {
+      "term": "compiler",
+      "definition": "The program that turns C code into machine code the computer can run (for example `gcc`)."
+    },
+    "compile-error": {
+      "term": "compile error",
+      "definition": "An error when code breaks the rules and can't be compiled, such as a missing `;`. The compiler names the line."
+    },
+    "runtime-error": {
+      "term": "runtime error",
+      "definition": "An error that appears while a compiled program runs, such as dividing by zero."
+    },
+    "function": {
+      "term": "function",
+      "definition": "A named piece of code that does a job. It can take values and give one back with `return`."
+    },
+    "main": {
+      "term": "main",
+      "definition": "The function where the program starts. Every C program has one."
+    },
+    "library": {
+      "term": "library",
+      "definition": "A collection of ready-made functions, added to a program with `#include` (like `stdio.h`)."
+    },
+    "printf": {
+      "term": "printf",
+      "definition": "The function that prints to the screen, filling format specifiers with values."
+    },
+    "scanf": {
+      "term": "scanf",
+      "definition": "The function that reads from the keyboard. It needs the variable's address: `scanf(\"%d\", &n);`"
+    },
+    "format-specifier": {
+      "term": "format specifier",
+      "definition": "A placeholder in `printf`/`scanf` text: `%d` whole number, `%f` decimal, `%c` character, `%s` text."
+    },
+    "escape-sequence": {
+      "term": "escape sequence",
+      "definition": "A special character starting with a backslash: `\\n` new line, `\\t` tab, `\\\\` backslash."
+    },
+    "operator": {
+      "term": "operator",
+      "definition": "A symbol that does an operation: `+`, `-`, `*`, `/`, `%`, `==`, `&&`…"
+    },
+    "assignment": {
+      "term": "assignment",
+      "definition": "Giving a variable a value with `=`: `age = 21;`. The old value is replaced."
+    },
+    "comparison": {
+      "term": "comparison",
+      "definition": "Comparing two values with `==`, `!=`, `<`, `>`, `<=`, `>=`. The result is 1 if true, 0 if false."
+    },
+    "logical-operator": {
+      "term": "logical operator",
+      "definition": "`&&` (and), `||` (or), `!` (not): combine conditions or turn one around."
+    },
+    "modulo": {
+      "term": "remainder (modulo)",
+      "definition": "The `%` operator: the remainder of a division. `17 % 5` → `2`."
+    },
+    "integer-division": {
+      "term": "integer division",
+      "definition": "Dividing two whole numbers drops the fraction: `7 / 2` → `3`."
+    },
+    "precedence": {
+      "term": "precedence",
+      "definition": "Which operation happens first: `*`, `/`, `%` before `+`, `-`. Parentheses change the order."
+    },
+    "type-cast": {
+      "term": "type cast",
+      "definition": "Turning a value into another type: `(float)total`."
+    },
+    "byte": {
+      "term": "byte",
+      "definition": "A unit of memory: 8 bits. `sizeof` tells how many bytes a type takes."
+    },
+    "memory": {
+      "term": "memory",
+      "definition": "Where a running program keeps its values. Every variable lives somewhere in memory."
+    },
+    "address": {
+      "term": "address",
+      "definition": "Where a variable is in memory. You get it with `&`: `&n`."
+    },
+    "statement": {
+      "term": "statement",
+      "definition": "A single step a program does; in C it ends with `;`: `age = 20;`"
+    },
+    "block": {
+      "term": "block",
+      "definition": "The statements between curly braces `{ }`: the body of a function or an `if`."
+    },
+    "condition": {
+      "term": "condition",
+      "definition": "An expression that is true or false; `if` decides by it: `age >= 18`."
+    },
+    "loop": {
+      "term": "loop",
+      "definition": "A structure that runs a block again and again: `for`, `while`, `do…while`."
+    },
+    "array": {
+      "term": "array",
+      "definition": "A structure holding several values of the same type in order: `int marks[5];`"
+    },
+    "index": {
+      "term": "index",
+      "definition": "The position of an element in an array. It starts at 0: `marks[0]` is the first."
+    },
+    "string": {
+      "term": "string",
+      "definition": "Text made of characters, written in double quotes: `\"Hello\"`. It ends with `\\0`."
+    },
+    "null-terminator": {
+      "term": "null terminator",
+      "definition": "The special character that marks the end of a string: `'\\0'`."
+    },
+    "pointer": {
+      "term": "pointer",
+      "definition": "A variable that holds the address of another variable: `int *p = &x;`"
+    },
+    "struct": {
+      "term": "struct",
+      "definition": "A type that groups values that belong together: name, age, grade."
+    },
+    "file": {
+      "term": "file",
+      "definition": "Data kept on disk. Opened with `fopen`, written or read with `fprintf`/`fscanf`, closed with `fclose`."
+    },
+    "return": {
+      "term": "return",
+      "definition": "The statement that leaves a function and gives back a value. `return 0;` in `main` says the program ended fine."
+    },
+    "sizeof": {
+      "term": "sizeof",
+      "definition": "The operator that tells how many bytes a type or variable takes in memory."
+    }
+  }
+}

@@ -3,14 +3,19 @@ import 'dart:ui';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../state/preferences.dart';
 import 'staggered_fade_in.dart';
+import 'tap_target.dart';
+import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // Design tokens.
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// Four-step welcome tour shown to first-time users on the dashboard.
 ///
@@ -20,16 +25,32 @@ const _kSubtitle    = Color(0xAA000000);
 class OnboardingTour {
   OnboardingTour._();
 
-  /// Reads the user doc and pops the tour if and only if
-  /// `onboardingCompleted` is not already true.
+  /// Tests only: the tour sheet without Firebase or a dialog.
+  @visibleForTesting
+  static Widget sheetForTest({required Future<void> Function() onFinish}) => _TourSheet(onFinish: onFinish);
+
+  /// Shows the tour once per account: only if `onboardingCompleted` isn't
+  /// set on the user doc AND this browser hasn't shown it to this account
+  /// before. The local flag is set the moment the tour opens, so it can
+  /// never pop up again unexpectedly — not even if saving the Firestore
+  /// flag failed or the tab was closed mid-tour.
   static Future<void> maybeShow(BuildContext context) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
     try {
+      final localKey = 'kodlearn.onboardingSeen.${user.uid}';
+      final local = await SharedPreferences.getInstance();
+      if (local.getBool(localKey) == true) return;
+
       final ref = FirebaseFirestore.instance.collection('users').doc(user.uid);
       final snap = await ref.get();
       final done = snap.data()?['onboardingCompleted'] == true;
-      if (done) return;
+      if (done) {
+        await local.setBool(localKey, true);
+        return;
+      }
+      if (!context.mounted) return;
+      await local.setBool(localKey, true);
       if (!context.mounted) return;
       await _runTour(context, ref);
     } catch (e) {
@@ -46,7 +67,7 @@ class OnboardingTour {
       context: context,
       barrierColor: Colors.black.withOpacity(0.55),
       barrierDismissible: false,
-      barrierLabel: 'Tur',
+      barrierLabel: context.l10n.tourLabel,
       transitionDuration: const Duration(milliseconds: 260),
       transitionBuilder: (ctx, anim, _, child) {
         final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
@@ -77,48 +98,84 @@ class _TourStep {
   final String title;
   final String body;
   final String highlight; // a Turkish keyword to bold
+
+  /// The last step: offers the accessibility presets (Phase 8).
+  final bool showsPresets;
   const _TourStep({
     required this.icon,
     required this.title,
     required this.body,
     required this.highlight,
+    this.showsPresets = false,
   });
 }
 
-const _kSteps = <_TourStep>[
+/// The tour, in the current language.
+List<_TourStep> _stepsFor(AppLocalizations l) => [
   _TourStep(
     icon: Icons.menu_book_rounded,
-    title: 'Konuları keşfet',
-    body:
-        "Sol kenardaki 'C Programlama' menüsünden bölümleri açabilir, her "
-        "konunun teori sayfasına gidebilirsin.",
-    highlight: 'Bu menüden konuları keşfet',
+    title: l.tourTopicsTitle,
+    body: l.tourTopicsBody,
+    highlight: l.tourTopicsHighlight,
   ),
   _TourStep(
     icon: Icons.code_rounded,
-    title: 'Problemleri çöz',
-    body:
-        "Merkezdeki problem listesinden seçtiğin soruyu açıp editörde C "
-        "kodunu yaz. Her doğru cevap puan kazandırır.",
-    highlight: 'Problemleri buradan çöz',
+    title: l.tourProblemsTitle,
+    body: l.tourProblemsBody,
+    highlight: l.tourProblemsHighlight,
   ),
   _TourStep(
     icon: Icons.chat_bubble_outline_rounded,
-    title: "Koda'ya sor",
-    body:
-        "Editörde takılırsan sağdaki Koda asistanına soru sorabilir, "
-        "'İpucu Al' butonuyla satır bazında ipucu isteyebilirsin.",
-    highlight: "Koda'ya soru sor",
+    title: l.tourKodaTitle,
+    body: l.tourKodaBody,
+    highlight: l.tourKodaHighlight,
   ),
   _TourStep(
     icon: Icons.local_fire_department_rounded,
-    title: 'Serini koru',
-    body:
-        "Her gün uğradığında günlük seri büyür. Sağ kenardaki ateş simgesi "
-        "kaç gün üst üste çalıştığını gösterir.",
-    highlight: 'Kazandıkça seri büyür',
+    title: l.tourStreakTitle,
+    body: l.tourStreakBody,
+    highlight: l.tourStreakHighlight,
+  ),
+  // Phase 8: an optional, judgement-free way in to the accessibility
+  // presets. Never asks about a diagnosis.
+  _TourStep(
+    icon: Icons.tune_rounded,
+    title: l.tourModesTitle,
+    body: l.tourModesBody,
+    highlight: l.tourModesHighlight,
+    showsPresets: true,
   ),
 ];
+
+/// The three presets as optional choices. Each applies immediately (the
+/// app changes behind the dialog), and a second tap undoes it.
+class _PresetChoices extends StatelessWidget {
+  const _PresetChoices();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: appPreferences,
+      builder: (context, _) => Column(
+        children: [
+          for (final preset in kPreferencePresets)
+            CheckboxListTile(
+              value: appPreferences.prefs.presetActive(preset),
+              onChanged: (_) => appPreferences.togglePreset(preset),
+              controlAffinity: ListTileControlAffinity.leading,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              activeColor: _kAccent,
+              secondary: Icon(preset.icon, color: _kAccent),
+              title: Text(preset.titleIn(context.l10n),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: _kText)),
+              subtitle: Text(preset.descriptionIn(context.l10n), style: TextStyle(fontSize: 12, color: _kSubtitle)),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 class _TourSheet extends StatefulWidget {
   final Future<void> Function() onFinish;
@@ -132,7 +189,8 @@ class _TourSheetState extends State<_TourSheet> {
   int _index = 0;
   bool _finishing = false;
 
-  bool get _isLast => _index >= _kSteps.length - 1;
+  List<_TourStep> get steps => _stepsFor(context.l10n);
+  bool get _isLast => _index >= steps.length - 1;
 
   Future<void> _close() async {
     if (_finishing) return;
@@ -152,7 +210,7 @@ class _TourSheetState extends State<_TourSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final step = _kSteps[_index];
+    final step = steps[_index];
     return Stack(
       children: [
         // Extra backdrop blur on top of the showGeneralDialog dim.
@@ -170,7 +228,7 @@ class _TourSheetState extends State<_TourSheet> {
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(28, 28, 28, 20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: kod.surface,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: _kAccent.withOpacity(0.18), width: 1.5),
                     boxShadow: [
@@ -219,7 +277,7 @@ class _TourSheetState extends State<_TourSheet> {
                                       width: 52,
                                       height: 52,
                                       decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
+                                        gradient: LinearGradient(
                                           colors: [_kAccent, _kAccentLight],
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
@@ -245,8 +303,8 @@ class _TourSheetState extends State<_TourSheet> {
                                         borderRadius: BorderRadius.circular(999),
                                       ),
                                       child: Text(
-                                        '${_index + 1} / ${_kSteps.length}',
-                                        style: const TextStyle(
+                                        context.l10n.tourStepOf(_index + 1, steps.length),
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w700,
                                           color: _kAccent,
@@ -262,7 +320,7 @@ class _TourSheetState extends State<_TourSheet> {
                                 index: 1,
                                 child: Text(
                                   step.title,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w800,
                                     color: _kText,
@@ -288,14 +346,18 @@ class _TourSheetState extends State<_TourSheet> {
                                 index: 3,
                                 child: Text(
                                   step.body,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     color: _kSubtitle,
-                                    height: 1.55,
+                                    height: PreferencesScope.readingHeight(context, 1.55),
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ),
+                              if (step.showsPresets) ...[
+                                const SizedBox(height: 12),
+                                const StaggeredChild(index: 4, child: _PresetChoices()),
+                              ],
                             ],
                           ),
                         ),
@@ -303,7 +365,7 @@ class _TourSheetState extends State<_TourSheet> {
                         // Step indicator pills.
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(_kSteps.length, (i) {
+                          children: List.generate(steps.length, (i) {
                             final active = i == _index;
                             return AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
@@ -320,7 +382,14 @@ class _TourSheetState extends State<_TourSheet> {
                           }),
                         ),
                         const SizedBox(height: 20),
-                        Row(
+                        // Wraps onto two lines when the buttons don't fit
+                        // (large text sizes), instead of overflowing.
+                        SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          runSpacing: 8,
                           children: [
                             TextButton(
                               onPressed: _finishing ? null : _close,
@@ -329,21 +398,23 @@ class _TourSheetState extends State<_TourSheet> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 12, vertical: 10),
                               ),
-                              child: const Text(
-                                'Atla',
+                              child: Text(
+                                // On the optional last step, skipping is a
+                                // normal answer, so it says so.
+                                _isLast ? context.l10n.tourSkipForNow : context.l10n.tourSkip,
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                 ),
                               ),
                             ),
-                            const Spacer(),
                             _NextButton(
                               isLast: _isLast,
                               isLoading: _finishing,
                               onTap: _next,
                             ),
                           ],
+                        ),
                         ),
                       ],
                     ),
@@ -382,7 +453,7 @@ class _NextButtonState extends State<_NextButton> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.isLoading ? null : widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -390,7 +461,7 @@ class _NextButtonState extends State<_NextButton> {
           transform: Matrix4.translationValues(0, _hovered ? -2 : 0, 0),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [_kAccent, _kAccentLight],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
@@ -418,7 +489,7 @@ class _NextButtonState extends State<_NextButton> {
                 )
               else
                 Text(
-                  widget.isLast ? 'Hadi başlayalım' : 'İleri',
+                  widget.isLast ? context.l10n.tourStart : context.l10n.tourNext,
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

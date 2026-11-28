@@ -1,0 +1,1427 @@
+{
+  "chapter": "ch6",
+  "topics": {
+    "ch6-t1": {
+      "practice": [
+        "26",
+        "27"
+      ],
+      "cards": [
+        {
+          "title": "Farklı tipleri bir arada tutmak",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir [[struct|yapı]], birbiriyle ilgili ama farklı tipteki değerleri tek bir adla toplar:\n\n```c\nstruct ogrenci {\n    char ad[20];\n    int yas;\n    double ortalama;\n};\n```\n\nBu, yeni bir tip tanımlar. Alanlara nokta ile ulaşırsın: `s.yas`."
+            },
+            {
+              "type": "simpler",
+              "text": "Yapı bir kimlik kartı gibidir: ad, yaş ve fotoğraf farklı türde bilgiler ama hepsi aynı kartta durur."
+            }
+          ]
+        },
+        {
+          "title": "İlk yapın",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[20];\n    int yas;\n    double ortalama;\n};\n\nint main() {\n    struct ogrenci s = {\"Deniz\", 19, 3.4};\n    printf(\"%s, %d yasinda, ortalama %.1f\\n\", s.ad, s.yas, s.ortalama);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Bellekte bir yapı",
+          "refreshes": [
+            "26"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir yapı değişkeni, alanlarını içinde taşıyan tek bir kutudur."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta p = {3, 4};\n    p.x = 7;\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 9,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "3",
+                        "y": "4"
+                      }
+                    }
+                  ],
+                  "note": "`p` iki alanıyla birlikte oluşturuldu: `x` 3, `y` 4."
+                },
+                {
+                  "line": 10,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "7",
+                        "y": "4"
+                      }
+                    }
+                  ],
+                  "note": "`p.x = 7`: yalnızca `x` alanı değişti."
+                },
+                {
+                  "line": 11,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "7",
+                        "y": "4"
+                      }
+                    }
+                  ],
+                  "out": "7 4\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Alanların yeri",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Derleyici her alanı, tipinin sevdiği bir adrese koyar; aralarda **boşluk** (padding) kalabilir. Alanların sırasını değiştir ve `sizeof`'un nasıl değiştiğine bak."
+            },
+            {
+              "type": "structLayout",
+              "name": "kayit",
+              "fields": [
+                {
+                  "type": "char",
+                  "name": "harf"
+                },
+                {
+                  "type": "int",
+                  "name": "yas"
+                },
+                {
+                  "type": "char",
+                  "name": "sinif"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Yapı kopyalanır",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir yapıyı başka bir yapıya atadığında tüm alanları kopyalanır. Bu program ne yazar?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct sayac {\n    int n;\n};\n\nint main() {\n    struct sayac a = {5};\n    struct sayac b = a;\n    b.n = 9;\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+              "output": "5 9\n",
+              "options": [
+                "5 9",
+                "9 9",
+                "5 5"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Noktalı virgül",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bu program derlenmiyor. Hatalı satırı bul."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nstruct kitap {\n    int sayfa;\n}\n\nint main() {\n    struct kitap k = {320};\n    printf(\"%d\\n\", k.sayfa);\n    return 0;\n}",
+              "bugLine": 5,
+              "explanation": "Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.",
+              "lineHints": {
+                "8": "Değişken doğru tanımlanmış."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Yapıyı kullan",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Boşlukları doldur. Doğru olunca program 320 yazar."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nstruct kitap {\n    int sayfa;\n    int yil;\n};\n\nint main() {\n    ___ kitap k = {320, 2020};\n    printf(\"%d\\n\", k.___);\n    return 0;\n}",
+              "answers": [
+                [
+                  "struct"
+                ],
+                [
+                  "sayfa"
+                ]
+              ],
+              "hints": [
+                "Yapı tipinin adı iki kelimedir.",
+                "Hangi alanda 320 var?"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Dikdörtgenin alanını (`en` × `boy`) yazdır. Çıktı 20 olmalı.",
+              "code": "#include <stdio.h>\n\nstruct dikdortgen {\n    int en;\n    int boy;\n};\n\nint main() {\n    struct dikdortgen d = {4, 5};\n    printf(\"%d\\n\", d.en + d.boy);\n    return 0;\n}",
+              "expectedOutput": "20\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `struct ad { alanlar };` yeni bir tip tanımlar; sonunda `;` var.\n- `struct ad degisken = {...};` ve `degisken.alan`.\n- Atama tüm alanları kopyalar.\n- Alanların arasında boşluk olabilir; `sizeof` toplamdan büyük çıkabilir."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t2": {
+      "practice": [
+        "28"
+      ],
+      "cards": [
+        {
+          "title": "Yapıyı gösteren işaretçi",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir yapının adresini bir işaretçide tutabilirsin: `struct nokta *p = &a;`\n\nAlanlara işaretçi üzerinden ulaşmak için `->` kullanılır: `p->x`, `(*p).x`'in kısa yazılışıdır."
+            }
+          ]
+        },
+        {
+          "title": "Ok ile alan",
+          "blocks": [
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {1, 2};\n    struct nokta *p = &a;\n    p->y = 10;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 9,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "line": 10,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "2"
+                      }
+                    },
+                    {
+                      "name": "p",
+                      "type": "struct nokta *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "a"
+                    }
+                  ],
+                  "note": "`p`, `a`'nın adresini tutuyor."
+                },
+                {
+                  "line": 11,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "10"
+                      }
+                    },
+                    {
+                      "name": "p",
+                      "type": "struct nokta *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "a"
+                    }
+                  ],
+                  "note": "`p->y = 10`: `p`'nin gösterdiği yapının `y` alanı değişti."
+                },
+                {
+                  "line": 12,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "struct nokta",
+                      "size": 8,
+                      "addr": "0x10",
+                      "fields": {
+                        "x": "1",
+                        "y": "10"
+                      }
+                    },
+                    {
+                      "name": "p",
+                      "type": "struct nokta *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "a"
+                    }
+                  ],
+                  "out": "1 10\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "İki nokta",
+          "refreshes": [
+            "28"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "İki noktanın x ve y farkları, aralarındaki uzaklığın temelidir. Bu program uzaklığın **karesini** hesaplıyor:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint uzaklikKare(struct nokta *a, struct nokta *b) {\n    int dx = b->x - a->x;\n    int dy = b->y - a->y;\n    return dx * dx + dy * dy;\n}\n\nint main() {\n    struct nokta p = {1, 1};\n    struct nokta q = {7, 9};\n    printf(\"%d\\n\", uzaklikKare(&p, &q));\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "İki yazılış",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {3, 4};\n    struct nokta *p = &a;\n    printf(\"%d\\n\", (*p).x + p->y);\n    return 0;\n}",
+              "output": "7\n",
+              "options": [
+                "7",
+                "3",
+                "34"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Parantez neden?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "`*p.x` neden çalışmaz?",
+              "options": [
+                {
+                  "text": "`.` önce uygulanır: `*(p.x)` olur, ama `p` bir yapı değil, işaretçi.",
+                  "correct": true,
+                  "why": "Evet: `.`'nın önceliği `*`'tan yüksek. Bu yüzden `(*p).x` ya da kısaca `p->x` yazılır."
+                },
+                {
+                  "text": "`*` yapılarla hiç kullanılamaz.",
+                  "correct": false,
+                  "why": "Kullanılır: `(*p).x` geçerlidir."
+                },
+                {
+                  "text": "Çalışır; `p->x` ile aynıdır.",
+                  "correct": false,
+                  "why": "Parantez olmadan anlamı değişir ve derlenmez."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Heap'te bir yapı",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`malloc` ile bir yapı için de yer ayırabilirsin:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct urun {\n    int stok;\n    double fiyat;\n};\n\nint main() {\n    struct urun *u = malloc(sizeof(struct urun));\n    if (u == NULL) {\n        return 1;\n    }\n    u->stok = 12;\n    u->fiyat = 4.5;\n    printf(\"%d adet, toplam %.2f\\n\", u->stok, u->stok * u->fiyat);\n    free(u);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "`p` üzerinden noktayı x'te 2, y'de 3 kaydır. Çıktı \"5 7\" olmalı.",
+              "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nint main() {\n    struct nokta a = {3, 4};\n    struct nokta *p = &a;\n    printf(\"%d %d\\n\", a.x, a.y);\n    return 0;\n}",
+              "expectedOutput": "5 7\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `struct tip *p = &degisken;`\n- `p->alan` ile `(*p).alan` aynıdır.\n- `*p.alan` yanlıştır: `.` önce uygulanır.\n- Heap'te yapı: `malloc(sizeof(struct tip))`, sonra `free`."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t3": {
+      "cards": [
+        {
+          "title": "Kopya ya da adres",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir yapıyı fonksiyona doğrudan verirsen **kopyası** gider; fonksiyon asıl yapıyı değiştiremez. Adresini verirsen değiştirebilir. Büyük yapılarda adres vermek, kopyalamaktan da hızlıdır."
+            }
+          ]
+        },
+        {
+          "title": "İki fonksiyon, iki sonuç",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`yatir` kopyaya, `yatirGercek` asıl hesaba para yatırıyor. Adım adım izle."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct hesap {\n    int bakiye;\n};\n\nvoid yatir(struct hesap h) {\n    h.bakiye += 50;\n}\n\nvoid yatirGercek(struct hesap *h) {\n    h->bakiye += 50;\n}\n\nint main() {\n    struct hesap a = {100};\n    yatir(a);\n    yatirGercek(&a);\n    printf(\"%d\\n\", a.bakiye);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 16,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct hesap",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "bakiye": "100"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 8,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct hesap",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "bakiye": "100"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "yatir",
+                      "boxes": [
+                        {
+                          "name": "h",
+                          "type": "struct hesap",
+                          "size": 4,
+                          "addr": "0x40",
+                          "fields": {
+                            "bakiye": "150"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`h`, `a`'nın kopyası; 50 kopyaya eklendi. `a` hâlâ 100."
+                },
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct hesap",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "bakiye": "150"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "yatirGercek",
+                      "boxes": [
+                        {
+                          "name": "h",
+                          "type": "struct hesap *",
+                          "size": 8,
+                          "addr": "0x40",
+                          "points": "a"
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "Bu kez `h`, `a`'nın adresini tutuyor: 50 asıl hesaba eklendi."
+                },
+                {
+                  "line": 19,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "struct hesap",
+                          "size": 4,
+                          "addr": "0x10",
+                          "fields": {
+                            "bakiye": "150"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "out": "150\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Yapı döndürmek",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir fonksiyon bir yapı da döndürebilir:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n    int y;\n};\n\nstruct nokta orta(struct nokta a, struct nokta b) {\n    struct nokta m = {(a.x + b.x) / 2, (a.y + b.y) / 2};\n    return m;\n}\n\nint main() {\n    struct nokta p = {0, 0};\n    struct nokta q = {8, 6};\n    struct nokta m = orta(p, q);\n    printf(\"(%d, %d)\\n\", m.x, m.y);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Hangisi değişti?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct s {\n    int n;\n};\n\nvoid f(struct s x) {\n    x.n = 0;\n}\n\nvoid g(struct s *x) {\n    x->n = 0;\n}\n\nint main() {\n    struct s a = {4}, b = {4};\n    f(a);\n    g(&b);\n    printf(\"%d %d\\n\", a.n, b.n);\n    return 0;\n}",
+              "output": "4 0\n",
+              "options": [
+                "4 0",
+                "0 0",
+                "4 4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Noktayı yazdır",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir noktayı işaretçiyle alıp yazdıran fonksiyonu ve `main`'i kur."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "struct nokta {",
+                "    int x;",
+                "    int y;",
+                "};",
+                "void yaz(struct nokta *p) {",
+                "    printf(\"(%d, %d)\\n\", p->x, p->y);",
+                "}",
+                "int main() {",
+                "    struct nokta a = {2, 5};",
+                "    yaz(&a);",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Neden adres?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "100 alanlı büyük bir yapıyı yalnızca okuyacak bir fonksiyona neden adresini vermek iyi bir fikir?",
+              "options": [
+                {
+                  "text": "Tüm alanları kopyalamak yerine yalnızca bir adres gider; daha hızlıdır.",
+                  "correct": true,
+                  "why": "Evet. Değiştirmeyecekse `const struct tip *p` yazarak bunu açıkça söyleyebilirsin."
+                },
+                {
+                  "text": "Yapılar fonksiyona başka türlü verilemez.",
+                  "correct": false,
+                  "why": "Verilebilir; kopya olarak gider."
+                },
+                {
+                  "text": "Adres verince yapı küçülür.",
+                  "correct": false,
+                  "why": "Yapı aynı kalır; yalnızca kopyalanmaz."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "`buyut` dikdörtgenin enini ve boyunu iki katına çıkarsın. Çıktı \"8 10\" olmalı.",
+              "code": "#include <stdio.h>\n\nstruct dikdortgen {\n    int en;\n    int boy;\n};\n\nvoid buyut(struct dikdortgen d) {\n    d.en = d.en * 2;\n    d.boy = d.boy * 2;\n}\n\nint main() {\n    struct dikdortgen r = {4, 5};\n    buyut(r);\n    printf(\"%d %d\\n\", r.en, r.boy);\n    return 0;\n}",
+              "expectedOutput": "8 10\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Yapıyı doğrudan vermek: kopya gider, asıl değişmez.\n- Adresini vermek (`&a`, `struct tip *p`): fonksiyon asıl yapıyı değiştirebilir.\n- Fonksiyonlar yapı döndürebilir."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t4": {
+      "cards": [
+        {
+          "title": "Aynı yeri paylaşan alanlar",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`union` bir yapıya benzer ama tüm alanları **aynı belleği** paylaşır. Boyutu en büyük alanınki kadardır ve bir anda yalnızca bir alan anlamlıdır: en son yazdığın.\n\n```c\nunion kutu {\n    int i;\n    double d;\n};\n```"
+            },
+            {
+              "type": "simpler",
+              "text": "Tek kişilik bir dolap düşün: içine ya ceket ya da şemsiye koyabilirsin; ikisini birden değil."
+            }
+          ]
+        },
+        {
+          "title": "Boyutları karşılaştır",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct s {\n    int i;\n    double d;\n};\n\nunion u {\n    int i;\n    double d;\n};\n\nint main() {\n    printf(\"struct: %zu bayt\\n\", sizeof(struct s));\n    printf(\"union: %zu bayt\\n\", sizeof(union u));\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "`struct` iki alanı yan yana tutar; `union` ise yalnızca en büyüğü kadar yer kaplar."
+            }
+          ]
+        },
+        {
+          "title": "Son yazılan kazanır",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nunion kutu {\n    int i;\n    double d;\n};\n\nint main() {\n    union kutu k;\n    k.i = 3;\n    k.d = 2.5;\n    printf(\"%.1f\\n\", k.d);\n    return 0;\n}",
+              "output": "2.5\n",
+              "options": [
+                "3",
+                "2.5",
+                "5.5"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "`k.d = 2.5` yazılınca `k.i`'deki 3'ün üzerine yazıldı. Artık `k.i` anlamsız bir değer tutuyor."
+            }
+          ]
+        },
+        {
+          "title": "Kaç bayt?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "`union { char c; int i; double d; }` kaç bayt kaplar?",
+              "options": [
+                {
+                  "text": "En büyük alan kadar: 8",
+                  "correct": true,
+                  "why": "Evet: alanlar aynı yeri paylaşır; en büyüğü `double` (8 bayt)."
+                },
+                {
+                  "text": "Hepsinin toplamı: 13",
+                  "correct": false,
+                  "why": "Toplam bir `struct` için geçerli olurdu (boşluklarla birlikte daha da büyük)."
+                },
+                {
+                  "text": "En küçüğü kadar: 1",
+                  "correct": false,
+                  "why": "En büyük alan sığmalı."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Etiketli union",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Hangi alanın geçerli olduğunu hatırlamak için union genellikle bir **etiketle** birlikte kullanılır:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct deger {\n    char tur;\n    union {\n        int i;\n        double d;\n    } v;\n};\n\nvoid yaz(struct deger x) {\n    if (x.tur == 'i') {\n        printf(\"%d\\n\", x.v.i);\n    } else {\n        printf(\"%.2f\\n\", x.v.d);\n    }\n}\n\nint main() {\n    struct deger a = {'i', {.i = 42}};\n    struct deger b = {'d', {.d = 3.75}};\n    yaz(a);\n    yaz(b);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Yanlış alan",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bu program anlamsız bir sayı yazıyor. Hatalı satırı bul."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nunion kutu {\n    int i;\n    double d;\n};\n\nint main() {\n    union kutu k;\n    k.d = 1.5;\n    printf(\"%d\\n\", k.i);\n    return 0;\n}",
+              "bugLine": 11,
+              "explanation": "En son `d`'ye yazıldı; `i` aynı baytları bir tam sayı gibi okur ve anlamsız bir değer verir. `printf(\"%.1f\\n\", k.d);` olmalı.",
+              "lineHints": {
+                "10": "`d`'ye yazmak doğru; sorun sonra hangi alanın okunduğu."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "`tur` 'd' iken `d` alanını iki basamakla yazdır. Çıktı 2.50 olmalı.",
+              "code": "#include <stdio.h>\n\nint main() {\n    char tur = 'd';\n    union {\n        int i;\n        double d;\n    } v;\n    v.d = 2.5;\n    if (tur == 'i') {\n        printf(\"%d\\n\", v.i);\n    }\n    return 0;\n}",
+              "expectedOutput": "2.50\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `union`'ın alanları aynı belleği paylaşır; boyutu en büyük alan kadardır.\n- Yalnızca en son yazılan alan anlamlıdır.\n- Hangi alanın geçerli olduğunu bir etiketle (`tur`) takip et."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t5": {
+      "practice": [
+        "26",
+        "27",
+        "28"
+      ],
+      "cards": [
+        {
+          "title": "Yapı dizileri",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir sınıfın öğrencileri, bir mağazanın ürünleri… Aynı türden birçok kaydı bir **yapı dizisinde** tutarsın: `s[i].puan`, `i`'nci kaydın puanıdır."
+            }
+          ]
+        },
+        {
+          "title": "Sınıf ortalaması",
+          "refreshes": [
+            "27"
+          ],
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int toplam = 0;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%s: %d\\n\", s[i].ad, s[i].puan);\n        toplam += s[i].puan;\n    }\n    printf(\"Ortalama: %.1f\\n\", toplam / 3.0);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "En iyisini bul",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Şimdiye kadarki en iyinin **indisini** tutup her kaydı onunla karşılaştırıyoruz."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[3] = {{\"Ece\", 70}, {\"Can\", 90}, {\"Ada\", 80}};\n    int enIyi = 0;\n    for (int i = 1; i < 3; i++) {\n        if (s[i].puan > s[enIyi].puan) {\n            enIyi = i;\n        }\n    }\n    printf(\"%s\\n\", s[enIyi].ad);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 10,
+                  "vars": {
+                    "enIyi": "0"
+                  },
+                  "note": "Şimdilik en iyi 0. kayıt: Ece (70)."
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "enIyi": "0",
+                    "i": "1"
+                  }
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "enIyi": "0",
+                    "i": "1"
+                  },
+                  "note": "Can'ın 90'ı > Ece'nin 70'i: doğru."
+                },
+                {
+                  "line": 13,
+                  "vars": {
+                    "enIyi": "1",
+                    "i": "1"
+                  }
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "enIyi": "1",
+                    "i": "2"
+                  }
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "enIyi": "1",
+                    "i": "2"
+                  },
+                  "note": "Ada'nın 80'i > Can'ın 90'ı: yanlış."
+                },
+                {
+                  "line": 16,
+                  "vars": {
+                    "enIyi": "1"
+                  },
+                  "out": "Can\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Sırayı düzenle",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir kayıttaki alanları büyükten küçüğe sıralamak boşluğu azaltır. Dene: `sizeof` kaça kadar iniyor?"
+            },
+            {
+              "type": "structLayout",
+              "name": "kayit",
+              "fields": [
+                {
+                  "type": "char",
+                  "name": "harf"
+                },
+                {
+                  "type": "double",
+                  "name": "ortalama"
+                },
+                {
+                  "type": "char",
+                  "name": "sinif"
+                },
+                {
+                  "type": "int",
+                  "name": "yas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "İlk harf",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    printf(\"%c %d\\n\", s[1].ad[0], s[0].puan);\n    return 0;\n}",
+              "output": "C 70\n",
+              "options": [
+                "C 70",
+                "E 90",
+                "Can 70"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ürünleri yazdır",
+          "refreshes": [
+            "26"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir yapı dizisindeki ürünleri yazdıran programı kur."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "struct urun {",
+                "    char ad[10];",
+                "    int fiyat;",
+                "};",
+                "int main() {",
+                "    struct urun u[2] = {{\"Kalem\", 5}, {\"Defter\", 12}};",
+                "    for (int i = 0; i < 2; i++) {",
+                "        printf(\"%s: %d\\n\", u[i].ad, u[i].fiyat);",
+                "    }",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "refreshes": [
+            "28"
+          ],
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Ürünlerin toplam fiyatını yazdır. Çıktı 17 olmalı.",
+              "code": "#include <stdio.h>\n\nstruct urun {\n    char ad[10];\n    int fiyat;\n};\n\nint main() {\n    struct urun u[2] = {{\"Kalem\", 5}, {\"Defter\", 12}};\n    int toplam = 0;\n    for (int i = 0; i < 2; i++) {\n        toplam++;\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+              "expectedOutput": "17\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Yapı dizisi: `struct tip ad[n]`, eleman `ad[i].alan`.\n- \"En iyi\" gibi aramalarda değeri değil, indisi tutmak işe yarar.\n- Alanları büyükten küçüğe sıralamak boşluğu azaltır."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t6": {
+      "practice": [
+        "29",
+        "30"
+      ],
+      "cards": [
+        {
+          "title": "Dosyalar",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Program bitince değişkenler kaybolur; kalıcı bir şey için [[file|dosyaya]] yazarsın.\n\n- `FILE *f = fopen(\"ad.txt\", \"w\");` açar. Modlar: `\"w\"` yaz (siler, yoksa oluşturur), `\"r\"` oku, `\"a\"` sona ekle.\n- `fprintf(f, ...)` yazar, `fscanf(f, ...)` ya da `fgets` okur.\n- `fclose(f);` kapatır.\n\nAçılamazsa `fopen` `NULL` döndürür."
+            }
+          ]
+        },
+        {
+          "title": "Yaz, sonra oku",
+          "refreshes": [
+            "29"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dosya paneli, program ilerledikçe dosyanın içinde ne olduğunu gösteriyor."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"notlar.txt\", \"w\");\n    fprintf(f, \"Ali 85\\n\");\n    fprintf(f, \"Ece 92\\n\");\n    fclose(f);\n    f = fopen(\"notlar.txt\", \"r\");\n    char ad[10];\n    int puan;\n    fscanf(f, \"%s %d\", ad, &puan);\n    printf(\"%s: %d\\n\", ad, puan);\n    fclose(f);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "f": "notlar.txt (w)"
+                  },
+                  "files": {
+                    "notlar.txt": ""
+                  },
+                  "note": "`\"w\"`: dosya boş olarak açıldı (yoksa oluşturuldu)."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "f": "notlar.txt (w)"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\n"
+                  }
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "f": "notlar.txt (w)"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\nEce 92\n"
+                  }
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "f": "notlar.txt (w)"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\nEce 92\n"
+                  },
+                  "note": "`fclose`: yazılanlar kaydedildi."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "f": "notlar.txt (r)"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\nEce 92\n"
+                  },
+                  "note": "Şimdi okumak için açıldı; okuma dosyanın başından başlar."
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "f": "notlar.txt (r)",
+                    "ad": "\"Ali\"",
+                    "puan": "85"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\nEce 92\n"
+                  },
+                  "note": "`fscanf` bir kelime ve bir sayı okudu: ilk satır."
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "f": "notlar.txt (r)",
+                    "ad": "\"Ali\"",
+                    "puan": "85"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\nEce 92\n"
+                  },
+                  "out": "Ali: 85\n"
+                },
+                {
+                  "line": 13,
+                  "vars": {
+                    "f": "notlar.txt (r)",
+                    "ad": "\"Ali\"",
+                    "puan": "85"
+                  },
+                  "files": {
+                    "notlar.txt": "Ali 85\nEce 92\n"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Sona ekle",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"gunluk.txt\", \"w\");\n    fprintf(f, \"Pazartesi: 2 saat\\n\");\n    fclose(f);\n\n    f = fopen(\"gunluk.txt\", \"a\");\n    fprintf(f, \"Sali: 1 saat\\n\");\n    fclose(f);\n\n    f = fopen(\"gunluk.txt\", \"r\");\n    char satir[50];\n    while (fgets(satir, 50, f) != NULL) {\n        printf(\"%s\", satir);\n    }\n    fclose(f);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "`\"a\"` yerine `\"w\"` yazıp çalıştır: Pazartesi satırı kaybolur."
+            }
+          ]
+        },
+        {
+          "title": "Yeniden w",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"bir\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"w\");\n    fprintf(f, \"iki\\n\");\n    fclose(f);\n    f = fopen(\"a.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+              "output": "iki\n",
+              "options": [
+                "bir",
+                "iki",
+                "bir\niki"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hangi mod?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Bir kayıt dosyasının sonuna, eskileri silmeden yeni bir satır eklemek istiyorsun. Hangi mod?",
+              "options": [
+                {
+                  "text": "`\"a\"`",
+                  "correct": true,
+                  "why": "Evet: \"append\", yani sona ekle."
+                },
+                {
+                  "text": "`\"w\"`",
+                  "correct": false,
+                  "why": "`\"w\"` dosyayı açarken içini siler."
+                },
+                {
+                  "text": "`\"r\"`",
+                  "correct": false,
+                  "why": "`\"r\"` yalnızca okur; yazamazsın."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Olmayan dosya",
+          "refreshes": [
+            "30"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`yok.txt` diye bir dosya yoksa bu program çöker. Hatalı satırı bul."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"yok.txt\", \"r\");\n    char s[20];\n    fgets(s, 20, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+              "bugLine": 6,
+              "explanation": "Dosya açılamazsa `f` `NULL` olur ve `fgets` olmayan bir dosyadan okumaya çalışır. Önce `if (f == NULL) { ... }` ile denetle.",
+              "lineHints": {
+                "4": "`fopen` doğru; ama başarısız olabilir. Sonucu ne zaman denetliyorsun?"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Aç ve kapat",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Boşlukları doldur. Doğru olunca program \"Yazildi\" yazar."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"sayilar.txt\", \"___\");\n    for (int i = 1; i <= 3; i++) {\n        fprintf(f, \"%d\\n\", i);\n    }\n    ___(f);\n    printf(\"Yazildi\\n\");\n    return 0;\n}",
+              "answers": [
+                [
+                  "w"
+                ],
+                [
+                  "fclose"
+                ]
+              ],
+              "hints": [
+                "Yazmak için açıyorsun.",
+                "İşin bitince dosyayı kapat."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Dosyaya yazılan üç sayıyı okuyup toplamını yazdır. Çıktı 6 olmalı.",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"s.txt\", \"w\");\n    fprintf(f, \"1 2 3\\n\");\n    fclose(f);\n    f = fopen(\"s.txt\", \"r\");\n    int x, toplam = 0;\n    fscanf(f, \"%d\", &x);\n    toplam += x;\n    fclose(f);\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+              "expectedOutput": "6\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `fopen(ad, mod)` → `FILE *`; başarısızsa `NULL`.\n- `\"w\"` siler ve yazar, `\"a\"` sona ekler, `\"r\"` okur.\n- `fprintf` yazar; `fscanf` ve `fgets` okur.\n- Her `fopen`'ın bir `fclose`'u olsun."
+            }
+          ]
+        }
+      ]
+    },
+    "ch6-t7": {
+      "practice": [
+        "30",
+        "29"
+      ],
+      "cards": [
+        {
+          "title": "Dosyayı sonuna kadar oku",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bir dosyada kaç satır olduğunu çoğu zaman bilmezsin. İki yaygın kalıp:\n\n- `while (fgets(satir, boyut, f) != NULL)`: satır satır, dosya bitince `NULL`.\n- `while (fscanf(f, \"%d\", &x) == 1)`: `fscanf` okuyabildiği öğe sayısını döndürür; dosya bitince 1 olmaz."
+            }
+          ]
+        },
+        {
+          "title": "Ortalamayı bul",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"puanlar.txt\", \"w\");\n    fprintf(f, \"70 85 90 60\\n\");\n    fclose(f);\n\n    f = fopen(\"puanlar.txt\", \"r\");\n    int x, toplam = 0, adet = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        toplam += x;\n        adet++;\n    }\n    fclose(f);\n    printf(\"%d puan, ortalama %.2f\\n\", adet, (double)toplam / adet);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Satırları say",
+          "refreshes": [
+            "30"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`fgets` her turda bir satır okuyor; dosya bitince `NULL` döndürüyor."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"liste.txt\", \"w\");\n    fprintf(f, \"elma\\narmut\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"r\");\n    char satir[20];\n    int n = 0;\n    while (fgets(satir, 20, f) != NULL) {\n        n++;\n    }\n    fclose(f);\n    printf(\"%d satir\\n\", n);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "f": "liste.txt (w)"
+                  },
+                  "files": {
+                    "liste.txt": ""
+                  }
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "f": "liste.txt (w)"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  }
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "f": "liste.txt (r)"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  },
+                  "note": "Okumak için yeniden açıldı."
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "f": "liste.txt (r)",
+                    "satir": "\"elma\"",
+                    "n": "0"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  },
+                  "note": "`fgets` ilk satırı okudu (sonundaki satır sonuyla birlikte)."
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "f": "liste.txt (r)",
+                    "satir": "\"elma\"",
+                    "n": "1"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  }
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "f": "liste.txt (r)",
+                    "satir": "\"armut\"",
+                    "n": "1"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  }
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "f": "liste.txt (r)",
+                    "satir": "\"armut\"",
+                    "n": "2"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  }
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "f": "liste.txt (r)",
+                    "satir": "\"armut\"",
+                    "n": "2"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  },
+                  "note": "Okunacak satır kalmadı: `fgets` `NULL` döndürdü, döngü bitti."
+                },
+                {
+                  "line": 14,
+                  "vars": {
+                    "f": "liste.txt (r)",
+                    "satir": "\"armut\"",
+                    "n": "2"
+                  },
+                  "files": {
+                    "liste.txt": "elma\narmut\n"
+                  },
+                  "out": "2 satir\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "w sonra a",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"g.txt\", \"w\");\n    fprintf(f, \"A\\n\");\n    fclose(f);\n    f = fopen(\"g.txt\", \"a\");\n    fprintf(f, \"B\\n\");\n    fclose(f);\n    f = fopen(\"g.txt\", \"r\");\n    char s[5];\n    while (fgets(s, 5, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+              "output": "A\nB\n",
+              "options": [
+                "A\nB",
+                "B",
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "fscanf ne döndürür?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "`fscanf(f, \"%d %d\", &a, &b)` dosyanın sonunda çağrılırsa ne döndürür?",
+              "options": [
+                {
+                  "text": "Okuyabildiği öğe sayısından azını (dosya bitince `EOF`)",
+                  "correct": true,
+                  "why": "Evet: başarılı okumada 2 döndürür. Bu yüzden döngüde `== 2` diye denetlersin."
+                },
+                {
+                  "text": "Her zaman 0",
+                  "correct": false,
+                  "why": "Başarılı okumada okunan öğe sayısını döndürür."
+                },
+                {
+                  "text": "Okuduğu sayıların toplamını",
+                  "correct": false,
+                  "why": "Sayıları değişkenlere yazar; döndürdüğü şey kaç tane okuduğudur."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kayıtları sakla",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Yapılar ve dosyalar birlikte: kayıtları dosyaya yaz, sonra geri oku."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nstruct ogrenci {\n    char ad[10];\n    int puan;\n};\n\nint main() {\n    struct ogrenci s[2] = {{\"Ece\", 70}, {\"Can\", 90}};\n    FILE *f = fopen(\"sinif.txt\", \"w\");\n    for (int i = 0; i < 2; i++) {\n        fprintf(f, \"%s %d\\n\", s[i].ad, s[i].puan);\n    }\n    fclose(f);\n\n    f = fopen(\"sinif.txt\", \"r\");\n    struct ogrenci o;\n    while (fscanf(f, \"%s %d\", o.ad, &o.puan) == 2) {\n        printf(\"%s -> %d\\n\", o.ad, o.puan);\n    }\n    fclose(f);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Kendin dene",
+          "refreshes": [
+            "29"
+          ],
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Dosyadaki sayıların en büyüğünü yazdır. Çıktı 9 olmalı.",
+              "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"n.txt\", \"w\");\n    fprintf(f, \"4 9 2\\n\");\n    fclose(f);\n    f = fopen(\"n.txt\", \"r\");\n    int x, enBuyuk = 0;\n    while (fscanf(f, \"%d\", &x) == 1) {\n        enBuyuk = x;\n    }\n    fclose(f);\n    printf(\"%d\\n\", enBuyuk);\n    return 0;\n}",
+              "expectedOutput": "9\n"
+            }
+          ]
+        },
+        {
+          "title": "Özet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Satır satır: `while (fgets(...) != NULL)`.\n- Değer değer: `while (fscanf(...) == okunacak_sayi)`.\n- Yapıları `fprintf` ile satır satır yazıp `fscanf` ile geri okuyabilirsin."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Bir programın verilerini dosyaya yazması neden önemli? Kendi hayatından bir örnek ver."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
-    "name": "frontend",
-    "short_name": "frontend",
+    "name": "KodLearn",
+    "short_name": "KodLearn",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "C programlamayı yapay zekâ destekli eğitmen Koda ile öğren.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

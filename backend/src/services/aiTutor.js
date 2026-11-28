@@ -40,225 +40,126 @@ console.log(`📡 aiTutor: Gemini  |  key ${resolveGeminiKey() ? 'present' : 'MI
 // and supports `responseSchema` for structured JSON output.
 const TEXT_MODEL = 'gemini-2.5-flash';
 
-const problems = {
-  // ── Bölüm 1: C Diline Giriş ──
-  '1': {
-    title: 'Merhaba Dünya',
-    description: 'printf fonksiyonu ile ekrana "Merhaba Dunya!" yazdır.',
-    expectedOutput: 'Merhaba Dunya!',
-    concepts: ['printf', 'stdio.h', 'main fonksiyonu'],
-  },
-  '2': {
-    title: 'Toplama İşlemi',
-    description: '5 ve 7 sayılarını topla, sonucu ekrana yazdır.',
-    expectedOutput: '12',
-    concepts: ['değişkenler', 'aritmetik operatörler', 'int'],
-  },
-  '3': {
-    title: 'Dairenin Alanı',
-    description: 'Yarıçapı 5 olan dairenin alanını hesapla (pi=3.14), ondalıklı yazdır.',
-    expectedOutput: '78.50',
-    concepts: ['float', 'sabitler (#define veya const)', 'matematiksel işlemler'],
-  },
-  '4': {
-    title: "Celsius'tan Fahrenheit'a",
-    description: "20°C'yi Fahrenheit'a çevir (F = C * 1.8 + 32), tam sayı olarak yazdır.",
-    expectedOutput: '68',
-    concepts: ['tip dönüşümü', 'temel matematik', 'printf format'],
-  },
-  '5': {
-    title: 'Dikdörtgen Çevresi',
-    description: 'Kısa kenarı 4, uzun kenarı 7 olan dikdörtgenin çevresini "Cevre: 22" şeklinde yazdır.',
-    expectedOutput: 'Cevre: 22',
-    concepts: ['değişkenler', 'temel matematik', 'çıktı formatlama'],
-  },
+const { getProblem } = require('../data/problems');
+const { t } = require('../i18n');
 
-  // ── Bölüm 2: Akış Kontrolü ──
-  '6': {
-    title: "1'den 10'a Sayma",
-    description: "1'den 10'a kadar sayıları aralarında boşluk bırakarak yazdır.",
-    expectedOutput: '1 2 3 4 5 6 7 8 9 10 ',
-    concepts: ['for döngüsü', 'sayaç değişkenleri'],
-  },
-  '7': {
-    title: 'Tek mi Çift mi?',
-    description: '14 sayısının tek mi çift mi olduğunu kontrol et; "Tek" veya "Cift" yazdır.',
-    expectedOutput: 'Cift',
-    concepts: ['if-else', 'mod alma operatörü (%)'],
-  },
-  '8': {
-    title: 'Çarpım Tablosu (5ler)',
-    description: "5'in çarpım tablosunu 1'den 10'a kadar \"5 x 1 = 5\" formatında yazdır.",
-    expectedOutput: '5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50',
-    concepts: ['for döngüsü', 'formatlı string (%d)'],
-  },
-  '9': {
-    title: 'Geçme Notu',
-    description: 'Vize 45 (%40), final 70 (%60); ortalama ≥60 → "Gecti", değilse "Kaldi".',
-    expectedOutput: 'Gecti',
-    concepts: ['if-else', 'ağırlıklı ortalama', 'koşullu ifadeler'],
-  },
-  '10': {
-    title: 'FizzBuzz',
-    description: "1'den 15'e: 3'ün katı→Fizz, 5'in katı→Buzz, ikisinin katı→FizzBuzz, diğerleri→sayı. Boşluklu yaz.",
-    expectedOutput: '1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz ',
-    concepts: ['if-else if-else', 'mantıksal operatörler (&&)', 'döngüler'],
-  },
+// ─────────────────────────────────────────────────────────────────────────────
+// Koda's language (docs/i18n-plan.md, Phase 3). The instructions stay in
+// Turkish, the language they were written and tested in; one rule tells Koda
+// which language to answer in, repeated in that language so the model can't
+// miss it. Problem details come from getProblem(id, lang), so the task and
+// expected output Koda sees match the learner's screen.
+// ─────────────────────────────────────────────────────────────────────────────
+const LANGUAGE_NAMES = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca' };
 
-  // ── Bölüm 3: Fonksiyonlar ──
-  '11': {
-    title: 'Faktöriyel Hesaplama',
-    description: '"faktoriyel" fonksiyonu yaz, 5 ile çağır, sonucu yazdır.',
-    expectedOutput: '120',
-    concepts: ['fonksiyon tanımlama', 'parametreler', 'return ifadesi'],
-  },
-  '12': {
-    title: 'Maksimum Bulma',
-    description: '"maxBul" fonksiyonu yaz; 15 ve 25 gönder, büyüğünü yazdır.',
-    expectedOutput: '25',
-    concepts: ['fonksiyonlar', 'if-else', 'return mekanizması'],
-  },
-  '13': {
-    title: 'Asal Sayı Kontrolü',
-    description: '17 için asal kontrolü yapan fonksiyon yaz; "Asal" veya "Asal Degil" yazdır.',
-    expectedOutput: 'Asal',
-    concepts: ['yardımcı fonksiyonlar', 'döngü ile bölünebilme kontrolü', 'boolean mantığı'],
-  },
-  '14': {
-    title: 'Üs Alma',
-    description: 'Taban=2, üs=3 için sonucu döndüren fonksiyon yaz.',
-    expectedOutput: '8',
-    concepts: ['fonksiyon argümanları', 'döngü ile hesaplama'],
-  },
-  '15': {
-    title: 'Protein Hedefi',
-    description: '70 kg × 2.0 g/kg → günlük protein ihtiyacını hesapla ve yazdır.',
-    expectedOutput: '140',
-    concepts: ['fonksiyon parametreleri', 'float', 'return'],
-  },
-
-  // ── Bölüm 4: Diziler ──
-  '16': {
-    title: 'En Büyük Elemanı Bulma',
-    description: '{12,45,7,89,23} dizisindeki en büyük sayıyı bul ve yazdır.',
-    expectedOutput: '89',
-    concepts: ['dizilerde gezinme', 'maksimum değer bulma algoritması'],
-  },
-  '17': {
-    title: 'Dizide Eleman Arama',
-    description: '{10,25,30,45,50} dizisinde 30\'un indeksini bul; "Bulundu: 2" yazdır.',
-    expectedOutput: 'Bulundu: 2',
-    concepts: ['diziler', 'lineer arama (linear search)', 'break deyimi'],
-  },
-  '18': {
-    title: 'Dizi Sıralama',
-    description: '{5,2,8,1,3} dizisini küçükten büyüğe sırala, boşluk bırakarak yazdır.',
-    expectedOutput: '1 2 3 5 8 ',
-    concepts: ['diziler', 'iç içe döngüler', 'Bubble Sort mantığı'],
-  },
-  '19': {
-    title: 'String Ters Çevirme',
-    description: '"KodLearn" stringini tersine çevir ve yazdır.',
-    expectedOutput: 'nraeLdoK',
-    concepts: ['char array', 'string.h', 'indeks manipülasyonu'],
-  },
-  '20': {
-    title: 'Satranç Piyon Terfisi',
-    description: '{0,0,0,0,0,0,0,1} dizisinde piyon indeks 7\'deyse "Terfi", değilse "Devam" yazdır.',
-    expectedOutput: 'Terfi',
-    concepts: ['diziler', 'indeks kontrolü', 'koşullu ifadeler'],
-  },
-
-  // ── Bölüm 5: İşaretçiler ──
-  '21': {
-    title: 'Pointer Değerini Güncelleme',
-    description: 'int değişkene 50 ata, pointer aracılığıyla 100 yap ve yazdır.',
-    expectedOutput: '100',
-    concepts: ['pointer ile atama (*ptr = x)', 'bellek manipülasyonu'],
-  },
-  '22': {
-    title: 'Karakter Karakter Yazdırma',
-    description: '"C Programlama" stringini char pointer + döngü ile \\0\'a kadar yazdır.',
-    expectedOutput: 'C Programlama',
-    concepts: ['char pointer', 'null terminator (\\0)'],
-  },
-  '23': {
-    title: 'Pointer ile Dizi Toplamı',
-    description: '{1,2,3,4,5} toplamını sadece pointer aritmetiğiyle (ptr++) hesapla.',
-    expectedOutput: '15',
-    concepts: ['pointer aritmetiği', 'diziler ve pointer ilişkisi'],
-  },
-  '24': {
-    title: 'Pointer ile String Uzunluğu',
-    description: '"KodLearn" uzunluğunu strlen kullanmadan pointer ile hesapla.',
-    expectedOutput: '8',
-    concepts: ['pointer aritmetiği', 'string döngüleri'],
-  },
-  '25': {
-    title: 'Pointer ile Yer Değiştirme',
-    description: 'a=10, b=20 değişkenlerini pointer kullanan swap fonksiyonuyla değiştir; önce a sonra boşluk b yazdır.',
-    expectedOutput: '20 10',
-    concepts: ['pointer (*)', 'adres operatörü (&)', 'pass by reference'],
-  },
-
-  // ── Bölüm 6: Yapı ve Dosya ──
-  '26': {
-    title: 'Öğrenci Not Kaydı',
-    description: '"Ogrenci" struct: ad, yaş, not. Ali/20/85.5 ile "Ad: Ali, Not: 85.50" yazdır.',
-    expectedOutput: 'Ad: Ali, Not: 85.50',
-    concepts: ['struct', 'typedef', 'nokta operatörü (.)'],
-  },
-  '27': {
-    title: 'Antrenman Kaydı',
-    description: '"Antrenman" struct: hareket, set, tekrar. "Bench Press"/4/10 ile "Hareket: Bench Press, Set: 4, Tekrar: 10" yazdır.',
-    expectedOutput: 'Hareket: Bench Press, Set: 4, Tekrar: 10',
-    concepts: ['struct', 'strcpy'],
-  },
-  '28': {
-    title: 'İki Nokta Arası Mesafe',
-    description: '"Nokta" struct ile (0,0)-(3,4) mesafesini hesapla; "5.00" yazdır.',
-    expectedOutput: '5.00',
-    concepts: ['math.h (sqrt, pow)', 'struct', 'fonksiyon argümanı'],
-  },
-  '29': {
-    title: 'Dosyaya Metin Yazma',
-    description: '"sonuc.txt" aç, "Test basarili" yaz, kapat. Ekrana "Dosya yazildi" yazdır.',
-    expectedOutput: 'Dosya yazildi',
-    concepts: ['fopen', 'fprintf', 'fclose', 'w modu'],
-  },
-  '30': {
-    title: 'Dosyadan Veri Okuma',
-    description: '"veri.txt" dosyasını oku (içinde "KodLearn" var), ekrana yazdır.',
-    expectedOutput: 'KodLearn',
-    concepts: ['fopen', 'fscanf', 'fclose', 'r modu'],
-  },
-};
-
-// Gemini's `Content` shape uses `parts` and `role` (with `model` instead of
-// `assistant`). Convert the OpenAI/Groq-style {role, content} chat history
-// that the rest of the codebase already uses.
-function toGeminiHistory(chatHistory) {
-  return (chatHistory || []).map((m) => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: m.content || '' }],
-  }));
+function normalizeLanguage(lang) {
+  return Object.prototype.hasOwnProperty.call(LANGUAGE_NAMES, lang) ? lang : 'tr';
 }
 
-const buildTutorSystemPrompt = (problem, extraLines = '') => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
-Türkçe konuşuyorsun.
+function languageRule(lang) {
+  switch (normalizeLanguage(lang)) {
+    case 'en':
+      return 'Öğrenciyle İngilizce konuşuyorsun: bütün cevaplarını yalnızca İngilizce yaz.\nAlways reply in English only.';
+    case 'de':
+      return 'Öğrenciyle Almanca konuşuyorsun: bütün cevaplarını yalnızca Almanca yaz; öğrenciye "du" diye hitap et.\nAntworte immer nur auf Deutsch und duze die lernende Person.';
+    default:
+      return 'Türkçe konuşuyorsun.';
+  }
+}
+
+// Gemini's `Content` shape uses `parts` and `role` (`model` instead of
+// `assistant`). Converts the {role, content} history the editor keeps.
+//
+// Gemini rejects a history whose first turn isn't from the user, but the
+// editor's history usually starts with Koda's post-run feedback. In that case
+// a short user turn is prepended so the chat call doesn't fail.
+function toGeminiHistory(chatHistory, lang = 'tr') {
+  const turns = (chatHistory || [])
+    .filter((m) => m && typeof m.content === 'string' && m.content.trim() !== '')
+    .map((m) => ({
+      // 'hint' messages come from Koda too.
+      role: m.role === 'user' ? 'user' : 'model',
+      parts: [{ text: m.content }],
+    }));
+  if (turns.length > 0 && turns[0].role !== 'user') {
+    turns.unshift({ role: 'user', parts: [{ text: t(lang, 'ranMyCode') }] });
+  }
+  return turns;
+}
+
+// The expected output without its final newline, for prompts.
+const _expectedForPrompt = (problem) => problem.expectedOutput.replace(/\n$/, '');
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Koda's style (accessibility Phase 4, docs/accessibility-plan.md).
+//
+//   tone:   'warm'  — the original encouraging teacher (default)
+//           'plain' — literal, calm sentences: no emoji, idioms, metaphors
+//                     or jokes; one idea per line; concrete words
+//   length: 'normal' | 'short' (at most 2–3 sentences)
+//
+// Whatever the style, Koda never gives the solution away.
+// ─────────────────────────────────────────────────────────────────────────────
+function normalizeStyle(style) {
+  return {
+    tone: style && style.tone === 'plain' ? 'plain' : 'warm',
+    length: style && style.length === 'short' ? 'short' : 'normal',
+  };
+}
+
+function styleRules(style) {
+  const { tone, length } = normalizeStyle(style);
+  const lines = [];
+  if (tone === 'plain') {
+    lines.push(
+      'Üslubun sade ve net:',
+      '- Kısa, düz cümleler kur. Her cümlede tek bir fikir olsun.',
+      '- Emoji, ünlem, deyim, mecaz, espri ve abartılı övgü kullanma.',
+      '- Somut ol: "bazı yerler" yerine "5. satır", "biraz" yerine sayı söyle.',
+      '- Birden fazla adım varsa numaralı liste kullan.',
+      '- Sakin ve saygılı ol; öğrenciyi suçlayan ifadeler kullanma.',
+    );
+  } else {
+    lines.push('Her zaman cesaretlendirici ve pozitif bir ton kullanıyorsun.');
+  }
+  if (length === 'short') {
+    lines.push('Cevabın en fazla 2-3 cümle olsun.');
+  }
+  return lines.join('\n');
+}
+
+// Step-by-step problems (accessibility Phase 5): the learner's first
+// unticked checklist step, so Koda helps with that step and doesn't run
+// ahead. Plain text, at most 300 characters; anything else is ignored.
+function normalizeStep(step) {
+  if (typeof step !== 'string') return null;
+  const t = step.replace(/\s+/g, ' ').trim();
+  return t ? t.slice(0, 300) : null;
+}
+
+function stepRule(step) {
+  const s = normalizeStep(step);
+  return s
+    ? `\nÖğrenci şu an kontrol listesindeki şu adım üzerinde çalışıyor: «${s}»
+Yardımını bu adıma odakla; sonraki adımları önceden anlatma.`
+    : '';
+}
+
+const buildTutorSystemPrompt = (problem, extraLines = '', style = null, step = null, lang = 'tr') => `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
+${languageRule(lang)}
 Öğrenciye asla direkt cevabı söylemiyorsun.
 Onları düşündürecek sorular soruyorsun.
 Hataları nazikçe işaret ediyorsun.
-Her zaman cesaretlendirici ve pozitif bir ton kullanıyorsun.
+${styleRules(style)}
 ${problem ? `
 Şu an öğrenci "${problem.title}" problemini çözmeye çalışıyor.
 Problem açıklaması: ${problem.description}
-Beklenen çıktı: ${problem.expectedOutput}
+Beklenen çıktı: ${_expectedForPrompt(problem)}
 Bu problemde öğrencinin öğrenmesi gereken kavramlar: ${problem.concepts.join(', ')}
 Yönlendirmelerini bu kavramlara göre yap.
-` : ''}${extraLines}`;
+` : ''}${extraLines}${stepRule(step)}`;
 
-const getFeedback = async (code, result, problemId = null, chatHistory = []) => {
+const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null, step = null, lang = 'tr' } = {}) => {
   try {
     const statusMessages = {
       SUCCESS: 'Kod başarıyla çalıştı.',
@@ -266,8 +167,8 @@ const getFeedback = async (code, result, problemId = null, chatHistory = []) => 
       RUNTIME_ERROR: 'Kod çalışma sırasında hata verdi.',
     };
 
-    const problem = problemId ? problems[problemId] : null;
-    const systemPrompt = buildTutorSystemPrompt(problem);
+    const problem = getProblem(problemId, lang);
+    const systemPrompt = buildTutorSystemPrompt(problem, '', style, step, lang);
 
     const prompt = `Öğrencinin yazdığı C kodu:
 \`\`\`c
@@ -284,22 +185,25 @@ Lütfen öğrenciye bu problemi çözmesi için yardımcı ol.`;
       systemInstruction: systemPrompt,
     });
 
-    const chat = model.startChat({ history: toGeminiHistory(chatHistory) });
+    const chat = model.startChat({ history: toGeminiHistory(chatHistory, lang) });
     const resp = await chat.sendMessage(prompt);
     return resp.response.text();
 
   } catch (error) {
     console.error('Gemini feedback hatası:', error);
-    return 'Şu an geri bildirim verilemiyor, lütfen tekrar dene.';
+    return t(lang, 'feedbackUnavailable');
   }
 };
 
-const chat = async (userMessage, problemId = null, chatHistory = []) => {
+const chat = async (userMessage, problemId = null, chatHistory = [], style = null, step = null, lang = 'tr') => {
   try {
-    const problem = problemId ? problems[problemId] : null;
+    const problem = getProblem(problemId, lang);
     const systemPrompt = buildTutorSystemPrompt(
       problem,
       '\nCevapların çok uzun olmamalı, kısa ve öz olmalı.',
+      style,
+      step,
+      lang,
     );
 
     const model = genAI().getGenerativeModel({
@@ -307,24 +211,30 @@ const chat = async (userMessage, problemId = null, chatHistory = []) => {
       systemInstruction: systemPrompt,
     });
 
-    const session = model.startChat({ history: toGeminiHistory(chatHistory) });
+    // The editor sends its history including the message being asked now;
+    // drop that copy so Gemini doesn't see the question twice.
+    const history = [...(chatHistory || [])];
+    const last = history[history.length - 1];
+    if (last && last.role === 'user' && last.content === userMessage) history.pop();
+
+    const session = model.startChat({ history: toGeminiHistory(history, lang) });
     const resp = await session.sendMessage(userMessage);
     return resp.response.text();
 
   } catch (error) {
     console.error('Gemini chat hatası:', error);
-    return 'Şu an cevap verilemiyor, lütfen tekrar dene.';
+    return t(lang, 'chatUnavailable');
   }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
 // getHint — structured JSON output via Gemini's responseSchema.
 //
-// Always returns an object of shape { success, errorLine, hint }. The schema
+// Always returns { success, errorLine, hint, level, hasMore }. The schema
 // is enforced server-side by Gemini, so we don't have to defensively re-parse
 // free-form text. errorLine is 1-indexed; 0 means "no specific line".
 // ─────────────────────────────────────────────────────────────────────────────
-const HINT_SCHEMA = {
+const hintSchema = (lang = 'tr') => ({
   type: SchemaType.OBJECT,
   properties: {
     success: {
@@ -339,30 +249,75 @@ const HINT_SCHEMA = {
     hint: {
       type: SchemaType.STRING,
       description:
-        'Türkçe, kısa ipucu. Direkt cevap verme; öğrenciyi yönlendiren bir cümle.',
+        `${LANGUAGE_NAMES[normalizeLanguage(lang)]}, kısa ipucu. Direkt cevap verme; öğrenciyi yönlendiren bir cümle.`,
     },
   },
   required: ['success', 'errorLine', 'hint'],
+});
+
+// Progressive hints: each level reveals a little more, and never the code.
+const HINT_LEVELS = {
+  1: `İpucu seviyesi 1/3 (yönlendirme): Hatanın NEREDE olduğunu söyleme.
+Öğrencinin kontrol etmesi gereken kavramı ya da kendine sorması gereken soruyu ver.
+"errorLine" 0 olmalı.`,
+  2: `İpucu seviyesi 2/3 (yer): Sorunun hangi satırda olduğunu söyle ve "errorLine" ver.
+O satırda neyin yanlış olduğunu henüz tam söyleme; neye bakması gerektiğini söyle.`,
+  3: `İpucu seviyesi 3/3 (somut): "errorLine" ver ve o satırda neyin yanlış olduğunu açıkça anlat.
+Düzeltilmiş kodu yazma; öğrenci düzeltmeyi kendisi yapmalı.`,
 };
+const MAX_HINT_LEVEL = 3;
 
-const getHint = async (code, problemId = null) => {
-  const fallback = {
-    success: false,
-    errorLine: 0,
-    hint: 'Şu an ipucu üretilemiyor, lütfen birazdan tekrar dene.',
-  };
-  try {
-    const problem = problemId ? problems[problemId] : null;
+/** 1..3 for a progressive hint, or null for the classic single hint. */
+function normalizeHintLevel(level) {
+  // Number(null) is 0, which would clamp to level 1: treat "no level" as
+  // the classic single hint.
+  if (level === null || level === undefined || level === '') return null;
+  const n = Number(level);
+  if (!Number.isInteger(n)) return null;
+  return Math.min(MAX_HINT_LEVEL, Math.max(1, n));
+}
 
-    const systemPrompt = `Sen "Koda" adında bir C programlama eğitmenisin.
+/** Up to 3 earlier hints of this sequence, each cut to 500 characters. */
+function normalizePreviousHints(previousHints) {
+  if (!Array.isArray(previousHints)) return [];
+  return previousHints
+    .filter((h) => typeof h === 'string' && h.trim() !== '')
+    .slice(-MAX_HINT_LEVEL)
+    .map((h) => h.slice(0, 500));
+}
+
+function buildHintSystemPrompt(problem, { style = null, level = null, previousHints = [], step = null, lang = 'tr' } = {}) {
+  const lvl = normalizeHintLevel(level);
+  const earlier = normalizePreviousHints(previousHints);
+  return `Sen "Koda" adında bir C programlama eğitmenisin.
 Aşağıdaki C kodunu analiz et ve yalnızca şema ile uyumlu bir JSON nesnesi döndür.
 ${problem ? `Şu an çözülmesi gereken problem: "${problem.title}"
 Açıklama: ${problem.description}
-Beklenen çıktı: ${problem.expectedOutput}
+Beklenen çıktı: ${_expectedForPrompt(problem)}
 Kavramlar: ${problem.concepts.join(', ')}
 ` : ''}
-Kural: "hint" alanı Türkçe olmalı, kısa olmalı, doğrudan cevabı vermemeli.
-"errorLine" 1'den başlar. Belirgin bir tek satır işaret edilemiyorsa 0 ver.`;
+Kural: "hint" alanı ${LANGUAGE_NAMES[normalizeLanguage(lang)]} olmalı, kısa olmalı, doğrudan cevabı vermemeli.
+${languageRule(lang)}
+"errorLine" 1'den başlar. Belirgin bir tek satır işaret edilemiyorsa 0 ver.
+${lvl ? HINT_LEVELS[lvl] : ''}
+${earlier.length ? `Bu kod için daha önce verilen ipuçları (tekrarlama, bir adım ileri git):
+${earlier.map((h, i) => `${i + 1}. ${h}`).join('\n')}` : ''}${stepRule(step)}
+"hint" alanının üslubu için:
+${styleRules(style)}`;
+}
+
+const getHint = async (code, problemId = null, { style = null, level = null, previousHints = [], step = null, lang = 'tr' } = {}) => {
+  const lvl = normalizeHintLevel(level);
+  const fallback = {
+    success: false,
+    errorLine: 0,
+    hint: t(lang, 'hintUnavailable'),
+    level: lvl,
+    hasMore: false,
+  };
+  try {
+    const problem = getProblem(problemId, lang);
+    const systemPrompt = buildHintSystemPrompt(problem, { style, level: lvl, previousHints, step, lang });
 
     const userPrompt = `Öğrencinin kodu:
 \`\`\`c
@@ -374,7 +329,7 @@ ${code}
       systemInstruction: systemPrompt,
       generationConfig: {
         responseMimeType: 'application/json',
-        responseSchema: HINT_SCHEMA,
+        responseSchema: hintSchema(lang),
         temperature: 0.4,
       },
     });
@@ -390,10 +345,17 @@ ${code}
     }
 
     // Coerce shapes defensively just in case the model surprises us.
+    const success = typeof parsed.success === 'boolean' ? parsed.success : false;
+    let errorLine = Number.isInteger(parsed.errorLine) ? parsed.errorLine : 0;
+    // Level 1 must not say where the problem is, whatever the model did.
+    if (lvl === 1) errorLine = 0;
     return {
-      success: typeof parsed.success === 'boolean' ? parsed.success : false,
-      errorLine: Number.isInteger(parsed.errorLine) ? parsed.errorLine : 0,
+      success,
+      errorLine,
       hint: typeof parsed.hint === 'string' ? parsed.hint : fallback.hint,
+      level: lvl,
+      // More levels only make sense while the code still has a problem.
+      hasMore: lvl !== null && lvl < MAX_HINT_LEVEL && !success,
     };
 
   } catch (error) {
@@ -402,4 +364,99 @@ ${code}
   }
 };
 
-module.exports = { getFeedback, chat, getHint };
+// ─────────────────────────────────────────────────────────────────────────────
+// Koda in lessons (docs/lessons-plan.md, Phase 4).
+//
+//   explain: say the card again a different, simpler way
+//   ask:     answer the learner's question about the card's example
+//   check:   friendly, ungraded feedback on a one-sentence explanation
+//
+// The app sends the card it shows (title and plain text, code included), so
+// Koda talks about exactly what's on screen. Lengths are capped here.
+// ─────────────────────────────────────────────────────────────────────────────
+const LESSON_MODES = ['explain', 'ask', 'check'];
+const LIMITS = { title: 200, card: 4000, question: 600, answer: 600, prompt: 400, turns: 8, turn: 1500 };
+
+const clip = (v, n) => (typeof v === 'string' ? v.replace(/\u0000/g, '').slice(0, n) : '');
+
+function normalizeLessonRequest(body = {}) {
+  const mode = LESSON_MODES.includes(body.mode) ? body.mode : 'explain';
+  const history = Array.isArray(body.history)
+    ? body.history
+      .filter((m) => m && typeof m.content === 'string' && m.content.trim() !== '')
+      .slice(-LIMITS.turns)
+      .map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: clip(m.content, LIMITS.turn) }))
+    : [];
+  return {
+    mode,
+    title: clip(body.cardTitle, LIMITS.title),
+    card: clip(body.cardText, LIMITS.card),
+    question: clip(body.question, LIMITS.question).trim(),
+    answer: clip(body.answer, LIMITS.answer).trim(),
+    prompt: clip(body.prompt, LIMITS.prompt).trim(),
+    history,
+  };
+}
+
+const LESSON_MODE_RULES = {
+  explain: `Görev: Bu kartı öğrenciye farklı ve daha basit bir yoldan yeniden anlat.
+Yeni, gündelik bir benzetme ya da küçük bir örnek kullan. Kartta olmayan ileri konulara girme.`,
+  ask: `Görev: Öğrencinin bu karttaki örnekle ilgili sorusunu cevapla.
+Soru kartın konusu dışındaysa kısaca cevapla ve karta geri dön.`,
+  check: `Görev: Öğrenci kartta sorulan şeyi kendi cümlesiyle açıkladı. Ona dostça, not vermeden geri bildirim ver:
+önce doğru olan kısmı söyle, sonra eksik ya da yanlış bir şey varsa nazikçe tamamla.
+Puan, not, yüzde ya da "yanlış" gibi sert kelimeler kullanma. Açıklama hiç ilgisizse, sorunun ne istediğini sakince yeniden açıkla.`,
+};
+
+function buildLessonSystemPrompt(req, { style = null, lang = 'tr' } = {}) {
+  return `Sen "Koda" adında yardımsever bir C programlama eğitmenisin.
+${languageRule(lang)}
+Öğrenci KodLearn'de bir ders kartı okuyor.
+Kartın başlığı: «${req.title}»
+Kartın içeriği:
+<<<
+${req.card}
+>>>
+${req.prompt ? `Kartın öğrenciye sorduğu: «${req.prompt}»\n` : ''}${LESSON_MODE_RULES[req.mode]}
+Kartta bir "Kendin dene" görevi, boşluk doldurma ya da hata bulma alıştırması varsa çözümü doğrudan verme; düşündürecek bir ipucu ver.
+KodLearn problemlerinin çözüm kodunu yazma.
+${styleRules(style)}`;
+}
+
+const lessonKoda = async (body, { style = null, lang = 'tr' } = {}) => {
+  const req = normalizeLessonRequest(body);
+  try {
+    const message = req.mode === 'explain'
+      ? t(lang, 'lessonExplainRequest')
+      : req.mode === 'ask' ? req.question : req.answer;
+    if (!message) return t(lang, 'chatUnavailable');
+    const model = genAI().getGenerativeModel({
+      model: TEXT_MODEL,
+      systemInstruction: buildLessonSystemPrompt(req, { style, lang }),
+    });
+    const session = model.startChat({ history: toGeminiHistory(req.history, lang) });
+    const resp = await session.sendMessage(message);
+    return resp.response.text();
+  } catch (error) {
+    console.error('Gemini lesson hatası:', error);
+    return t(lang, 'chatUnavailable');
+  }
+};
+
+module.exports = {
+  getFeedback,
+  chat,
+  getHint,
+  // Exported for tests.
+  normalizeStyle,
+  buildTutorSystemPrompt,
+  buildHintSystemPrompt,
+  normalizeHintLevel,
+  normalizePreviousHints,
+  normalizeStep,
+  languageRule,
+  hintSchema,
+  lessonKoda,
+  normalizeLessonRequest,
+  buildLessonSystemPrompt,
+};

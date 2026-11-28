@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
-const _kAccent      = Color(0xFFAF4C00);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// GitHub-style activity heatmap.
 ///
@@ -55,28 +58,33 @@ class ActivityHeatmap extends StatelessWidget {
     }
 
     // Months row — show a label above each column where the month changes.
-    final monthLabels = _monthLabels(firstMonday, weeks);
+    final monthLabels = _monthLabels(context, firstMonday, weeks);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            const Text(
-              'Aktivite',
+            Text(
+              context.l10n.activity,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: _kText,
               ),
             ),
-            const Spacer(),
-            Text(
-              'Son 12 ay · $totalContrib aktivite',
-              style: const TextStyle(
-                fontSize: 11,
-                color: _kSubtitle,
-                fontWeight: FontWeight.w500,
+            const SizedBox(width: 12),
+            // Expanded + right-aligned so it wraps instead of overflowing on
+            // narrow screens or with large text.
+            Expanded(
+              child: Text(
+                context.l10n.activityLastYear(totalContrib),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: _kSubtitle,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ],
@@ -99,9 +107,14 @@ class ActivityHeatmap extends StatelessWidget {
                       width: cellSize + cellGap,
                       child: label == null
                           ? const SizedBox.shrink()
+                          // A label may be wider than one column ("Dez.", "Ara");
+                          // it never wraps and simply runs into the next,
+                          // empty column.
                           : Text(
                               label,
-                              style: const TextStyle(
+                              softWrap: false,
+                              overflow: TextOverflow.visible,
+                              style: TextStyle(
                                 fontSize: 9,
                                 color: _kSubtitle,
                                 fontWeight: FontWeight.w600,
@@ -134,10 +147,10 @@ class ActivityHeatmap extends StatelessWidget {
                                 ? Colors.transparent
                                 : _intensityColor(count, maxCount),
                             tooltip:
-                                '${_friendlyDate(cellDate)} • $count aktivite',
+                                context.l10n.activityOnDay(_friendlyDate(context, cellDate), count),
                             outline: isFuture
                                 ? null
-                                : Colors.black.withOpacity(0.04),
+                                : kod.ink.withValues(alpha: 0.04),
                           ),
                         );
                       }),
@@ -150,8 +163,8 @@ class ActivityHeatmap extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  const Text(
-                    'Az',
+                  Text(
+                    context.l10n.activityLess,
                     style: TextStyle(fontSize: 10, color: _kSubtitle),
                   ),
                   const SizedBox(width: 6),
@@ -161,12 +174,12 @@ class ActivityHeatmap extends StatelessWidget {
                       child: _Cell(
                         size: cellSize,
                         color: _intensityColor(v, 10),
-                        outline: Colors.black.withOpacity(0.06),
+                        outline: kod.ink.withValues(alpha: 0.06),
                       ),
                     ),
                   const SizedBox(width: 2),
-                  const Text(
-                    'Çok',
+                  Text(
+                    context.l10n.activityMore,
                     style: TextStyle(fontSize: 10, color: _kSubtitle),
                   ),
                 ],
@@ -187,25 +200,20 @@ class ActivityHeatmap extends StatelessWidget {
     return '$y-$m-$day';
   }
 
-  String _friendlyDate(DateTime d) {
-    const months = [
-      'Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara',
-    ];
-    return '${d.day} ${months[d.month - 1]} ${d.year}';
-  }
+  /// "26 Kas 2026" / "Nov 26, 2026" / "26. Nov. 2026", in the app's language.
+  String _friendlyDate(BuildContext context, DateTime d) =>
+      DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(d);
 
   /// Returns the month abbreviation for column `i` ONLY if it's the first
   /// column of that month (so labels don't repeat).
-  List<String?> _monthLabels(DateTime firstMonday, int weeks) {
-    const months = [
-      'Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara',
-    ];
+  List<String?> _monthLabels(BuildContext context, DateTime firstMonday, int weeks) {
+    final month = DateFormat.MMM(Localizations.localeOf(context).toLanguageTag());
     final out = List<String?>.filled(weeks, null);
     int? lastMonth;
     for (int w = 0; w < weeks; w++) {
       final colStart = firstMonday.add(Duration(days: w * 7));
       if (lastMonth != colStart.month) {
-        out[w] = months[colStart.month - 1];
+        out[w] = month.format(colStart);
         lastMonth = colStart.month;
       }
     }
@@ -213,7 +221,7 @@ class ActivityHeatmap extends StatelessWidget {
   }
 
   Color _intensityColor(int count, int max) {
-    if (count <= 0) return const Color(0xFFEEEEEE);
+    if (count <= 0) return kod.heatEmpty;
     // Five-step ramp with the brand accent as the high end.
     if (count <= 1) return _kAccent.withOpacity(0.20);
     if (count <= 3) return _kAccent.withOpacity(0.40);

@@ -6,19 +6,25 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
+import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
+import '../widgets/still_ink_background.dart';
 import '../widgets/verify_email_modal.dart';
+import '../widgets/tap_target.dart';
+import '../theme/kod_palette.dart';
+import '../widgets/language_menu.dart';
+import '../l10n/languages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Design tokens — kept in sync with profile_page.dart / dashboard_page.dart
 // ─────────────────────────────────────────────────────────────────────────────
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kBg          = Color(0xFFE3E2E2);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
-const _kDanger      = Color(0xFFEF4444);
-const _kSuccess     = Color(0xFF10B981);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kBg => kod.bg;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
+Color get _kDanger => kod.danger;
+Color get _kSuccess => kod.success;
 
 /// What the right-side panel is currently rendering. Switching values
 /// triggers a stagger replay (via [StaggeredGroup.replayKey]) so the new
@@ -89,13 +95,13 @@ class _LoginPageState extends State<LoginPage> {
           _surnameController.text.trim().isEmpty ||
           _emailController.text.trim().isEmpty ||
           _passwordController.text.trim().isEmpty) {
-        setState(() => _errorMessage = 'Lütfen tüm alanları doldurun.');
+        setState(() => _errorMessage = context.l10n.authFillAll);
         return;
       }
     } else {
       if (_emailController.text.trim().isEmpty ||
           _passwordController.text.trim().isEmpty) {
-        setState(() => _errorMessage = 'Email ve şifre boş olamaz.');
+        setState(() => _errorMessage = context.l10n.authEmailPasswordEmpty);
         return;
       }
     }
@@ -143,7 +149,7 @@ class _LoginPageState extends State<LoginPage> {
         }
       }
     } on FirebaseAuthException catch (e) {
-      setState(() => _errorMessage = e.message ?? 'Bir hata oluştu');
+      setState(() => _errorMessage = e.message ?? context.l10n.errorGeneric);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -156,7 +162,7 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> _sendPasswordReset() async {
     final email = _emailController.text.trim();
     if (email.isEmpty) {
-      setState(() => _errorMessage = 'E-posta adresi gir.');
+      setState(() => _errorMessage = context.l10n.authEnterEmail);
       return;
     }
     setState(() {
@@ -173,14 +179,14 @@ class _LoginPageState extends State<LoginPage> {
       if (e.code == 'user-not-found') {
         if (mounted) setState(() => _mode = _LoginPanelMode.forgotSent);
       } else if (e.code == 'invalid-email') {
-        setState(() => _errorMessage = 'Geçersiz e-posta adresi.');
+        setState(() => _errorMessage = context.l10n.authInvalidEmail);
       } else if (e.code == 'too-many-requests') {
-        setState(() => _errorMessage = 'Çok sık deneme yapıldı. Birazdan tekrar dene.');
+        setState(() => _errorMessage = context.l10n.authTooMany);
       } else {
-        setState(() => _errorMessage = e.message ?? 'Bir hata oluştu.');
+        setState(() => _errorMessage = e.message ?? context.l10n.errorGeneric);
       }
     } catch (e) {
-      setState(() => _errorMessage = 'Bağlantı hatası.');
+      setState(() => _errorMessage = context.l10n.errorConnection);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -213,7 +219,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildCard({required Widget child}) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.94),
+        color: kod.surface.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: _kAccent.withOpacity(0.18), width: 1.5),
         boxShadow: [
@@ -238,7 +244,7 @@ class _LoginPageState extends State<LoginPage> {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [Colors.black, _kAccent, Colors.white],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -261,7 +267,7 @@ class _LoginPageState extends State<LoginPage> {
     return TextField(
       controller: controller,
       obscureText: obscure,
-      style: const TextStyle(fontSize: 14, color: _kText, fontWeight: FontWeight.w500),
+      style: TextStyle(fontSize: 14, color: _kText, fontWeight: FontWeight.w500),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(color: _kText.withOpacity(0.5), fontSize: 14),
@@ -279,7 +285,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: _kAccent, width: 1.5),
+          borderSide: BorderSide(color: _kAccent, width: 1.5),
         ),
       ),
     );
@@ -295,12 +301,12 @@ class _LoginPageState extends State<LoginPage> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline_rounded, size: 18, color: _kDanger),
+          Icon(Icons.error_outline_rounded, size: 18, color: _kDanger),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               _errorMessage,
-              style: const TextStyle(
+              style: TextStyle(
                 color: _kDanger,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -324,8 +330,8 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 0,
         child: Text(
-          isRegister ? 'Aramıza Katıl' : 'Tekrar Hoş Geldin',
-          style: const TextStyle(
+          isRegister ? context.l10n.authRegisterTitle : context.l10n.authLoginTitle,
+          style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.w800,
             color: _kText,
@@ -337,8 +343,8 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 1,
         child: Text(
-          isRegister ? "KodLearn'de yeni bir hesap oluştur" : "KodLearn'e giriş yap",
-          style: const TextStyle(
+          isRegister ? context.l10n.authRegisterSubtitle : context.l10n.authLoginSubtitle,
+          style: TextStyle(
             fontSize: 14,
             color: _kSubtitle,
             fontWeight: FontWeight.w500,
@@ -351,9 +357,9 @@ class _LoginPageState extends State<LoginPage> {
           index: 2,
           child: Row(
             children: [
-              Expanded(child: _buildInput(_nameController, 'Ad', Icons.person_outline_rounded)),
+              Expanded(child: _buildInput(_nameController, context.l10n.authFirstName, Icons.person_outline_rounded)),
               const SizedBox(width: 12),
-              Expanded(child: _buildInput(_surnameController, 'Soyad', Icons.person_outline_rounded)),
+              Expanded(child: _buildInput(_surnameController, context.l10n.authLastName, Icons.person_outline_rounded)),
             ],
           ),
         ),
@@ -361,14 +367,14 @@ class _LoginPageState extends State<LoginPage> {
       ],
       StaggeredChild(
         index: 3,
-        child: _buildInput(_emailController, 'Email', Icons.alternate_email_rounded),
+        child: _buildInput(_emailController, context.l10n.authEmail, Icons.alternate_email_rounded),
       ),
       const SizedBox(height: 12),
       StaggeredChild(
         index: 4,
         child: _PasswordField(
           controller: _passwordController,
-          hint: 'Şifre',
+          hint: context.l10n.authPassword,
         ),
       ),
       // "Şifremi unuttum?" — login mode only. Now it swaps the panel
@@ -385,8 +391,8 @@ class _LoginPageState extends State<LoginPage> {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text(
-              'Şifremi unuttum?',
+            child: Text(
+              context.l10n.authForgotLink,
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
@@ -404,7 +410,7 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 5,
         child: _SubmitButton(
-          label: isRegister ? 'Kayıt Ol' : 'Giriş Yap',
+          label: isRegister ? context.l10n.authRegister : context.l10n.authLogin,
           isLoading: _isLoading,
           onTap: _isLoading ? null : _submit,
         ),
@@ -413,22 +419,22 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 6,
         child: Center(
-          child: GestureDetector(
+          child: KodTapTarget(
             onTap: () => _switchMode(
               isRegister ? _LoginPanelMode.login : _LoginPanelMode.register,
             ),
             child: RichText(
               text: TextSpan(
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   color: _kSubtitle,
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
-                  TextSpan(text: isRegister ? 'Zaten hesabın var mı? ' : 'Hesabın yok mu? '),
+                  TextSpan(text: isRegister ? context.l10n.authHaveAccount : context.l10n.authNoAccount),
                   TextSpan(
-                    text: isRegister ? 'Giriş Yap' : 'Kayıt Ol',
-                    style: const TextStyle(
+                    text: isRegister ? context.l10n.authLogin : context.l10n.authRegister,
+                    style: TextStyle(
                       color: _kAccent,
                       fontWeight: FontWeight.w800,
                     ),
@@ -454,10 +460,10 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
       const SizedBox(height: 14),
-      const StaggeredChild(
+      StaggeredChild(
         index: 1,
         child: Text(
-          'Şifreni mi Unuttun?',
+          context.l10n.authForgotTitle,
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w800,
@@ -467,10 +473,10 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
       const SizedBox(height: 6),
-      const StaggeredChild(
+      StaggeredChild(
         index: 2,
         child: Text(
-          'Hesabına bağlı e-posta adresini gir; sıfırlama bağlantısını oraya göndereceğiz.',
+          context.l10n.authForgotBody,
           style: TextStyle(
             fontSize: 13,
             color: _kSubtitle,
@@ -482,7 +488,7 @@ class _LoginPageState extends State<LoginPage> {
       const SizedBox(height: 24),
       StaggeredChild(
         index: 3,
-        child: _buildInput(_emailController, 'Email', Icons.alternate_email_rounded),
+        child: _buildInput(_emailController, context.l10n.authEmail, Icons.alternate_email_rounded),
       ),
       if (_errorMessage.isNotEmpty) ...[
         const SizedBox(height: 14),
@@ -492,7 +498,7 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 4,
         child: _SubmitButton(
-          label: 'Bağlantı Gönder',
+          label: context.l10n.authSendLink,
           isLoading: _isLoading,
           onTap: _isLoading ? null : _sendPasswordReset,
         ),
@@ -501,19 +507,19 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 5,
         child: Center(
-          child: GestureDetector(
+          child: KodTapTarget(
             onTap: () => _switchMode(_LoginPanelMode.login),
             child: RichText(
-              text: const TextSpan(
+              text: TextSpan(
                 style: TextStyle(
                   fontSize: 14,
                   color: _kSubtitle,
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
-                  TextSpan(text: 'Hatırladın mı? '),
+                  TextSpan(text: context.l10n.authRemembered),
                   TextSpan(
-                    text: 'Giriş Yap',
+                    text: context.l10n.authLogin,
                     style: TextStyle(
                       color: _kAccent,
                       fontWeight: FontWeight.w800,
@@ -541,15 +547,15 @@ class _LoginPageState extends State<LoginPage> {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: _kSuccess.withOpacity(0.35), width: 1.5),
           ),
-          child: const Icon(Icons.mark_email_read_rounded,
+          child: Icon(Icons.mark_email_read_rounded,
               color: _kSuccess, size: 32),
         ),
       ),
       const SizedBox(height: 18),
-      const StaggeredChild(
+      StaggeredChild(
         index: 1,
         child: Text(
-          'Bağlantıyı Gönderdik',
+          context.l10n.authSentTitle,
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -563,24 +569,22 @@ class _LoginPageState extends State<LoginPage> {
         index: 2,
         child: RichText(
           text: TextSpan(
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               color: _kSubtitle,
               fontWeight: FontWeight.w500,
               height: 1.55,
             ),
             children: [
-              const TextSpan(text: 'Şifre sıfırlama bağlantısını '),
+              TextSpan(text: context.l10n.authSentBefore),
               TextSpan(
-                text: email.isEmpty ? 'e-posta adresine' : email,
-                style: const TextStyle(
+                text: email.isEmpty ? context.l10n.authSentYourEmail : email,
+                style: TextStyle(
                   color: _kAccent,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const TextSpan(
-                text: ' gönderdik. Mailini kontrol ederek yeni bir şifre belirleyebilirsin.',
-              ),
+              TextSpan(text: context.l10n.authSentAfter),
             ],
           ),
         ),
@@ -589,7 +593,7 @@ class _LoginPageState extends State<LoginPage> {
       StaggeredChild(
         index: 3,
         child: _SubmitButton(
-          label: 'Giriş Ekranına Dön',
+          label: context.l10n.authBackToLogin,
           isLoading: false,
           onTap: () => _switchMode(_LoginPanelMode.login),
         ),
@@ -652,13 +656,13 @@ class _LoginPageState extends State<LoginPage> {
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(color: Colors.white.withOpacity(0.25)),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.bolt_rounded, size: 14, color: Colors.white),
                     SizedBox(width: 6),
                     Text(
-                      'C ile sıfırdan ileri seviyeye',
+                      context.l10n.heroBadge,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
@@ -685,10 +689,9 @@ class _LoginPageState extends State<LoginPage> {
                       Shadow(color: Colors.black.withOpacity(0.35), offset: const Offset(0, 4), blurRadius: 18),
                     ],
                   ),
-                  children: const [
-                    TextSpan(text: 'Kodlama dünyasını\n'),
-                    TextSpan(text: 'keşfet, geleceğini\n'),
-                    TextSpan(text: 'şekillendir.', style: TextStyle(color: _kAccentLight)),
+                  children: [
+                    TextSpan(text: context.l10n.heroLine1),
+                    TextSpan(text: context.l10n.heroLine2, style: TextStyle(color: _kAccentLight)),
                   ],
                 ),
               ),
@@ -699,7 +702,7 @@ class _LoginPageState extends State<LoginPage> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 460),
                 child: Text(
-                  'Adım adım problemler, anlık geri bildirim ve seninle birlikte büyüyen bir yolculuk.',
+                  context.l10n.heroSubtitle,
                   style: TextStyle(
                     color: Colors.white.withOpacity(0.88),
                     fontSize: 16,
@@ -782,6 +785,14 @@ class _LoginPageState extends State<LoginPage> {
           else
             rightPanel,
 
+          // Language menu, top right: the language can be picked before
+          // signing in (stored in the browser, then on the account).
+          const Positioned(
+            top: 12,
+            right: 12,
+            child: SafeArea(child: LanguageMenu()),
+          ),
+
           // Verify-email overlay — sits on top of the rest of the page,
           // blurs everything behind it, centres the modal. We use
           // AnimatedSwitcher so it fades in/out smoothly without leaving
@@ -832,7 +843,7 @@ class _BackChipState extends State<_BackChip> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
@@ -844,11 +855,11 @@ class _BackChipState extends State<_BackChip> {
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               Icon(Icons.arrow_back_rounded, size: 14, color: _kAccent),
               SizedBox(width: 6),
               Text(
-                'Geri',
+                context.l10n.back,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -923,7 +934,7 @@ class _SubmitButtonState extends State<_SubmitButton> {
       cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) { if (enabled) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -932,7 +943,7 @@ class _SubmitButtonState extends State<_SubmitButton> {
           width: double.infinity,
           height: 52,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [_kAccent, _kAccentLight],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
@@ -995,7 +1006,7 @@ class _PasswordFieldState extends State<_PasswordField> {
     return TextField(
       controller: widget.controller,
       obscureText: _obscured,
-      style: const TextStyle(fontSize: 14, color: _kText, fontWeight: FontWeight.w500),
+      style: TextStyle(fontSize: 14, color: _kText, fontWeight: FontWeight.w500),
       decoration: InputDecoration(
         hintText: widget.hint,
         hintStyle: TextStyle(color: _kText.withOpacity(0.5), fontSize: 14),
@@ -1005,7 +1016,7 @@ class _PasswordFieldState extends State<_PasswordField> {
           size: 20,
         ),
         suffixIcon: IconButton(
-          tooltip: _obscured ? 'Şifreyi göster' : 'Şifreyi gizle',
+          tooltip: _obscured ? context.l10n.authShowPassword : context.l10n.authHidePassword,
           splashRadius: 18,
           icon: Icon(
             _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
@@ -1027,7 +1038,7 @@ class _PasswordFieldState extends State<_PasswordField> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: _kAccent, width: 1.5),
+          borderSide: BorderSide(color: _kAccent, width: 1.5),
         ),
       ),
     );
@@ -1049,18 +1060,33 @@ class _LoginVideoBackground extends StatefulWidget {
 class _LoginVideoBackgroundState extends State<_LoginVideoBackground> {
   VideoPlayerController? _controller;
   bool _ready = false;
+  bool _still = false;
 
+  // Calm visuals / reduced motion: a still frame, and the video isn't
+  // even downloaded. Turning the setting off starts (or resumes) it.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = PreferencesScope.stillBackgroundsOf(context);
+    final c = _controller;
+    if (_still) {
+      c?.pause();
+    } else if (c == null) {
+      _startVideo();
+    } else if (_ready) {
+      c.play();
+    }
+  }
+
+  void _startVideo() {
     final c = VideoPlayerController.asset('assets/1030.OrangeInk-375w-812h.mp4');
     _controller = c;
     c.initialize().then((_) {
       if (!mounted) return;
       c
         ..setVolume(0.0)
-        ..setLooping(true)
-        ..play();
+        ..setLooping(true);
+      if (!_still) c.play();
       setState(() => _ready = true);
     });
   }
@@ -1075,9 +1101,12 @@ class _LoginVideoBackgroundState extends State<_LoginVideoBackground> {
   @override
   Widget build(BuildContext context) {
     final c = _controller;
-    if (!_ready || c == null) {
-      return Container(color: const Color(0xFF1A0F08));
-    }
+    // Sakin Mod / reduced motion: the same ink, frozen, softened and much
+    // darker so it rests the eyes. The page's own dark overlay sits on top.
+    if (_still) return const StillInkBackground(darken: 0.35, blur: 3);
+    // Normal mode while the video loads: the same frame as a poster, so
+    // there's no black flash before the first video frame.
+    if (!_ready || c == null) return const StillInkBackground();
     return FittedBox(
       fit: BoxFit.cover,
       child: SizedBox(

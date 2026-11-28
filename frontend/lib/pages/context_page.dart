@@ -1,15 +1,25 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/course_content.dart';
+import '../state/preferences.dart';
 import '../widgets/staggered_fade_in.dart';
+import '../widgets/tap_target.dart';
+import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
+import '../data/lessons.dart';
+import '../services/lesson_progress.dart';
+import '../services/review_store.dart';
+import '../widgets/lesson_player.dart';
 
 // Design tokens — kept in sync with the rest of the app.
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kBg          = Color(0xFFE3E2E2);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kBg => kod.bg;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
 
 /// Per-topic theory / tutorial page reachable at `/context/:topicId`.
 ///
@@ -20,7 +30,11 @@ const _kSubtitle    = Color(0xAA000000);
 class ContextPage extends StatelessWidget {
   final String topicId;
 
-  const ContextPage({super.key, required this.topicId});
+  /// Opens the lesson on this card (0-based), e.g. from the editor's
+  /// "Need a refresher?" link. Saved progress is used otherwise.
+  final int? card;
+
+  const ContextPage({super.key, required this.topicId, this.card});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +45,7 @@ class ContextPage extends StatelessWidget {
       body: SafeArea(
         child: hit == null
             ? _NotFound(topicId: topicId)
-            : _TopicView(topic: hit.topic, chapter: hit.chapter),
+            : _TopicView(topic: hit.topic, chapter: hit.chapter, card: card),
       ),
     );
   }
@@ -40,89 +54,93 @@ class ContextPage extends StatelessWidget {
 class _TopicView extends StatelessWidget {
   final CourseTopic topic;
   final CourseChapter chapter;
-  const _TopicView({required this.topic, required this.chapter});
+  final int? card;
+  const _TopicView({required this.topic, required this.chapter, this.card});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
+        padding: EdgeInsets.symmetric(horizontal: 32, vertical: 28),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 880),
+          constraints: BoxConstraints(maxWidth: 880),
           child: StaggeredGroup(
-            interval: const Duration(milliseconds: 75),
+            interval: Duration(milliseconds: 75),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // ── Top nav row ──
                 StaggeredChild(
                   index: 0,
-                  child: Row(
+                  // Wraps on phones and with large text: the chapter name
+                  // moves under the back button instead of overflowing.
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
                     children: [
                       _BackTile(onTap: () => context.go('/dashboard')),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          chapter.title,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: _kAccent.withOpacity(0.85),
-                            letterSpacing: 0.4,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                      TextButton.icon(
+                        onPressed: () => context.go('/glossary'),
+                        icon: const Icon(Icons.menu_book_rounded, size: 16),
+                        label: Text(context.l10n.glossaryTitle),
+                        style: TextButton.styleFrom(foregroundColor: _kAccent),
+                      ),
+                      Text(
+                        chapter.title,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: _kAccent.withOpacity(0.85),
+                          letterSpacing: 0.4,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
                 // ── Hero card with topic title ──
                 StaggeredChild(
                   index: 1,
                   child: _HeroCard(topic: topic, chapter: chapter),
                 ),
-                const SizedBox(height: 22),
+                SizedBox(height: 22),
 
-                // ── Theory / explanation placeholder ──
-                StaggeredChild(
-                  index: 2,
-                  child: _Section(
-                    icon: Icons.menu_book_rounded,
-                    title: 'Konu Açıklaması',
-                    body: const _PlaceholderText(
-                      'Bu konunun ayrıntılı açıklaması yakında burada olacak. '
-                      'Temel kavramlar, sentaks ve C dilindeki kullanımı '
-                      'adım adım anlatılacak.',
+                // ── The lesson, or placeholders until it's written ──
+                if (lessonFor(topic.id) != null)
+                  StaggeredChild(
+                    index: 2,
+                    child: _LessonSection(topicId: topic.id, lesson: lessonFor(topic.id)!, card: card),
+                  )
+                else ...[
+                  StaggeredChild(
+                    index: 2,
+                    child: _Section(
+                      icon: Icons.menu_book_rounded,
+                      title: context.l10n.topicExplanation,
+                      body: _PlaceholderText(context.l10n.topicExplanationSoon),
                     ),
                   ),
-                ),
-                const SizedBox(height: 16),
-
-                // ── Code example placeholder ──
-                StaggeredChild(
-                  index: 3,
-                  child: _Section(
-                    icon: Icons.code_rounded,
-                    title: 'Örnek Kod',
-                    body: const _CodePlaceholder(),
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // ── Detailed walkthrough placeholder ──
-                StaggeredChild(
-                  index: 4,
-                  child: _Section(
-                    icon: Icons.school_rounded,
-                    title: 'Detaylı Anlatım',
-                    body: const _PlaceholderText(
-                      'Bu bölüme yakında çoklu adımlı, görsel destekli '
-                      'bir anlatım eklenecek. Şimdilik bir yer tutucu.',
+                  SizedBox(height: 16),
+                  StaggeredChild(
+                    index: 3,
+                    child: _Section(
+                      icon: Icons.code_rounded,
+                      title: context.l10n.topicExampleCode,
+                      body: _CodePlaceholder(),
                     ),
                   ),
-                ),
+                  SizedBox(height: 16),
+                  StaggeredChild(
+                    index: 4,
+                    child: _Section(
+                      icon: Icons.school_rounded,
+                      title: context.l10n.topicWalkthrough,
+                      body: _PlaceholderText(context.l10n.topicWalkthroughSoon),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
 
                 // ── CTA: jump to practice ──
@@ -144,6 +162,52 @@ class _TopicView extends StatelessWidget {
 // Sub-components
 // ─────────────────────────────────────────────────────────────────────────────
 
+/// The lesson player plus its saved place (docs/lessons-plan.md, Phase 0):
+/// it resumes on the last card seen, saves each card change, and asks the
+/// server for the lesson points on the last card.
+class _LessonSection extends StatefulWidget {
+  final String topicId;
+  final Lesson lesson;
+  final int? card;
+  const _LessonSection({required this.topicId, required this.lesson, this.card});
+
+  @override
+  State<_LessonSection> createState() => _LessonSectionState();
+}
+
+class _LessonSectionState extends State<_LessonSection> {
+  late int _startCard = widget.card ?? 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.card != null) return; // a link asked for this card
+    loadLessonProgress(widget.topicId).then((p) {
+      // A finished lesson starts again at the beginning.
+      if (mounted && !p.finished && p.card > 0) setState(() => _startCard = p.card);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LessonPlayer(
+      topicId: widget.topicId,
+      lesson: widget.lesson,
+      initialCard: _startCard,
+      onCardChanged: (card) => saveLessonCard(widget.topicId, card),
+      onFinished: () async {
+        final result = await completeLesson(widget.topicId);
+        if (result != null && context.mounted && PreferencesScope.of(context).reviewDeck) {
+          unawaited(addLessonToReviewDeck(ReviewStoreScope.of(context), widget.topicId));
+        }
+        return result;
+      },
+      onPractice: () => context.go('/dashboard'),
+      onPracticeProblem: (id) => context.go('/editor?id=$id'),
+    );
+  }
+}
+
 class _BackTile extends StatefulWidget {
   final VoidCallback onTap;
   const _BackTile({required this.onTap});
@@ -161,14 +225,14 @@ class _BackTileState extends State<_BackTile> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           transform: Matrix4.translationValues(_hovered ? -2 : 0, 0, 0),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.92),
+            color: kod.surface.withValues(alpha: 0.92),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: _kAccent.withOpacity(0.25), width: 1.5),
             boxShadow: [
@@ -189,15 +253,17 @@ class _BackTileState extends State<_BackTile> {
                   color: _kAccent.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.arrow_back_rounded, color: _kAccent, size: 15),
+                child: Icon(Icons.arrow_back_rounded, color: _kAccent, size: 15),
               ),
               const SizedBox(width: 10),
-              const Text(
-                "Dashboard'a Dön",
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  color: _kText,
+              Flexible(
+                child: Text(
+                  context.l10n.backToDashboard,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: _kText,
+                  ),
                 ),
               ),
             ],
@@ -218,7 +284,7 @@ class _HeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 28),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_kAccent, _kAccentLight],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -285,18 +351,20 @@ class _HeroCard extends StatelessWidget {
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       Icon(Icons.tag_rounded, size: 12, color: Colors.white),
                       SizedBox(width: 6),
-                      Text(
-                        // Visible to the user, also matches the route segment.
-                        // Useful while content is sparse.
-                        'Konu Kimliği',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0.4,
+                      Flexible(
+                        child: Text(
+                          // Visible to the user, also matches the route segment.
+                          // Useful while content is sparse.
+                          context.l10n.topicId,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.4,
+                          ),
                         ),
                       ),
                     ],
@@ -332,7 +400,7 @@ class _Section extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.94),
+        color: kod.surface.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: _kAccent.withOpacity(0.18), width: 1.5),
         boxShadow: [
@@ -366,7 +434,7 @@ class _Section extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: _kText,
@@ -403,15 +471,15 @@ class _PlaceholderText extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.construction_rounded, size: 16, color: _kAccent),
+          Icon(Icons.construction_rounded, size: 16, color: _kAccent),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 color: _kSubtitle,
-                height: 1.55,
+                height: PreferencesScope.readingHeight(context, 1.55),
               ),
             ),
           ),
@@ -428,13 +496,13 @@ class _CodePlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Text(
-        '// Örnek kod bloğu yakında buraya eklenecek.\n'
+      child: Text(
+        '// ${context.l10n.topicCodeSoon}\n'
         '// printf("Hello, KodLearn!\\n");',
         style: TextStyle(
           fontFamily: 'monospace',
@@ -464,14 +532,14 @@ class _PracticeCtaState extends State<_PracticeCta> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           transform: Matrix4.translationValues(0, _hovered ? -2 : 0, 0),
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.94),
+            color: kod.surface.withValues(alpha: 0.94),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: _kAccent.withOpacity(0.4), width: 1.5),
             boxShadow: [
@@ -488,7 +556,7 @@ class _PracticeCtaState extends State<_PracticeCta> {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [_kAccent, _kAccentLight],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -502,12 +570,12 @@ class _PracticeCtaState extends State<_PracticeCta> {
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Pratik yapmaya hazır mısın?',
+                      context.l10n.topicPracticeTitle,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -516,13 +584,13 @@ class _PracticeCtaState extends State<_PracticeCta> {
                     ),
                     SizedBox(height: 2),
                     Text(
-                      "Dashboard'daki problemlerle bu konuyu pekiştir.",
+                      context.l10n.topicPracticeBody,
                       style: TextStyle(fontSize: 12, color: _kSubtitle),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_rounded, color: _kAccent, size: 20),
+              Icon(Icons.arrow_forward_rounded, color: _kAccent, size: 20),
             ],
           ),
         ),
@@ -552,11 +620,11 @@ class _NotFound extends StatelessWidget {
                   color: _kAccent.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(Icons.search_off_rounded, color: _kAccent, size: 28),
+                child: Icon(Icons.search_off_rounded, color: _kAccent, size: 28),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Konu bulunamadı',
+              Text(
+                context.l10n.topicNotFound,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -565,8 +633,8 @@ class _NotFound extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                "Bu kimlikte bir konu yok: \"$topicId\".",
-                style: const TextStyle(color: _kSubtitle, fontSize: 13),
+                context.l10n.topicNotFoundBody(topicId),
+                style: TextStyle(color: _kSubtitle, fontSize: 13),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 22),

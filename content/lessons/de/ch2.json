@@ -1,0 +1,1247 @@
+{
+  "chapter": "ch2",
+  "topics": {
+    "ch2-t1": {
+      "cards": [
+        {
+          "title": "Entscheidungen treffen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Programme gehen nicht immer denselben Weg; sie entscheiden je nach Lage. `if` führt einen [[block|Block]] aus, wenn eine [[condition|Bedingung]] wahr ist:\n\n```c\nif (temperatur > 25) {\n    printf(\"Es ist heiss\\n\");\n}\n```\n\nIst die Bedingung falsch, wird der Block übersprungen und das Programm macht mit der nächsten Zeile weiter."
+            },
+            {
+              "type": "simpler",
+              "text": "`if` ist wie eine Tür: Ist die Bedingung wahr, geht die Tür auf und du gehst hinein; sonst gehst du an der Tür vorbei weiter."
+            }
+          ]
+        },
+        {
+          "title": "Dein erstes if",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int temperatur = 30;\n    if (temperatur > 25) {\n        printf(\"Es ist heiss\\n\");\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Setze jetzt `temperatur` auf 20 und führe es noch einmal aus. Welche Zeile ist verschwunden? Warum wird `Fertig` trotzdem ausgegeben?"
+            }
+          ]
+        },
+        {
+          "title": "Zwei Wege mit else",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`else` gibt den Block an, der läuft, wenn die Bedingung falsch ist. **Genau einer** der beiden Wege wird ausgeführt."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 16;\n    if (alter >= 18) {\n        printf(\"Wahlberechtigt\\n\");\n    } else {\n        printf(\"Noch nicht\\n\");\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Verfolge es jetzt Schritt für Schritt: Welche Zeilen laufen, welche werden übersprungen?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int alter = 16;\n    if (alter >= 18) {\n        printf(\"Wahlberechtigt\\n\");\n    } else {\n        printf(\"Noch nicht\\n\");\n    }\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "alter": "16"
+                  },
+                  "note": "`alter` wurde mit dem Wert 16 angelegt."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "alter": "16"
+                  },
+                  "note": "Die Bedingung 16 >= 18 ist falsch. Der `if`-Block wird übersprungen, es geht im `else`-Block weiter."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "alter": "16"
+                  },
+                  "out": "Noch nicht\n",
+                  "note": "Das `printf` im `else`-Block wurde ausgeführt."
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "alter": "16"
+                  },
+                  "note": "Mit `return 0;` endete das Programm. Zeile 6 lief kein einziges Mal."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Eine else-if-Kette",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Für mehr Möglichkeiten verwendest du `else if`. Die Bedingungen werden von oben nach unten geprüft; **die erste wahre** wird ausgeführt, der Rest wird nicht mehr angesehen.\n\nÄndere die Note und sieh, welchen Weg das Programm nimmt."
+            },
+            {
+              "type": "ifFlow",
+              "variable": "note",
+              "min": 0,
+              "max": 100,
+              "value": 75,
+              "branches": [
+                {
+                  "cond": ">= 85",
+                  "then": "sehr gut"
+                },
+                {
+                  "cond": ">= 70",
+                  "then": "gut"
+                },
+                {
+                  "cond": ">= 50",
+                  "then": "bestanden"
+                }
+              ],
+              "else": "durchgefallen"
+            },
+            {
+              "type": "simpler",
+              "text": "Stell dir eine Treppe vor: Du beginnst oben und bleibst auf der ersten Stufe stehen, die passt."
+            }
+          ]
+        },
+        {
+          "title": "Gerade oder ungerade?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bleibt beim Teilen durch 2 der Rest 0, ist eine Zahl gerade. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 7;\n    if (x % 2 == 0) {\n        printf(\"gerade\\n\");\n    } else {\n        printf(\"ungerade\\n\");\n    }\n    return 0;\n}",
+              "output": "ungerade\n",
+              "options": [
+                "gerade",
+                "ungerade",
+                "gerade\nungerade"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ein Gleichheitszeichen fehlt",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm gibt „Volle Punktzahl!“ aus, auch wenn `punkte` nicht 100 ist. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 40;\n    if (punkte = 100) {\n        printf(\"Volle Punktzahl!\\n\");\n    }\n    return 0;\n}",
+              "bugLine": 5,
+              "explanation": "`=` weist zu: Es schreibt 100 in `punkte`, also ist die Bedingung immer wahr. Zum Vergleichen brauchst du `==`.",
+              "lineHints": {
+                "4": "`punkte` beginnt mit 40; hier ist alles in Ordnung."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Gib „negativ“ aus, wenn die Zahl negativ ist, „null“, wenn sie null ist, und „positiv“, wenn sie positiv ist. Für `zahl = -3` soll „negativ“ herauskommen.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int zahl = -3;\n    if (zahl > 0) {\n        printf(\"positiv\\n\");\n    }\n    return 0;\n}",
+              "expectedOutput": "negativ\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `if (bedingung) { ... }`: Der Block läuft, wenn die Bedingung wahr ist.\n- `else`: der Block, der läuft, wenn die Bedingung falsch ist.\n- `else if`: weitere Bedingungen, der Reihe nach geprüft; die erste wahre gewinnt.\n- Zum Vergleichen `==`; `=` ist eine Zuweisung."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Wie funktioniert eine Kette aus `if` und `else if`? Erkläre es in deinen eigenen Worten mit einem Beispiel."
+            }
+          ]
+        }
+      ]
+    },
+    "ch2-t2": {
+      "cards": [
+        {
+          "title": "Wiederholen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Um etwas viele Male zu tun, verwendest du eine [[loop|Schleife]]. Eine `for`-Schleife hat drei Teile:\n\n```c\nfor (int i = 1; i <= 5; i++) {\n    printf(\"%d\\n\", i);\n}\n```\n\n- `int i = 1`: der Start; läuft einmal.\n- `i <= 5`: die Bedingung; wird vor jeder Runde geprüft.\n- `i++`: die Aktualisierung; läuft am Ende jeder Runde."
+            },
+            {
+              "type": "simpler",
+              "text": "Wie Treppensteigen: Du beginnst auf der ersten Stufe (Start), gehst weiter, solange du nicht oben bist (Bedingung), und steigst jedes Mal eine Stufe höher (Aktualisierung)."
+            }
+          ]
+        },
+        {
+          "title": "Dein erstes for",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Ändere `5` in `10` und führe es noch einmal aus. Probier dann `i += 2` statt `i++`."
+            }
+          ]
+        },
+        {
+          "title": "Runde für Runde",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Wie ändert sich `i` in jeder Runde der Schleife, und wann wird die Bedingung geprüft? Verfolge es Schritt für Schritt."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "0"
+                  },
+                  "note": "`i` beginnt bei 0. Bedingung: 0 < 3 ist wahr."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "i": "0"
+                  },
+                  "out": "0\n",
+                  "note": "Der Inhalt der Schleife wurde ausgeführt."
+                },
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "1"
+                  },
+                  "note": "`i++`: `i` wurde 1. Bedingung: 1 < 3 ist wahr."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "i": "1"
+                  },
+                  "out": "1\n"
+                },
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "2"
+                  },
+                  "note": "`i` wurde 2. Bedingung: 2 < 3 ist wahr."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "i": "2"
+                  },
+                  "out": "2\n"
+                },
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "3"
+                  },
+                  "note": "`i` wurde 3. Bedingung: 3 < 3 ist falsch. Die Schleife endet."
+                },
+                {
+                  "line": 7,
+                  "vars": {},
+                  "out": "Fertig\n",
+                  "note": "`i` gab es nur in der Schleife; jetzt ist es weg."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Mit Schiebereglern ausprobieren",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Ändere Start, Ende, Schrittweite und Bedingung. Wie viele Runden läuft die Schleife? Welchen Wert hat `i` nach der Schleife? Findest du eine Schleife, die nie läuft, oder eine, die nie endet?"
+            },
+            {
+              "type": "loopSlider",
+              "variable": "i",
+              "start": 0,
+              "end": 5,
+              "step": 1,
+              "op": "<"
+            }
+          ]
+        },
+        {
+          "title": "Rückwärts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Schleife kann auch rückwärts zählen. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 10; i > 0; i -= 3) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+              "output": "10 7 4 1 \n",
+              "options": [
+                "10 7 4 1",
+                "10 7 4",
+                "10 7 4 1 0"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Summe finden",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Fülle die Lücken in diesem Programm, das die Zahlen von 1 bis 10 addiert. Wenn es richtig läuft, gibt es 55 aus."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    int summe = 0;\n    for (int i = 1; i ___ 10; i++) {\n        summe ___ i;\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+              "answers": [
+                [
+                  "<="
+                ],
+                [
+                  "+="
+                ]
+              ],
+              "hints": [
+                "Auch 10 muss mitgezählt werden: Die Bedingung muss auch dann wahr sein, wenn `i` 10 ist.",
+                "Verwende einen Kurzoperator, um `i` zu `summe` zu addieren."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Mit Einrückung aufbauen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bring die Zeilen in die richtige Reihenfolge und rücke die Zeilen ein, die in die Schleife gehören. Die Einrückung zeigt, welche Zeile zu welchem Block gehört."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    for (int i = 1; i <= 3; i++) {",
+                "        printf(\"Runde %d\\n\", i);",
+                "    }",
+                "    printf(\"Fertig\\n\");",
+                "    return 0;",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Zähle von 5 rückwärts bis 1, jede Zahl in einer eigenen Zeile.",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+              "expectedOutput": "5\n4\n3\n2\n1\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `for (start; bedingung; aktualisierung) { ... }`\n- Die Bedingung wird **vor** jeder Runde geprüft; ist sie falsch, endet die Schleife.\n- Ein `i`, das in der Schleife deklariert wird, gibt es nach der Schleife nicht mehr.\n- Zum Rückwärtszählen nimm `i--` oder `i -= 2`."
+            }
+          ]
+        }
+      ]
+    },
+    "ch2-t3": {
+      "cards": [
+        {
+          "title": "Solange die Bedingung wahr ist",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`while` wiederholt einen Block, solange seine Bedingung wahr ist. Das ist praktisch, wenn du vorher nicht weißt, wie viele Runden du brauchst.\n\n```c\nwhile (n > 0) {\n    ...\n}\n```\n\nIst die Bedingung schon am Anfang falsch, läuft der Block kein einziges Mal."
+            }
+          ]
+        },
+        {
+          "title": "Countdown",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n--;\n    }\n    printf(\"Start!\\n\");\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Was passiert, wenn du die Zeile `n--` löschst? Rate zuerst. (Wenn du es ausführst, benutze den Stopp-Knopf.)"
+            }
+          ]
+        },
+        {
+          "title": "Runde für Runde",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Die Bedingung wird vor jeder Runde geprüft. Was passiert in dem Moment, in dem `n` 0 wird?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        printf(\"%d\\n\", n);\n        n--;\n    }\n    printf(\"Start!\\n\");\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "n": "3"
+                  },
+                  "note": "`n` beginnt bei 3."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "n": "3"
+                  },
+                  "note": "Bedingung: 3 > 0 ist wahr."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "n": "3"
+                  },
+                  "out": "3\n"
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "n": "2"
+                  },
+                  "note": "`n--`: `n` wurde 2."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "n": "2"
+                  },
+                  "note": "Bedingung: 2 > 0 ist wahr."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "n": "2"
+                  },
+                  "out": "2\n"
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "n": "1"
+                  },
+                  "note": "`n--`: `n` wurde 1."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "n": "1"
+                  },
+                  "note": "Bedingung: 1 > 0 ist wahr."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "n": "1"
+                  },
+                  "out": "1\n"
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "n": "0"
+                  },
+                  "note": "`n--`: `n` wurde 0."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "n": "0"
+                  },
+                  "note": "Bedingung: 0 > 0 ist falsch. Die Schleife endet."
+                },
+                {
+                  "line": 9,
+                  "vars": {
+                    "n": "0"
+                  },
+                  "out": "Start!\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "do…while: mindestens einmal",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`do…while` führt zuerst den Block aus und prüft **danach** die Bedingung. Deshalb läuft der Block mindestens einmal:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int n = 10;\n    do {\n        printf(\"%d\\n\", n);\n        n++;\n    } while (n < 5);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Die Bedingung (10 < 5) ist von Anfang an falsch, aber 10 wurde trotzdem ausgegeben."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Erkläre den Unterschied zwischen `while` und `do…while` in deinen eigenen Worten. Wann würdest du welche wählen?"
+            }
+          ]
+        },
+        {
+          "title": "Welche läuft?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Die Bedingungen beider Schleifen sind von Anfang an falsch. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 5;\n    while (a < 3) {\n        printf(\"while\\n\");\n        a++;\n    }\n    do {\n        printf(\"do\\n\");\n    } while (a < 3);\n    return 0;\n}",
+              "output": "do\n",
+              "options": [
+                "while\ndo",
+                "do",
+                "while"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Eine Schleife ohne Ende",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm soll von 0 bis 4 zählen, hört aber nie auf. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int i = 0;\n    while (i < 5) {\n        printf(\"%d\\n\", i);\n        i--;\n    }\n    return 0;\n}",
+              "bugLine": 7,
+              "explanation": "`i` wird in jeder Runde kleiner: 0, -1, -2 … Es erreicht nie 5, die Bedingung bleibt immer wahr. Es muss `i++` heißen.",
+              "lineHints": {
+                "5": "Die Bedingung sieht richtig aus: Die Schleife läuft, solange `i` kleiner als 5 ist."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Gib mit `while` die Zweierpotenzen unter 100 aus: 1, 2, 4, 8, 16, 32, 64, jede in einer eigenen Zeile.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 1;\n    while (x < 100) {\n        printf(\"%d\\n\", x);\n        x = x + 1;\n    }\n    return 0;\n}",
+              "expectedOutput": "1\n2\n4\n8\n16\n32\n64\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `while (bedingung) { ... }`: erst die Bedingung, dann der Block.\n- `do { ... } while (bedingung);`: erst der Block, dann die Bedingung; läuft mindestens einmal.\n- In der Schleife muss sich etwas ändern, das die Bedingung irgendwann falsch macht; sonst endet die Schleife nie."
+            }
+          ]
+        }
+      ]
+    },
+    "ch2-t4": {
+      "cards": [
+        {
+          "title": "break: die Schleife verlassen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`break` beendet die Schleife sofort. Das Programm macht mit der Zeile nach der Schleife weiter."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i == 4) {\n            break;\n        }\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "continue: diese Runde überspringen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`continue` überspringt den Rest der Runde und geht zur nächsten. Die Schleife endet nicht."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 == 0) {\n            continue;\n        }\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "simpler",
+              "text": "`break` ist, als würdest du das Spiel verlassen und nach Hause gehen; `continue`, als würdest du diese Runde aussetzen und in der nächsten weiterspielen."
+            }
+          ]
+        },
+        {
+          "title": "Der Moment von break",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Was passiert in dem Moment, in dem `break` ausgeführt wird? Verfolge es Schritt für Schritt."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) {\n            break;\n        }\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "1"
+                  },
+                  "note": "`i` beginnt bei 1. 1 <= 5 ist wahr."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "i": "1"
+                  },
+                  "note": "1 == 3 ist falsch."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "i": "1"
+                  },
+                  "out": "1\n"
+                },
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "2"
+                  },
+                  "note": "`i` wurde 2."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "i": "2"
+                  },
+                  "note": "2 == 3 ist falsch."
+                },
+                {
+                  "line": 8,
+                  "vars": {
+                    "i": "2"
+                  },
+                  "out": "2\n"
+                },
+                {
+                  "line": 4,
+                  "vars": {
+                    "i": "3"
+                  },
+                  "note": "`i` wurde 3."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "i": "3"
+                  },
+                  "note": "3 == 3 ist wahr."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "i": "3"
+                  },
+                  "note": "`break`: Die Schleife wird sofort verlassen. 3 wird nicht ausgegeben."
+                },
+                {
+                  "line": 10,
+                  "vars": {},
+                  "out": "Fertig\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Was wird ausgegeben?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 2 || i == 4) {\n            continue;\n        }\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+              "output": "135\n",
+              "options": [
+                "135",
+                "12345",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Welches?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Du liest Zahlen vom Benutzer ein und willst ganz aufhören, sobald eine 0 kommt. Was verwendest du?",
+              "options": [
+                {
+                  "text": "`break`",
+                  "correct": true,
+                  "why": "Ja: `break` beendet die Schleife, das Einlesen hört auf."
+                },
+                {
+                  "text": "`continue`",
+                  "correct": false,
+                  "why": "`continue` überspringt nur diese Runde; die Schleife liest weiter."
+                },
+                {
+                  "text": "Keins; die Schleife hört von selbst auf",
+                  "correct": false,
+                  "why": "Eine Schleife hört nicht auf, solange sich ihre Bedingung nicht ändert; etwas muss sie beenden."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Das erste Vielfache von 7",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Vervollständige das Programm, das das erste Vielfache von 7 zwischen 50 und 100 ausgibt und dann aufhört. Wenn es richtig läuft, gibt es nur 56 aus."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 50; i <= 100; i++) {\n        if (i % 7 == 0) {\n            printf(\"%d\\n\", i);\n            ___;\n        }\n    }\n    return 0;\n}",
+              "answers": [
+                [
+                  "break"
+                ]
+              ],
+              "hints": [
+                "Sobald das erste Vielfache gefunden ist, muss die Schleife aufhören."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Gib die Zahlen von 1 bis 10 aus, überspringe aber die durch 3 teilbaren mit `continue`.",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+              "expectedOutput": "1\n2\n4\n5\n7\n8\n10\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `break`: verlässt die Schleife ganz.\n- `continue`: überspringt den Rest dieser Runde; die Schleife läuft weiter.\n- Beide stehen meist in einem `if`."
+            }
+          ]
+        }
+      ]
+    },
+    "ch2-t5": {
+      "cards": [
+        {
+          "title": "Viele Möglichkeiten",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Um je nach Wert einer Variable einen von vielen Wegen zu wählen, kannst du `switch` verwenden:\n\n```c\nswitch (tag) {\n    case 1:\n        printf(\"Montag\\n\");\n        break;\n    default:\n        printf(\"Unbekannter Tag\\n\");\n}\n```\n\n`case`-Werte müssen Konstanten sein: eine Zahl oder ein Zeichen wie `'A'`."
+            }
+          ]
+        },
+        {
+          "title": "Dein erstes switch",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int tag = 3;\n    switch (tag) {\n        case 1:\n            printf(\"Montag\\n\");\n            break;\n        case 2:\n            printf(\"Dienstag\\n\");\n            break;\n        case 3:\n            printf(\"Mittwoch\\n\");\n            break;\n        default:\n            printf(\"Unbekannter Tag\\n\");\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Setze `tag` auf 7: Wenn kein `case` passt, läuft `default`."
+            }
+          ]
+        },
+        {
+          "title": "Der Ablauf im Detail",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`switch` springt direkt zum passenden `case`. `break` verlässt das switch."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    char note = 'B';\n    switch (note) {\n        case 'A':\n            printf(\"Super\\n\");\n            break;\n        case 'B':\n            printf(\"Gut\\n\");\n            break;\n        default:\n            printf(\"Dranbleiben\\n\");\n    }\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "note": "'B'"
+                  },
+                  "note": "`note` wurde mit dem Wert 'B' angelegt."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "note": "'B'"
+                  },
+                  "note": "`switch`: Der Wert ist 'B', also geht es direkt zur Marke `case 'B'`."
+                },
+                {
+                  "line": 10,
+                  "vars": {
+                    "note": "'B'"
+                  },
+                  "out": "Gut\n"
+                },
+                {
+                  "line": 11,
+                  "vars": {
+                    "note": "'B'"
+                  },
+                  "note": "`break`: Das switch wird verlassen; `default` läuft nicht."
+                },
+                {
+                  "line": 15,
+                  "vars": {
+                    "note": "'B'"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Wenn break fehlt",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Ohne `break` **fällt** das Programm in den nächsten `case` und führt ihn auch aus. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1:\n            printf(\"eins\\n\");\n        case 2:\n            printf(\"zwei\\n\");\n        case 3:\n            printf(\"drei\\n\");\n        default:\n            printf(\"andere\\n\");\n    }\n    return 0;\n}",
+              "output": "zwei\ndrei\nandere\n",
+              "options": [
+                "zwei",
+                "zwei\ndrei\nandere",
+                "eins\nzwei\ndrei\nandere"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ein Tee zu viel",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bei der Wahl 1 soll nur „Kaffee“ ausgegeben werden, aber „Tee“ erscheint auch. Finde die Zeile mit dem Fehler."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int wahl = 1;\n    switch (wahl) {\n        case 1:\n            printf(\"Kaffee\\n\");\n        case 2:\n            printf(\"Tee\\n\");\n            break;\n        default:\n            printf(\"Wasser\\n\");\n    }\n    return 0;\n}",
+              "bugLine": 7,
+              "explanation": "Nach der Ausgabe von „Kaffee“ fehlt `break;`. Das Programm fällt in `case 2` und gibt auch „Tee“ aus. Nach dieser Zeile fehlt ein `break;`.",
+              "lineHints": {
+                "10": "Dieses `break` steht richtig: Es verlässt das switch nach „Tee“."
+              }
+            }
+          ]
+        },
+        {
+          "title": "switch oder if?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Wann brauchst du `if` statt `switch`?",
+              "options": [
+                {
+                  "text": "Wenn du prüfst, ob eine Zahl größer als 18 ist",
+                  "correct": true,
+                  "why": "Richtig: `case` passt nur auf einzelne konstante Werte; für Bereiche wie `> 18` brauchst du `if`."
+                },
+                {
+                  "text": "Wenn in einem Menü eine der Optionen 1, 2, 3 gewählt wird",
+                  "correct": false,
+                  "why": "Genau dafür ist `switch` da: Es gibt ein paar feste Werte."
+                },
+                {
+                  "text": "Wenn du prüfst, ob ein Zeichen 'J' oder 'N' ist",
+                  "correct": false,
+                  "why": "Auch hier funktioniert `switch`, mit `case 'J':` und `case 'N':`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Gib je nach dem Zeichen `rechenart` (`+`, `-`, `*`, `/`) das Ergebnis von `a` und `b` aus. Für `rechenart = '*'` soll 12 herauskommen.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    char rechenart = '*';\n    switch (rechenart) {\n        case '+':\n            printf(\"%d\\n\", a + b);\n            break;\n    }\n    return 0;\n}",
+              "expectedOutput": "12\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `switch (wert)` springt zum passenden `case`; passt keiner, läuft `default`.\n- Beende jeden `case` mit `break;`, sonst fällt er in den nächsten.\n- Für Bereiche und kompliziertere Bedingungen nimm `if`."
+            }
+          ]
+        }
+      ]
+    },
+    "ch2-t6": {
+      "cards": [
+        {
+          "title": "Was ist goto?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`goto` lässt das Programm zu einer **Marke** (Label) in derselben Funktion springen. Eine Marke ist ein Name mit Doppelpunkt: `anfang:`\n\nC hat es, aber es wird selten benutzt: Mit vielen Sprüngen wird ein Programm schwer lesbar. Schleifen und `break` erledigen fast alles besser lesbar."
+            }
+          ]
+        },
+        {
+          "title": "Ein Beispiel",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int i = 1;\nanfang:\n    printf(\"%d\\n\", i);\n    i++;\n    if (i <= 3) {\n        goto anfang;\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Dieses Programm zählt von 1 bis 3. Dasselbe mit einer Schleife ist leichter zu lesen:"
+            },
+            {
+              "type": "code",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    printf(\"Fertig\\n\");\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Die übersprungene Zeile",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`goto` kann Zeilen überspringen. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    printf(\"A\\n\");\n    goto ende;\n    printf(\"B\\n\");\nende:\n    printf(\"C\\n\");\n    return 0;\n}",
+              "output": "A\nC\n",
+              "options": [
+                "A\nB\nC",
+                "A\nC",
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Wann?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Welcher Einsatz von `goto` ist am sinnvollsten?",
+              "options": [
+                {
+                  "text": "Mehrere verschachtelte Schleifen auf einmal verlassen",
+                  "correct": true,
+                  "why": "Ja: `break` verlässt nur eine Schleife. In diesem seltenen Fall ist `goto` manchmal eine lesbare Lösung."
+                },
+                {
+                  "text": "Anstelle jeder Schleife",
+                  "correct": false,
+                  "why": "Schleifen erledigen dasselbe lesbarer; eine mit `goto` gebaute Schleife ist schwer nachzuvollziehen."
+                },
+                {
+                  "text": "In eine andere Funktion springen",
+                  "correct": false,
+                  "why": "`goto` kann nur zu einer Marke in derselben Funktion springen."
+                }
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "`goto` ist wie Teleportieren: Es funktioniert, aber wenn du es oft machst, weiß niemand mehr, wo du bist."
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Zähle ohne `goto` mit einem `while` von 1 bis 3, jede Zahl in einer eigenen Zeile.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int i = 1;\n    while (i < 3) {\n        printf(\"%d\\n\", i);\n        i++;\n    }\n    return 0;\n}",
+              "expectedOutput": "1\n2\n3\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `goto marke;` springt zur Zeile `marke:` in derselben Funktion.\n- Meist ist eine Schleife oder `break` lesbarer.\n- Erkenne es, wenn du es in fremdem Code siehst; im eigenen Code nur selten."
+            }
+          ]
+        }
+      ]
+    },
+    "ch2-t7": {
+      "cards": [
+        {
+          "title": "Alles zusammen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In echten Programmen sind Schleifen und Entscheidungen verschachtelt: In jeder Runde einer Schleife entscheidet ein `if`. In dieser Lektion setzt du beides zusammen ein."
+            }
+          ]
+        },
+        {
+          "title": "Gerade Zahlen zählen",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int anzahl = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) {\n            anzahl++;\n        }\n    }\n    printf(\"%d gerade Zahlen\\n\", anzahl);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Ändere das Programm so, dass es die durch 3 teilbaren Zahlen zählt."
+            }
+          ]
+        },
+        {
+          "title": "Die größte finden",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Ein Weg, die größte von drei Zahlen zu finden: Halte die erste für die größte und vergleiche die anderen mit ihr."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 7, b = 12, c = 9;\n    int groesste = a;\n    if (b > groesste) {\n        groesste = b;\n    }\n    if (c > groesste) {\n        groesste = c;\n    }\n    printf(\"%d\\n\", groesste);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "vars": {
+                    "a": "7",
+                    "b": "12",
+                    "c": "9"
+                  },
+                  "note": "Drei Zahlen wurden angelegt."
+                },
+                {
+                  "line": 5,
+                  "vars": {
+                    "a": "7",
+                    "b": "12",
+                    "c": "9",
+                    "groesste": "7"
+                  },
+                  "note": "Vorerst ist `a` die größte."
+                },
+                {
+                  "line": 6,
+                  "vars": {
+                    "a": "7",
+                    "b": "12",
+                    "c": "9",
+                    "groesste": "7"
+                  },
+                  "note": "12 > 7 ist wahr."
+                },
+                {
+                  "line": 7,
+                  "vars": {
+                    "a": "7",
+                    "b": "12",
+                    "c": "9",
+                    "groesste": "12"
+                  }
+                },
+                {
+                  "line": 9,
+                  "vars": {
+                    "a": "7",
+                    "b": "12",
+                    "c": "9",
+                    "groesste": "12"
+                  },
+                  "note": "9 > 12 ist falsch; der Block wird übersprungen."
+                },
+                {
+                  "line": 12,
+                  "vars": {
+                    "a": "7",
+                    "b": "12",
+                    "c": "9",
+                    "groesste": "12"
+                  },
+                  "out": "12\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Aufwärmen für Fizz",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 3 == 0) {\n            printf(\"Fizz\\n\");\n        } else {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+              "output": "1\n2\nFizz\n4\n5\nFizz\n",
+              "options": [
+                "1\n2\nFizz\n4\n5\nFizz",
+                "1\n2\n3\n4\n5\n6",
+                "Fizz\nFizz"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Welcher Weg?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Die Reihenfolge der Bedingungen zählt: 15 ist durch 3 und durch 5 teilbar. Was wird bei 15 ausgegeben, da `% 15` zuerst geprüft wird? Ändere die Zahl und probier es aus."
+            },
+            {
+              "type": "ifFlow",
+              "variable": "zahl",
+              "min": 1,
+              "max": 30,
+              "value": 9,
+              "branches": [
+                {
+                  "cond": "% 15 == 0",
+                  "then": "FizzBuzz"
+                },
+                {
+                  "cond": "% 3 == 0",
+                  "then": "Fizz"
+                },
+                {
+                  "cond": "% 5 == 0",
+                  "then": "Buzz"
+                }
+              ],
+              "else": "(die Zahl selbst)"
+            }
+          ]
+        },
+        {
+          "title": "Verschachtelt aufbauen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Baue das Programm, das von den Zahlen 1 bis 5 nur die größer als 2 ausgibt. Achte auf die Einrückung: Das `if` steht in der Schleife. Eine Zeile gehört nicht in dieses Programm."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    for (int i = 1; i <= 5; i++) {",
+                "        if (i > 2) {",
+                "            printf(\"%d\\n\", i);",
+                "        }",
+                "    }",
+                "    return 0;",
+                "}"
+              ],
+              "distractors": [
+                "        if (i < 2) {"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Gib die Zahlen von 1 bis 20 aus, die durch 2 und durch 3 teilbar sind, jede in einer eigenen Zeile.",
+              "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 20; i++) {\n        if (i % 2 == 0) {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+              "expectedOutput": "6\n12\n18\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Eine Schleife wiederholt, ein `if` entscheidet; zusammen lösen sie die meisten Aufgaben.\n- Die Reihenfolge der Bedingungen zählt: Prüfe die speziellere zuerst.\n- Eine Variable wie „die bisher größte“ wird in einer Schleife oder Schritt für Schritt aktualisiert."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Warum prüfen wir bei FizzBuzz zuerst die Teilbarkeit durch 15? Erkläre es in deinen eigenen Worten."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

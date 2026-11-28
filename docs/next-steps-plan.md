@@ -1,0 +1,153 @@
+# KodLearn Next Steps Plan
+
+**Goal:** build on what makes KodLearn different (content checked against real gcc, calm and accessible design) with seven new ideas: help with compiler errors, a personal mistakes notebook, card insights, generated practice that is guaranteed correct, running C in the browser, tracing the learner's own code, and a classroom mode.
+
+**Status:** planned, nothing started (2026-11-28) · **Branch:** each phase on its own branch from `main`, once the open branches are merged (Phase 0)
+
+---
+
+## Principles
+
+The lesson principles (`docs/lessons-plan.md`) still hold, plus:
+
+1. **Never wrong.** Anything the app tells a learner about C (an error explanation, a generated exercise, a trace) is checked against gcc or by a test. If the app can't be sure, it says so instead of guessing.
+2. **Private by default.** Data about a learner's mistakes belongs to that learner. Anything shared (card insights, a teacher's view) is aggregated and anonymous, and the learner can turn it off.
+3. **No new pressure.** No scores, rankings or red marks come with these features. The mistakes notebook has no counters; the teacher view has no grades.
+4. **Same in every language.** Every new text goes through `content/` or the ARB files, in Turkish, English and German.
+
+## Order and dependencies
+
+```
+Phase 0  Groundwork: merge branches, sandbox the server runner
+   │
+Phase 1  Compiler error help ──► Phase 2  Mistakes notebook
+   │
+Phase 3  Card insights (anonymous events) ─────────────► Phase 7  Classroom mode
+   │                                                        ▲
+Phase 4  Verified practice generator                        │
+   │                                                        │
+Phase 5  C in the browser (spike first) ────────────────────┘
+   │
+Phase 6  Trace your own code (independent; can start after Phase 1)
+```
+
+- Phases 1–4 are small to medium and each is useful on its own.
+- Phases 5–7 are large. Each starts with a short spike that decides whether to go on.
+- Phase 7 needs Phase 0 (a sandbox) and Phase 3 (aggregate data) before inviting real classes.
+
+---
+
+## Phases
+
+### Phase 0: Groundwork
+- **Merge the open branches.** `feature/lessons` sits on `feature/i18n`, which sits on earlier branches. Merge them into `main` in order (PRs #2–#4, then lessons) so new phases start from one base.
+- **Sandbox the server runner.** Even with Phase 5, the server must still run code: points are awarded by the server, so it has to check solutions itself. Run each compile and run in a container or nsjail with no network, a separate user, a read-only file system apart from the workspace, and limits on memory, processes and CPU time.
+  - Since 2026-11-28 programs no longer inherit the server's environment (`programEnv` in `backend/src/services/codeRunner.js`), but they can still read files such as `backend/firebase-key.json`.
+- *Done when:* a test program that tries to read `firebase-key.json`, open a socket, fork 1000 processes or allocate 4 GB fails cleanly, and all lesson code still passes.
+- *Size:* M.
+
+### Phase 1: Compiler error help
+- When a run fails to compile, the editor and lesson runners show, under gcc's message, a short plain-language explanation and a link to the lesson card that teaches the fix ("You probably forgot a `;` at the end of line 4 → *What is C?*, card 8: Something is missing").
+- **How:**
+  - `content/errors.mjs` holds about 15–20 error kinds, each with a pattern for gcc's message, an explanation in three languages and the card that covers it. For example: missing `;`, undeclared name, missing `&` in `scanf`, `int` vs `int *`, missing `#include`, missing `return`, wrong format specifier (`-Wformat`), assignment in `if`.
+  - The backend adds `errorKind` and the line number to `COMPILE_ERROR` results; the app looks up the text and card. Unknown errors show gcc's message as today.
+  - Add `-Wall` to the compile so common mistakes (`if (x = 5)`, `%d` with a `double`) show up as warnings with the same help.
+- **Checks:**
+  - A test file of broken programs, one or more per error kind, compiled with real gcc; each must get the right kind and line.
+  - Each kind's card must exist (the generator checks it, like refreshers).
+  - The spot-the-bug lessons already contain many of these mistakes, so they double as test cases.
+- *Size:* S.
+
+### Phase 2: Mistakes notebook ("Hata defteri")
+- A private page listing the learner's own mistakes: wrong first answers to predictions and quizzes, challenges that took several tries, and the error kinds from Phase 1 they hit more than once. Each entry links to the card that helps.
+- Mistakes feed the review deck: a card answered wrongly comes back sooner (it already does), and an error kind hit three times adds its lesson card to the deck.
+- **How:**
+  - A `mistakes` map on the learner's own user doc, with an entry for each mistake and when it happened, capped like `reviewDeck`.
+  - Firestore rules allow only the owner to read or write it.
+  - "Clear notebook" deletes it.
+- **Calm by design:** no counts on the dashboard, no "you made 12 mistakes"; the page is reachable from the review page and the profile.
+- *Size:* S–M.
+
+### Phase 3: Card insights
+- Find the cards that confuse people, from anonymous aggregate data.
+- **Events:** card opened, time on card (bucketed), first answer right or wrong, skipped, "explain differently" pressed, hint used. Sent in batches to `POST /events` with no user id, only the topic, card, block, language and app version.
+- **Storage:** daily counters per card (`insights/{date}/{topicId_card}`), never raw events with identities.
+- **Report:** `node content/insights.mjs` prints the 20 cards with the most wrong first answers, skips and "explain differently" presses. It's for Yusuf, not shown in the app.
+- **Privacy:**
+  - A switch under Settings → Privacy, on by default only if the consent decision (below) allows it.
+  - The privacy text says exactly what is counted.
+  - Check KVKK (Turkish data protection law) requirements before turning it on.
+- *Size:* M.
+
+### Phase 4: Verified practice generator
+- More practice without wrong answers: Koda (Gemini) writes variations of predict, spot-the-bug and fill-the-gap blocks, and only the ones gcc confirms are kept.
+- **How (offline first):**
+  - `node content/generate-practice.mjs ch2-t2` asks Gemini for, say, 20 variations of a lesson's blocks.
+  - For each variation, the script compiles it and runs it in the sandbox. It keeps the variation only if:
+    - the stored answer matches the real output;
+    - exactly one option matches;
+    - a spot-the-bug program fails to compile or misbehaves, and works once its bug line is fixed;
+    - the generator's shape checks pass.
+  - Survivors go to `content/practice/<lang>/` with `generated: true` and appear in `docs/translations/practice-*.md` for a spot-check.
+- **In the app:** "Bir tane daha" ("One more") after a block offers a generated variation; the review deck can use them so a card doesn't repeat word for word.
+- **Later:** live generation, only after Phase 0, with the same gcc check before anything is shown.
+- *Size:* M.
+
+### Phase 5: C in the browser
+- Compile and run learners' code on their own device: no server cost or 10-second limit for practice runs, and it works offline. The server keeps checking submissions for points (Phase 0).
+- **Spike (decides go or no-go):**
+  - Try TCC compiled to WebAssembly (small, fast, less complete) and clang/wasi-sdk in the browser (complete, large download).
+  - Measure download size, compile time on a mid-range phone, and whether `printf`, `scanf`, `malloc`, files and `-lm` all work.
+  - Interactive input while a program runs needs either Asyncify or `SharedArrayBuffer`. `SharedArrayBuffer` needs COOP/COEP headers on hosting; check that Firebase Auth popups still work with them.
+- **Build:**
+  - A `WasmCodeRunner implements CodeRunner`, swapped in through `CodeRunnerScope`, so the editor and lessons don't change.
+  - Seed files (`veri.txt`) go in a virtual file system, and stdout is unbuffered.
+  - The server runner stays as the fallback for old browsers and slow devices.
+- **Checks:**
+  - Every lesson block and problem solution must give the same output in the browser runner as with gcc (a test using a headless browser).
+  - Any difference is listed, and the block falls back to the server.
+- *Size:* L.
+
+### Phase 6: Trace your own code
+- The step-through visualizer and memory boxes, for the learner's own small programs: "Adım adım izle" (step through) in the editor.
+- **How:**
+  - A C-subset interpreter (TypeScript or Dart) that produces the same `TraceStep` / `MemBox` data the lessons use, so `LessonTrace` and `LessonMemory` are reused unchanged.
+  - Supported at first: `int`, `char`, `double`, arrays, strings, pointers, structs, functions and recursion, `if`/loops/`switch`, `printf`/`scanf`, `malloc`/`free`.
+  - Anything else gets a clear "Tracing doesn't support X yet; you can still run it", never a guessed trace.
+  - A step limit (for example 500) stops endless loops with a calm message.
+- **Checks:**
+  - Every hand-written trace in `content/lessons` becomes a test: the interpreter must reproduce its steps and output.
+  - Every lesson and problem program the interpreter accepts must print exactly what gcc prints.
+- *Size:* L.
+
+### Phase 7: Classroom mode
+- A teacher creates a class, shares a code, and assigns lessons and problems. The teacher sees, per card and per problem, how the class is doing (struggling, skipped, done), without grades or rankings, and can see who has finished an assignment.
+- **How:**
+  - A `classes/{classId}` collection with the teacher's uid, a join code and assignments; learners join with the code, and can leave.
+  - The teacher's view is built from Phase 3-style counters scoped to the class.
+  - Firestore rules: only the teacher reads the class aggregates. Learners see only their own progress, and other learners' names are never shown to classmates.
+- **Before real classes:**
+  - Phase 0 (sandbox) is done.
+  - The privacy text covers teachers.
+  - Classes with under-18 learners (high schools) follow the consent decision below.
+- **Pilot:** one teacher and one class, using the testing guide.
+- *Size:* L.
+
+---
+
+## Decisions to make
+
+For each question, my recommendation comes first.
+
+1. **Card insights consent:** off until the learner agrees (one calm question after the first lesson), or on with an easy opt-out? → *Recommended: ask once; respect the answer.*
+2. **Generated practice:** offline with a spot-check only, or live later? → *Recommended: offline first; live only after Phase 0 and if the offline pass rate is high.*
+3. **Browser compiler:** decided by the Phase 5 spike, by download size and phone compile time.
+4. **Teacher view detail:** per-learner progress (who finished) or class aggregates only? → *Recommended: who finished an assignment, plus aggregates per card; no per-learner answers.*
+5. **Under-18 learners:** start classroom mode with universities only, or plan parental consent for high schools? → *Recommended: universities first.*
+6. **Leaderboard names:** it shows real names today. Show first names or nicknames, or let learners hide themselves?
+
+## Not in scope (for now)
+- Grading or ranking learners in classroom mode.
+- Tracing full C (preprocessor macros, unions in traces, variadic functions, threads).
+- A native mobile app.
+- Chat between learners.

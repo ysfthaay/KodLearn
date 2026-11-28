@@ -1,0 +1,1271 @@
+{
+  "chapter": "ch5",
+  "topics": {
+    "ch5-t1": {
+      "cards": [
+        {
+          "title": "Eine Variable, die eine Adresse enthält",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jede Variable hat eine [[address|Adresse]] im Speicher. Ein [[pointer|Zeiger]] ist eine Variable, die die Adresse einer anderen Variable enthält.\n\n- `&x`: die Adresse von `x`\n- `int *p = &x;`: `p` ist ein `int`-Zeiger und zeigt auf `x`\n- `*p`: der Wert an der Stelle, auf die `p` zeigt"
+            },
+            {
+              "type": "simpler",
+              "text": "Ein Zeiger ist wie ein Zettel, auf dem die Adresse eines Hauses steht. Streichst du das Haus an dieser Adresse (`*p`) und nicht den Zettel (`p`), ändert sich das Haus (`x`)."
+            }
+          ]
+        },
+        {
+          "title": "Dem Pfeil folgen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Der Pfeil zeigt, auf welchen Kasten `p` zeigt. Welcher Kasten ändert sich, wenn du in `*p` schreibst?"
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    *p = 8;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "x",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "5"
+                    }
+                  ]
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "x",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "5"
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "x"
+                    }
+                  ],
+                  "note": "`&x` ist die Adresse von `x` (0x10). `p` enthält diese Adresse."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "x",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "8"
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "x"
+                    }
+                  ],
+                  "note": "`*p = 8`: In den Kasten, auf den `p` zeigt, wurde 8 geschrieben. `x` hat sich geändert!"
+                },
+                {
+                  "line": 7,
+                  "boxes": [
+                    {
+                      "name": "x",
+                      "type": "int",
+                      "size": 4,
+                      "addr": "0x10",
+                      "value": "8"
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x18",
+                      "points": "x"
+                    }
+                  ],
+                  "out": "8\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Echte Adressen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Echte Adressen sind lang und können sich bei jedem Programmlauf ändern. `%p` gibt eine Adresse aus:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    printf(\"Adresse von x: %p\\n\", (void *)&x);\n    printf(\"p enthaelt: %p\\n\", (void *)p);\n    printf(\"*p: %d\\n\", *p);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Was wird ausgegeben?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int *p = &a;\n    *p = *p + 4;\n    printf(\"%d %d\\n\", a, *p);\n    return 0;\n}",
+              "output": "7 7\n",
+              "options": [
+                "3 7",
+                "7 7",
+                "3 3"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Der Nullzeiger",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`NULL` ist ein Zeiger, der nirgendwohin zeigt. Hast du einen Zeiger noch mit nichts verbunden, ist es eine gute Gewohnheit, ihn auf `NULL` zu setzen. Aber an die Stelle, auf die `NULL` zeigt, kannst du nicht schreiben. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    *p = 10;\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+              "bugLine": 5,
+              "explanation": "`p` ist `NULL`: Er zeigt auf keinen Kasten. `*p = 10` versucht, an eine Stelle zu schreiben, die es nicht gibt, und das Programm stürzt ab. Gib ihm zuerst eine gültige Adresse, etwa `p = &x;`.",
+              "lineHints": {
+                "4": "Mit `NULL` zu beginnen ist sicher; das Problem kommt danach."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Kein Anfangswert",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Du hast `int *p;` geschrieben und sonst nichts. Was stimmt für `p`?",
+              "options": [
+                {
+                  "text": "Er kann irgendwohin zeigen; `*p` zu benutzen ist gefährlich.",
+                  "correct": true,
+                  "why": "Ja: Ein Zeiger ohne Anfangswert enthält eine unbekannte Adresse. Beginne mit `NULL` oder einer gültigen Adresse."
+                },
+                {
+                  "text": "Er ist automatisch `NULL`.",
+                  "correct": false,
+                  "why": "Lokale Variablen werden nicht von selbst auf null gesetzt; was darin steht, ist unbekannt."
+                },
+                {
+                  "text": "Er zeigt auf ein `int` mit dem Wert 0.",
+                  "correct": false,
+                  "why": "Er zeigt nicht gezielt auf irgendetwas."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "& und *",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Setze `&` oder `*` in die Lücken. Wenn es stimmt, gibt das Programm 12 aus."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 12;\n    int *p = ___x;\n    printf(\"%d\\n\", ___p);\n    return 0;\n}",
+              "answers": [
+                [
+                  "&"
+                ],
+                [
+                  "*"
+                ]
+              ],
+              "hints": [
+                "`p` braucht die Adresse von `x`.",
+                "Du willst den Wert, auf den `p` zeigt."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Verdopple `x` über `p`, ohne `x` direkt anzufassen. Die Ausgabe soll 14 sein.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int x = 7;\n    int *p = &x;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "expectedOutput": "14\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `&x`: die Adresse; `*p`: der Wert an der Adresse.\n- `int *p = &x;` verbindet `p` mit `x`.\n- In `*p` zu schreiben ändert `x`.\n- `NULL` zeigt nirgendwohin; lies und schreibe nicht darüber."
+            }
+          ]
+        }
+      ]
+    },
+    "ch5-t2": {
+      "cards": [
+        {
+          "title": "Der Name eines Arrays ist eine Adresse",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Der Name eines Arrays ist die Adresse seines ersten Elements: Mit `int *p = a;` zeigt `p` auf `a[0]`.\n\n`p + 1` ist die Adresse des nächsten **Elements**: bei `int` 4 Bytes weiter. Deshalb sind `*(p + i)` und `a[i]` dasselbe."
+            }
+          ]
+        },
+        {
+          "title": "Mit p++ weitergehen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`p++` bewegt den Zeiger um ein Element weiter. Bei jedem Schritt rutscht der Pfeil zum nächsten Kasten."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {4, 7, 9};\n    int *p = a;\n    p++;\n    printf(\"%d\\n\", *p);\n    p++;\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 4,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "4",
+                        "7",
+                        "9"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "4",
+                        "7",
+                        "9"
+                      ]
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x30",
+                      "points": "a[0]"
+                    }
+                  ],
+                  "note": "`p = a`: Der Name des Arrays ist die Adresse des ersten Elements (0x20)."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "4",
+                        "7",
+                        "9"
+                      ]
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x30",
+                      "points": "a[1]"
+                    }
+                  ],
+                  "note": "`p++`: ein `int` weiter, also 4 Bytes: 0x24."
+                },
+                {
+                  "line": 7,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "4",
+                        "7",
+                        "9"
+                      ]
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x30",
+                      "points": "a[1]"
+                    }
+                  ],
+                  "out": "7\n"
+                },
+                {
+                  "line": 8,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "4",
+                        "7",
+                        "9"
+                      ]
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x30",
+                      "points": "a[2]"
+                    }
+                  ],
+                  "note": "Noch ein Element: 0x28."
+                },
+                {
+                  "line": 9,
+                  "boxes": [
+                    {
+                      "name": "a",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x20",
+                      "cells": [
+                        "4",
+                        "7",
+                        "9"
+                      ]
+                    },
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x30",
+                      "points": "a[2]"
+                    }
+                  ],
+                  "out": "9\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Buchstabe für Buchstabe",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Auch ein `char`-Zeiger kann die Buchstaben eines Strings einzeln durchgehen: Geh weiter, bis `'\\0'` kommt."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hut\";\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c-\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Zwei Schritte weiter",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a + 1;\n    printf(\"%d %d\\n\", *p, *(p + 2));\n    return 0;\n}",
+              "output": "20 40\n",
+              "options": [
+                "20 40",
+                "10 30",
+                "20 30"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dasselbe?",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Was stimmt bei `int a[5];` über `a[2]` und `*(a + 2)`?",
+              "options": [
+                {
+                  "text": "Beide liefern dasselbe Element.",
+                  "correct": true,
+                  "why": "Ja: `a[i]` ist eigentlich nur eine Kurzschreibweise für `*(a + i)`."
+                },
+                {
+                  "text": "`*(a + 2)` bedeutet `a[0] + 2`.",
+                  "correct": false,
+                  "why": "Das wäre `*a + 2`: erst `*`, dann `+`. Hier ändern die Klammern die Reihenfolge."
+                },
+                {
+                  "text": "`a + 2` geht 2 Bytes weiter.",
+                  "correct": false,
+                  "why": "Es geht 2 **Elemente** weiter: bei `int` 8 Bytes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rückwärts, mit einem Zeiger",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Baue das Programm, das das Array mit `*(a + i)` von hinten nach vorne ausgibt. Eine Zeile gehört nicht in dieses Programm: Achte auf die Rangfolge!"
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    int a[3] = {1, 2, 3};",
+                "    for (int i = 2; i >= 0; i--) {",
+                "        printf(\"%d\\n\", *(a + i));",
+                "    }",
+                "    return 0;",
+                "}"
+              ],
+              "distractors": [
+                "        printf(\"%d\\n\", *a + i);"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Geh mit `p` durch das Array und berechne das **Produkt** der Elemente. Die Ausgabe soll 24 sein.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {2, 3, 4};\n    int *p = a;\n    int ergebnis = 0;\n    for (int i = 0; i < 3; i++) {\n        ergebnis += *p;\n        p++;\n    }\n    printf(\"%d\\n\", ergebnis);\n    return 0;\n}",
+              "expectedOutput": "24\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Der Name eines Arrays ist die Adresse seines ersten Elements.\n- `p + i` liegt `i` Elemente weiter; `*(p + i)` und `p[i]` sind dasselbe.\n- `p++` bewegt den Zeiger um ein Element weiter.\n- `*a + i` und `*(a + i)` sind verschieden: Die Klammern zählen."
+            }
+          ]
+        }
+      ]
+    },
+    "ch5-t3": {
+      "cards": [
+        {
+          "title": "Eine Adresse statt einer Kopie",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Übergibst du einer Funktion die Variable selbst, wird eine Kopie übergeben; die Funktion kann das Original nicht ändern. Übergibst du ihre **Adresse**, erreicht die Funktion das Original über einen Zeiger:\n\n```c\nvoid nullsetzen(int *p) {\n    *p = 0;\n}\n...\nnullsetzen(&x);\n```"
+            }
+          ]
+        },
+        {
+          "title": "Vertauschen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`a` und `b` von `tausche` zeigen auf `x` und `y` in `main`. Die Pfeile reichen aus der Funktion bis zu den Kästen von `main`."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n\nvoid tausche(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x = 3, y = 8;\n    tausche(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 10,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "x",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x10",
+                          "value": "3"
+                        },
+                        {
+                          "name": "y",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x14",
+                          "value": "8"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 4,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "x",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x10",
+                          "value": "3"
+                        },
+                        {
+                          "name": "y",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x14",
+                          "value": "8"
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "tausche",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int *",
+                          "size": 8,
+                          "addr": "0x40",
+                          "points": "x"
+                        },
+                        {
+                          "name": "b",
+                          "type": "int *",
+                          "size": 8,
+                          "addr": "0x48",
+                          "points": "y"
+                        },
+                        {
+                          "name": "temp",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x50",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`a` enthält die Adresse von `x`, `b` die von `y`. `*a` (3) wurde nach `temp` kopiert."
+                },
+                {
+                  "line": 5,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "x",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x10",
+                          "value": "8"
+                        },
+                        {
+                          "name": "y",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x14",
+                          "value": "8"
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "tausche",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int *",
+                          "size": 8,
+                          "addr": "0x40",
+                          "points": "x"
+                        },
+                        {
+                          "name": "b",
+                          "type": "int *",
+                          "size": 8,
+                          "addr": "0x48",
+                          "points": "y"
+                        },
+                        {
+                          "name": "temp",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x50",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`*a = *b`: Die 8 aus `y` wurde in `x` geschrieben, auf das `a` zeigt."
+                },
+                {
+                  "line": 6,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "x",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x10",
+                          "value": "8"
+                        },
+                        {
+                          "name": "y",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x14",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "fn": "tausche",
+                      "boxes": [
+                        {
+                          "name": "a",
+                          "type": "int *",
+                          "size": 8,
+                          "addr": "0x40",
+                          "points": "x"
+                        },
+                        {
+                          "name": "b",
+                          "type": "int *",
+                          "size": 8,
+                          "addr": "0x48",
+                          "points": "y"
+                        },
+                        {
+                          "name": "temp",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x50",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ],
+                  "note": "`*b = temp`: In `y` wurde 3 geschrieben."
+                },
+                {
+                  "line": 12,
+                  "frames": [
+                    {
+                      "fn": "main",
+                      "boxes": [
+                        {
+                          "name": "x",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x10",
+                          "value": "8"
+                        },
+                        {
+                          "name": "y",
+                          "type": "int",
+                          "size": 4,
+                          "addr": "0x14",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ],
+                  "out": "8 3\n",
+                  "note": "Die Funktion ist fertig; die Änderungen in `x` und `y` bleiben."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kopie oder Adresse?",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nvoid a(int x) {\n    x = 0;\n}\n\nvoid b(int *x) {\n    *x = 0;\n}\n\nint main() {\n    int m = 5, n = 5;\n    a(m);\n    b(&n);\n    printf(\"%d %d\\n\", m, n);\n    return 0;\n}",
+              "output": "5 0\n",
+              "options": [
+                "5 0",
+                "0 0",
+                "5 5"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Zwei Ergebnisse auf einmal",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Eine Funktion kann nur einen Wert zurückgeben. Für mehr Ergebnisse benutzt man Adressen:"
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nvoid teile(int a, int b, int *quot, int *rest) {\n    *quot = a / b;\n    *rest = a % b;\n}\n\nint main() {\n    int q, r;\n    teile(17, 5, &q, &r);\n    printf(\"Quotient: %d, Rest: %d\\n\", q, r);\n    return 0;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Wenn das & fehlt",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm lässt sich nicht kompilieren. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nvoid nullsetzen(int *p) {\n    *p = 0;\n}\n\nint main() {\n    int x = 9;\n    nullsetzen(x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "bugLine": 9,
+              "explanation": "`nullsetzen` erwartet eine Adresse, bekommt aber den Wert von `x` (9). Es muss `nullsetzen(&x);` heißen.",
+              "lineHints": {
+                "4": "Die Funktion ist richtig: Sie schreibt 0 an die Stelle, auf die sie zeigt."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Das & in scanf",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Warum steht in der Zeile `scanf(\"%d\", &alter);` ein `&`?",
+              "options": [
+                {
+                  "text": "`scanf` bekommt die Adresse, damit es den gelesenen Wert in `alter` schreiben kann.",
+                  "correct": true,
+                  "why": "Ja: Du gibst die Adresse des Kastens, nicht seinen Wert; `scanf` schreibt an diese Adresse."
+                },
+                {
+                  "text": "`&` wandelt den Text in eine Zahl um.",
+                  "correct": false,
+                  "why": "Die Umwandlung macht `%d`; `&` liefert nur die Adresse."
+                },
+                {
+                  "text": "Es ist Deko; es geht auch ohne.",
+                  "correct": false,
+                  "why": "Ohne `&` hält `scanf` einen Wert für eine Adresse, und das Programm kann abstürzen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Die Funktion `nullsetzen` soll den Wert, auf den `p` zeigt, auf 0 setzen. Die Ausgabe soll 0 sein.",
+              "code": "#include <stdio.h>\n\nvoid nullsetzen(int *p) {\n    p = 0;\n}\n\nint main() {\n    int x = 42;\n    nullsetzen(&x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+              "expectedOutput": "0\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Damit eine Funktion das Original ändern kann, übergib seine Adresse (`&x`).\n- In der Funktion schreibt `*p = ...` an die Stelle, auf die gezeigt wird; `p = ...` ändert nur die eigene Kopie des Zeigers.\n- Für mehrere Ergebnisse kannst du mehrere Zeiger-Parameter verwenden."
+            }
+          ]
+        }
+      ]
+    },
+    "ch5-t4": {
+      "cards": [
+        {
+          "title": "Stack und Heap",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bisher lebten deine Variablen auf dem **Stack**: Sie werden gelöscht, wenn ihre Funktion endet, und ihre Größe steht vorher fest.\n\n`malloc` dagegen reserviert auf dem **Heap**, während das Programm läuft, so viel [[memory|Speicher]], wie du willst, und gibt dessen Adresse zurück. Wenn du fertig bist, gibst du ihn mit `free` zurück. Beide stehen in `<stdlib.h>`."
+            },
+            {
+              "type": "simpler",
+              "text": "Der Stack ist wie die Schubladen deines Schreibtischs: sofort da, aber ihre Zahl steht fest. Der Heap ist, als würdest du dir aus einem Lager so viele Kisten leihen, wie du willst; wenn du fertig bist, musst du sie zurückbringen."
+            }
+          ]
+        },
+        {
+          "title": "malloc und free",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`malloc` reserviert einen Block auf dem Heap; `p` zeigt darauf. Achte darauf, was nach `free` passiert."
+            },
+            {
+              "type": "trace",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(3 * sizeof(int));\n    p[0] = 10;\n    p[1] = 20;\n    p[2] = 30;\n    printf(\"%d\\n\", p[0] + p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}",
+              "steps": [
+                {
+                  "line": 5,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "#1"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "?",
+                        "?",
+                        "?"
+                      ]
+                    }
+                  ],
+                  "note": "`malloc` hat auf dem Heap Platz für 3 `int`s (12 Bytes) reserviert und die Adresse zurückgegeben. Was darin steht, ist noch unbestimmt."
+                },
+                {
+                  "line": 6,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "#1"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "10",
+                        "?",
+                        "?"
+                      ]
+                    }
+                  ],
+                  "note": "`p[0]`: der erste Kasten des Blocks."
+                },
+                {
+                  "line": 7,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "#1"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "10",
+                        "20",
+                        "?"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 8,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "#1"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "10",
+                        "20",
+                        "30"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "line": 9,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "#1"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "10",
+                        "20",
+                        "30"
+                      ]
+                    }
+                  ],
+                  "out": "40\n"
+                },
+                {
+                  "line": 10,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "#1"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "10",
+                        "20",
+                        "30"
+                      ],
+                      "freed": true
+                    }
+                  ],
+                  "note": "`free`: Der Block wurde zurückgegeben. Aber `p` enthält noch die alte Adresse: Sie zu benutzen ist gefährlich!"
+                },
+                {
+                  "line": 11,
+                  "boxes": [
+                    {
+                      "name": "p",
+                      "type": "int *",
+                      "size": 8,
+                      "addr": "0x10",
+                      "points": "NULL"
+                    }
+                  ],
+                  "heap": [
+                    {
+                      "name": "#1",
+                      "type": "int[3]",
+                      "size": 4,
+                      "addr": "0x80",
+                      "cells": [
+                        "10",
+                        "20",
+                        "30"
+                      ],
+                      "freed": true
+                    }
+                  ],
+                  "note": "`p = NULL`: Jetzt zeigt er nirgendwohin. Sicher."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Du wählst die Größe",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Die eigentliche Stärke von `malloc`: Die Größe kann sich erst beim Ausführen ergeben. Findet `malloc` keinen Platz, gibt es `NULL` zurück; das zu prüfen ist eine gute Gewohnheit."
+            },
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n = 5;\n    int *quadrate = malloc(n * sizeof(int));\n    if (quadrate == NULL) {\n        return 1;\n    }\n    for (int i = 0; i < n; i++) {\n        quadrate[i] = i * i;\n    }\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", quadrate[i]);\n    }\n    printf(\"\\n\");\n    free(quadrate);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Ändere `n` und führe es noch einmal aus."
+            }
+          ]
+        },
+        {
+          "title": "Zwei Zeiger, ein Block",
+          "blocks": [
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 7;\n    int *q = p;\n    *q = 9;\n    printf(\"%d\\n\", *p);\n    free(p);\n    return 0;\n}",
+              "output": "9\n",
+              "options": [
+                "7",
+                "9",
+                "0"
+              ]
+            },
+            {
+              "type": "simpler",
+              "text": "`q = p` reserviert keinen neuen Block: Beide Zeiger zeigen auf denselben Kasten."
+            }
+          ]
+        },
+        {
+          "title": "Zurückgegebener Speicher",
+          "blocks": [
+            {
+              "type": "quiz",
+              "question": "Wann wird Speicher, der mit `malloc` reserviert wurde, zurückgegeben?",
+              "options": [
+                {
+                  "text": "Wenn du `free` aufrufst (oder wenn das Programm endet)",
+                  "correct": true,
+                  "why": "Ja: Anders als Variablen auf dem Stack wird er nicht von selbst gelöscht."
+                },
+                {
+                  "text": "Wenn die Funktion endet, die ihn reserviert hat",
+                  "correct": false,
+                  "why": "Ein Block auf dem Heap lebt nach dem Ende der Funktion weiter; deshalb kann man ihn aus einer Funktion zurückgeben."
+                },
+                {
+                  "text": "Gleich in der nächsten Zeile",
+                  "correct": false,
+                  "why": "Nein; er gehört dir, bis du `free` aufrufst."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Benutzen nach dem Zurückgeben",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In der letzten Zeile dieses Programms gibt es ein Problem. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    *p = 5;\n    free(p);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+              "bugLine": 8,
+              "explanation": "Nach `free(p)` gehört dir der Block nicht mehr. `*p` zu lesen ist undefiniertes Verhalten: Manchmal scheint es zu funktionieren, manchmal stürzt es ab. Benutze den Wert vor `free`.",
+              "lineHints": {
+                "7": "`free` ist richtig; das Problem ist, den Block danach anzufassen."
+              }
+            }
+          ]
+        },
+        {
+          "title": "malloc vervollständigen",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Fülle die Lücken. Wenn es stimmt, gibt das Programm 9 aus."
+            },
+            {
+              "type": "fillGap",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * ___(int));\n    for (int i = 0; i < 4; i++) {\n        d[i] = i * i;\n    }\n    printf(\"%d\\n\", d[3]);\n    ___(d);\n    return 0;\n}",
+              "answers": [
+                [
+                  "sizeof"
+                ],
+                [
+                  "free"
+                ]
+              ],
+              "hints": [
+                "Der Operator, der sagt, wie viele Bytes ein `int` hat.",
+                "Gib den Block zurück, wenn du fertig bist."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Reserviere auf dem Heap ein Array mit 4 Elementen, schreibe 1, 2, 3, 4 hinein und gib ihre Summe aus. Die Ausgabe soll 10 sein.",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *d = malloc(4 * sizeof(int));\n    int summe = 0;\n    for (int i = 0; i < 4; i++) {\n        d[i] = i + 1;\n        summe += 1;\n    }\n    printf(\"%d\\n\", summe);\n    free(d);\n    return 0;\n}",
+              "expectedOutput": "10\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- `malloc(bytes)` reserviert Platz auf dem Heap und gibt die Adresse zurück; `NULL`, wenn es nicht geht.\n- Für die Größe schreib `n * sizeof(typ)`.\n- Wenn du fertig bist: `free(p);`, dann `p = NULL;`.\n- Fass den Block nach `free` nicht mehr an."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Erkläre den Unterschied zwischen Stack und Heap in deinen eigenen Worten. Wann brauchst du `malloc`?"
+            }
+          ]
+        }
+      ]
+    },
+    "ch5-t5": {
+      "cards": [
+        {
+          "title": "In Zeigern denken",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Wenn du mit Zeigern arbeitest, stell zwei Fragen: **Worauf** zeigt der Zeiger, und **wann** geht er weiter? In dieser Lektion setzt du beides zusammen ein."
+            }
+          ]
+        },
+        {
+          "title": "Vokale",
+          "blocks": [
+            {
+              "type": "runnable",
+              "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"programmieren\";\n    int vokale = 0;\n    for (char *p = s; *p != '\\0'; p++) {\n        if (*p == 'a' || *p == 'e' || *p == 'i' || *p == 'o' || *p == 'u') {\n            vokale++;\n        }\n    }\n    printf(\"%d\\n\", vokale);\n    return 0;\n}"
+            },
+            {
+              "type": "text",
+              "text": "Die Variable der `for`-Schleife ist ein Zeiger: In jeder Runde geht sie einen Buchstaben weiter."
+            }
+          ]
+        },
+        {
+          "title": "*p++",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "`*p++` benutzt zuerst `*p` und bewegt **dann** `p` weiter. Was gibt dieses Programm aus?"
+            },
+            {
+              "type": "predict",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[3] = {5, 6, 7};\n    int *p = a;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+              "output": "5\n6\n",
+              "options": [
+                "5\n6",
+                "6\n6",
+                "5\n5"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Bis zur 0",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Baue das Programm, das die Zahlen im Array ausgibt, bis es eine 0 sieht. Eine Zeile gehört nicht in dieses Programm."
+            },
+            {
+              "type": "parsons",
+              "indent": true,
+              "lines": [
+                "#include <stdio.h>",
+                "int main() {",
+                "    int a[4] = {3, 6, 9, 0};",
+                "    int *p = a;",
+                "    while (*p != 0) {",
+                "        printf(\"%d\\n\", *p);",
+                "        p++;",
+                "    }",
+                "    return 0;",
+                "}"
+              ],
+              "distractors": [
+                "        (*p)++;"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ein Zeiger, der sich nicht bewegt",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dieses Programm soll „Hut“ ausgeben, gibt aber immer denselben Buchstaben aus und hört nie auf. Finde die falsche Zeile."
+            },
+            {
+              "type": "spotBug",
+              "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"Hut\";\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+              "bugLine": 7,
+              "explanation": "`p` geht nie weiter: Er zeigt immer auf 'H', also ist die Bedingung immer wahr. Nach dieser Zeile fehlt `p++;`.",
+              "lineHints": {
+                "6": "Die Bedingung ist richtig: Wiederhole, bis `'\\0'` kommt."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Probier es selbst",
+          "blocks": [
+            {
+              "type": "challenge",
+              "goal": "Geh mit `p` durch das Array und finde das größte Element. Die Ausgabe soll 11 sein.",
+              "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {4, 11, 7, 2};\n    int *p = a;\n    int groesste = *p;\n    printf(\"%d\\n\", groesste);\n    return 0;\n}",
+              "expectedOutput": "11\n"
+            }
+          ]
+        },
+        {
+          "title": "Zusammenfassung",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "- Mit einem `char *` kannst du einen String bis `'\\0'` durchgehen.\n- `*p++`: erst der Wert, dann weiter. `(*p)++`: erhöht den Wert; `p` bleibt stehen.\n- Vergiss nicht, den Zeiger in der Schleife weiterzubewegen."
+            },
+            {
+              "type": "reflect",
+              "prompt": "Erkläre den Unterschied zwischen `*p++` und `(*p)++` an einem Beispiel."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

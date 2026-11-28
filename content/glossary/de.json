@@ -1,0 +1,177 @@
+{
+  "language": "de",
+  "terms": {
+    "keyword": {
+      "term": "Schlüsselwort",
+      "definition": "Ein von C reserviertes Wort mit fester Bedeutung (`int`, `if`, `return`). Es kann nicht als Name verwendet werden."
+    },
+    "identifier": {
+      "term": "Bezeichner",
+      "definition": "Ein Name, den du vergibst: der Name einer Variable oder Funktion (`alter`, `summe`)."
+    },
+    "variable": {
+      "term": "Variable",
+      "definition": "Eine benannte Box im Speicher, die einen Wert eines bestimmten Typs enthält. Ihr Wert kann sich ändern."
+    },
+    "constant": {
+      "term": "Konstante",
+      "definition": "Ein Wert, der sich nicht ändern kann: `const int WOCHE = 7;` oder `#define PI 3.14`."
+    },
+    "data-type": {
+      "term": "Datentyp",
+      "definition": "Die Art eines Werts: ganze Zahl, Kommazahl oder Zeichen. Er legt auch fest, wie viel Speicher er braucht."
+    },
+    "int": {
+      "term": "int",
+      "definition": "Typ für ganze Zahlen: `42`, `-7`. Ausgabe mit `%d`."
+    },
+    "float": {
+      "term": "float",
+      "definition": "Typ für Kommazahlen: `1.75`. Ausgabe mit `%f`."
+    },
+    "double": {
+      "term": "double",
+      "definition": "Ein genauerer Kommazahl-Typ als `float`. Einlesen mit `%lf` in `scanf`."
+    },
+    "char": {
+      "term": "char",
+      "definition": "Typ für ein einzelnes Zeichen, in einfachen Anführungszeichen: `'A'`. Ausgabe mit `%c`."
+    },
+    "compiler": {
+      "term": "Compiler",
+      "definition": "Das Programm, das C-Code in Maschinencode übersetzt, den der Computer ausführen kann (zum Beispiel `gcc`)."
+    },
+    "compile-error": {
+      "term": "Kompilierfehler",
+      "definition": "Ein Fehler, wenn Code die Regeln verletzt und nicht kompiliert werden kann, etwa ein fehlendes `;`. Der Compiler nennt die Zeile."
+    },
+    "runtime-error": {
+      "term": "Laufzeitfehler",
+      "definition": "Ein Fehler, der auftritt, während ein kompiliertes Programm läuft, etwa eine Division durch null."
+    },
+    "function": {
+      "term": "Funktion",
+      "definition": "Ein benanntes Stück Code, das eine Aufgabe erledigt. Es kann Werte bekommen und mit `return` einen zurückgeben."
+    },
+    "main": {
+      "term": "main",
+      "definition": "Die Funktion, in der das Programm beginnt. Jedes C-Programm hat eine."
+    },
+    "library": {
+      "term": "Bibliothek",
+      "definition": "Eine Sammlung fertiger Funktionen, die mit `#include` eingebunden wird (wie `stdio.h`)."
+    },
+    "printf": {
+      "term": "printf",
+      "definition": "Die Funktion, die auf dem Bildschirm ausgibt und Formatplatzhalter mit Werten füllt."
+    },
+    "scanf": {
+      "term": "scanf",
+      "definition": "Die Funktion, die von der Tastatur liest. Sie braucht die Adresse der Variable: `scanf(\"%d\", &n);`"
+    },
+    "format-specifier": {
+      "term": "Formatplatzhalter",
+      "definition": "Ein Platzhalter im Text von `printf`/`scanf`: `%d` ganze Zahl, `%f` Kommazahl, `%c` Zeichen, `%s` Text."
+    },
+    "escape-sequence": {
+      "term": "Escape-Sequenz",
+      "definition": "Ein besonderes Zeichen mit Rückwärtsschrägstrich: `\\n` neue Zeile, `\\t` Tabulator, `\\\\` Rückwärtsschrägstrich."
+    },
+    "operator": {
+      "term": "Operator",
+      "definition": "Ein Zeichen für eine Operation: `+`, `-`, `*`, `/`, `%`, `==`, `&&`…"
+    },
+    "assignment": {
+      "term": "Zuweisung",
+      "definition": "Einer Variable mit `=` einen Wert geben: `alter = 21;`. Der alte Wert wird ersetzt."
+    },
+    "comparison": {
+      "term": "Vergleich",
+      "definition": "Zwei Werte mit `==`, `!=`, `<`, `>`, `<=`, `>=` vergleichen. Das Ergebnis ist 1, wenn wahr, sonst 0."
+    },
+    "logical-operator": {
+      "term": "logischer Operator",
+      "definition": "`&&` (und), `||` (oder), `!` (nicht): verbinden Bedingungen oder kehren eine um."
+    },
+    "modulo": {
+      "term": "Rest (Modulo)",
+      "definition": "Der Operator `%`: der Rest einer Division. `17 % 5` → `2`."
+    },
+    "integer-division": {
+      "term": "Ganzzahldivision",
+      "definition": "Teilt man zwei ganze Zahlen, fällt der Rest weg: `7 / 2` → `3`."
+    },
+    "precedence": {
+      "term": "Rangfolge",
+      "definition": "Welche Operation zuerst kommt: `*`, `/`, `%` vor `+`, `-`. Klammern ändern die Reihenfolge."
+    },
+    "type-cast": {
+      "term": "Typumwandlung",
+      "definition": "Einen Wert in einen anderen Typ umwandeln: `(float)summe`."
+    },
+    "byte": {
+      "term": "Byte",
+      "definition": "Eine Speichereinheit: 8 Bit. `sizeof` sagt, wie viele Bytes ein Typ braucht."
+    },
+    "memory": {
+      "term": "Speicher",
+      "definition": "Wo ein laufendes Programm seine Werte aufbewahrt. Jede Variable liegt irgendwo im Speicher."
+    },
+    "address": {
+      "term": "Adresse",
+      "definition": "Wo eine Variable im Speicher liegt. Man bekommt sie mit `&`: `&n`."
+    },
+    "statement": {
+      "term": "Anweisung",
+      "definition": "Ein einzelner Schritt im Programm; in C endet er mit `;`: `alter = 20;`"
+    },
+    "block": {
+      "term": "Block",
+      "definition": "Die Anweisungen zwischen geschweiften Klammern `{ }`: der Rumpf einer Funktion oder eines `if`."
+    },
+    "condition": {
+      "term": "Bedingung",
+      "definition": "Ein Ausdruck, der wahr oder falsch ist; `if` entscheidet danach: `alter >= 18`."
+    },
+    "loop": {
+      "term": "Schleife",
+      "definition": "Eine Struktur, die einen Block wiederholt ausführt: `for`, `while`, `do…while`."
+    },
+    "array": {
+      "term": "Array",
+      "definition": "Eine Struktur, die mehrere Werte desselben Typs der Reihe nach hält: `int noten[5];`"
+    },
+    "index": {
+      "term": "Index",
+      "definition": "Die Position eines Elements im Array. Er beginnt bei 0: `noten[0]` ist das erste."
+    },
+    "string": {
+      "term": "String",
+      "definition": "Text aus Zeichen, in doppelten Anführungszeichen: `\"Hallo\"`. Er endet mit `\\0`."
+    },
+    "null-terminator": {
+      "term": "Nullterminator",
+      "definition": "Das besondere Zeichen, das das Ende eines Strings markiert: `'\\0'`."
+    },
+    "pointer": {
+      "term": "Zeiger",
+      "definition": "Eine Variable, die die Adresse einer anderen Variable enthält: `int *p = &x;`"
+    },
+    "struct": {
+      "term": "Struktur (struct)",
+      "definition": "Ein Typ, der zusammengehörige Werte bündelt: Name, Alter, Note."
+    },
+    "file": {
+      "term": "Datei",
+      "definition": "Daten auf der Festplatte. Geöffnet mit `fopen`, geschrieben oder gelesen mit `fprintf`/`fscanf`, geschlossen mit `fclose`."
+    },
+    "return": {
+      "term": "return",
+      "definition": "Die Anweisung, die eine Funktion verlässt und einen Wert zurückgibt. `return 0;` in `main` sagt, dass das Programm gut endete."
+    },
+    "sizeof": {
+      "term": "sizeof",
+      "definition": "Der Operator, der sagt, wie viele Bytes ein Typ oder eine Variable im Speicher braucht."
+    }
+  }
+}

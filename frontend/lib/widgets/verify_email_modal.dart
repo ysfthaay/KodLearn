@@ -3,15 +3,18 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import 'notify.dart';
 import 'staggered_fade_in.dart';
+import 'tap_target.dart';
+import '../theme/kod_palette.dart';
+import '../l10n/languages.dart';
 
 // Design tokens — matched to the rest of the app.
-const _kAccent      = Color(0xFFAF4C00);
-const _kAccentLight = Color(0xFFD65C00);
-const _kText        = Color(0xFF111111);
-const _kSubtitle    = Color(0xAA000000);
-const _kDanger      = Color(0xFFEF4444);
-const _kSuccess     = Color(0xFF10B981);
+Color get _kAccent => kod.accent;
+Color get _kAccentLight => kod.accentLight;
+Color get _kText => kod.ink;
+Color get _kSubtitle => kod.inkMuted;
+Color get _kDanger => kod.danger;
 
 /// Card-only verify-email surface. Lives inside an overlay on top of the
 /// login page (no Scaffold — that's the parent's job).
@@ -85,17 +88,10 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
       _pollTimer?.cancel();
       widget.onVerified();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-            'Henüz doğrulanmamış görünüyor — mailindeki linke tıkladığından emin ol.',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: _kDanger,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
+      showMessage(
+        context,
+        context.l10n.verifyNotYet,
+        kind: MessageKind.error,
       );
     }
   }
@@ -108,23 +104,12 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
     try {
       await FirebaseAuth.instance.currentUser?.sendEmailVerification();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-            'Doğrulama maili tekrar gönderildi.',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: _kSuccess,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
+      showMessage(context, context.l10n.verifyResent, kind: MessageKind.success);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = e.code == 'too-many-requests'
-          ? 'Çok sık deneme yapıldı. Birkaç dakika sonra tekrar dene.'
-          : (e.message ?? 'Bir hata oluştu'));
+          ? context.l10n.authTooMany
+          : (e.message ?? context.l10n.errorGeneric));
     } finally {
       if (mounted) setState(() => _isResending = false);
     }
@@ -139,7 +124,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
       child: Container(
         padding: const EdgeInsets.fromLTRB(32, 32, 32, 24),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: kod.surface,
           borderRadius: BorderRadius.circular(28),
           border: Border.all(color: _kAccent.withOpacity(0.20), width: 1.5),
           boxShadow: [
@@ -168,7 +153,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: [_kAccent, _kAccentLight],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -192,8 +177,8 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               const SizedBox(height: 20),
               StaggeredChild(
                 index: 1,
-                child: const Text(
-                  'E-postanı Doğrula',
+                child: Text(
+                  context.l10n.verifyTitle,
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -205,8 +190,8 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               const SizedBox(height: 8),
               StaggeredChild(
                 index: 2,
-                child: const Text(
-                  'Doğrulama bağlantısını şu adrese gönderdik:',
+                child: Text(
+                  context.l10n.verifySentTo,
                   style: TextStyle(fontSize: 12, color: _kSubtitle),
                   textAlign: TextAlign.center,
                 ),
@@ -223,7 +208,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                   ),
                   child: Text(
                     email,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: _kAccent,
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
@@ -234,9 +219,8 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               const SizedBox(height: 18),
               StaggeredChild(
                 index: 4,
-                child: const Text(
-                  'Mailindeki linke tıkladıktan sonra "Doğruladım" butonuna bas — '
-                  'doğrulamayı algıladığımızda otomatik devam edeceğiz.',
+                child: Text(
+                  context.l10n.verifyHowTo,
                   style: TextStyle(fontSize: 12, color: _kSubtitle, height: 1.5),
                   textAlign: TextAlign.center,
                 ),
@@ -252,12 +236,12 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline_rounded, size: 16, color: _kDanger),
+                      Icon(Icons.error_outline_rounded, size: 16, color: _kDanger),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           _errorMessage,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: _kDanger,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -272,7 +256,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
               StaggeredChild(
                 index: 5,
                 child: _PrimaryButton(
-                  label: _isChecking ? 'Kontrol ediliyor…' : 'Doğruladım, kontrol et',
+                  label: _isChecking ? context.l10n.verifyChecking : context.l10n.verifyDone,
                   icon: Icons.refresh_rounded,
                   isLoading: _isChecking,
                   onTap: _isChecking ? null : _manualCheck,
@@ -287,7 +271,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                       child: OutlinedButton.icon(
                         onPressed: _isResending ? null : _resend,
                         icon: _isResending
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 14,
                                 height: 14,
                                 child: CircularProgressIndicator(
@@ -295,9 +279,9 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                                   color: _kAccent,
                                 ),
                               )
-                            : const Icon(Icons.outgoing_mail, size: 16, color: _kAccent),
-                        label: const Text(
-                          'Tekrar gönder',
+                            : Icon(Icons.outgoing_mail, size: 16, color: _kAccent),
+                        label: Text(
+                          context.l10n.verifyResend,
                           style: TextStyle(
                             color: _kAccent,
                             fontWeight: FontWeight.w600,
@@ -317,13 +301,13 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: widget.onClose,
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.logout_rounded,
                           size: 16,
                           color: _kSubtitle,
                         ),
-                        label: const Text(
-                          'Çıkış yap',
+                        label: Text(
+                          context.l10n.signOut,
                           style: TextStyle(
                             color: _kSubtitle,
                             fontWeight: FontWeight.w600,
@@ -332,7 +316,7 @@ class _VerifyEmailModalState extends State<VerifyEmailModal> {
                         ),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 11),
-                          side: BorderSide(color: Colors.black.withOpacity(0.12)),
+                          side: BorderSide(color: kod.ink.withValues(alpha: 0.12)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -377,7 +361,7 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
       cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) { if (enabled) setState(() => _hovered = true); },
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
+      child: KodTapTarget(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -386,7 +370,7 @@ class _PrimaryButtonState extends State<_PrimaryButton> {
           width: double.infinity,
           height: 48,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [_kAccent, _kAccentLight],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
