@@ -2,7 +2,7 @@
 
 **Goal:** turn the 36 topic pages, which are placeholders today ("Konu Açıklaması yakında"), into short, interactive lessons. Learners read a little, touch real code, predict what it does, see it run step by step, and practise straight away. The lessons should stay calm and fully accessible, in Turkish, English and German.
 
-**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done; Phase 11 Turkish drafts written for every chapter, review pending (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
+**Status:** Phases 0–2 done; Phase 3 Turkish drafts written, review pending; Phases 4–10 done; Phase 11 Turkish drafts written for every chapter, review pending; Phase 12 checks done, learner sessions pending (2026-11-28) · **Branch:** `feature/lessons`, based on `feature/i18n`
 
 ---
 
@@ -233,9 +233,17 @@ All of them work by keyboard, and none of them move on their own.
   - Chapter 6 (Yapılar ve Dosyalar, ch6-t1…t7): struct memory boxes, two struct layout playgrounds (checked against gcc), `->` through a pointer arrow, a struct passed by copy vs. by address in one trace, unions (sizes, last write wins, a tagged union), arrays of structs, and file traces with the file pane (write then read, line counting). Also missing-`;`, NULL file and wrong-union-field bugs. Links to problems 26–30.
   - All 36 topics now have a lesson. Chapters 2–6 are Turkish drafts waiting for review, then English and German (decision 4). Every code block, prediction, challenge, trace output, Parsons solution and struct layout is checked against gcc by the backend tests.
 
-### Phase 12: User testing and polish
+### Phase 12: User testing and polish (checks done; learner sessions pending)
 - Sessions with 3–5 learners, using the testing guide plus lesson tasks: finish a lesson, use the visualizer, ask Koda to explain, then practise.
 - Adjust defaults and fix what comes up, then do a final check in every language, in light and dark mode, and with large text.
+- *Done so far (2026-11-28):*
+  - `docs/user-testing-guide.md` has lesson tasks L1–L8 for the learner sessions: finishing a lesson, the visualizer, memory boxes, a playground, a Parsons problem, Koda, the review deck, and practice. They come with things to watch for and rows in the notes template.
+  - An automated final check (`test/lesson_languages_test.dart`) shows every Phase 6–10 widget in English and German, on a desktop and on a phone with large text. It checks that no Turkish is left in the labels and nothing overflows. The layout tests open every card of every Turkish lesson on a desktop and on a phone with large text.
+  - A browser check in light and dark mode: traces, memory boxes (an arrow to a whole array now lands on its first cell), playgrounds, Parsons and the review deck.
+- *Left for Yusuf:*
+  - The learner sessions themselves (3–5 learners, using the guide).
+  - The review of the Turkish drafts (`docs/translations/lessons-tr.md`), then English and German for ch1-t2…ch6-t7.
+  - Deploying the Firestore rules (`reviewDeck`) along with the backend and frontend.
 
 ---
 

@@ -179,6 +179,10 @@ void main() {
     expect(find.text('Stack (yerel değişkenler)'), findsOneWidget);
     expect(find.text('Heap (malloc ile ayrılan)'), findsOneWidget);
     expect(find.text('→ #1'), findsOneWidget);
+    // A pointer to a whole block lands on its first cell, [0].
+    final origin = tester.getTopLeft(find.descendant(of: find.byType(LessonMemory), matching: find.byType(CustomPaint)).first);
+    final tip = arrows(tester)!.arrows.single.$2 + origin;
+    expect((tip.dx - tester.getCenter(find.text('[0]')).dx).abs(), lessThan(2));
 
     await next(tester);
     expect(find.text('→ #1 (serbest bırakıldı)'), findsOneWidget);

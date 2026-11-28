@@ -79,6 +79,27 @@ Görevlerin kısa çevirileri:
 | 6 | (Optional) "Turn on Read aloud and listen to the task." | (Optional) „Schalte Vorlesen ein und hör dir die Aufgabe an.“ |
 | 7 | "Open 'Getting to Know C' from the C Programming menu and finish the lesson." *(Only this lesson is translated so far.)* | „Öffne ‚C kennenlernen‘ im Menü C-Programmierung und schließ die Lektion ab.“ *(Bisher ist nur diese Lektion übersetzt.)* |
 
+### Ders görevleri (Dersler, Phase 12, 15–20 dk)
+
+Etkileşimli dersleri (`docs/lessons-plan.md`) denemek için. Türkçe oturumlarda tüm bölümlerin dersleri var; İngilizce ve Almanca oturumlarda şimdilik yalnızca "C Dilini Tanıyalım" çevrildi, bu görevleri Türkçe yap ya da atla.
+
+| # | Görev (katılımcıya okunur) | Neye bakıyoruz |
+|:-:|---|---|
+| L1 | "'C For Döngüsü' dersini aç ve bitir." | Bitirmek için her alıştırmayı bir kez denemek gerekiyor: "Neredeyse bitti!" kartı anlaşılıyor mu, adil mi geliyor? Kart listesinden geri dönebiliyor mu? |
+| L2 | "Aynı dersteki 'Tur tur izle' kartında programı adım adım izle." | İleri/Geri/Başa dön ve kaydırıcı anlaşılıyor mu? Vurgulanan satır, "değişti" işareti ve çıktı paneli takip ediliyor mu? Oynat'ı kullanıyor mu? |
+| L3 | "'Kaydırıcılarla dene' kartında hiç bitmeyen bir döngü bul." | Adım düğmeleri ve koşul seçimi rahat mı? "50 turdan sonra durdurduk" mesajı korkutuyor mu, öğretiyor mu? |
+| L4 | "'C İşaretçiler (Pointers)' dersinde 'Ok ile izle' kartını izle; sonra 'C Bellek Ayırma' dersinde 'malloc ve free' kartını izle." | Bellek kutuları, adresler ve oklar anlaşılıyor mu? `free`'den sonra soluklaşan blok ve turuncu ok ne anlatıyor? (Sakin Mod açıksa oklar yerine "→ x" yazıları kalır: o da anlaşılıyor mu?) |
+| L5 | "'İç içe kur' kartındaki satırları doğru sıraya koy." (Karar Verme Yapıları ve Örnekler) | Sürükleme, ok düğmeleri ya da klavye: hangisini seçiyor? Girinti düğmeleri bulunuyor mu? İpuçları ("… satırından önce gelmeli") yeterince nazik ve yardımcı mı? |
+| L6 | "Takıldığın bir kartta Koda'dan farklı anlatmasını iste." | "Farklı anlat" bulunuyor mu? Cevap kartla ilgili ve çözüm vermeden mi? |
+| L7 | "Ana ekrandaki 'Tekrar' kartını aç ve birkaç soruyu cevapla." (Daha önce bitirilmiş bir ders gerekir: test hesabında önce L1'i bitir; kartlar ertesi gün gelir. Hemen denemek için daha önce bitirilmiş dersleri olan bir hesap kullan.) | "Atla" rahat kullanılıyor mu? Sonda puan olmaması nasıl karşılanıyor? Tekrar baskı mı yapıyor, iyi mi geliyor? Ayarlardaki "Tekrar kartları" anahtarını buluyor mu? |
+| L8 | "Dersin sonundaki pratik problemlerinden birini aç." | Dersten probleme geçiş doğal mı? Problemin görev kartındaki "Hatırlatma" bağlantısı derse geri götürüyor mu? |
+
+Ek olarak bak:
+
+- **Büyük yazı ve telefon:** Erişilebilirlik'te yazı boyutunu en büyüğe al ve bir dersi telefon genişliğinde aç (Chrome'da ⌘+⌥+I → cihaz). Taşan ya da üst üste binen bir şey var mı? (Otomatik testler her dersi telefonda büyük yazıyla açıyor; gerçek bir gözle de bak.)
+- **Açık ve koyu tema:** Bir iz ve bir bellek kartını iki temada da aç. Renkler ve oklar okunuyor mu?
+- **Hareketi azalt:** Açıkken "Oynat" düğmesi görünmemeli; geçişler anında olmalı.
+
 ## 5. Kapanış soruları (8–10 dk)
 
 Açık uçlu sor; "evet/hayır" sorularından kaçın.
@@ -109,6 +130,14 @@ Görev | Tamamladı mı (E/K/Yardımla) | Süre | Takıldığı yer / söyledikl
   5   |                            |      |
   6   |                            |      |
   7   |                            |      |
+  L1  |                            |      |
+  L2  |                            |      |
+  L3  |                            |      |
+  L4  |                            |      |
+  L5  |                            |      |
+  L6  |                            |      |
+  L7  |                            |      |
+  L8  |                            |      |
 
 Kalan Türkçe ya da garip çeviri (sayfa, yer, metin):
 Stres / rahatsızlık işaretleri (ne zaman, neyle):
@@ -121,4 +150,4 @@ En önemli 3 bulgu:
 
 - Tüm notları yan yana koy; **en az iki katılımcıda** görülen sorunları işaretle.
 - Her bulguyu üç gruba ayır: **hemen düzelt** (hata, kafa karışıklığı), **varsayılanı değiştir** (ör. bir ayar herkes için açık olmalı), **sonra düşün**.
-- Bulguları Claude'a getir: varsayılanları ve gerekli düzeltmeleri birlikte planlarız. `docs/accessibility-plan.md` içindeki kararları buna göre güncelleriz.
+- Bulguları Claude'a getir: varsayılanları ve gerekli düzeltmeleri birlikte planlarız. `docs/accessibility-plan.md` ve `docs/lessons-plan.md` içindeki kararları buna göre güncelleriz.

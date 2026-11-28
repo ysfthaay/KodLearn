@@ -225,10 +225,14 @@ class _LessonMemoryState extends State<LessonMemory> {
       final target = _resolve(step, box.points!, frame);
       final dangling = target != null && target.box.freed;
       if (target != null) {
+        // A pointer to a whole array holds its first cell's address, so
+        // the arrow lands on [0].
         final to = target.index != null
             ? '${target.id}[${target.index}]'
             : target.field != null
             ? '${target.id}.${target.field}'
+            : target.box.shownCells != null
+            ? '${target.id}[0]'
             : target.id;
         _links.add(('$id>', to, dangling));
       }
