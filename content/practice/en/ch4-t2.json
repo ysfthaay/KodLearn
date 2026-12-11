@@ -1,0 +1,50 @@
+{
+  "topicId": "ch4-t2",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int grid[3][3] = {{\n        2,\n        0,\n        0\n    }, {\n        0,\n        2,\n        0\n    }, {\n        0,\n        0,\n        2\n    }};\n    int prod = 1;\n    for (int i = 0; i < 3; i++) {\n        prod *= grid[i][i];\n    }\n    printf(\"%d\\n\", prod);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "8",
+          "6",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int board[2][2] = {{\n        5,\n        10\n    }, {\n        15,\n        20\n    }};\n    int diff = 0;\n    for (int i = 0; i < 2; i++) {\n        diff -= board[i][i];\n    }\n    printf(\"%d\\n\", diff);\n    return 0;\n}",
+        "output": "-25\n",
+        "options": [
+          "-25",
+          "25",
+          "-15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int nums[3][3] = {{\n        10,\n        1,\n        1\n    }, {\n        1,\n        20,\n        1\n    }, {\n        1,\n        1,\n        30\n    }};\n    int total = 0;\n    for (int idx = 0; idx < 3; idx++) {\n        total += nums[idx][idx];\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "output": "60\n",
+        "options": [
+          "60",
+          "63",
+          "30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int matrix[2][2] = {{\n        4,\n        3\n    }, {\n        2,\n        1\n    }};\n    int sum = 0;\n    for (int k = 0; k < 2; k++) {\n        sum += matrix[k][k];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "5",
+          "10",
+          "7"
+        ]
+      }
+    ]
+  }
+}

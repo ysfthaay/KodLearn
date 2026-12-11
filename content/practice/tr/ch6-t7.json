@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t7",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *dosya = fopen(\"veri.txt\", \"w\");\n    fprintf(dosya, \"Elma\\n\");\n    fclose(dosya);\n    dosya = fopen(\"veri.txt\", \"a\");\n    fprintf(dosya, \"Armut\\n\");\n    fclose(dosya);\n    dosya = fopen(\"veri.txt\", \"r\");\n    char satir[10];\n    while (fgets(satir, 10, dosya) != NULL) {\n        printf(\"%s\", satir);\n    }\n    fclose(dosya);\n    return 0;\n}",
+        "output": "Elma\nArmut\n",
+        "options": [
+          "Elma\nArmut\n",
+          "Armut\n",
+          "Elma\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *kayit = fopen(\"not.txt\", \"w\");\n    fprintf(kayit, \"Sinav1\\n\");\n    fclose(kayit);\n    kayit = fopen(\"not.txt\", \"a\");\n    fprintf(kayit, \"Sinav2\\n\");\n    fclose(kayit);\n    kayit = fopen(\"not.txt\", \"r\");\n    char buf[10];\n    while (fgets(buf, 10, kayit) != NULL) {\n        printf(\"%s\", buf);\n    }\n    fclose(kayit);\n    return 0;\n}",
+        "output": "Sinav1\nSinav2\n",
+        "options": [
+          "Sinav1\nSinav2\n",
+          "Sinav2\n",
+          "Sinav1\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"liste.txt\", \"w\");\n    fprintf(f, \"Bir\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"a\");\n    fprintf(f, \"Iki\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"r\");\n    char t[10];\n    while (fgets(t, 10, f) != NULL) {\n        printf(\"%s\", t);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "Bir\nIki\n",
+        "options": [
+          "Bir\nIki\n",
+          "Iki\n",
+          "Bir\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *fp = fopen(\"metin.txt\", \"w\");\n    fprintf(fp, \"Gunduz\\n\");\n    fclose(fp);\n    fp = fopen(\"metin.txt\", \"a\");\n    fprintf(fp, \"Gece\\n\");\n    fclose(fp);\n    fp = fopen(\"metin.txt\", \"r\");\n    char oku[10];\n    while (fgets(oku, 10, fp) != NULL) {\n        printf(\"%s\", oku);\n    }\n    fclose(fp);\n    return 0;\n}",
+        "output": "Gunduz\nGece\n",
+        "options": [
+          "Gunduz\nGece\n",
+          "Gece\n",
+          "Gunduz\n"
+        ]
+      }
+    ]
+  }
+}

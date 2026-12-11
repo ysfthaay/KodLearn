@@ -1,0 +1,96 @@
+{
+  "topicId": "ch1-t2",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 5;\n    int Score = 10;\n    printf(\"%d %d\\n\", score, Score);\n    return 0;\n}",
+        "output": "5 10\n",
+        "options": [
+          "5 5",
+          "5 10",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    int AGE = 30;\n    printf(\"%d %d\\n\", age, AGE);\n    return 0;\n}",
+        "output": "20 30\n",
+        "options": [
+          "20 20",
+          "20 30",
+          "30 30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int price = 50;\n    int PRice = 75;\n    printf(\"%d %d\\n\", price, PRice);\n    return 0;\n}",
+        "output": "50 75\n",
+        "options": [
+          "50 50",
+          "50 75",
+          "75 75"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int items = 3;\n    int Items = 6;\n    printf(\"%d %d\\n\", items, Items);\n    return 0;\n}",
+        "output": "3 6\n",
+        "options": [
+          "3 3",
+          "3 6",
+          "6 6"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int price = 10;\n    int int = 5;\n    printf(\"%d\\n\", price);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int count = 5;",
+        "explanation": "`int` is a keyword, so it can't be a variable name. You could write `int count = 5;` instead.",
+        "lineHints": {
+          "4": "`price` is a valid name: it starts with a letter.",
+          "6": "This `printf` line is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 50;\n    int void = 2;\n    printf(\"%d\\n\", score);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int bonus = 2;",
+        "explanation": "`void` is a keyword, so it can't be a variable name. You could write `int bonus = 2;` instead.",
+        "lineHints": {
+          "4": "`score` is a valid name: it starts with a letter.",
+          "6": "This `printf` line is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int days = 7;\n    int char = 1;\n    printf(\"%d\\n\", days);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int item = 1;",
+        "explanation": "`char` is a keyword, so it can't be a variable name. You could write `int item = 1;` instead.",
+        "lineHints": {
+          "4": "`days` is a valid name: it starts with a letter.",
+          "6": "This `printf` line is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int items = 12;\n    int return = 4;\n    printf(\"%d\\n\", items);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int total = 4;",
+        "explanation": "`return` is a keyword, so it can't be a variable name. You could write `int total = 4;` instead.",
+        "lineHints": {
+          "4": "`items` is a valid name: it starts with a letter.",
+          "6": "This `return` line is fine."
+        }
+      }
+    ]
+  }
+}

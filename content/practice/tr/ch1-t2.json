@@ -2,7 +2,7 @@
   "topicId": "ch1-t2",
   "lang": "tr",
   "generatedBy": "gemini-2.5-flash",
-  "date": "2026-11-28",
+  "date": "2026-12-02",
   "blocks": {
     "4_1": [
       {
@@ -34,6 +34,52 @@
           "Ilk harf: K, Ikinci harf: K",
           "Ilk harf: E, Ikinci harf: K"
         ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 10;\n    int int = 5;\n    printf(\"%d\\n\", sayi);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    int adet = 5;",
+        "explanation": "`int` bir anahtar kelime; değişken adı olarak kullanılamaz. Örneğin `int adet = 5;` yazabilirsin.",
+        "lineHints": {
+          "4": "`sayi` geçerli bir isim: harfle başlıyor.",
+          "6": "Bu `printf` satırı doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int fiyat = 100;\n    int char = 2;\n    printf(\"%d\\n\", fiyat);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    int miktar = 2;",
+        "explanation": "`char` bir anahtar kelime; değişken adı olarak kullanılamaz. Örneğin `int miktar = 2;` yazabilirsin.",
+        "lineHints": {
+          "4": "`fiyat` geçerli bir isim: harfle başlıyor.",
+          "6": "Bu `printf` satırı doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int boy = 175;\n    int void = 0;\n    printf(\"%d\\n\", boy);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    int durum = 0;",
+        "explanation": "`void` bir anahtar kelime; değişken adı olarak kullanılamaz. Örneğin `int durum = 0;` yazabilirsin.",
+        "lineHints": {
+          "4": "`boy` geçerli bir isim: harfle başlıyor.",
+          "6": "Bu `printf` satırı doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kilo = 70;\n    int return = 1;\n    printf(\"%d\\n\", kilo);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    int sonuc = 1;",
+        "explanation": "`return` bir anahtar kelime; değişken adı olarak kullanılamaz. Örneğin `int sonuc = 1;` yazabilirsin.",
+        "lineHints": {
+          "4": "`kilo` geçerli bir isim: harfle başlıyor.",
+          "6": "Bu `printf` satırı doğru."
+        }
       }
     ]
   }

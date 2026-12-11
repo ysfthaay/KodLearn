@@ -1,0 +1,122 @@
+{
+  "topicId": "ch1-t3",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int lives = 3;\n    lives = 1;\n    printf(\"%d\\n\", lives);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "3",
+          "1",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 50;\n    score = 100;\n    printf(\"%d\\n\", score);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "50",
+          "100",
+          "150"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int apples = 4;\n    apples = 9;\n    printf(\"%d\\n\", apples);\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "4",
+          "9",
+          "13"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int level = 2;\n    level = 5;\n    printf(\"%d\\n\", level);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "2",
+          "5",
+          "7"
+        ]
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int points = 10;\n    points = points + 5;\n    printf(\"%d\\n\", points);\n    return 0;\n}",
+        "output": "15\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int apples = 8;\n    apples = apples - 3;\n    printf(\"%d\\n\", apples);\n    return 0;\n}",
+        "output": "5\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 4;\n    score = score * 3;\n    printf(\"%d\\n\", score);\n    return 0;\n}",
+        "output": "12\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int level = 2;\n    level = level + 1;\n    level = level * 4;\n    printf(\"%d\\n\", level);\n    return 0;\n}",
+        "output": "12\n"
+      }
+    ],
+    "6_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int limit = 10;\n    limit = 20;\n    printf(\"%d\\n\", limit);\n    return 0;\n}",
+        "bugLine": 5,
+        "fixLine": 4,
+        "fix": "int limit = 10;",
+        "explanation": "`limit` is a `const` variable, so you cannot assign a new value to it on line 5. If you want it to change, remove `const` from line 4.",
+        "lineHints": {
+          "3": "The `main` function starts here normally.",
+          "6": "Printing the value is correct here."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const float pi = 3.14;\n    pi = 3.1415;\n    printf(\"%.2f\\n\", pi);\n    return 0;\n}",
+        "bugLine": 5,
+        "fixLine": 4,
+        "fix": "float pi = 3.14;",
+        "explanation": "`pi` is declared as `const`, meaning its value is fixed. You cannot change it on line 5. Remove `const` on line 4 if you need to update it.",
+        "lineHints": {
+          "4": "Declaring `pi` with a starting value is fine.",
+          "6": "Printing `pi` is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int score = 50;\n    score = 100;\n    printf(\"Score: %d\\n\", score);\n    return 0;\n}",
+        "bugLine": 5,
+        "fixLine": 4,
+        "fix": "int score = 50;",
+        "explanation": "Because `score` is a `const`, you cannot assign 100 to it on line 5. Remove `const` from line 4 to make it a normal variable.",
+        "lineHints": {
+          "4": "The constant score is set here.",
+          "6": "Printing the score is correct."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const char grade = 'A';\n    grade = 'B';\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}",
+        "bugLine": 5,
+        "fixLine": 4,
+        "fix": "char grade = 'A';",
+        "explanation": "`grade` is a `const`, so it cannot be modified on line 5. Remove `const` on line 4 if you want to change grades.",
+        "lineHints": {
+          "4": "The constant character is declared properly.",
+          "6": "Printing the grade character works fine."
+        }
+      }
+    ]
+  }
+}

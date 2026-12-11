@@ -1,0 +1,72 @@
+{
+  "topicId": "ch4-t4",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char kelime[] = \"ev\";\n    printf(\"%c%c\\n\", kelime[1], kelime[0]);\n    return 0;\n}",
+        "output": "ve\n",
+        "options": [
+          "ve",
+          "ev",
+          "ee"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char yazi[] = \"su\";\n    printf(\"%c%c\\n\", yazi[1], yazi[0]);\n    return 0;\n}",
+        "output": "us\n",
+        "options": [
+          "us",
+          "su",
+          "uu"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char metin[] = \"ot\";\n    printf(\"%c%c\\n\", metin[1], metin[0]);\n    return 0;\n}",
+        "output": "to\n",
+        "options": [
+          "to",
+          "ot",
+          "oo"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char harfler[] = \"ata\";\n    printf(\"%c%c%c\\n\", harfler[2], harfler[1], harfler[0]);\n    return 0;\n}",
+        "output": "ata\n",
+        "options": [
+          "ata",
+          "aat",
+          "taa"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char sehir[5] = \"Bursa\";\n    printf(\"%s\\n\", sehir);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "char sehir[6] = \"Bursa\";",
+        "explanation": "\"Bursa\" 5 harf ve bir '\\0', yani 6 kutu ister. sehir[5]'te '\\0'a yer kalmaz; %s nerede duracağını bilemez. char sehir[6] olmalı.",
+        "lineHints": {
+          "5": "%s doğru; ama metnin sonunu bulması gerekiyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char spor[5] = \"Gures\";\n    printf(\"%s\\n\", spor);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "char spor[6] = \"Gures\";",
+        "explanation": "\"Gures\" 5 harf ve bir '\\0', yani 6 kutu ister. spor[5]'te '\\0'a yer kalmaz; %s nerede duracağını bilemez. char spor[6] olmalı.",
+        "lineHints": {
+          "5": "%s doğru; ama metnin sonunu bulması gerekiyor."
+        }
+      }
+    ]
+  }
+}

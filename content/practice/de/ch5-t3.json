@@ -1,0 +1,92 @@
+{
+  "topicId": "ch5-t3",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid aenderung(int z) {\n    z = 10;\n}\n\nint main() {\n    int wert = 3;\n    aenderung(wert);\n    printf(\"%d\\n\", wert);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "10",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid aenderung(int *z) {\n    *z = 10;\n}\n\nint main() {\n    int wert = 3;\n    aenderung(&wert);\n    printf(\"%d\\n\", wert);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "10",
+          "3",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid verdopple(int *x) {\n    *x = *x * 2;\n}\n\nint main() {\n    int zahl = 4;\n    verdopple(&zahl);\n    printf(\"%d\\n\", zahl);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "8",
+          "4",
+          "2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid verdopple(int x) {\n    x = x * 2;\n}\n\nint main() {\n    int zahl = 4;\n    verdopple(zahl);\n    printf(\"%d\\n\", zahl);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "4",
+          "8",
+          "2"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid verdoppeln(int *zahl) {\n    *zahl = *zahl * 2;\n}\n\nint main() {\n    int wert = 5;\n    verdoppeln(wert);\n    printf(\"%d\\n\", wert);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "verdoppeln(&wert);",
+        "explanation": "`verdoppeln` erwartet eine Adresse, bekommt aber den Wert von `wert` (5). Es muss `verdoppeln(&wert);` heißen.",
+        "lineHints": {
+          "4": "Die Funktion ist richtig: Sie verdoppelt den Wert an der übergebenen Adresse."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid erhoehen(int *p) {\n    *p = *p + 1;\n}\n\nint main() {\n    int punkte = 10;\n    erhoehen(punkte);\n    printf(\"%d\\n\", punkte);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "erhoehen(&punkte);",
+        "explanation": "`erhoehen` erwartet eine Adresse, bekommt aber den Wert von `punkte` (10). Es muss `erhoehen(&punkte);` heißen.",
+        "lineHints": {
+          "4": "Die Funktion ist richtig: Sie addiert eins auf den Wert an der Adresse."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid halbieren(int *ptr) {\n    *ptr = *ptr / 2;\n}\n\nint main() {\n    int geld = 20;\n    halbieren(geld);\n    printf(\"%d\\n\", geld);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "halbieren(&geld);",
+        "explanation": "`halbieren` erwartet eine Adresse, bekommt aber den Wert von `geld` (20). Es muss `halbieren(&geld);` heißen.",
+        "lineHints": {
+          "4": "Die Funktion ist richtig: Sie halbiert den Wert, auf den der Zeiger zeigt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid addieren(int *ziel) {\n    *ziel = *ziel + 5;\n}\n\nint main() {\n    int summe = 15;\n    addieren(summe);\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "addieren(&summe);",
+        "explanation": "`addieren` erwartet eine Adresse, bekommt aber den Wert von `summe` (15). Es muss `addieren(&summe);` heißen.",
+        "lineHints": {
+          "4": "Die Funktion ist richtig: Sie addiert 5 zum Wert an der Zieladresse."
+        }
+      }
+    ]
+  }
+}

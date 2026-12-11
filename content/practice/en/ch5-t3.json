@@ -1,0 +1,92 @@
+{
+  "topicId": "ch5-t3",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid scale(int val) {\n    val = 10;\n}\n\nvoid fix(int *val) {\n    *val = 10;\n}\n\nint main() {\n    int a = 2, b = 2;\n    scale(a);\n    fix(&b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+        "output": "2 10\n",
+        "options": [
+          "2 10",
+          "10 10",
+          "2 2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid reset(int num) {\n    num = 100;\n}\n\nvoid update(int *num) {\n    *num = 100;\n}\n\nint main() {\n    int p = 50, q = 50;\n    reset(p);\n    update(&q);\n    printf(\"%d %d\\n\", p, q);\n    return 0;\n}",
+        "output": "50 100\n",
+        "options": [
+          "50 100",
+          "100 100",
+          "50 50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid hide(int score) {\n    score = 0;\n}\n\nvoid reveal(int *score) {\n    *score = 0;\n}\n\nint main() {\n    int s1 = 7, s2 = 7;\n    hide(s1);\n    reveal(&s2);\n    printf(\"%d %d\\n\", s1, s2);\n    return 0;\n}",
+        "output": "7 0\n",
+        "options": [
+          "7 0",
+          "0 0",
+          "7 7"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid modify(int age) {\n    age = 21;\n}\n\nvoid actual(int *age) {\n    *age = 21;\n}\n\nint main() {\n    int jack = 18, jill = 18;\n    modify(jack);\n    actual(&jill);\n    printf(\"%d %d\\n\", jack, jill);\n    return 0;\n}",
+        "output": "18 21\n",
+        "options": [
+          "18 21",
+          "21 21",
+          "18 18"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid clear(int *n) {\n    *n = 0;\n}\n\nint main() {\n    int score = 50;\n    clear(score);\n    printf(\"%d\\n\", score);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "clear(&score);",
+        "explanation": "`clear` expects an address, but you passed the value of `score`. It should be `clear(&score);`.",
+        "lineHints": {
+          "4": "The function correctly updates the value at the given address."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid doubleIt(int *num) {\n    *num = *num * 2;\n}\n\nint main() {\n    int age = 10;\n    doubleIt(age);\n    printf(\"%d\\n\", age);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "doubleIt(&age);",
+        "explanation": "`doubleIt` needs a pointer, but you passed `age` directly. Use `doubleIt(&age);` to send its address.",
+        "lineHints": {
+          "4": "This function multiplies the number stored at the pointer."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid boost(int *val) {\n    *val += 5;\n}\n\nint main() {\n    int level = 3;\n    boost(level);\n    printf(\"%d\\n\", level);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "boost(&level);",
+        "explanation": "`boost` takes an address, so passing `level` without `&` causes a type mismatch. Change it to `boost(&level);`.",
+        "lineHints": {
+          "4": "This adds 5 to whatever is stored at the pointer."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid reduce(int *price) {\n    *price -= 10;\n}\n\nint main() {\n    int cost = 45;\n    reduce(cost);\n    printf(\"%d\\n\", cost);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "reduce(&cost);",
+        "explanation": "`reduce` works with pointers, but you gave it the integer `cost` instead of its address `&cost`.",
+        "lineHints": {
+          "4": "The function safely subtracts 10 at the memory address."
+        }
+      }
+    ]
+  }
+}

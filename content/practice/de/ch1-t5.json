@@ -1,0 +1,162 @@
+{
+  "topicId": "ch1-t5",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Rabatt: 50%%\\n\");\n    return 0;\n}",
+        "output": "Rabatt: 50%\n",
+        "options": [
+          "Rabatt: 50%",
+          "Rabatt: 50%%",
+          "Rabatt: 50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Pfad: C:\\\\Ordner\\n\");\n    return 0;\n}",
+        "output": "Pfad: C:\\Ordner\n",
+        "options": [
+          "Pfad: C:\\Ordner",
+          "Pfad: C:\\\\Ordner",
+          "Pfad: C:\nOrdner"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Erste Zeile\\nZweite Zeile\\n\");\n    return 0;\n}",
+        "output": "Erste Zeile\nZweite Zeile\n",
+        "options": [
+          "Erste Zeile\nZweite Zeile\n",
+          "Erste Zeile\\nZweite Zeile\\n",
+          "Erste Zeile Zweite Zeile"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Gewinn: 99%%\\n\");\n    return 0;\n}",
+        "output": "Gewinn: 99%\n",
+        "options": [
+          "Gewinn: 99%",
+          "Gewinn: 99%%",
+          "Gewinn: 99"
+        ]
+      }
+    ],
+    "5_0": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float gewicht = 0;\n    printf(\"Wie viel wiegst du (in kg)? \");\n    scanf(\"%___\", ___gewicht);\n    printf(\"Du wiegst %.1f kg\\n\", gewicht);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Welcher Formatbezeichner passt zu einer Kommazahl vom Typ `float`?",
+          "Vergiss nicht das Symbol vor dem Variablennamen, um die Speicheradresse zu uebergeben."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float preis = 0;\n    printf(\"Wie viel kostet der Kaffee? \");\n    scanf(\"%___\", ___preis);\n    printf(\"Der Kaffee kostet %.2f Euro\\n\", preis);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Der Typ `float` wird beim Einlesen mit demselben Buchstaben wie beim `printf` formatiert.",
+          "Du brauchst den Adressoperator vor dem Namen der Variable."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float temperatur = 0;\n    printf(\"Wie warm ist es heute? \");\n    scanf(\"%___\", ___temperatur);\n    printf(\"Es hat heute %.1f Grad\\n\", temperatur);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Welches Zeichen gehoert hinter das Prozentzeichen fuer eine Kommazahl?",
+          "Erinnerst du dich an das Zeichen fuer die Speicheradresse?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float zeit = 0;\n    printf(\"Wie lange dauert der Weg (in Stunden)? \");\n    scanf(\"%___\", ___zeit);\n    printf(\"Der Weg dauert %.2f Stunden\\n\", zeit);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Nutze den Buchstaben fuer Dezimalzahlen mit einfachen Genauigkeit.",
+          "Wie uebergibt man die Variable an `scanf`, damit der Wert gespeichert wird?"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 0;\n    printf(\"Gib dein Alter ein: \");\n    scanf(\"%d\", alter);\n    printf(\"Dein Alter ist %d\\n\", alter);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &alter);",
+        "explanation": "`scanf` braucht die Adresse der Variablen `alter`. Du musst `&alter` schreiben, sonst schmiert das Programm ab.",
+        "lineHints": {
+          "5": "Hier wird nur der Text für den Benutzer ausgegeben; das ist korrekt.",
+          "7": "Diese Zeile gibt das eingegebene Alter richtig aus."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 0;\n    printf(\"Gib deine Punkte ein: \");\n    scanf(\"%d\", punkte);\n    printf(\"Du hast %d Punkte.\\n\", punkte);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &punkte);",
+        "explanation": "Vergiss nicht das `&` vor der Variablen `punkte` in `scanf`, damit der eingegebene Wert dort gespeichert werden kann.",
+        "lineHints": {
+          "4": "Die Variable `punkte` wird sauber mit 0 initialisiert.",
+          "7": "Das Ausgeben der Punkte funktioniert hier ganz normal."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int preis = 0;\n    printf(\"Gib den Preis ein: \");\n    scanf(\"%d\", preis);\n    printf(\"Der Preis ist %d Euro.\\n\", preis);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &preis);",
+        "explanation": "In `scanf` musst du `&preis` übergeben, weil die Funktion den Speicherort der Variablen braucht.",
+        "lineHints": {
+          "5": "Die Aufforderung zur Eingabe ist vollkommen in Ordnung.",
+          "7": "Die Ausgabe des Preises ist richtig geschrieben."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int taschen = 0;\n    printf(\"Anzahl der Taschen: \");\n    scanf(\"%d\", taschen);\n    printf(\"Du hast %d Taschen.\\n\", taschen);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &taschen);",
+        "explanation": "`scanf` erwartet einen Zeiger. Mit `&taschen` statt nur `taschen` korrigierst du den Fehler.",
+        "lineHints": {
+          "4": "Die Variable `taschen` ist richtig deklariert.",
+          "7": "Hier ist alles richtig und gibt den Wert aus."
+        }
+      }
+    ]
+  }
+}

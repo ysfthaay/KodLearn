@@ -1,0 +1,96 @@
+{
+  "topicId": "ch1-t7",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int price1 = 10;\n    int price2 = 20;\n    printf(\"%d\\n\", (price1 + price2) / 2);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "15",
+          "15.0",
+          "30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int runA = 5;\n    int runB = 9;\n    printf(\"%d\\n\", (runA + runB) / 2);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "7.5",
+          "14"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int hours1 = 4;\n    int hours2 = 6;\n    printf(\"%d\\n\", (hours1 + hours2) / 2);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "5",
+          "5.0",
+          "10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int scoreX = 12;\n    int scoreY = 14;\n    printf(\"%d\\n\", (scoreX + scoreY) / 2);\n    return 0;\n}",
+        "output": "13\n",
+        "options": [
+          "13",
+          "13.5",
+          "26"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sum = 9;\n    int items = 2;\n    float mean = sum / items;\n    printf(\"%.1f\\n\", mean);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float mean = (float)sum / items;",
+        "explanation": "`sum / items` divides two whole numbers: it becomes `4` first and only then turns into a `float`. If you write `(float)sum / items`, the division is done with decimals.",
+        "lineHints": {
+          "4": "`sum` can be a whole number; that's not the problem.",
+          "7": "`%.1f` is right; the value being printed is already wrong."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int points = 5;\n    int games = 2;\n    float rating = points / games;\n    printf(\"%.1f\\n\", rating);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float rating = (float)points / games;",
+        "explanation": "`points / games` divides two whole numbers: it becomes `2` first and only then turns into a `float`. If you write `(float)points / games`, the division is done with decimals.",
+        "lineHints": {
+          "4": "`points` can be a whole number; that's not the problem.",
+          "7": "`%.1f` is right; the value being printed is already wrong."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int cost = 11;\n    int people = 2;\n    float share = cost / people;\n    printf(\"%.1f\\n\", share);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float share = (float)cost / people;",
+        "explanation": "`cost / people` divides two whole numbers: it becomes `5` first and only then turns into a `float`. If you write `(float)cost / people`, the division is done with decimals.",
+        "lineHints": {
+          "4": "`cost` can be a whole number; that's not the problem.",
+          "7": "`%.1f` is right; the value being printed is already wrong."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int apples = 3;\n    int kids = 2;\n    float perKid = apples / kids;\n    printf(\"%.1f\\n\", perKid);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float perKid = (float)apples / kids;",
+        "explanation": "`apples / kids` divides two whole numbers: it becomes `1` first and only then turns into a `float`. If you write `(float)apples / kids`, the division is done with decimals.",
+        "lineHints": {
+          "4": "`apples` can be a whole number; that's not the problem.",
+          "7": "`%.1f` is right; the value being printed is already wrong."
+        }
+      }
+    ]
+  }
+}

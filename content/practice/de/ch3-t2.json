@@ -1,0 +1,92 @@
+{
+  "topicId": "ch3-t2",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid verdopple(int z) {\n    z = z * 2;\n}\n\nint main() {\n    int zahl = 4;\n    verdopple(zahl);\n    printf(\"%d\\n\", zahl);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "4",
+          "8",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid aendere(int w) {\n    w = 10;\n}\n\nint main() {\n    int wert = 3;\n    aendere(wert);\n    printf(\"%d\\n\", wert);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "10",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid subtrahiere(int n) {\n    n = n - 2;\n}\n\nint main() {\n    int num = 7;\n    subtrahiere(num);\n    printf(\"%d\\n\", num);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "5",
+          "2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid setze_null(int p) {\n    p = 0;\n}\n\nint main() {\n    int punkt = 9;\n    setze_null(punkt);\n    printf(\"%d\\n\", punkt);\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "9",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint wuerfel(int zahl) {\n    return zahl * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", wuerfel(3));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return zahl * zahl * zahl;",
+        "explanation": "`zahl * 2` rechnet das Doppelte. Für die dritte Potenz (den Würfel) musst du die Zahl dreimal mit sich selbst malnehmen: `zahl * zahl * zahl`.",
+        "lineHints": {
+          "8": "Der Aufruf `wuerfel(3)` ist völlig in Ordnung."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint fleiss(int stunden) {\n    return stunden * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", fleiss(6));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return stunden * stunden;",
+        "explanation": "`stunden * 2` liefert das Doppelte. Für das Quadrat der Stunden musst du `stunden * stunden` schreiben.",
+        "lineHints": {
+          "8": "Hier wird die Funktion korrekt mit 6 aufgerufen."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint flaeche(int seite) {\n    return seite * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", flaeche(7));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return seite * seite;",
+        "explanation": "Die Multiplikation mit 2 ergibt das Doppelte. Die Quadratfläche berechnest du aber als `seite * seite`.",
+        "lineHints": {
+          "8": "Der Funktionsaufruf mit 7 ist korrekt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint flug(int meter) {\n    return meter * 2;\n}\n\nint main() {\n    printf(\"%d\\n\", flug(5));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return meter * meter;",
+        "explanation": "`meter * 2` ist das Doppelte. Multipliziere `meter * meter` für das Quadrat.",
+        "lineHints": {
+          "8": "Der Aufruf `flug(5)` passt genau."
+        }
+      }
+    ]
+  }
+}

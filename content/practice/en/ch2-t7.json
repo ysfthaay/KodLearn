@@ -1,0 +1,50 @@
+{
+  "topicId": "ch2-t7",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 4; i++) {\n        if (i % 2 == 0) {\n            printf(\"Even\\n\");\n        } else {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+        "output": "1\nEven\n3\nEven\n",
+        "options": [
+          "1\nEven\n3\nEven",
+          "1\n2\n3\n4",
+          "Even\nEven"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int step = 1; step <= 5; step++) {\n        if (step % 5 == 0) {\n            printf(\"Done\\n\");\n        } else {\n            printf(\"%d\\n\", step);\n        }\n    }\n    return 0;\n}",
+        "output": "1\n2\n3\n4\nDone\n",
+        "options": [
+          "1\n2\n3\n4\nDone",
+          "1\n2\n3\n4\n5",
+          "Done\nDone"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int n = 1; n <= 6; n++) {\n        if (n % 4 == 0) {\n            printf(\"Boom\\n\");\n        } else {\n            printf(\"%d\\n\", n);\n        }\n    }\n    return 0;\n}",
+        "output": "1\n2\n3\nBoom\n5\n6\n",
+        "options": [
+          "1\n2\n3\nBoom\n5\n6",
+          "1\n2\n3\n4\n5\n6",
+          "Boom\nBoom"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int count = 1; count <= 5; count++) {\n        if (count % 3 == 0) {\n            printf(\"Hop\\n\");\n        } else {\n            printf(\"%d\\n\", count);\n        }\n    }\n    return 0;\n}",
+        "output": "1\n2\nHop\n4\n5\n",
+        "options": [
+          "1\n2\nHop\n4\n5",
+          "1\n2\n3\n4\n5",
+          "Hop\nHop"
+        ]
+      }
+    ]
+  }
+}

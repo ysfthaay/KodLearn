@@ -1,0 +1,92 @@
+{
+  "topicId": "ch3-t5",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid zaehler() {\n    int a = 5;\n    a++;\n    printf(\"%d \", a);\n}\n\nint main() {\n    zaehler();\n    zaehler();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 6 \n",
+        "options": [
+          "6 6",
+          "6 7",
+          "5 6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid dauerhaft() {\n    static int b = 5;\n    b++;\n    printf(\"%d \", b);\n}\n\nint main() {\n    dauerhaft();\n    dauerhaft();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 7 \n",
+        "options": [
+          "6 7",
+          "6 6",
+          "5 6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid einmal() {\n    int c = 10;\n    c -= 2;\n    printf(\"%d \", c);\n}\n\nint main() {\n    einmal();\n    einmal();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "8 8 \n",
+        "options": [
+          "8 8",
+          "8 6",
+          "10 8"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid immer() {\n    static int d = 10;\n    d -= 2;\n    printf(\"%d \", d);\n}\n\nint main() {\n    immer();\n    immer();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "8 6 \n",
+        "options": [
+          "8 6",
+          "8 8",
+          "10 8"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 30;\n    if (geld > 20) {\n        int bonus = 5;\n    }\n    printf(\"%d\\n\", bonus);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", geld);",
+        "explanation": "`bonus` wurde im `if`-Block deklariert und existiert danach nicht mehr. Drucke stattdessen `geld` aus.",
+        "lineHints": {
+          "6": "Hier wird `bonus` erstellt; es ist nach dem Block nicht mehr da."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 15;\n    if (alter >= 18) {\n        int erlaubt = 1;\n    }\n    printf(\"%d\\n\", erlaubt);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", alter);",
+        "explanation": "`erlaubt` ist nur innerhalb des `if`-Blocks gueltig. Du kannst es danach nicht mehr ausgeben.",
+        "lineHints": {
+          "6": "Die Variable `erlaubt` lebt nur innerhalb dieser geschweiften Klammern."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int schritte = 5000;\n    if (schritte >= 10000) {\n        int ziel = 1;\n    }\n    printf(\"%d\\n\", ziel);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", schritte);",
+        "explanation": "`ziel` existiert nur im `if`-Block. Außerhalb ist der Name unbekannt.",
+        "lineHints": {
+          "6": "Der Block endet hier und `ziel` wird wieder gelöscht."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int temperatur = 25;\n    if (temperatur > 30) {\n        int heiss = 1;\n    }\n    printf(\"%d\\n\", heiss);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", temperatur);",
+        "explanation": "`heiss` wurde im `if`-Block erstellt und ist danach weg. Gib stattdessen `temperatur` aus.",
+        "lineHints": {
+          "6": "`heiss` stirbt am Ende des `if`-Blocks."
+        }
+      }
+    ]
+  }
+}

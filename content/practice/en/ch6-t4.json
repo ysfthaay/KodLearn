@@ -1,0 +1,92 @@
+{
+  "topicId": "ch6-t4",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion data {\n    int a;\n    float b;\n};\n\nint main() {\n    union data x;\n    x.a = 42;\n    x.b = 5.5f;\n    printf(\"%.1f\\n\", x.b);\n    return 0;\n}",
+        "output": "5.5\n",
+        "options": [
+          "42.0",
+          "5.5",
+          "47.5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion item {\n    int count;\n    double price;\n};\n\nint main() {\n    union item i;\n    i.count = 10;\n    i.price = 19.99;\n    printf(\"%.2f\\n\", i.price);\n    return 0;\n}",
+        "output": "19.99\n",
+        "options": [
+          "10.00",
+          "19.99",
+          "29.99"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion storage {\n    int code;\n    double weight;\n};\n\nint main() {\n    union storage s;\n    s.code = 77;\n    s.weight = 3.25;\n    printf(\"%.2f\\n\", s.weight);\n    return 0;\n}",
+        "output": "3.25\n",
+        "options": [
+          "77.00",
+          "3.25",
+          "80.25"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion value {\n    int id;\n    double ratio;\n};\n\nint main() {\n    union value v;\n    v.id = 5;\n    v.ratio = 1.25;\n    printf(\"%.2f\\n\", v.ratio);\n    return 0;\n}",
+        "output": "1.25\n",
+        "options": [
+          "5.00",
+          "1.25",
+          "6.25"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion data {\n    int a;\n    float b;\n};\n\nint main() {\n    union data val;\n    val.b = 2.5f;\n    printf(\"%d\\n\", val.a);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "    printf(\"%.1f\\n\", val.b);",
+        "explanation": "You stored a value in `b`, but you are reading it using `a`. You should print `val.b` instead.",
+        "lineHints": {
+          "10": "Writing a floating-point value to `b` is correct."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion item {\n    double price;\n    int id;\n};\n\nint main() {\n    union item x;\n    x.id = 42;\n    printf(\"%f\\n\", x.price);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "    printf(\"%d\\n\", x.id);",
+        "explanation": "You stored an integer in `id`, but you are reading it as `price`. You should print `x.id` instead.",
+        "lineHints": {
+          "10": "Writing an integer to `id` is correct."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion metric {\n    float speed;\n    int code;\n};\n\nint main() {\n    union metric m;\n    m.speed = 12.3f;\n    printf(\"%d\\n\", m.code);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "    printf(\"%.1f\\n\", m.speed);",
+        "explanation": "You assigned a float to `speed`, but you printed `code`. You should read from `speed` instead.",
+        "lineHints": {
+          "10": "Assigning to `speed` is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion storage {\n    int count;\n    double ratio;\n};\n\nint main() {\n    union storage s;\n    s.ratio = 3.14;\n    printf(\"%d\\n\", s.count);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "    printf(\"%f\\n\", s.ratio);",
+        "explanation": "You saved a double in `ratio`, but you printed `count`. You should print `s.ratio` instead.",
+        "lineHints": {
+          "10": "Saving a double into `ratio` is correct."
+        }
+      }
+    ]
+  }
+}

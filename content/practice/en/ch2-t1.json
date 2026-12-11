@@ -1,0 +1,92 @@
+{
+  "topicId": "ch2-t1",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int num = 4;\n    if (num % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}",
+        "output": "even\n",
+        "options": [
+          "even",
+          "odd",
+          "even\nodd"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 15;\n    if (score % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}",
+        "output": "odd\n",
+        "options": [
+          "even",
+          "odd",
+          "error"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int apples = 10;\n    if (apples % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}",
+        "output": "even\n",
+        "options": [
+          "even",
+          "odd",
+          "10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int chairs = 3;\n    if (chairs % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}",
+        "output": "odd\n",
+        "options": [
+          "even",
+          "odd",
+          "3"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int level = 1;\n    if (level = 5) {\n        printf(\"Max level!\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (level == 5) {",
+        "explanation": "`=` assigns: it writes 5 into `level`, so the condition is always true. To compare, you need `==`.",
+        "lineHints": {
+          "4": "`level` starts at 1; nothing wrong here."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int item = 0;\n    if (item = 3) {\n        printf(\"Item found!\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (item == 3) {",
+        "explanation": "`=` assigns: it writes 3 into `item`, so the condition is always true. To compare, you need `==`.",
+        "lineHints": {
+          "4": "`item` starts at 0; nothing wrong here."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int mode = 2;\n    if (mode = 1) {\n        printf(\"Easy mode!\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (mode == 1) {",
+        "explanation": "`=` assigns: it writes 1 into `mode`, so the condition is always true. To compare, you need `==`.",
+        "lineHints": {
+          "4": "`mode` starts at 2; nothing wrong here."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 15;\n    if (age = 18) {\n        printf(\"Adult now!\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (age == 18) {",
+        "explanation": "`=` assigns: it writes 18 into `age`, so the condition is always true. To compare, you need `==`.",
+        "lineHints": {
+          "4": "`age` starts at 15; nothing wrong here."
+        }
+      }
+    ]
+  }
+}

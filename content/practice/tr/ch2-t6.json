@@ -1,0 +1,50 @@
+{
+  "topicId": "ch2-t6",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"1\\n\");\n    goto ileri;\n    printf(\"2\\n\");\nileri:\n    printf(\"3\\n\");\n    return 0;\n}",
+        "output": "1\n3\n",
+        "options": [
+          "1\n2\n3",
+          "1\n3",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Basla\\n\");\n    goto bitir;\n    printf(\"Orta\\n\");\nbitir:\n    printf(\"Bitis\\n\");\n    return 0;\n}",
+        "output": "Basla\nBitis\n",
+        "options": [
+          "Basla\nOrta\nBitis",
+          "Basla\nBitis",
+          "Bitis"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    goto hedef;\n    printf(\"Merhaba\\n\");\nhedef:\n    printf(\"Dunya\\n\");\n    return 0;\n}",
+        "output": "Dunya\n",
+        "options": [
+          "Merhaba\nDunya",
+          "Dunya",
+          "Merhaba"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Adim 1\\n\");\n    goto atla;\n    printf(\"Adim 2\\n\");\natla:\n    printf(\"Adim 3\\n\");\n    return 0;\n}",
+        "output": "Adim 1\nAdim 3\n",
+        "options": [
+          "Adim 1\nAdim 2\nAdim 3",
+          "Adim 1\nAdim 3",
+          "Adim 3"
+        ]
+      }
+    ]
+  }
+}

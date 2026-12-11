@@ -1,0 +1,92 @@
+{
+  "topicId": "ch2-t5",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stufe = 1;\n    switch (stufe) {\n        case 1:\n            printf(\"start\\n\");\n        case 2:\n            printf(\"mitte\\n\");\n        case 3:\n            printf(\"ende\\n\");\n    }\n    return 0;\n}",
+        "output": "start\nmitte\nende\n",
+        "options": [
+          "start",
+          "start\nmitte\nende",
+          "mitte\nende"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int farbe = 2;\n    switch (farbe) {\n        case 1:\n            printf(\"rot\\nch\");\n        case 2:\n            printf(\"gruen\\n\");\n        case 3:\n            printf(\"blau\\n\");\n    }\n    return 0;\n}",
+        "output": "gruen\nblau\n",
+        "options": [
+          "gruen",
+          "gruen\nblau",
+          "rot\ngruen\nblau"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int monat = 3;\n    switch (monat) {\n        case 1:\n            printf(\"januar\\n\");\n        case 2:\n            printf(\"februar\\n\");\n        case 3:\n            printf(\"maerz\\n\");\n        case 4:\n            printf(\"april\\n\");\n    }\n    return 0;\n}",
+        "output": "maerz\napril\n",
+        "options": [
+          "maerz",
+          "maerz\napril",
+          "februar\nmaerz\napril"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int note = 4;\n    switch (note) {\n        case 4:\n            printf(\"ausreichend\\n\");\n        case 5:\n            printf(\"mangelhaft\\n\");\n        case 6:\n            printf(\"ungenuegend\\n\");\n    }\n    return 0;\n}",
+        "output": "ausreichend\nmangelhaft\nungenuegend\n",
+        "options": [
+          "ausreichend",
+          "ausreichend\nmangelhaft\nungenuegend",
+          "mangelhaft\nungenuegend"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int ziel = 1;\n    switch (ziel) {\n        case 1:\n            printf(\"Park\\n\");\n        case 2:\n            printf(\"Zoo\\n\");\n            break;\n        default:\n            printf(\"Stadt\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "printf(\"Park\\n\");\n            break;",
+        "explanation": "Nach der Ausgabe von „Park“ fehlt `break;`. Das Programm läuft einfach in `case 2` weiter und gibt deshalb auch „Zoo“ aus.",
+        "lineHints": {
+          "10": "Hier steht ein passendes `break`, das das `switch` nach „Zoo“ ordentlich beendet."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int farbe = 2;\n    switch (farbe) {\n        case 1:\n            printf(\"Rot\\n\");\n            break;\n        case 2:\n            printf(\"Blau\\n\");\n        default:\n            printf(\"Gruen\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 10,
+        "fix": "printf(\"Blau\\n\");\n            break;",
+        "explanation": "Nach „Blau“ fehlt das `break;`. Dadurch springt das Programm direkt in den `default`-Zweig und gibt auch „Gruen“ aus.",
+        "lineHints": {
+          "8": "Dieses `break` ist richtig platziert und verhindert, dass `case 1` in `case 2` hineinfällt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int typ = 3;\n    switch (typ) {\n        case 1:\n            printf(\"Bus\\n\");\n            break;\n        case 2:\n            printf(\"Zug\\n\");\n            break;\n        case 3:\n            printf(\"Auto\\n\");\n        default:\n            printf(\"Rad\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 13,
+        "fix": "printf(\"Auto\\n\");\n            break;",
+        "explanation": "Weil nach „Auto“ kein `break;` steht, führt das Programm nach `case 3` auch noch den `default`-Block aus und druckt „Rad“.",
+        "lineHints": {
+          "10": "Dieses `break` beendet den `case 2`-Zweig fehlerfrei."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int note = 1;\n    switch (note) {\n        case 1:\n            printf(\"Sehr gut\\n\");\n        case 2:\n            printf(\"Gut\\n\");\n            break;\n        case 3:\n            printf(\"Genuegend\\n\");\n            break;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "printf(\"Sehr gut\\n\");\n            break;",
+        "explanation": "Das `break;` nach „Sehr gut“ wurde vergessen. Wenn `note` den Wert 1 hat, wird dadurch versehentlich auch „Gut“ ausgegeben.",
+        "lineHints": {
+          "10": "Dieses `break` sorgt dafür, dass das `switch` nach „Gut“ korrekt verlassen wird."
+        }
+      }
+    ]
+  }
+}

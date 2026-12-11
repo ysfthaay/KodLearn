@@ -1,0 +1,100 @@
+{
+  "topicId": "ch3-t3",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint drittel(int n) {\n    return n / 3;\n}\n\nint main() {\n    printf(\"%d\\n\", drittel(10));\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.33",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint teilen(int a) {\n    return a / 4;\n}\n\nint main() {\n    printf(\"%d\\n\", teilen(9));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.25",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint stueck(int x) {\n    return x / 5;\n}\n\nint main() {\n    printf(\"%d\\n\", stueck(12));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.4",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint portion(int p) {\n    return p / 2;\n}\n\nint main() {\n    printf(\"%d\\n\", portion(5));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.5",
+          "3"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ alterBerechnen(int geburtsjahr) {\n    return 2024 - geburtsjahr;\n}\n\nint main() {\n    int alter = alterBerechnen(2000);\n    printf(\"%d\\n\", alter);\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ]
+        ],
+        "hints": [
+          "`alterBerechnen` liefert eine ganze Zahl als Ergebnis zurück."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ fehlerMelden(int fehlercode) {\n    printf(\"Fehler: %d\\n\", fehlercode);\n}\n\nint main() {\n    fehlerMelden(404);\n    return 0;\n}",
+        "answers": [
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`fehlerMelden` gibt Text aus und liefert keinen Wert zurück."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ preisBerechnen(int anzahl) {\n    return anzahl * 5;\n}\n\nint main() {\n    int summe = preisBerechnen(3);\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ]
+        ],
+        "hints": [
+          "`preisBerechnen` berechnet einen ganzzahligen Preis und gibt diesen zurück."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ begruessung(int stunde) {\n    if (stunde < 12) {\n        printf(\"Guten Morgen\\n\");\n    } else {\n        printf(\"Guten Tag\\n\");\n    }\n}\n\nint main() {\n    begruessung(10);\n    return 0;\n}",
+        "answers": [
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`begruessung` zeigt Text an, schickt aber kein Ergebnis an den Aufrufer zurück."
+        ]
+      }
+    ]
+  }
+}

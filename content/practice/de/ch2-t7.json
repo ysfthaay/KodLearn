@@ -1,0 +1,50 @@
+{
+  "topicId": "ch2-t7",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i % 2 == 0) {\n            printf(\"Even\\n\");\n        } else {\n            printf(\"Odd\\n\");\n        }\n    }\n    return 0;\n}",
+        "output": "Odd\nEven\nOdd\nEven\nOdd\n",
+        "options": [
+          "Odd\nEven\nOdd\nEven\nOdd",
+          "Even\nOdd\nEven\nOdd\nEven",
+          "1\n2\n3\n4\n5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int t = 1; t <= 4; t++) {\n        if (t == 3) {\n            printf(\"Pause\\n\");\n        } else {\n            printf(\"Aktion\\n\");\n        }\n    }\n    return 0;\n}",
+        "output": "Aktion\nAktion\nPause\nAktion\n",
+        "options": [
+          "Aktion\nAktion\nPause\nAktion",
+          "Pause\nPause\nAktion\nPause",
+          "1\n2\n3\n4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int n = 0; n < 4; n++) {\n        if (n % 4 == 0) {\n            printf(\"Start\\n\");\n        } else {\n            printf(\"Run\\n\");\n        }\n    }\n    return 0;\n}",
+        "output": "Start\nRun\nRun\nRun\n",
+        "options": [
+          "Start\nRun\nRun\nRun",
+          "Run\nRun\nRun\nRun",
+          "Start\nStart\nStart\nStart"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int x = 1; x <= 6; x++) {\n        if (x > 4) {\n            printf(\"Ende\\n\");\n        } else {\n            printf(\"Weiter\\n\");\n        }\n    }\n    return 0;\n}",
+        "output": "Weiter\nWeiter\nWeiter\nWeiter\nEnde\nEnde\n",
+        "options": [
+          "Weiter\nWeiter\nWeiter\nWeiter\nEnde\nEnde",
+          "Ende\nEnde\nWeiter\nWeiter\nWeiter\nWeiter",
+          "Weiter\nEnde\nWeiter\nEnde\nWeiter\nEnde"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "topicId": "ch2-t3",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 10;\n    while (geld > 20) {\n        printf(\"Sparen\\n\");\n        geld += 5;\n    }\n    do {\n        printf(\"Ausgeben\\n\");\n    } while (geld > 20);\n    return 0;\n}",
+        "output": "Ausgeben\n",
+        "options": [
+          "Sparen\nAusgeben",
+          "Ausgeben",
+          "Sparen"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 50;\n    while (punkte < 10) {\n        printf(\"Plus\\n\");\n        punkte += 5;\n    }\n    do {\n        printf(\"Start\\n\");\n    } while (punkte < 10);\n    return 0;\n}",
+        "output": "Start\n",
+        "options": [
+          "Plus\nStart",
+          "Start",
+          "Plus"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 5;\n    while (alter > 18) {\n        printf(\"Erwachsen\\n\");\n        alter++;\n    }\n    do {\n        printf(\"Kind\\n\");\n    } while (alter > 18);\n    return 0;\n}",
+        "output": "Kind\n",
+        "options": [
+          "Erwachsen\nKind",
+          "Kind",
+          "Erwachsen"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zeit = 0;\n    while (zeit > 60) {\n        printf(\"Minute\\n\");\n        zeit++;\n    }\n    do {\n        printf(\"Sekunde\\n\");\n    } while (zeit > 60);\n    return 0;\n}",
+        "output": "Sekunde\n",
+        "options": [
+          "Minute\nSekunde",
+          "Sekunde",
+          "Minute"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 10;\n    while (zahl > 0) {\n        printf(\"%d\\n\", zahl);\n        zahl++;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        zahl--;",
+        "explanation": "`zahl` wird in jeder Runde größer: 10, 11, 12 … Es wird nie kleiner als 0, die Schleife hört nicht auf. Es muss `zahl--` heißen.",
+        "lineHints": {
+          "5": "Die Bedingung prüft korrekt, ob `zahl` größer als 0 ist."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int schritt = 1;\n    while (schritt <= 5) {\n        printf(\"%d\\n\", schritt);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fixLine": 6,
+        "fix": "        printf(\"%d\\n\", schritt);\n        schritt++;",
+        "explanation": "`schritt` verändert sich nie im Rumpf und bleibt immer 1. Dadurch läuft die Schleife unendlich weiter. Du musst `schritt++` in der Schleife ergänzen.",
+        "lineHints": {
+          "4": "Die Variable `schritt` wird korrekt mit 1 gestartet."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int index = 0;\n    while (index < 3) {\n        printf(\"Hallo\\n\");\n        index = index - 1;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        index = index + 1;",
+        "explanation": "`index` wird in jeder Runde kleiner statt größer. Die Bedingung bleibt immer wahr und die Schleife läuft endlos. Es muss `index = index + 1` heißen.",
+        "lineHints": {
+          "5": "Die Schleifenbedingung sieht völlig normal aus."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int wert = 20;\n    while (wert >= 10) {\n        printf(\"%d\\n\", wert);\n        wert = wert + 2;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        wert = wert - 2;",
+        "explanation": "`wert` wird immer größer statt kleiner. Die Bedingung wird niemals falsch. Es muss `wert = wert - 2` heißen.",
+        "lineHints": {
+          "5": "Die Schleife läuft solange `wert` mindestens 10 ist."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t2",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct book {\n    int pages;\n    int price;\n};\n\nint main() {\n    struct book b = {200, 15};\n    struct book *ptr = &b;\n    printf(\"%d\\n\", (*ptr).pages + ptr->price);\n    return 0;\n}",
+        "output": "215\n",
+        "options": [
+          "215",
+          "20015",
+          "216"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct cat {\n    int age;\n    int lives;\n};\n\nint main() {\n    struct cat c = {3, 9};\n    struct cat *p = &c;\n    printf(\"%d\\n\", p->age * (*p).lives);\n    return 0;\n}",
+        "output": "27\n",
+        "options": [
+          "27",
+          "12",
+          "39"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct box {\n    int width;\n    int height;\n};\n\nint main() {\n    struct box bx = {10, 5};\n    struct box *p = &bx;\n    printf(\"%d\\n\", (*p).width - p->height);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "5",
+          "15",
+          "50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct car {\n    int doors;\n    int seats;\n};\n\nint main() {\n    struct car c = {4, 5};\n    struct car *ptr = &c;\n    printf(\"%d\\n\", ptr->doors + (*ptr).seats);\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "9",
+          "45",
+          "1"
+        ]
+      }
+    ]
+  }
+}

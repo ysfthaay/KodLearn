@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t2",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct buch {\n    int seiten;\n    int kapitel;\n};\n\nint main() {\n    struct buch b = {100, 5};\n    struct buch *p = &b;\n    printf(\"%d\\n\", (*p).seiten * p->kapitel);\n    return 0;\n}",
+        "output": "500\n",
+        "options": [
+          "500",
+          "105",
+          "5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct haus {\n    int zimmer;\n    int stock;\n};\n\nint main() {\n    struct haus h = {6, 2};\n    struct haus *p = &h;\n    printf(\"%d\\n\", (*p).zimmer + p->stock);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "8",
+          "4",
+          "62"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct tisch {\n    int beine;\n    int höhe;\n};\n\nint main() {\n    struct tisch t = {4, 75};\n    struct tisch *p = &t;\n    printf(\"%d\\n\", (*p).höhe / p->beine);\n    return 0;\n}",
+        "output": "18\n",
+        "options": [
+          "18",
+          "71",
+          "300"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct uhr {\n    int stunden;\n    int minuten;\n};\n\nint main() {\n    struct uhr u = {12, 30};\n    struct uhr *p = &u;\n    printf(\"%d\\n\", (*p).minuten - p->stunden);\n    return 0;\n}",
+        "output": "18\n",
+        "options": [
+          "18",
+          "42",
+          "360"
+        ]
+      }
+    ]
+  }
+}

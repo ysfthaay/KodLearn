@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t7",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"notes.txt\", \"w\");\n    fprintf(f, \"Cat\\n\");\n    fclose(f);\n    f = fopen(\"notes.txt\", \"a\");\n    fprintf(f, \"Dog\\n\");\n    fclose(f);\n    f = fopen(\"notes.txt\", \"r\");\n    char s[10];\n    while (fgets(s, 10, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "Cat\nDog\n",
+        "options": [
+          "Cat\nDog\n",
+          "Dog\n",
+          "Cat\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"log.txt\", \"w\");\n    fprintf(f, \"Start\\n\");\n    fclose(f);\n    f = fopen(\"log.txt\", \"a\");\n    fprintf(f, \"End\\n\");\n    fclose(f);\n    f = fopen(\"log.txt\", \"r\");\n    char s[10];\n    while (fgets(s, 10, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "Start\nEnd\n",
+        "options": [
+          "Start\nEnd\n",
+          "End\n",
+          "Start\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"data.txt\", \"w\");\n    fprintf(f, \"Red\\n\");\n    fclose(f);\n    f = fopen(\"data.txt\", \"a\");\n    fprintf(f, \"Blue\\n\");\n    fclose(f);\n    f = fopen(\"data.txt\", \"r\");\n    char s[10];\n    while (fgets(s, 10, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "Red\nBlue\n",
+        "options": [
+          "Red\nBlue\n",
+          "Blue\n",
+          "Red\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"list.txt\", \"w\");\n    fprintf(f, \"One\\n\");\n    fclose(f);\n    f = fopen(\"list.txt\", \"a\");\n    fprintf(f, \"Two\\n\");\n    fclose(f);\n    f = fopen(\"list.txt\", \"r\");\n    char s[10];\n    while (fgets(s, 10, f) != NULL) {\n        printf(\"%s\", s);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "One\nTwo\n",
+        "options": [
+          "One\nTwo\n",
+          "Two\n",
+          "One\n"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "topicId": "ch4-t4",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char word[] = \"dog\";\n    printf(\"%c%c\\n\", word[1], word[2]);\n    return 0;\n}",
+        "output": "og\n",
+        "options": [
+          "og",
+          "do",
+          "dg"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char item[] = \"pen\";\n    printf(\"%c%c\\n\", item[2], item[0]);\n    return 0;\n}",
+        "output": "np\n",
+        "options": [
+          "np",
+          "pe",
+          "ne"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char food[] = \"pie\";\n    printf(\"%c%c\\n\", food[0], food[2]);\n    return 0;\n}",
+        "output": "pe\n",
+        "options": [
+          "pe",
+          "pi",
+          "ie"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char city[] = \"rome\";\n    printf(\"%c%c\\n\", city[3], city[1]);\n    return 0;\n}",
+        "output": "eo\n",
+        "options": [
+          "eo",
+          "ro",
+          "em"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char city[6] = \"London\";\n    printf(\"%s\\n\", city);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "char city[7] = \"London\";",
+        "explanation": "\"London\" needs 6 letters and a '\\0', so 7 boxes. In city[6] there's no room for '\\0', so %s can't tell where to stop. It should be char city[7] (or char city[]).",
+        "lineHints": {
+          "5": "%s is right; but it needs to find the end of the text."
+        }
+      }
+    ]
+  }
+}

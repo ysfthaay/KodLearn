@@ -1,0 +1,116 @@
+{
+  "topicId": "ch3-t3",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint divide_pizza(int slices) {\n    return slices / 3;\n}\n\nint main() {\n    printf(\"%d\\n\", divide_pizza(10));\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.33",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint split_money(int cents) {\n    return cents / 4;\n}\n\nint main() {\n    printf(\"%d\\n\", split_money(9));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.25",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint pack_eggs(int total) {\n    return total / 6;\n}\n\nint main() {\n    printf(\"%d\\n\", pack_eggs(13));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.16",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint scale_score(int points) {\n    return points / 2;\n}\n\nint main() {\n    printf(\"%d\\n\", scale_score(5));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.5",
+          "3"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ multiply(int a, int b) {\n    return a * b;\n}\n\n___ showResult(int val) {\n    printf(\"%d\\n\", val);\n}\n\nint main() {\n    showResult(multiply(3, 4));\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ],
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`multiply` returns a whole number.",
+          "`showResult` only prints; it doesn't return anything."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ getScore() {\n    return 100;\n}\n\n___ logScore(int score) {\n    printf(\"Score: %d\\n\", score);\n}\n\nint main() {\n    logScore(getScore());\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ],
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`getScore` returns a whole number.",
+          "`logScore` only prints; it doesn't return anything."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ calculateArea(int width, int height) {\n    return width * height;\n}\n\n___ printArea(int area) {\n    printf(\"%d\\n\", area);\n}\n\nint main() {\n    printArea(calculateArea(5, 6));\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ],
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`calculateArea` returns a whole number.",
+          "`printArea` only prints; it doesn't return anything."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ giveFive() {\n    return 5;\n}\n\n___ display(int n) {\n    printf(\"%d\\n\", n);\n}\n\nint main() {\n    display(giveFive());\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ],
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`giveFive` returns a whole number.",
+          "`display` only prints; it doesn't return anything."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "topicId": "ch2-t1",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 50;\n    if (geld = 100) {\n        printf(\"Reich\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (geld == 100) {",
+        "explanation": "`=` weist zu: Es schreibt 100 in `geld`, also ist die Bedingung immer wahr. Zum Vergleichen brauchst du `==`.",
+        "lineHints": {
+          "4": "`geld` beginnt mit 50; hier ist alles in Ordnung."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int leben = 1;\n    if (leben = 3) {\n        printf(\"Super\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (leben == 3) {",
+        "explanation": "`=` weist zu: Es schreibt 3 in `leben`, also ist die Bedingung immer wahr. Zum Vergleichen brauchst du `==`.",
+        "lineHints": {
+          "4": "`leben` startet bei 1; hier ist alles korrekt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stunden = 2;\n    if (stunden = 8) {\n        printf(\"Feierabend\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (stunden == 8) {",
+        "explanation": "`=` weist zu: Es schreibt 8 in `stunden`, also ist die Bedingung immer wahr. Zum Vergleichen brauchst du `==`.",
+        "lineHints": {
+          "4": "`stunden` ist auf 2 gesetzt; diese Zeile stimmt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 12;\n    if (alter = 18) {\n        printf(\"Erwachsen\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    if (alter == 18) {",
+        "explanation": "`=` weist zu: Es schreibt 18 in `alter`, also ist die Bedingung immer wahr. Zum Vergleichen brauchst du `==`.",
+        "lineHints": {
+          "4": "`alter` hat den Wert 12; hier gibt es keinen Fehler."
+        }
+      }
+    ],
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 4;\n    if (zahl % 2 == 0) {\n        printf(\"gerade\\n\");\n    } else {\n        printf(\"ungerade\\n\");\n    }\n    return 0;\n}",
+        "output": "gerade\n",
+        "options": [
+          "gerade",
+          "ungerade",
+          "gerade\nungerade"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stunden = 5;\n    if (stunden % 2 == 0) {\n        printf(\"gerade\\n\");\n    } else {\n        printf(\"ungerade\\n\");\n    }\n    return 0;\n}",
+        "output": "ungerade\n",
+        "options": [
+          "gerade",
+          "ungerade",
+          "5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kinder = 10;\n    if (kinder % 2 == 0) {\n        printf(\"gerade\\n\");\n    } else {\n        printf(\"ungerade\\n\");\n    }\n    return 0;\n}",
+        "output": "gerade\n",
+        "options": [
+          "gerade",
+          "ungerade",
+          "10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tage = 3;\n    if (tage % 2 == 0) {\n        printf(\"gerade\\n\");\n    } else {\n        printf(\"ungerade\\n\");\n    }\n    return 0;\n}",
+        "output": "ungerade\n",
+        "options": [
+          "gerade",
+          "ungerade",
+          "gerade\nungerade"
+        ]
+      }
+    ]
+  }
+}

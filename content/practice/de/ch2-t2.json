@@ -1,0 +1,100 @@
+{
+  "topicId": "ch2-t2",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 5; i > 0; i--) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "5 4 3 2 1 \n",
+        "options": [
+          "5 4 3 2 1 ",
+          "5 4 3 2 ",
+          "5 4 3 2 1 0 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int t = 8; t > 2; t -= 2) {\n        printf(\"%d \", t);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "8 6 4 \n",
+        "options": [
+          "8 6 4 ",
+          "8 6 4 2 ",
+          "8 6 4 2 0 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int z = 9; z >= 3; z -= 3) {\n        printf(\"%d \", z);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "9 6 3 \n",
+        "options": [
+          "9 6 3 ",
+          "9 6 3 0 ",
+          "9 6 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int p = 6; p > 0; p -= 4) {\n        printf(\"%d \", p);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 2 \n",
+        "options": [
+          "6 2 ",
+          "6 2 -2 ",
+          "6 4 2 "
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int gesamt = 0;\n    for (int i = 1; i < 6; i___) {\n        gesamt += i;\n    }\n    printf(\"%d\\n\", gesamt);\n    return 0;\n}",
+        "answers": [
+          [
+            "++"
+          ]
+        ],
+        "hints": [
+          "Du moechtest, dass `i` in jedem Durchlauf um 1 erhoeht wird."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 0;\n    for (int spiel = 1; spiel <= 3; spiel___) {\n        punkte += 10;\n    }\n    printf(\"%d\\n\", punkte);\n    return 0;\n}",
+        "answers": [
+          [
+            "++"
+          ]
+        ],
+        "hints": [
+          "Die Schleife soll nach jedem der 3 Spiele einen Schritt weitergehen."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int anzahl = 0;\n    for (int tag = 1; tag <= 7; tag++) {\n        anzahl ___ 2;\n    }\n    printf(\"%d\\n\", anzahl);\n    return 0;\n}",
+        "answers": [
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "Addiere an jedem Tag den Wert 2 hinzu."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 0;\n    for (int woche = 1; woche <= 4; woche++) {\n        geld ___ 5;\n    }\n    printf(\"%d\\n\", geld);\n    return 0;\n}",
+        "answers": [
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "In jeder Woche kommen 5 Euro hinzu."
+        ]
+      }
+    ]
+  }
+}

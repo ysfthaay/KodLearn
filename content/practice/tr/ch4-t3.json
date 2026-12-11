@@ -1,0 +1,50 @@
+{
+  "topicId": "ch4-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid artir(int liste[]) {\n    liste[0] = liste[0] + 1;\n}\n\nint main() {\n    int sayilar[2] = {5, 9};\n    artir(sayilar);\n    printf(\"%d %d\\n\", sayilar[0], sayilar[1]);\n    return 0;\n}",
+        "output": "6 9\n",
+        "options": [
+          "5 9",
+          "6 9",
+          "6 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid sil(int kutu[]) {\n    kutu[1] = 0;\n}\n\nint main() {\n    int sayilar[2] = {3, 4};\n    sil(sayilar);\n    printf(\"%d %d\\n\", sayilar[0], sayilar[1]);\n    return 0;\n}",
+        "output": "3 0\n",
+        "options": [
+          "3 4",
+          "3 0",
+          "0 0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid degistir(int veri[]) {\n    veri[0] = 10;\n}\n\nint main() {\n    int notlar[2] = {50, 60};\n    degistir(notlar);\n    printf(\"%d %d\\n\", notlar[0], notlar[1]);\n    return 0;\n}",
+        "output": "10 60\n",
+        "options": [
+          "50 60",
+          "10 60",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid ekle(int dizi[]) {\n    dizi[1] = dizi[1] + 5;\n}\n\nint main() {\n    int puan[2] = {10, 20};\n    ekle(puan);\n    printf(\"%d %d\\n\", puan[0], puan[1]);\n    return 0;\n}",
+        "output": "10 25\n",
+        "options": [
+          "10 20",
+          "10 25",
+          "15 25"
+        ]
+      }
+    ]
+  }
+}

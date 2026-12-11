@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct ogrenci {\n    int yas;\n    int sinif;\n};\n\nint main() {\n    struct ogrenci ali = {10, 5};\n    struct ogrenci *ptr = &ali;\n    printf(\"%d\\n\", ptr->yas + (*ptr).sinif);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "15",
+          "105",
+          "10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct kitap {\n    int sayfa;\n    int fiyat;\n};\n\nint main() {\n    struct kitap roman = {200, 50};\n    struct kitap *p = &roman;\n    printf(\"%d\\n\", (*p).sayfa - p->fiyat);\n    return 0;\n}",
+        "output": "150\n",
+        "options": [
+          "150",
+          "20050",
+          "250"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct araba {\n    int hiz;\n    int vites;\n};\n\nint main() {\n    struct araba oto = {120, 4};\n    struct araba *p = &oto;\n    printf(\"%d\\n\", p->hiz / (*p).vites);\n    return 0;\n}",
+        "output": "30\n",
+        "options": [
+          "30",
+          "1204",
+          "116"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct kedi {\n    int yas;\n    int kilo;\n};\n\nint main() {\n    struct kedi minnoş = {2, 4};\n    struct kedi *p = &minnoş;\n    printf(\"%d\\n\", (*p).yas * p->kilo);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "8",
+          "24",
+          "6"
+        ]
+      }
+    ]
+  }
+}

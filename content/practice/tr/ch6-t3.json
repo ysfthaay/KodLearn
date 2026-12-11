@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct kutu {\n    int sayi;\n};\n\nvoid artir(struct kutu k) {\n    k.sayi = 10;\n}\n\nvoid degistir(struct kutu *k) {\n    k->sayi = 10;\n}\n\nint main() {\n    struct kutu x = {2}, y = {2};\n    artir(x);\n    degistir(&y);\n    printf(\"%d %d\\n\", x.sayi, y.sayi);\n    return 0;\n}",
+        "output": "2 10\n",
+        "options": [
+          "2 10",
+          "10 10",
+          "2 2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct nokta {\n    int deger;\n};\n\nvoid sifirla(struct nokta p) {\n    p.deger = 99;\n}\n\nvoid guncelle(struct nokta *p) {\n    p->deger = 99;\n}\n\nint main() {\n    struct nokta ilk = {5}, ikinci = {5};\n    sifirla(ilk);\n    guncelle(&ikinci);\n    printf(\"%d %d\\n\", ilk.deger, ikinci.deger);\n    return 0;\n}",
+        "output": "5 99\n",
+        "options": [
+          "5 99",
+          "99 99",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct ogrenci {\n    int notu;\n};\n\nvoid kopya(struct ogrenci o) {\n    o.notu = 100;\n}\n\nvoid gercek(struct ogrenci *o) {\n    o->notu = 100;\n}\n\nint main() {\n    struct ogrenci ali = {50}, veli = {50};\n    kopya(ali);\n    gercek(&veli);\n    printf(\"%d %d\\n\", ali.notu, veli.notu);\n    return 0;\n}",
+        "output": "50 100\n",
+        "options": [
+          "50 100",
+          "100 100",
+          "50 50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct araba {\n    int hiz;\n};\n\nvoid hizlandir(struct araba a) {\n    a.hiz = 120;\n}\n\nvoid gercek_hizlandir(struct araba *a) {\n    a->hiz = 120;\n}\n\nint main() {\n    struct araba b1 = {60}, b2 = {60};\n    hizlandir(b1);\n    gercek_hizlandir(&b2);\n    printf(\"%d %d\\n\", b1.hiz, b2.hiz);\n    return 0;\n}",
+        "output": "60 120\n",
+        "options": [
+          "60 120",
+          "120 120",
+          "60 60"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "topicId": "ch4-t1",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte[4] = {12, 15, 9, 20};\n    printf(\"%d\\n\", punkte[1]);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "12",
+          "15",
+          "9"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter[4] = {20, 25, 30, 35};\n    printf(\"%d\\n\", alter[3]);\n    return 0;\n}",
+        "output": "35\n",
+        "options": [
+          "30",
+          "35",
+          "25"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int preise[4] = {3, 7, 12, 5};\n    printf(\"%d\\n\", preise[0]);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "7",
+          "5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tage[4] = {10, 20, 30, 40};\n    printf(\"%d\\n\", tage[2]);\n    return 0;\n}",
+        "output": "30\n",
+        "options": [
+          "20",
+          "30",
+          "40"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte[4] = {10, 20, 30, 40};\n    for (int i = 0; i <= 4; i++) {\n        printf(\"%d\\n\", punkte[i]);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    for (int i = 0; i < 4; i++) {",
+        "explanation": "Dein Array hat 4 Elemente, also gehen die Indizes von 0 bis 3. Mit `i <= 4` greifst du auf `punkte[4]` zu, was außerhalb des Arrays liegt. Ändere es zu `i < 4`.",
+        "lineHints": {
+          "4": "Hier wird ein Array mit exakt 4 Werten erstellt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tage[3] = {1, 2, 3};\n    for (int i = 0; i <= 3; i++) {\n        printf(\"%d\\n\", tage[i]);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    for (int i = 0; i < 3; i++) {",
+        "explanation": "Das Array hat die Größe 3, die gültigen Indizes sind also 0, 1 und 2. Die Bedingung `i <= 3` versucht fälschlicherweise, `tage[3]` auszulesen. Nutze stattdessen `i < 3`.",
+        "lineHints": {
+          "4": "Das Array speichert genau 3 Elemente."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int preise[6] = {5, 10, 15, 20, 25, 30};\n    for (int i = 0; i <= 6; i++) {\n        printf(\"%d\\n\", preise[i]);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    for (int i = 0; i < 6; i++) {",
+        "explanation": "Ein Array mit 6 Elementen hat die Indizes 0 bis 5. `i <= 6` liest auch das Element `preise[6]`, das nicht mehr zum Array gehört. Schreibe `i < 6`.",
+        "lineHints": {
+          "4": "Das Array enthält 6 vorgegebene Preise."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int schritte[5] = {100, 200, 300, 400, 500};\n    for (int i = 0; i <= 5; i++) {\n        printf(\"%d\\n\", schritte[i]);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    for (int i = 0; i < 5; i++) {",
+        "explanation": "Du hast 5 Schritte im Array, was den Indexbereich 0 bis 4 ergibt. `i <= 5` führt zu einem Zugriff auf `schritte[5]`, was außerhalb liegt. Korrigiere es zu `i < 5`.",
+        "lineHints": {
+          "4": "Die Deklaration legt 5 Werte für das Array fest."
+        }
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte[4] = {5, 10, 15, 20};\n    int gesamt = 0;\n    for (int i = 0; i < ___; i++) {\n        gesamt += punkte[i];\n    }\n    printf(\"%d\\n\", gesamt);\n    return 0;\n}",
+        "answers": [
+          [
+            "4"
+          ]
+        ],
+        "hints": [
+          "Wie viele Elemente hat das Array?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int aepfel[3] = {2, 4, 6};\n    int anzahl = 0;\n    for (int i = 0; i < 3; i++) {\n        anzahl += aepfel[___];\n    }\n    printf(\"%d\\n\", anzahl);\n    return 0;\n}",
+        "answers": [
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Welche Variable steuert den Index in der Schleife?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld[5] = {10, 20, 30, 40, 50};\n    int total = 0;\n    for (int i = 0; i < ___; i++) {\n        total += geld[___];\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "answers": [
+          [
+            "5"
+          ],
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Wie oft laeuft die Schleife durch das Array?",
+          "Mit welcher Variablen greifst du auf das aktuelle Element zu?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int schritte[4] = {100, 200, 300, 400};\n    int summe = 0;\n    for (int i = 0; i < 4; i++) {\n        summe += schritte[___];\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+        "answers": [
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Welchen Index brauchst du, um nacheinander alle Elemente zu holen?"
+        ]
+      }
+    ]
+  }
+}

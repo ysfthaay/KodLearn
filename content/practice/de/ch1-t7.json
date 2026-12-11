@@ -1,0 +1,96 @@
+{
+  "topicId": "ch1-t7",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int erste = 4;\n    int zweite = 5;\n    printf(\"%d\\n\", (erste + zweite) / 2);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "4",
+          "4.5",
+          "5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte_eins = 10;\n    int punkte_zwei = 20;\n    printf(\"%d\\n\", (punkte_eins + punkte_zwei) / 2);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "15",
+          "15.0",
+          "30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter_sohn = 12;\n    int alter_tochter = 14;\n    printf(\"%d\\n\", (alter_sohn + alter_tochter) / 2);\n    return 0;\n}",
+        "output": "13\n",
+        "options": [
+          "13",
+          "13.5",
+          "26"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int preis_apfel = 2;\n    int preis_birne = 4;\n    printf(\"%d\\n\", (preis_apfel + preis_birne) / 2);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.0",
+          "6"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 9;\n    int spiele = 4;\n    float schnitt = punkte / spiele;\n    printf(\"%.1f\\n\", schnitt);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float schnitt = (float)punkte / spiele;",
+        "explanation": "`punkte / spiele` teilt zwei ganze Zahlen: Das Ergebnis ist `2.0` und nicht `2.25`. Wenn du `(float)punkte / spiele` schreibst, wird mit Kommastellen geteilt.",
+        "lineHints": {
+          "4": "`punkte` ist als `int` richtig deklariert.",
+          "7": "`%.1f` formatiert die Ausgabe korrekt als Kommazahl."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 10;\n    int personen = 3;\n    float anteil = geld / personen;\n    printf(\"%.2f\\n\", anteil);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float anteil = (float)geld / personen;",
+        "explanation": "Weil `geld` und `personen` beide ganze Zahlen sind, rechnet C ohne Kommastellen. Du musst mindestens eine davon mit `(float)` umwandeln.",
+        "lineHints": {
+          "5": "`personen` hat den Wert `3` und ist eine ganze Zahl.",
+          "7": "Die Ausgabe mit `printf` und `%.2f` funktioniert so wie geschrieben."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stunden = 5;\n    int tage = 2;\n    float durchschnitt = stunden / tage;\n    printf(\"%.1f\\n\", durchschnitt);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float durchschnitt = (float)stunden / tage;",
+        "explanation": "Da `stunden` und `tage` ganze Zahlen sind, wird `5 / tage` ganzzahlig zu `2` berechnet, bevor das Ergebnis in `durchschnitt` landet. Ändere es in `(float)stunden / tage`.",
+        "lineHints": {
+          "4": "`stunden` ist als ganztägiger `int` völlig in Ordnung.",
+          "7": "Das `printf` gibt den Wert von `durchschnitt` aus."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int gramm = 7;\n    int portionen = 2;\n    float menge = gramm / portionen;\n    printf(\"%.1f\\n\", menge);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    float menge = (float)gramm / portionen;",
+        "explanation": "`gramm / portionen` teilt zwei ganze Zahlen, wodurch der Rest abgeschnitten wird. Mit `(float)gramm / portionen` klappt es.",
+        "lineHints": {
+          "5": "`portionen` ist ein ganzzahliger Zähler.",
+          "7": "Die Formatierung `%.1f` ist hier völlig korrekt."
+        }
+      }
+    ]
+  }
+}

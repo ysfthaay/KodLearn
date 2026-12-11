@@ -1,0 +1,149 @@
+{
+  "topicId": "ch1-t5",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Dosya yolu: C:\\\\Programlar\\\\Uygulama\\\\calistir.exe\\n\");\n    return 0;\n}",
+        "output": "Dosya yolu: C:\\Programlar\\Uygulama\\calistir.exe\n",
+        "options": [
+          "Dosya yolu: C:\\\\Programlar\\\\Uygulama\\\\calistir.exe\n",
+          "Dosya yolu: C:\\Programlar\\Uygulama\\calistir.exe\n",
+          "Dosya yolu: C:/Programlar/Uygulama/calistir.exe\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Tamamlanma: 75%%\\n\");\n    return 0;\n}",
+        "output": "Tamamlanma: 75%\n",
+        "options": [
+          "Tamamlanma: 75%%\n",
+          "Tamamlanma: 75%\n",
+          "Tamamlanma: 75"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int deger = 80;\n    printf(\"Test sonucu: %d%%\\n\", deger);\n    printf(\"Gecici dosya: D:\\\\Temp\\\\veri.tmp\\n\");\n    return 0;\n}",
+        "output": "Test sonucu: 80%\nGecici dosya: D:\\Temp\\veri.tmp\n",
+        "options": [
+          "Test sonucu: %d%%\\nGecici dosya: D:\\\\Temp\\\\veri.tmp\\n",
+          "Test sonucu: 80%\nGecici dosya: D:\\Temp\\veri.tmp\n",
+          "Test sonucu: 80%%\\nGecici dosya: D:\\Temp\\veri.tmp\\n"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puan = 100;\n    printf(\"Notunuz: %d\\n\", &puan);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "printf(\"Notunuz: %d\\n\", puan);",
+        "explanation": "`printf` ile bir değişkenin değerini ekrana yazdırmak istediğinde `&` işaretini kullanmamalısın. `&puan` yerine sadece `puan` yazmalısın. `&` işaretini koyarsan, program puanın değerini değil, `puan` değişkeninin bellekteki adresini yazmaya çalışır ki bu istediğin bir sonuç değildir.",
+        "lineHints": {
+          "4": "Değişken tanımlaması doğru yapılmış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    float fiyat = 19.99;\n    printf(\"Urun fiyati: %.2f\\n\", &fiyat);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "printf(\"Urun fiyati: %.2f\\n\", fiyat);",
+        "explanation": "`printf` ile `float` bir değişkenin değerini yazdırmak istediğinde `&` işaretini kullanmamalısın. `&fiyat` yerine sadece `fiyat` yazmalısın. `&` işaretini kullanırsan, program fiyatın değerini değil, `fiyat` değişkeninin bellekteki adresini yazmaya çalışır ve yanlış bir çıktı alırsın.",
+        "lineHints": {
+          "4": "Ondalıklı sayı tanımlaması doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi1 = 5;\n    int sayi2 = &sayi1;\n    printf(\"Ikinci sayi: %d\\n\", sayi2);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int sayi2 = sayi1;",
+        "explanation": "Bir değişkene başka bir değişkenin değerini atarken `&` işaretini kullanmamalısın. `&sayi1` yerine sadece `sayi1` yazılmalı. `&` işaretini kullanırsan, `sayi2` değişkenine `sayi1`'in değeri yerine bellekteki adresi atanmaya çalışılır, bu da bir hata mesajına veya yanlış bir değere yol açar.",
+        "lineHints": {
+          "4": "İlk sayı doğru tanımlanmış ve atanmış.",
+          "6": "Yazdırma işlemi, `sayi2` doğru değerde olursa doğru çalışır."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char harf = 'A';\n    printf(\"Harf: %c\\n\", &harf);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "printf(\"Harf: %c\\n\", harf);",
+        "explanation": "`char` tipindeki bir değişkenin değerini `printf` ile yazdırırken `&` işaretini kullanmamalısın. `&harf` yerine sadece `harf` yazılmalı. `&` işaretini kullanırsan, program `char` değerini değil, `harf` değişkeninin adresini yazdırmaya çalışır ve beklenmedik bir karakter görürsün.",
+        "lineHints": {
+          "4": "Karakter değişkeni doğru tanımlanmış."
+        }
+      }
+    ],
+    "5_0": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float agirlik = 0;\n    printf(\"Kilonu gir: \");\n    scanf(\"%___\", ___agirlik);\n    printf(\"Kilon %.1f\\n\", agirlik);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "`float` veri tipini okumak icin gereken format belirtecini yaz.",
+          "Degiskenin hafizadaki adresini belirtmek icin gereken isareti koy."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float sicaklik = 0;\n    printf(\"Sicakligi gir: \");\n    scanf(\"%___\", ___sicaklik);\n    printf(\"Hava %.2f derece\\n\", sicaklik);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Ondalikli sayi okuma harfini kullanmalisin.",
+          "Adres operatorunu unutma."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float oran = 0;\n    printf(\"Orani gir: \");\n    scanf(\"%___\", ___oran);\n    printf(\"Oran: %.2f\\n\", oran);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Ondalikli sayilar icin hangi harfi yaziyorduk hatirla.",
+          "Bellek adresini belirtmek icin hangi isaret gerekirdi."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float hiz = 0;\n    printf(\"Hizi gir: \");\n    scanf(\"%___\", ___hiz);\n    printf(\"Hizim: %.2f\\n\", hiz);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "`float` tipi icin format karakterini ekle.",
+          "Adres isaretini eksik etme."
+        ]
+      }
+    ]
+  }
+}

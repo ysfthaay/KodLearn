@@ -1,0 +1,50 @@
+{
+  "topicId": "ch4-t3",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid clear(int a[]) {\n    a[1] = 0;\n}\n\nint main() {\n    int n[2] = {5, 6};\n    clear(n);\n    printf(\"%d %d\\n\", n[0], n[1]);\n    return 0;\n}",
+        "output": "5 0\n",
+        "options": [
+          "5 6",
+          "5 0",
+          "0 0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid update(int p[]) {\n    p[0] = 9;\n}\n\nint main() {\n    int scores[2] = {3, 4};\n    update(scores);\n    printf(\"%d %d\\n\", scores[0], scores[1]);\n    return 0;\n}",
+        "output": "9 4\n",
+        "options": [
+          "3 4",
+          "9 4",
+          "9 9"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid modify(int v[]) {\n    v[1] = 5;\n}\n\nint main() {\n    int data[2] = {1, 2};\n    modify(data);\n    printf(\"%d %d\\n\", data[0], data[1]);\n    return 0;\n}",
+        "output": "1 5\n",
+        "options": [
+          "1 2",
+          "1 5",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid fix(int arr[]) {\n    arr[0] = 10;\n}\n\nint main() {\n    int nums[2] = {20, 30};\n    fix(nums);\n    printf(\"%d %d\\n\", nums[0], nums[1]);\n    return 0;\n}",
+        "output": "10 30\n",
+        "options": [
+          "20 30",
+          "10 30",
+          "10 10"
+        ]
+      }
+    ]
+  }
+}

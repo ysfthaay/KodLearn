@@ -1,0 +1,50 @@
+{
+  "topicId": "ch4-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[3][3] = {{2, 4, 6}, {8, 10, 12}, {14, 16, 18}};\n    int sonuc = 0;\n    for (int i = 0; i < 3; i++) {\n        sonuc += sayilar[i][i];\n    }\n    printf(\"%d\\n\", sonuc);\n    return 0;\n}",
+        "output": "30\n",
+        "options": [
+          "30",
+          "90",
+          "12"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int mat[2][2] = {{5, 10}, {15, 20}};\n    int carpim = 1;\n    for (int i = 0; i < 2; i++) {\n        carpim *= mat[i][i];\n    }\n    printf(\"%d\\n\", carpim);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "100",
+          "50",
+          "25"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tablo[3][3] = {{1, 1, 1}, {2, 2, 2}, {3, 3, 3}};\n    int fark = 0;\n    for (int i = 0; i < 3; i++) {\n        fark -= tablo[i][i];\n    }\n    printf(\"%d\\n\", fark);\n    return 0;\n}",
+        "output": "-6\n",
+        "options": [
+          "-6",
+          "6",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int veri[4][4] = {\n        {10, 1, 2, 3},\n        {4, 20, 5, 6},\n        {7, 8, 30, 9},\n        {11, 12, 13, 40}\n    };\n    int toplam = 0;\n    for (int i = 0; i < 4; i++) {\n        toplam += veri[i][i];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "100",
+          "210",
+          "40"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "topicId": "ch2-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 10;\n    while (sayi < 5) {\n        printf(\"bir\\n\");\n        sayi++;\n    }\n    do {\n        printf(\"iki\\n\");\n    } while (sayi < 5);\n    return 0;\n}",
+        "output": "iki\n",
+        "options": [
+          "bir\niki",
+          "iki",
+          "bir"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    while (yas < 18) {\n        printf(\"genc\\n\");\n        yas++;\n    }\n    do {\n        printf(\"yasli\\n\");\n    } while (yas < 18);\n    return 0;\n}",
+        "output": "yasli\n",
+        "options": [
+          "genc\nyasli",
+          "yasli",
+          "genc"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int adet = 0;\n    while (adet > 5) {\n        printf(\"elma\\n\");\n        adet++;\n    }\n    do {\n        printf(\"armut\\n\");\n    } while (adet > 5);\n    return 0;\n}",
+        "output": "armut\n",
+        "options": [
+          "elma\narmut",
+          "armut",
+          "elma"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puan = 50;\n    while (puan > 100) {\n        printf(\"gecti\\n\");\n        puan++;\n    }\n    do {\n        printf(\"kaldik\\n\");\n    } while (puan > 100);\n    return 0;\n}",
+        "output": "kaldik\n",
+        "options": [
+          "gecti\nkaldik",
+          "kaldik",
+          "gecti"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayac = 10;\n    while (sayac > 0) {\n        printf(\"%d\\n\", sayac);\n        sayac++;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "sayac--;",
+        "explanation": "sayac her turda artiyor: 10, 11, 12… sifirdan buyuk kalmaya devam ediyor, dongu hic durmuyor. sayac-- olmali.",
+        "lineHints": {
+          "5": "Kosul baslangicta dogru: sayac 0'dan buyuk."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int adim = 1;\n    while (adim <= 3) {\n        printf(\"Tekrar\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "adim++;",
+        "explanation": "adim degiskeni hic degismiyor, 1 olarak kaliyor ve kosul hep dogru oluyor. adim artisi unutulmus.",
+        "lineHints": {
+          "5": "Kosul adim 3'ten kucuk veya esit oldukca donuyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sira = 5;\n    while (sira >= 0) {\n        printf(\"%d\\n\", sira);\n        sira++;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "sira--;",
+        "explanation": "sira her turda artiyor ve 5'ten buyuk hale geliyor, sifirdan kuculmuyor. sira-- olmali.",
+        "lineHints": {
+          "5": "Kosul sira 0'dan buyuk veya esit oldukca calisiyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int x = 0;\n    while (x != 5) {\n        printf(\"%d\\n\", x);\n        x = x + 2;\n    }\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "x = x + 1;",
+        "explanation": "x degeri 0, 2, 4, 6 seklinde artiyor ve 5'e hic esit olmuyor. Kosul hic yanlis olamayacagi icin dongu durmuyor.",
+        "lineHints": {
+          "5": "Kosul x 5'e esit olmadigi surece calisiyor."
+        }
+      }
+    ]
+  }
+}

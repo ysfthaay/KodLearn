@@ -1,0 +1,92 @@
+{
+  "topicId": "ch3-t2",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid doubleValue(int n) {\n    n = n * 2;\n}\n\nint main() {\n    int score = 10;\n    doubleValue(score);\n    printf(\"%d\\n\", score);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "10",
+          "20",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid addTen(int num) {\n    num = num + 10;\n}\n\nint main() {\n    int age = 5;\n    addTen(age);\n    printf(\"%d\\n\", age);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "5",
+          "15",
+          "10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid subtract(int val) {\n    val = val - 3;\n}\n\nint main() {\n    int lives = 3;\n    subtract(lives);\n    printf(\"%d\\n\", lives);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "0",
+          "-3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid setZero(int count) {\n    count = 0;\n}\n\nint main() {\n    int items = 7;\n    setZero(items);\n    printf(\"%d\\n\", items);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint doubleValue(int n) {\n    return n * n;\n}\n\nint main() {\n    printf(\"%d\\n\", doubleValue(4));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return n * 2;",
+        "explanation": "`n * n` is the square of the number. For double the value, multiply the number by 2: `n * 2`.",
+        "lineHints": {
+          "8": "The call is right: 4 is passed to `doubleValue`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint multiplyTwo(int a) {\n    return a * a;\n}\n\nint main() {\n    printf(\"%d\\n\", multiplyTwo(7));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return a * 2;",
+        "explanation": "`a * a` squares the number. To multiply by two, use `a * 2`.",
+        "lineHints": {
+          "8": "The call is right: 7 is passed to `multiplyTwo`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint doubleScore(int score) {\n    return score * score;\n}\n\nint main() {\n    printf(\"%d\\n\", doubleScore(10));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return score * 2;",
+        "explanation": "`score * score` squares the score. To double it, multiply by 2: `score * 2`.",
+        "lineHints": {
+          "8": "The call is right: 10 is passed to `doubleScore`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint doublePrice(int price) {\n    return price * 3;\n}\n\nint main() {\n    printf(\"%d\\n\", doublePrice(8));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    return price * 2;",
+        "explanation": "`price * 3` triples the price. To double it, multiply by 2: `price * 2`.",
+        "lineHints": {
+          "8": "The call is right: 8 is passed to `doublePrice`."
+        }
+      }
+    ]
+  }
+}

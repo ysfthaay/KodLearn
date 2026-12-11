@@ -1,0 +1,50 @@
+{
+  "topicId": "ch5-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[4] = {5, 12, 19, 27};\n    int *adres = sayilar + 2;\n    printf(\"%d %d\\n\", *adres, *(adres - 1));\n    return 0;\n}",
+        "output": "19 12\n",
+        "options": [
+          "19 12",
+          "12 19",
+          "19 27"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puanlar[3] = {50, 75, 100};\n    int *p = puanlar;\n    printf(\"%d %d\\n\", *(p + 1), *(p + 2));\n    return 0;\n}",
+        "output": "75 100\n",
+        "options": [
+          "75 100",
+          "50 75",
+          "50 100"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int notlar[4] = {60, 70, 80, 90};\n    int *ptr = notlar + 3;\n    printf(\"%d %d\\n\", *ptr, *(ptr - 2));\n    return 0;\n}",
+        "output": "90 70\n",
+        "options": [
+          "90 70",
+          "90 80",
+          "70 90"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yaslar[4] = {18, 22, 30, 45};\n    int *isaretci = yaslar + 1;\n    printf(\"%d %d\\n\", *isaretci, *(isaretci + 2));\n    return 0;\n}",
+        "output": "22 45\n",
+        "options": [
+          "22 45",
+          "18 30",
+          "22 30"
+        ]
+      }
+    ]
+  }
+}

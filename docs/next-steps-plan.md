@@ -175,7 +175,33 @@ Phase 6  Trace your own code (independent; can start after Phase 1)
     - **ch2-t1:** 6 kept, 3 predictions and 3 spot-the-bug.
     - **All 18 verified twice:** with Apple clang and with GCC 12 in the Docker image.
   - **What gcc can't check:** wording and explanations. An early draft said "always true" for `if (x = 0)`, which is always false; the prompt now asks for explanations that fit the new code. That's why every variation goes through `practice-<lang>.md` review. ASCII-only printed text can also read oddly ("Besin katidir" for "Beşin katıdır").
-  - *Not yet:* English and German variations, and lessons beyond ch1-t6 and ch2-t1. Run the script per lesson and language, then review.
+  - *2026-11-30 run (Turkish), and what it taught the generator:*
+    - **Gemini's free tier allows only about 20 requests a day for gemini-2.5-flash.** That is about 5–8 lessons a day, so 30 lessons take about a week, unless paid or moved to a model with more free requests. Koda shares the same quota.
+    - **Limits are told apart by Gemini's retry delay** (`classifyGeminiError` in `practicePrompt.js`), not by the quota names in the message:
+      - a short "retry in 40s" (per minute) and 503 "high demand" are waited out and retried;
+      - "retry in 60952s" (the daily quota, until midnight Pacific) stops the run.
+    - **`--all` now fills exercises, not lessons:** an exercise a failed call left out is asked for again. One where Gemini answered but nothing passed is recorded in `noneKept` and isn't asked again.
+    - **Fill the gap:**
+      - a hint that contains the answer is dropped (`a hint gives the answer away`), and the prompt now says so;
+      - equivalent answers the compiler confirms with the same output (`float`/`double`, `i++`/`++i`/`i += 1`…) are added (`widenAnswers`).
+    - **`--recheck`** runs saved practice against today's rules without Gemini; it dropped 7 fill-the-gap variations whose hints gave the answer.
+    - **`--verbose`** prints why each draft was dropped, with the compiler's first error line.
+  - *2026-12-02 run (Turkish): every lesson done.*
+    - **One run covered the 31 lessons left** (the quota allowed more than the ~20 requests seen before). ch2-t3 worked this time.
+    - **10 exercises failed 8 of 8, and the checker was the cause, not Gemini.** It now accepts:
+      - **typed predictions:** a lesson prediction without options gets variations without options (`TYPED_PREDICT`, `practiceSchema(..., {typedAnswer})`);
+      - **a fix on another line (`fixLine`):** for example dropping the `const` from a declaration when the bug shows on the assignment;
+      - **a fix of several lines:** for example a missing `p++;` or base case, replacing the bug line;
+      - **fill-the-gaps that read input with `scanf`** like their lesson: they're checked with `FILL_INPUT` typed in. Predict and spot-the-bug still can't read input.
+    - **Prompt:** says that the fix alone must make the program correct (ch1-t2's drafts used a keyword as a name on two lines).
+    - **Now:** all 36 Turkish lessons have practice, 274 variations, none in `noneKept`.
+  - *2026-12-10 run (English and German): every lesson done.*
+    - **Now:** practice for all 36 lessons in every language: 274 Turkish, 283 English, 289 German (846 variations).
+    - **A dropped connection ("fetch failed") is retried** like a busy answer (`offline` in `classifyGeminiError`). It stops the run if it lasts about 5 minutes, instead of failing every lesson left; the first English run lost 33 lessons that way.
+    - **Spot-the-bug may read input like its lesson**, like fill-the-gap (ch1-t5's missing `&` in `scanf`).
+    - **The prompt shows what a fix looks like** when the bug line itself is right: the declaration without `const`, or a missing `NULL` check before the line. Gemini kept returning the bug line unchanged.
+  - *Not yet:*
+    - Yusuf's review of `docs/translations/practice-{tr,en,de}.md`.
 
 ### Phase 5: C in the browser ✅
 - Compile and run learners' code on their own device: no server cost or 10-second limit for practice runs, and it works offline. The server keeps checking submissions for points (Phase 0).

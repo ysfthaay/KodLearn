@@ -1,0 +1,166 @@
+{
+  "topicId": "ch1-t1",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hallo \");\n    printf(\"Welt\\n\");\n    return 0;\n}",
+        "output": "Hallo Welt\n",
+        "options": [
+          "Hallo\nWelt",
+          "Hallo Welt",
+          "HalloWelt"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Guten \");\n    printf(\"Morgen\\n\");\n    return 0;\n}",
+        "output": "Guten Morgen\n",
+        "options": [
+          "Guten\nMorgen",
+          "Guten Morgen",
+          "GutenMorgen"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Programieren \");\n    printf(\"lernen\\n\");\n    return 0;\n}",
+        "output": "Programieren lernen\n",
+        "options": [
+          "Programieren\nlernen",
+          "Programieren lernen",
+          "Programierenlernen"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Sehr \");\n    printf(\"gut\\n\");\n    return 0;\n}",
+        "output": "Sehr gut\n",
+        "options": [
+          "Sehr\ngut",
+          "Sehr gut",
+          "Sehrgut"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    ___(\"Guten Morgen!\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "printf"
+          ]
+        ],
+        "hints": [
+          "Diese Funktion wird genutzt, um Text auf dem Bildschirm auszugeben."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Zahl: %d\\n\", ___);\n    return 0;\n}",
+        "answers": [
+          [
+            "5",
+            "10",
+            "42",
+            "1",
+            "0",
+            "7",
+            "100",
+            "3",
+            "2",
+            "9"
+          ]
+        ],
+        "hints": [
+          "Setze hier eine ganze Zahl ein, die der Platzhalter %d anzeigen soll."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = ___;\n    printf(\"Ich bin %d Jahre alt.\\n\", alter);\n    return 0;\n}",
+        "answers": [
+          [
+            "10",
+            "12",
+            "15",
+            "18",
+            "20",
+            "25",
+            "30",
+            "50"
+          ]
+        ],
+        "hints": [
+          "Gib der Variablen alter einen sinnvollen ganzzahligen Wert."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 50;\n    printf(\"Punkte: %d\\n\", ___);\n    return 0;\n}",
+        "answers": [
+          [
+            "punkte"
+          ]
+        ],
+        "hints": [
+          "Du musst den Namen der Variablen einsetzen, deren Wert du ausgeben möchtest."
+        ]
+      }
+    ],
+    "7_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 42\n    printf(\"Antwort\\n\");\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    int zahl = 42;",
+        "explanation": "Am Ende von Zeile 4 fehlt ein `;`. In C endet jede Anweisung mit einem Semikolon.",
+        "lineHints": {
+          "1": "Diese Zeile stimmt: `stdio.h` ist eingebunden.",
+          "3": "`main` ist richtig geschrieben, und die geschweifte Klammer ist geöffnet.",
+          "5": "Dieser Befehl ist korrekt geschrieben und endet mit einem Semikolon."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    double preis = 19.99;\n    printf(\"Preis\\n\")\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    printf(\"Preis\\n\");",
+        "explanation": "Am Ende von Zeile 5 fehlt ein `;`. Jede Anweisung braucht ein Semikolon.",
+        "lineHints": {
+          "1": "Hier wird die Standardbibliothek korrekt eingebunden.",
+          "4": "Die Variable wird hier fehlerfrei deklariert und initialisiert.",
+          "6": "`return 0;` stimmt; es beendet das Programm ordnungsgemäß."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char note = 'A'\n    printf(\"Note\\n\");\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    char note = 'A';",
+        "explanation": "Am Ende von Zeile 4 fehlt ein `;`. Ohne Semikolon gibt es einen Syntaxfehler.",
+        "lineHints": {
+          "1": "Die Einbindung von `stdio.h` ist völlig in Ordnung.",
+          "3": "Der Hauptteil `int main()` beginnt hier fehlerfrei.",
+          "5": "Diese Zeile gibt einen Text aus und hat ein korrektes Semikolon."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 100;\n    printf(\"Punkte\\n\");\n    return 0\n}",
+        "bugLine": 6,
+        "fix": "    return 0;",
+        "explanation": "Am Ende von Zeile 6 fehlt das Semikolon `;`.",
+        "lineHints": {
+          "1": "`#include <stdio.h>` ist hier richtig geschrieben.",
+          "4": "Die Variable wird mit einem passenden Wert versorgt.",
+          "5": "Die Ausgabezeile ist grammatikalisch im Sinne von C korrekt."
+        }
+      }
+    ]
+  }
+}

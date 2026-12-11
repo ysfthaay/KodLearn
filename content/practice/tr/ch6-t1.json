@@ -1,0 +1,158 @@
+{
+  "topicId": "ch6-t1",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct nokta {\n    int x;\n};\n\nint main() {\n    struct nokta p1 = {10};\n    struct nokta p2 = p1;\n    p2.x = 20;\n    printf(\"%d %d\\n\", p1.x, p2.x);\n    return 0;\n}",
+        "output": "10 20\n",
+        "options": [
+          "10 20",
+          "20 20",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct kutu {\n    int boyut;\n};\n\nint main() {\n    struct kutu k1 = {3};\n    struct kutu k2 = k1;\n    k2.boyut = 7;\n    printf(\"%d %d\\n\", k1.boyut, k2.boyut);\n    return 0;\n}",
+        "output": "3 7\n",
+        "options": [
+          "3 7",
+          "7 7",
+          "3 3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct ogrenci {\n    int notu;\n};\n\nint main() {\n    struct ogrenci o1 = {50};\n    struct ogrenci o2 = o1;\n    o2.notu = 80;\n    printf(\"%d %d\\n\", o1.notu, o2.notu);\n    return 0;\n}",
+        "output": "50 80\n",
+        "options": [
+          "50 80",
+          "80 80",
+          "50 50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct urun {\n    int fiyat;\n};\n\nint main() {\n    struct urun u1 = {100};\n    struct urun u2 = u1;\n    u2.fiyat = 150;\n    printf(\"%d %d\\n\", u1.fiyat, u2.fiyat);\n    return 0;\n}",
+        "output": "100 150\n",
+        "options": [
+          "100 150",
+          "150 150",
+          "100 100"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct araba {\n    int hiz;\n}\n\nint main() {\n    struct araba a = {120};\n    printf(\"%d\\n\", a.hiz);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.",
+        "lineHints": {
+          "8": "Değişken doğru tanımlanmış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct ogrenci {\n    int yas;\n}\n\nint main() {\n    struct ogrenci o = {18};\n    printf(\"%d\\n\", o.yas);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.",
+        "lineHints": {
+          "8": "Değişken doğru tanımlanmış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct film {\n    int yil;\n}\n\nint main() {\n    struct film f = {2023};\n    printf(\"%d\\n\", f.yil);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.",
+        "lineHints": {
+          "8": "Değişken doğru tanımlanmış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct ev {\n    int oda;\n}\n\nint main() {\n    struct ev e = {3};\n    printf(\"%d\\n\", e.oda);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "Yapı tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir.",
+        "lineHints": {
+          "8": "Değişken doğru tanımlanmış."
+        }
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nstruct araba {\n    int hiz;\n    int yil;\n};\n\nint main() {\n    ___ araba a = {180, 2021};\n    printf(\"%d\\n\", a.___);\n    return 0;\n}",
+        "answers": [
+          [
+            "struct"
+          ],
+          [
+            "hiz"
+          ]
+        ],
+        "hints": [
+          "Yapı değişkeni tanımlarken tipi belirtmek için kullan.",
+          "180 değerini tutan alanın adını yaz."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nstruct ogrenci {\n    int no;\n    int notu;\n};\n\nint main() {\n    ___ ogrenci o = {45, 95};\n    printf(\"%d\\n\", o.___);\n    return 0;\n}",
+        "answers": [
+          [
+            "struct"
+          ],
+          [
+            "notu"
+          ]
+        ],
+        "hints": [
+          "Yeni bir yapı değişkeni bildirimi yapıyorsun.",
+          "95 değerine karşılık gelen alan adını seç."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nstruct film {\n    int sure;\n    int odul;\n};\n\nint main() {\n    ___ film f = {120, 3};\n    printf(\"%d\\n\", f.___);\n    return 0;\n}",
+        "answers": [
+          [
+            "struct"
+          ],
+          [
+            "sure"
+          ]
+        ],
+        "hints": [
+          "Yapı adından önce bu anahtar kelimeyi yazmalısın.",
+          "120 dakikayı tutan alanın adını yaz."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nstruct urun {\n    int fiyat;\n    int adet;\n};\n\nint main() {\n    ___ urun u = {500, 10};\n    printf(\"%d\\n\", u.___);\n    return 0;\n}",
+        "answers": [
+          [
+            "struct"
+          ],
+          [
+            "fiyat"
+          ]
+        ],
+        "hints": [
+          "Yapı tipini belirtmek için gereken kelimeyi unutma.",
+          "500 sayısının ait olduğu değişken adını gir."
+        ]
+      }
+    ]
+  }
+}

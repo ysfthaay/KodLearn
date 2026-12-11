@@ -1,0 +1,114 @@
+{
+  "topicId": "ch1-t3",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int leben = 3;\n    leben = 1;\n    printf(\"%d\\n\", leben);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 50;\n    geld = 20;\n    printf(\"%d\\n\", geld);\n    return 0;\n}",
+        "output": "20\n",
+        "options": [
+          "50",
+          "20",
+          "70"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stunden = 8;\n    stunden = 6;\n    printf(\"%d\\n\", stunden);\n    return 0;\n}",
+        "output": "6\n",
+        "options": [
+          "8",
+          "6",
+          "14"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int etage = 2;\n    etage = 5;\n    printf(\"%d\\n\", etage);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "2",
+          "3",
+          "5"
+        ]
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 5;\n    punkte = punkte + 3;\n    printf(\"%d\\n\", punkte);\n    return 0;\n}",
+        "output": "8\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 10;\n    geld = geld - 4;\n    printf(\"%d\\n\", geld);\n    return 0;\n}",
+        "output": "6\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int apfel = 2;\n    apfel = apfel * 4;\n    printf(\"%d\\n\", apfel);\n    return 0;\n}",
+        "output": "8\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int level = 1;\n    level = level + 5;\n    level = level + 2;\n    printf(\"%d\\n\", level);\n    return 0;\n}",
+        "output": "8\n"
+      }
+    ],
+    "6_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int limit = 50;\n    limit = 60;\n    printf(\"%d\\n\", limit);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "/* limit darf nicht geandert werden */",
+        "explanation": "`limit` ist als `const` deklariert und kann daher nicht neu zugewiesen werden. Entferne das `const` bei der Deklaration oder lasse die Zuweisung weg.",
+        "lineHints": {
+          "4": "Hier wird die Konstante korrekt initialisiert."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const float pi = 3.14;\n    pi = 3.1415;\n    printf(\"%f\\n\", pi);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "/* pi ist unveranderlich */",
+        "explanation": "Weil `pi` mit `const` erstellt wurde, ist eine neue Zuweisung in Zeile 5 verboten.",
+        "lineHints": {
+          "4": "Die Deklaration als `const float` ist völlig in Ordnung."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int minuten = 60;\n    minuten = 90;\n    printf(\"%d\\n\", minuten);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "/* minuten bleiben unverandert */",
+        "explanation": "Eine Konstante wie `minuten` lässt sich nach dem Start nicht mehr verändern.",
+        "lineHints": {
+          "4": "Hier legst du den festen Wert für `minuten` an."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int tage = 7;\n    tage = 14;\n    printf(\"%d\\n\", tage);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "/* tage ist const */",
+        "explanation": "Das Schlüsselwort `const` verbietet jede Änderung des Wertes nach der Zeile 4.",
+        "lineHints": {
+          "4": "Der Startwert von `tage` ist als Konstante gültig."
+        }
+      }
+    ]
+  }
+}

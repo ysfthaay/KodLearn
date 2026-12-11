@@ -2,7 +2,7 @@
   "topicId": "ch1-t6",
   "lang": "tr",
   "generatedBy": "gemini-2.5-flash",
-  "date": "2026-11-28",
+  "date": "2026-12-02",
   "blocks": {
     "1_1": [
       {
@@ -135,6 +135,48 @@
         ],
         "hints": [
           "`miktar` değişkeninin 5'in katı olup olmadığını kontrol etmek için hangi operatörü kullanmalısın?"
+        ]
+      }
+    ],
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 10 - 2 * 3);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "24",
+          "4",
+          "16"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 5 + 10 / 2);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "7",
+          "10",
+          "15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", (5 + 10) / 2);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "10",
+          "15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 20 - 4 + 2);\n    return 0;\n}",
+        "output": "18\n",
+        "options": [
+          "14",
+          "18",
+          "22"
         ]
       }
     ]

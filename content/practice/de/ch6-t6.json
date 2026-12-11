@@ -1,0 +1,158 @@
+{
+  "topicId": "ch6-t6",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *datei = fopen(\"test.txt\", \"w\");\n    fprintf(datei, \"hallo\\n\");\n    fclose(datei);\n    datei = fopen(\"test.txt\", \"w\");\n    fprintf(datei, \"welt\\n\");\n    fclose(datei);\n    datei = fopen(\"test.txt\", \"r\");\n    char puffer[10];\n    fgets(puffer, 10, datei);\n    printf(\"%s\", puffer);\n    fclose(datei);\n    return 0;\n}",
+        "output": "welt\n",
+        "options": [
+          "hallo",
+          "welt",
+          "hallowelt"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"notiz.txt\", \"w\");\n    fprintf(f, \"Apfel\\n\");\n    fclose(f);\n    f = fopen(\"notiz.txt\", \"w\");\n    fprintf(f, \"Birne\\n\");\n    fclose(f);\n    f = fopen(\"notiz.txt\", \"r\");\n    char text[10];\n    fgets(text, 10, f);\n    printf(\"%s\", text);\n    fclose(f);\n    return 0;\n}",
+        "output": "Birne\n",
+        "options": [
+          "Apfel",
+          "Birne",
+          "ApfelBirne"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *doc = fopen(\"zahl.txt\", \"w\");\n    fprintf(doc, \"100\\n\");\n    fclose(doc);\n    doc = fopen(\"zahl.txt\", \"w\");\n    fprintf(doc, \"200\\n\");\n    fclose(doc);\n    doc = fopen(\"zahl.txt\", \"r\");\n    char zeile[10];\n    fgets(zeile, 10, doc);\n    printf(\"%s\", zeile);\n    fclose(doc);\n    return 0;\n}",
+        "output": "200\n",
+        "options": [
+          "100",
+          "200",
+          "100200"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *fp = fopen(\"daten.txt\", \"w\");\n    fprintf(fp, \"rot\\n\");\n    fclose(fp);\n    fp = fopen(\"daten.txt\", \"w\");\n    fprintf(fp, \"blau\\n\");\n    fclose(fp);\n    fp = fopen(\"daten.txt\", \"r\");\n    char wort[10];\n    fgets(wort, 10, fp);\n    printf(\"%s\", wort);\n    fclose(fp);\n    return 0;\n}",
+        "output": "blau\n",
+        "options": [
+          "rot",
+          "blau",
+          "rotblau"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *protokoll = fopen(\"log.txt\", \"___\");\n    fprintf(protokoll, \"Start\\n\");\n    ___(protokoll);\n    printf(\"Protokolliert\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Nutze den Schreibmodus.",
+          "Schliesse die Datei am Ende wieder."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"worte.txt\", \"___\");\n    fprintf(f, \"Apfel\\n\");\n    ___(f);\n    printf(\"Erledigt\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Du willst etwas in die Datei schreiben.",
+          "Am Ende wird die Datei geschlossen."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *ausgabe = fopen(\"text.txt\", \"___\");\n    fprintf(ausgabe, \"Beispiel\\n\");\n    ___(ausgabe);\n    printf(\"Bereit\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Welcher Buchstabe steht für Schreiben?",
+          "Wie heisst die Funktion zum Schliessen?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *datei = fopen(\"zahlen.txt\", \"___\");\n    fprintf(datei, \"100\\n\");\n    ___(datei);\n    printf(\"Ok\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Du möchtest eine Datei zum Schreiben öffnen.",
+          "Schliesse den Dateizeiger wieder."
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *archiv = fopen(\"altes_archiv.txt\", \"r\");\n    char text[30];\n    fgets(text, 30, archiv);\n    printf(\"%s\", text);\n    fclose(archiv);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (archiv != NULL) {\n    printf(\"%s\", text);\n}",
+        "explanation": "Wenn die Datei altes_archiv.txt nicht existiert, ist archiv gleich NULL. Das Lesen mit fgets schlaegt dann fehl. Prüfe das Zeigerobjekt vorher auf NULL.",
+        "lineHints": {
+          "4": "fopen öffnet die Datei zum Lesen. Das ist hier korrekt aufgerufen."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *protokoll = fopen(\"fehler.log\", \"r\");\n    char zeile[50];\n    fgets(zeile, 50, protokoll);\n    printf(\"%s\", zeile);\n    fclose(protokoll);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (protokoll != NULL) {\n    printf(\"%s\", zeile);\n}",
+        "explanation": "Das Programm liest direkt aus protokoll, obwohl die Datei fehlen könnte. Wenn fopen NULL liefert, führt dies zu einem Fehler.",
+        "lineHints": {
+          "5": "Das Array zeile ist groß genug, um die Daten aufzunehmen."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *daten = fopen(\"werte.txt\", \"r\");\n    char puffer[40];\n    fgets(puffer, 40, daten);\n    printf(\"Wert: %s\", puffer);\n    fclose(daten);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (daten != NULL) {\n    printf(\"Wert: %s\", puffer);\n}",
+        "explanation": "Ohne zu prüfen, ob daten gültig ist, wird zugegriffen. Wenn die Datei werte.txt fehlt, stürzt das Programm ab.",
+        "lineHints": {
+          "8": "Das Schließen der Datei ist nach erfolgreicher Öffnung richtig."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *datei = fopen(\"rezept.txt\", \"r\");\n    char zeile[100];\n    fgets(zeile, 100, datei);\n    printf(\"%s\", zeile);\n    fclose(datei);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (datei != NULL) {\n    printf(\"%s\", zeile);\n}",
+        "explanation": "Wenn rezept.txt nicht existiert, ist datei NULL. fgets darf nicht mit einem ungültigen Zeiger arbeiten.",
+        "lineHints": {
+          "4": "Die Variable datei erhält das Ergebnis von fopen."
+        }
+      }
+    ]
+  }
+}

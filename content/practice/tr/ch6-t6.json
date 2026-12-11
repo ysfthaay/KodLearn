@@ -1,0 +1,158 @@
+{
+  "topicId": "ch6-t6",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *kayit = fopen(\"veri.txt\", \"w\");\n    fprintf(kayit, \"ilk\\n\");\n    fclose(kayit);\n    kayit = fopen(\"veri.txt\", \"w\");\n    fprintf(kayit, \"son\\n\");\n    fclose(kayit);\n    kayit = fopen(\"veri.txt\", \"r\");\n    char buffer[10];\n    fgets(buffer, 10, kayit);\n    printf(\"%s\", buffer);\n    fclose(kayit);\n    return 0;\n}",
+        "output": "son\n",
+        "options": [
+          "ilk",
+          "son",
+          "ilk\nson"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"not.txt\", \"w\");\n    fprintf(f, \"bes\\n\");\n    fclose(f);\n    f = fopen(\"not.txt\", \"w\");\n    fprintf(f, \"on\\n\");\n    fclose(f);\n    f = fopen(\"not.txt\", \"r\");\n    char buf[10];\n    fgets(buf, 10, f);\n    printf(\"%s\", buf);\n    fclose(f);\n    return 0;\n}",
+        "output": "on\n",
+        "options": [
+          "bes",
+          "on",
+          "bes\non"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *dosya = fopen(\"sayi.txt\", \"w\");\n    fprintf(dosya, \"birinci\\n\");\n    fclose(dosya);\n    dosya = fopen(\"sayi.txt\", \"w\");\n    fprintf(dosya, \"ikinci\\n\");\n    fclose(dosya);\n    dosya = fopen(\"sayi.txt\", \"r\");\n    char yazi[10];\n    fgets(yazi, 10, dosya);\n    printf(\"%s\", yazi);\n    fclose(dosya);\n    return 0;\n}",
+        "output": "ikinci\n",
+        "options": [
+          "birinci",
+          "ikinci",
+          "birinci\nikinci"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *dosya = fopen(\"bilgi.txt\", \"w\");\n    fprintf(dosya, \"kedi\\n\");\n    fclose(dosya);\n    dosya = fopen(\"bilgi.txt\", \"w\");\n    fprintf(dosya, \"kopek\\n\");\n    fclose(dosya);\n    dosya = fopen(\"bilgi.txt\", \"r\");\n    char oku[10];\n    fgets(oku, 10, dosya);\n    printf(\"%s\", oku);\n    fclose(dosya);\n    return 0;\n}",
+        "output": "kopek\n",
+        "options": [
+          "kedi",
+          "kopek",
+          "kedi\nkopek"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *belge = fopen(\"notlar.txt\", \"___\");\n    fprintf(belge, \"Sinav\\n\");\n    ___(belge);\n    printf(\"Tamam\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Dosyaya yazma modu kullanmalısın.",
+          "Açtığın dosyayı kapat."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"veri.txt\", \"___\");\n    fprintf(f, \"%d\\n\", 100);\n    ___(f);\n    printf(\"Kayit\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Yazma modunu seç.",
+          "Dosyayı kapatmayı unutma."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *dosya = fopen(\"puan.txt\", \"___\");\n    fprintf(dosya, \"Skor\\n\");\n    ___(dosya);\n    printf(\"Kaydedildi\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Yazma yetkisi ile aç.",
+          "Dosyayı işin bitince kapat."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"isimler.txt\", \"___\");\n    fprintf(f, \"Ahmet\\n\");\n    ___(f);\n    printf(\"Tamamlandi\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Dosyaya yeni içerik yazmak için aç.",
+          "Açtığın dosyayı kapat."
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *veri = fopen(\"liste.dat\", \"r\");\n    char kelime[30];\n    fgets(kelime, 30, veri);\n    printf(\"%s\", kelime);\n    fclose(veri);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    if (veri != NULL) { fgets(kelime, 30, veri); }",
+        "explanation": "Dosya acilamazsa `veri` `NULL` degeri alir. Guvenli okuma icin once kontrol etmelisin.",
+        "lineHints": {
+          "8": "Dosya basariyla acilsaydi bu kapanis sorunsuz olurdu."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"bilgi.txt\", \"r\");\n    char buffer[100];\n    fgets(buffer, 100, f);\n    printf(\"%s\", buffer);\n    fclose(f);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    if (f == NULL) { return 0; }",
+        "explanation": "`bilgi.txt` yoksa `f` `NULL` olur. `fgets` fonksiyonu `NULL` isaretciyle calisamaz.",
+        "lineHints": {
+          "7": "Veri okunsaydi ekrana yazdirilirdi."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *dosya = fopen(\"kayit.txt\", \"r\");\n    char metin[40];\n    fgets(metin, 40, dosya);\n    printf(\"%s\", metin);\n    fclose(dosya);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    if (dosya == NULL) { printf(\"Hata\"); return 0; }",
+        "explanation": "Dosya acilma basarisizligina karsi `dosya` `NULL` mi diye bakman gerekir.",
+        "lineHints": {
+          "5": "Karakter dizisi boyutu `fgets` icin uygundur."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *oku = fopen(\"veri.txt\", \"r\");\n    char satir[25];\n    fgets(satir, 25, oku);\n    printf(\"%s\", satir);\n    fclose(oku);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    if (oku == NULL) { return 1; }",
+        "explanation": "`oku` isaretcisi `NULL` olabilir, bu durumda `fgets` cagrisi guvenli degildir.",
+        "lineHints": {
+          "4": "`fopen` fonksiyonu dosya yoksa `NULL` dondurur."
+        }
+      }
+    ]
+  }
+}

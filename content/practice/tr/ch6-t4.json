@@ -1,0 +1,92 @@
+{
+  "topicId": "ch6-t4",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion veri {\n    int tam;\n    double ondalik;\n};\n\nint main() {\n    union veri v;\n    v.tam = 10;\n    v.ondalik = 4.5;\n    printf(\"%.1f\\n\", v.ondalik);\n    return 0;\n}",
+        "output": "4.5\n",
+        "options": [
+          "10",
+          "4.5",
+          "14.5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion depo {\n    int sayi;\n    float oran;\n};\n\nint main() {\n    union depo d;\n    d.oran = 1.2;\n    d.sayi = 42;\n    printf(\"%d\\n\", d.sayi);\n    return 0;\n}",
+        "output": "42\n",
+        "options": [
+          "1.2",
+          "42",
+          "43.2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion sepet {\n    int adet;\n    double fiyat;\n};\n\nint main() {\n    union sepet s;\n    s.adet = 5;\n    s.fiyat = 9.9;\n    printf(\"%.1f\\n\", s.fiyat);\n    return 0;\n}",
+        "output": "9.9\n",
+        "options": [
+          "5",
+          "9.9",
+          "14.9"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion alan {\n    int kod;\n    double deger;\n};\n\nint main() {\n    union alan a;\n    a.deger = 7.7;\n    a.kod = 100;\n    printf(\"%d\\n\", a.kod);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "7.7",
+          "100",
+          "107.7"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion veri {\n    int tam;\n    float kesir;\n};\n\nint main() {\n    union veri v;\n    v.kesir = 3.14f;\n    printf(\"%d\\n\", v.tam);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "printf(\"%.2f\\n\", v.kesir);",
+        "explanation": "En son `kesir` alanına atama yaptın; `tam` alanını okumak anlamsız bir sayı üretir. `printf(\"%.2f\\n\", v.kesir);` kullanmalısın.",
+        "lineHints": {
+          "10": "`kesir` alanına değer atamak tamamen geçerlidir."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion olcu {\n    char harf;\n    int sayi;\n};\n\nint main() {\n    union olcu o;\n    o.sayi = 65;\n    printf(\"%c\\n\", o.harf);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "printf(\"%d\\n\", o.sayi);",
+        "explanation": "`sayi` alanına 65 atadın ama `harf` olarak yazdırmak yanlış alan okumasına yol açar. `printf(\"%d\\n\", o.sayi);` yazmalısın.",
+        "lineHints": {
+          "10": "`sayi` değişkenine sayısal değer yüklemek doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion saklama {\n    double oran;\n    long uzun;\n};\n\nint main() {\n    union saklama s;\n    s.uzun = 100;\n    printf(\"%lf\\n\", s.oran);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "printf(\"%ld\\n\", s.uzun);",
+        "explanation": "`uzun` alanına değer verdin ancak `oran` alanını okudun. Doğru alanı okumak için `printf(\"%ld\\n\", s.uzun);` yapmalısın.",
+        "lineHints": {
+          "10": "`uzun` alanına tam sayı atamakta bir sorun yok."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion deger {\n    int kutu;\n    double agirlik;\n};\n\nint main() {\n    union deger d;\n    d.agirlik = 4.5;\n    printf(\"%d\\n\", d.kutu);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "printf(\"%.1f\\n\", d.agirlik);",
+        "explanation": "`agirlik` alanına sayı kaydettin fakat `kutu` alanını ekrana bastırmaya çalışıyorsun. `printf(\"%.1f\\n\", d.agirlik);` olmalı.",
+        "lineHints": {
+          "10": "`agirlik` alanına ondalıklı sayı atamak doğrudur."
+        }
+      }
+    ]
+  }
+}

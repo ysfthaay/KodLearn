@@ -1,0 +1,151 @@
+{
+  "topicId": "ch1-t1",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello \");\n    printf(\"world\\n\");\n    return 0;\n}",
+        "output": "Hello world\n",
+        "options": [
+          "Hello\nworld",
+          "Hello world",
+          "Helloworld"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Good \");\n    printf(\"morning\\n\");\n    return 0;\n}",
+        "output": "Good morning\n",
+        "options": [
+          "Good\nmorning",
+          "Good morning",
+          "Goodmorning"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Learn \");\n    printf(\"coding\\n\");\n    return 0;\n}",
+        "output": "Learn coding\n",
+        "options": [
+          "Learn\ncoder",
+          "Learn coding",
+          "Learncoding"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Have \");\n    printf(\"fun\\n\");\n    return 0;\n}",
+        "output": "Have fun\n",
+        "options": [
+          "Have\nfun",
+          "Have fun",
+          "Havefun"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    ___(\"Good morning!\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "printf"
+          ]
+        ],
+        "hints": [
+          "You need the function that prints text to the screen."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Score: ___\\n\", 10);\n    return 0;\n}",
+        "answers": [
+          [
+            "%d",
+            "%i"
+          ]
+        ],
+        "hints": [
+          "Use the format specifier for a whole number."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <___>\n\nint main() {\n    printf(\"Welcome!\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "stdio.h"
+          ]
+        ],
+        "hints": [
+          "This is the header file needed for input and output functions like printf."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Price: ___\\n\", 9.99);\n    return 0;\n}",
+        "answers": [
+          [
+            "%f"
+          ]
+        ],
+        "hints": [
+          "Use the format specifier for a decimal number."
+        ]
+      }
+    ],
+    "7_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Welcome!\\n\")\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    printf(\"Welcome!\\n\");",
+        "explanation": "Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.",
+        "lineHints": {
+          "1": "This line is fine: `stdio.h` is included.",
+          "3": "`main` is written correctly, and the curly brace is opened.",
+          "5": "`return 0;` is fine; it ends with `;`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Good morning\\n\")\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    printf(\"Good morning\\n\");",
+        "explanation": "Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.",
+        "lineHints": {
+          "1": "This line is fine: `stdio.h` is included.",
+          "3": "`main` is written correctly, and the curly brace is opened.",
+          "5": "`return 0;` is fine; it ends with `;`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Total score: 100\\n\")\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    printf(\"Total score: 100\\n\");",
+        "explanation": "Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.",
+        "lineHints": {
+          "1": "This line is fine: `stdio.h` is included.",
+          "3": "`main` is written correctly, and the curly brace is opened.",
+          "5": "`return 0;` is fine; it ends with `;`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Ready to go\\n\")\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    printf(\"Ready to go\\n\");",
+        "explanation": "Line 4 is missing a `;` at the end. In C every statement ends with a semicolon.",
+        "lineHints": {
+          "1": "This line is fine: `stdio.h` is included.",
+          "3": "`main` is written correctly, and the curly brace is opened.",
+          "5": "`return 0;` is fine; it ends with `;`."
+        }
+      }
+    ]
+  }
+}

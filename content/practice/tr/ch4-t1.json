@@ -1,0 +1,158 @@
+{
+  "topicId": "ch4-t1",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[4] = {10, 20, 30, 40};\n    printf(\"%d\\n\", sayilar[1]);\n    return 0;\n}",
+        "output": "20\n",
+        "options": [
+          "10",
+          "20",
+          "30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int notlar[3] = {70, 85, 90};\n    printf(\"%d\\n\", notlar[2]);\n    return 0;\n}",
+        "output": "90\n",
+        "options": [
+          "70",
+          "85",
+          "90"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yaslar[5] = {12, 15, 18, 21, 24};\n    printf(\"%d\\n\", yaslar[0]);\n    return 0;\n}",
+        "output": "12\n",
+        "options": [
+          "12",
+          "15",
+          "18"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puanlar[4] = {3, 6, 9, 12};\n    printf(\"%d\\n\", puanlar[3]);\n    return 0;\n}",
+        "output": "12\n",
+        "options": [
+          "9",
+          "12",
+          "6"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int notlar[4] = {80, 85, 90, 95};\n    for (int i = 0; i <= 4; i++) {\n        printf(\"%d\\n\", notlar[i]);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "for (int i = 0; i < 4; i++) {",
+        "explanation": "Dizinin eleman sayisi 4, indisler ise 0'dan 3'e kadardir. `i <= 4` yazarsan dizi sinirlarini asarsin. `i < 4` olmalidir.",
+        "lineHints": {
+          "4": "4 elemanli dizi dogru tanimlanmis."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yaslar[3] = {10, 20, 30};\n    int i = 0;\n    while (i <= 3) {\n        printf(\"%d\\n\", yaslar[i]);\n        i++;\n    }\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "while (i < 3) {",
+        "explanation": "3 elemanli bir dizi icin indisler 0, 1 ve 2'dir. `i <= 3` kosulu dorduncu elemana erismeye calisir. `i < 3` olmalidir.",
+        "lineHints": {
+          "4": "Yaslar dizisi 3 elemanla baslatilmis."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[6] = {2, 4, 6, 8, 10, 12};\n    for (int i = 0; i <= 6; i++) {\n        printf(\"%d\\n\", sayilar[i]);\n    }\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "for (int i = 0; i < 6; i++) {",
+        "explanation": "Dizinin boyutu 6'dir ve son indis 5'tir. `i <= 6` ifadesi fazladan bellek alanini okur. `i < 6` kullanmalisin.",
+        "lineHints": {
+          "4": "Dizi 6 eleman icerecek sekilde tanimli."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int adimlar[5] = {1, 2, 3, 4, 5};\n    int i = 0;\n    while (i <= 5) {\n        printf(\"%d\\n\", adimlar[i]);\n        i++;\n    }\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "while (i < 5) {",
+        "explanation": "5 elemanli dizide son indis 4'tür. `i <= 5` kontrolu hataya yol acar. `i < 5` olmalidir.",
+        "lineHints": {
+          "4": "Adimlar dizisi 5 elemanlidir."
+        }
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int notlar[4] = {80, 90, 70, 60};\n    int toplam = 0;\n    for (int i = 0; i < ___; i++) {\n        toplam += notlar[___];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "4"
+          ],
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Notlar dizisinde kac eleman var?",
+          "Dizideki elemanlari sirayla dolasmak icin dongu degiskenini kullanmalisin."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yaslar[3] = {10, 20, 30};\n    int toplam = 0;\n    for (int i = 0; i < ___; i++) {\n        toplam += yaslar[___];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "3"
+          ],
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Yaslar dizisinin boyutu kactir?",
+          "Hangi indisli elemani toplama eklemen gerekiyor?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puanlar[5] = {5, 5, 5, 5, 5};\n    int toplam = 0;\n    for (int i = 0; i < ___; i++) {\n        toplam += puanlar[___];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "5"
+          ],
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Dongunun dizinin tum elemanlarini dolismesi icin sinir ne olmali?",
+          "Indis olarak dongu degiskenini yazmalisin."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int adimlar[4] = {100, 250, 400, 150};\n    int toplam = 0;\n    for (int i = 0; i < ___; i++) {\n        toplam += adimlar[___];\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "4"
+          ],
+          [
+            "i"
+          ]
+        ],
+        "hints": [
+          "Adimlar dizisinde toplam kac eleman var?",
+          "Her adimda siradaki elemana ulasmak icin hangi degiskeni indis olarak vermelisin?"
+        ]
+      }
+    ]
+  }
+}

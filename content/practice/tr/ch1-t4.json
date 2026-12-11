@@ -1,0 +1,106 @@
+{
+  "topicId": "ch1-t4",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-30",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 10 / 3);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.33",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int toplam_sayfa = 20;\n    int okunacak_gunde = 6;\n    printf(\"%d\\n\", toplam_sayfa / okunacak_gunde);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.33",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kalem_sayisi = 13;\n    int kutu_kapasitesi = 4;\n    printf(\"%d\\n\", kalem_sayisi / kutu_kapasitesi);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.25",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int toplam_metre = 50;\n    int parca_uzunlugu = 7;\n    printf(\"%d\\n\", toplam_metre / parca_uzunlugu);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "7.14",
+          "8"
+        ]
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    double toplamFiyat = 25.0;\n    int kisiSayisi = 3;\n    printf(\"%.1f\\n\", toplamFiyat / kisiSayisi);\n    return 0;\n}",
+        "output": "8.3\n",
+        "options": [
+          "8",
+          "8.3",
+          "8.33"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    float mesafeKm = 17.0;\n    int bolumSayisi = 5;\n    printf(\"%.1f\\n\", mesafeKm / bolumSayisi);\n    return 0;\n}",
+        "output": "3.4\n",
+        "options": [
+          "3",
+          "3.4",
+          "3.5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    double kutleKg = 30.0;\n    int parcaAdedi = 7;\n    printf(\"%.1f\\n\", kutleKg / parcaAdedi);\n    return 0;\n}",
+        "output": "4.3\n",
+        "options": [
+          "4",
+          "4.2",
+          "4.3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    float sureDakika = 22.0;\n    int kisiAdet = 4;\n    printf(\"%.1f\\n\", sureDakika / kisiAdet);\n    return 0;\n}",
+        "output": "5.5\n",
+        "options": [
+          "5",
+          "5.0",
+          "5.5"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float sicaklik = 24.8;\n    printf(\"Hava sicakligi %.1___ derece.\\n\", sicaklik);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ]
+        ],
+        "hints": [
+          "Ondalıklı sayılar (`float`) için kullanılan harf genellikle `float` kelimesinin ilk harfidir."
+        ]
+      }
+    ]
+  }
+}

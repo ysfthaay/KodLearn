@@ -81,10 +81,10 @@ export function writePractice(practice, lessons) {
       out.push('---', '', `## ${topic} · card ${Number(c) + 1} · ${card.title} (block ${Number(b) + 1}, ${vs[0].type})`, '');
       vs.forEach((v, i) => {
         out.push(`### ${i + 1}`, '', code(v.code), '');
-        if (v.type === 'predict') out.push(`Output: \`${JSON.stringify(v.output)}\` · Options: ${v.options.map((o) => `\`${JSON.stringify(o)}\``).join(', ')}`, '');
+        if (v.type === 'predict') out.push(`Output: \`${JSON.stringify(v.output)}\`` + (v.options ? ` · Options: ${v.options.map((o) => `\`${JSON.stringify(o)}\``).join(', ')}` : ' (typed)'), '');
         if (v.type === 'fillGap') out.push(`Answers: ${v.answers.map((a) => a.map((x) => `\`${x}\``).join(' / ')).join(' · ')}`, '', ...v.hints.map((h) => `- Hint: ${h}`), '');
         if (v.type === 'spotBug') {
-          out.push(`Bug on line ${v.bugLine}; fix: \`${v.fix}\``, '', `Explanation: ${v.explanation}`, '');
+          out.push(`Bug on line ${v.bugLine}; fix${v.fixLine ? ` (line ${v.fixLine})` : ''}: \`${v.fix.replaceAll('\n', ' ↵ ')}\``, '', `Explanation: ${v.explanation}`, '');
           for (const [n, h] of Object.entries(v.lineHints || {})) out.push(`- Line ${n}: ${h}`);
           out.push('');
         }

@@ -1,0 +1,158 @@
+{
+  "topicId": "ch5-t1",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *ptr = &x;\n    *ptr = *ptr * 2;\n    printf(\"%d %d\\n\", x, *ptr);\n    return 0;\n}",
+        "output": "10 10\n",
+        "options": [
+          "5 10",
+          "10 10",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 10;\n    int *p = &score;\n    *p = *p - 3;\n    printf(\"%d %d\\n\", score, *p);\n    return 0;\n}",
+        "output": "7 7\n",
+        "options": [
+          "10 7",
+          "10 10",
+          "7 7"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    int *pAge = &age;\n    *pAge = *pAge + 5;\n    printf(\"%d %d\\n\", age, *pAge);\n    return 0;\n}",
+        "output": "25 25\n",
+        "options": [
+          "20 25",
+          "25 25",
+          "20 20"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int items = 8;\n    int *ptr = &items;\n    *ptr = *ptr + 2;\n    printf(\"%d %d\\n\", items, *ptr);\n    return 0;\n}",
+        "output": "10 10\n",
+        "options": [
+          "8 10",
+          "10 10",
+          "8 8"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 25;\n    int *ptr = ___age;\n    printf(\"%d\\n\", ___ptr);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Store the address of `age` in `ptr`.",
+          "Access the value stored at the address `ptr` points to."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 42;\n    int *s = ___score;\n    printf(\"%d\\n\", ___s);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Get the memory address of `score`.",
+          "Dereference `s` to print the value."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int price = 99;\n    int *pRef = ___price;\n    printf(\"%d\\n\", ___pRef);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Point to `price` using its address.",
+          "Print the value that `pRef` points to."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int count = 7;\n    int *c = ___count;\n    printf(\"%d\\n\", ___c);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Use the address operator to link `c` to `count`.",
+          "Use the dereference operator to get the number."
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int *ptr = NULL;\n    int val = *ptr;\n    printf(\"%d\\n\", val);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int val = 0;",
+        "explanation": "`ptr` is `NULL`, so reading from it with `*ptr` is invalid and crashes the program. You must assign it a valid address before dereferencing.",
+        "lineHints": {
+          "4": "Setting a pointer to `NULL` initially is a good habit."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    double *score = NULL;\n    *score = 99.5;\n    printf(\"Score saved\\n\");\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "printf(\"Score saved\\n\");",
+        "explanation": "`score` points to `NULL`, so trying to write `99.5` into it causes a crash. Point it to a real `double` variable first.",
+        "lineHints": {
+          "4": "`score` is initialized to `NULL` safely."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int *number = NULL;\n    *number = 42;\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "int n = 42;\n    int *number = &n;",
+        "explanation": "`number` is `NULL`, meaning it does not point to any memory box. Writing `42` to `*number` crashes the program.",
+        "lineHints": {
+          "5": "Writing to `*number` fails because `number` is still `NULL`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char *letter = NULL;\n    *letter = 'A';\n    printf(\"Done\\n\");\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "char ch = 'A';\n    char *letter = &ch;",
+        "explanation": "`letter` holds `NULL`. Trying to store `'A'` at that location causes a crash since `NULL` has no memory box allocated.",
+        "lineHints": {
+          "5": "This line is fine, but it never gets reached because the crash happens above."
+        }
+      }
+    ]
+  }
+}

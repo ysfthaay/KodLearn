@@ -1,0 +1,100 @@
+{
+  "topicId": "ch2-t4",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 4; i++) {\n        if (i == 3) {\n            continue;\n        }\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "124\n",
+        "options": [
+          "124",
+          "1234",
+          "12"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int n = 0; n < 5; n++) {\n        if (n == 1) {\n            continue;\n        }\n        printf(\"%d\", n);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "0234\n",
+        "options": [
+          "0234",
+          "01234",
+          "01"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int x = 1; x <= 6; x++) {\n        if (x % 2 == 0) {\n            continue;\n        }\n        printf(\"%d\", x);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "135\n",
+        "options": [
+          "135",
+          "123456",
+          "246"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int day = 1; day <= 4; day++) {\n        if (day == 2) {\n            continue;\n        }\n        printf(\"%d\", day);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "134\n",
+        "options": [
+          "134",
+          "1234",
+          "12"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 10; i <= 30; i++) {\n        if (i % 6 == 0) {\n            printf(\"%d\\n\", i);\n            ___;\n        }\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "Stop the loop right after printing the first multiple of 6."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int n = 20;\n    while (n <= 50) {\n        if (n % 8 == 0) {\n            printf(\"%d\\n\", n);\n            ___;\n        }\n        n++;\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "You only want the very first multiple of 8, then exit the loop."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int num = 15; num <= 40; num++) {\n        if (num % 9 == 0) {\n            printf(\"%d\\n\", num);\n            ___;\n        }\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "Use the command that terminates the loop immediately."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int count = 30;\n    while (count <= 60) {\n        if (count % 11 == 0) {\n            printf(\"%d\\n\", count);\n            ___;\n        }\n        count++;\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "We only need to print the first match and then stop looping."
+        ]
+      }
+    ]
+  }
+}

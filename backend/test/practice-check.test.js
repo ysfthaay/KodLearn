@@ -28,7 +28,7 @@ test('a prediction whose options repeat or don\'t include the answer is dropped 
 
 test('a fill-the-gap whose every answer compiles is kept; a wrong answer is caught', async () => {
   const code = '#include <stdio.h>\n\nint main() {\n    for (int i = 0; i < 3; ___) {\n        ___("%d\\n", i);\n    }\n    return 0;\n}';
-  const ok = { type: 'fillGap', code, answers: [['i++', 'i += 1'], ['printf']], hints: ['Count up.', 'The print function.'] };
+  const ok = { type: 'fillGap', code, answers: [['i++', 'i += 1'], ['printf']], hints: ['Count up.', 'It writes to the screen.'] };
   assert.deepEqual(await checkVariation(ok, runCode), []);
   const bad = { ...ok, answers: [['i++'], ['printf', 'print']] };
   assert.match((await checkVariation(bad, runCode))[0], /answer "print" for gap 2 doesn't work/);
@@ -81,11 +81,71 @@ test('the request names the card, the type, the language and the rules', () => {
 test('the answer shape: every field required; line hints become a map', () => {
   const T = { STRING: 'string', INTEGER: 'integer', ARRAY: 'array', OBJECT: 'object' };
   const schema = practiceSchema('spotBug', T);
-  assert.deepEqual(schema.items.required, ['code', 'bugLine', 'fix', 'explanation', 'lineHints']);
+  assert.deepEqual(schema.items.required, ['code', 'bugLine', 'fixLine', 'fix', 'explanation', 'lineHints']);
   assert.deepEqual(
-    toBlock('spotBug', { code: 'x', bugLine: 2, fix: 'y', explanation: 'z', lineHints: [{ line: 1, hint: 'fine' }] }),
+    toBlock('spotBug', { code: 'x', bugLine: 2, fixLine: 2, fix: 'y', explanation: 'z', lineHints: [{ line: 1, hint: 'fine' }] }),
     { type: 'spotBug', code: 'x', bugLine: 2, fix: 'y', explanation: 'z', lineHints: { 1: 'fine' } },
+    'fixLine only when the fix belongs on another line',
   );
+  assert.equal(toBlock('spotBug', { code: 'x', bugLine: 5, fixLine: 4, fix: 'int y = 1;', explanation: 'z', lineHints: [] }).fixLine, 4);
+  assert.deepEqual(practiceSchema('predict', T, { typedAnswer: true }).items.required, ['code', 'output']);
+});
+
+test('the request follows the lesson\'s exercise: a typed prediction, a fill-the-gap that reads input', () => {
+  const card = { title: 'Değişkenler', blocks: [] };
+  const typedPrompt = practicePrompt(card, { type: 'predict', code: 'int main() {}', output: '10\n' }, 'tr', 4);
+  assert.doesNotMatch(typedPrompt, /"options"/);
+  const reads = { type: 'fillGap', code: 'int main() { float b; scanf("%___", ___b); }', answers: [['f'], ['&']], hints: ['a', 'b'] };
+  assert.match(practicePrompt(card, reads, 'tr', 4), /may read input with scanf/);
+  assert.doesNotMatch(practicePrompt(card, reads, 'tr', 4), /No keyboard input/);
+});
+
+test('a typed prediction needs no options', async () => {
+  const b = { type: 'predict', code: prog('    int s = 3;\n    s = s * 2;\n    printf("%d\\n", s);'), output: '6\n' };
+  assert.deepEqual(await checkVariation(b, runCode), []);
+});
+
+test('spot the bug: a fix on another line, or a fix that adds a line', async () => {
+  const constant = {
+    type: 'spotBug',
+    code: prog('    const int hiz = 120;\n    hiz = 140;\n    printf("%d\\n", hiz);'),
+    bugLine: 5,
+    fixLine: 4,
+    fix: 'int hiz = 120;',
+    explanation: '`const` can\'t change.',
+  };
+  assert.deepEqual(await checkVariation(constant, runCode), []);
+  const loop = {
+    type: 'spotBug',
+    code: prog('    char k[] = "ev";\n    char *p = k;\n    while (*p != \'\\0\') {\n        printf("%c", *p);\n    }\n    printf("\\n");'),
+    bugLine: 7,
+    fix: 'printf("%c", *p);\np++;',
+    explanation: '`p` never moves on.',
+  };
+  assert.match(require('../src/services/practiceCheck').fixedProgram(loop), /        printf\("%c", \*p\);\n        p\+\+;\n    \}/);
+  assert.deepEqual(await checkVariation(loop, runCode), []);
+  assert.deepEqual(await checkVariation({ ...constant, fixLine: 40 }, runCode), ['fixLine out of range']);
+});
+
+test('a spot-the-bug may read input like its lesson (a missing & in scanf)', async () => {
+  const b = {
+    type: 'spotBug',
+    code: '#include <stdio.h>\n\nint main() {\n    int n = 0;\n    scanf("%d", n);\n    printf("%d\\n", n * 2);\n    return 0;\n}',
+    bugLine: 5,
+    fix: 'scanf("%d", &n);',
+    explanation: '`scanf` needs the address: `&n`.',
+  };
+  assert.deepEqual(await checkVariation(b, runCode), []);
+});
+
+test('a fill-the-gap may read input like its lesson; it is checked with input typed in', async () => {
+  const b = {
+    type: 'fillGap',
+    code: '#include <stdio.h>\n\nint main() {\n    float boy = 0;\n    scanf("%___", ___boy);\n    printf("%.2f\\n", boy);\n    return 0;\n}',
+    answers: [['f'], ['&']],
+    hints: ['The letter you print it with.', 'Where the variable lives.'],
+  };
+  assert.deepEqual(await checkVariation(b, runCode), []);
 });
 
 const { fixedLine } = require('../src/services/practiceCheck');
@@ -94,4 +154,44 @@ test('a fix keeps the braces of the line it replaces', () => {
   assert.equal(fixedLine('    if (x = 0) {', 'if (x == 0)'), '    if (x == 0) {');
   assert.equal(fixedLine('    } else if (x = 1) {', 'else if (x == 1)'), '    } else if (x == 1) {');
   assert.equal(fixedLine('    printf("%d", x)', 'printf("%d", x);'), '    printf("%d", x);');
+});
+
+const { classifyGeminiError } = require('../src/services/practicePrompt');
+
+test('Gemini errors: a dropped connection is "offline" (retried, then the run stops)', () => {
+  assert.deepEqual(classifyGeminiError('[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: fetch failed'), { kind: 'offline' });
+  assert.deepEqual(classifyGeminiError('read ECONNRESET'), { kind: 'offline' });
+  assert.deepEqual(classifyGeminiError('Invalid JSON payload'), { kind: 'other' });
+});
+
+test('Gemini errors: a short 429 and "busy" are waited out; a 429 for hours is the daily quota', () => {
+  const perMinute = '[429 Too Many Requests] You exceeded your current quota. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10 [{"quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}] Please retry in 41.2s.';
+  assert.deepEqual(classifyGeminiError(perMinute), { kind: 'wait', waitMs: 43200 });
+  assert.deepEqual(classifyGeminiError('[429] quota {"retryDelay":"30s"}'), { kind: 'wait', waitMs: 32000 });
+  assert.deepEqual(classifyGeminiError('[429] quota exceeded'), { kind: 'wait', waitMs: 60000 });
+  // The text names the per-day quota even for the per-minute limit; the
+  // generator decides "daily" only after several 429s in a row.
+  const namesDaily = '[429 Too Many Requests] Quota exceeded [{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}] Please retry in 20s.';
+  assert.deepEqual(classifyGeminiError(namesDaily), { kind: 'wait', waitMs: 22000 });
+  assert.deepEqual(classifyGeminiError('[429 Too Many Requests] You exceeded your current quota. Please retry in 60952.4s.'), { kind: 'daily' });
+  assert.deepEqual(classifyGeminiError('[503 Service Unavailable] This model is currently experiencing high demand.'), { kind: 'busy' });
+  assert.deepEqual(classifyGeminiError('API key not valid'), { kind: 'other' });
+});
+
+const { givesAway, equivalents, widenAnswers } = require('../src/services/practiceCheck');
+
+test('a hint that says the answer is dropped; a clue is fine', async () => {
+  const b = { type: 'fillGap', code: prog('    ___ x = 1.5;\n    printf("%.1f\\n", x);'), answers: [['float']], hints: ['Ondalıklı sayı için `float` kullan.'] };
+  assert.deepEqual(await checkVariation(b, async () => ({ status: 'SUCCESS', output: '1.5\n' })), ['a hint gives the answer away']);
+  assert.equal(givesAway('Ondalıklı bir sayı tutan tür.', 'float'), false);
+  assert.equal(givesAway('Sayacı bir artır: i++ gibi.', 'i++'), true);
+  assert.equal(givesAway('Bir tamsayı (integer) tutar.', 'int'), false, 'whole words only');
+});
+
+test('equivalent answers the compiler confirms are accepted too', async () => {
+  assert.deepEqual(equivalents('i++'), ['i++', '++i', 'i += 1', 'i = i + 1']);
+  assert.deepEqual(equivalents('float'), ['double']);
+  const code = '#include <stdio.h>\n\nint main() {\n    ___ x = 2.5;\n    for (int i = 0; i < 2; ___) {\n        printf("%.1f\\n", x * i);\n    }\n    return 0;\n}';
+  const b = await widenAnswers({ type: 'fillGap', code, answers: [['float'], ['i++']], hints: ['Ondalıklı tür.', 'Sayaç bir artar.'] }, runCode);
+  assert.deepEqual(b.answers, [['float', 'double'], ['i++', '++i', 'i += 1', 'i = i + 1']]);
 });

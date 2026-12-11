@@ -1,0 +1,206 @@
+{
+  "topicId": "ch1-t6",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "1_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 10 % 3);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "3",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int rest = 20 % 6;\n    printf(\"%d\\n\", rest);\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "3",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int apfel = 15;\n    int rest = apfel % 4;\n    printf(\"%d\\n\", rest);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "0",
+          "3.75"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stücke = 8;\n    printf(\"%d\\n\", stücke % 2);\n    return 0;\n}",
+        "output": "0\n",
+        "options": [
+          "0",
+          "4",
+          "1"
+        ]
+      }
+    ],
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 10 - 2 * 3);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "24",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", (10 - 2) * 3);\n    return 0;\n}",
+        "output": "24\n",
+        "options": [
+          "4",
+          "24",
+          "30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 5 + 10 / 2);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "7",
+          "10",
+          "75"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", (5 + 10) / 2);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "10",
+          "12"
+        ]
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 2 == 2);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "0",
+          "2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 4 < 1);\n    return 0;\n}",
+        "output": "0\n",
+        "options": [
+          "0",
+          "1",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 3 != 3);\n    return 0;\n}",
+        "output": "0\n",
+        "options": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 7 >= 7);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "0",
+          "7"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int aepfel = 4;\n    aepfel += 2;\n    aepfel++;\n    printf(\"%d\\n\", aepfel);\n    return 0;\n}",
+        "output": "7\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 10;\n    punkte += 5;\n    punkte++;\n    printf(\"%d\\n\", punkte);\n    return 0;\n}",
+        "output": "16\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int muenzen = 2;\n    muenzen += 4;\n    muenzen++;\n    printf(\"%d\\n\", muenzen);\n    return 0;\n}",
+        "output": "7\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int schritte = 100;\n    schritte += 50;\n    schritte++;\n    printf(\"%d\\n\", schritte);\n    return 0;\n}",
+        "output": "151\n"
+      }
+    ],
+    "7_0": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 18;\n    if (alter ___ 2 == 0) {\n        printf(\"Schnapszahl\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "Welcher Operator berechnet den Rest einer Division?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stunden = 8;\n    if (stunden ___ 2 == 0) {\n        printf(\"Halbzeit\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "Du brauchst den Modulo-Operator für den Rest."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 22;\n    if (punkte ___ 2 == 0) {\n        printf(\"Team\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "Mit welchem Zeichen prüfst du, ob eine Zahl glatt teilbar ist?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int schritte = 100;\n    if (schritte ___ 2 == 0) {\n        printf(\"Paar\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "Denk an das Prozentzeichen als Rest-Operator."
+        ]
+      }
+    ]
+  }
+}

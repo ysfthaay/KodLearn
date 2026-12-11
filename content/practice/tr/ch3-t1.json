@@ -1,0 +1,50 @@
+{
+  "topicId": "ch3-t1",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint ekle(int x) {\n    return x + 5;\n}\n\nint main() {\n    printf(\"%d\\n\", ekle(ekle(2)));\n    return 0;\n}",
+        "output": "12\n",
+        "options": [
+          "7",
+          "12",
+          "14"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint kareAl(int x) {\n    return x * x;\n}\n\nint main() {\n    printf(\"%d\\n\", kareAl(kareAl(2)));\n    return 0;\n}",
+        "output": "16\n",
+        "options": [
+          "8",
+          "16",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint ucCati(int x) {\n    return x * 3;\n}\n\nint main() {\n    printf(\"%d\\n\", ucCati(ucCati(1)));\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "3",
+          "9",
+          "6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint azalt(int x) {\n    return x - 2;\n}\n\nint main() {\n    printf(\"%d\\n\", azalt(azalt(10)));\n    return 0;\n}",
+        "output": "6\n",
+        "options": [
+          "8",
+          "6",
+          "10"
+        ]
+      }
+    ]
+  }
+}

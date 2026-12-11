@@ -2,7 +2,7 @@
   "topicId": "ch3-t2",
   "lang": "tr",
   "generatedBy": "gemini-2.5-flash",
-  "date": "2026-11-28",
+  "date": "2026-12-02",
   "blocks": {
     "5_1": [
       {
@@ -34,6 +34,48 @@
         "lineHints": {
           "8": "Ana fonksiyondaki çağrı doğru yapılmış."
         }
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid iki_kat(int sayi) {\n    sayi = sayi * 2;\n}\n\nint main() {\n    int sayi = 4;\n    iki_kat(sayi);\n    printf(\"%d\\n\", sayi);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "4",
+          "8",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid azalt(int miktar) {\n    miktar = miktar - 3;\n}\n\nint main() {\n    int miktar = 10;\n    azalt(miktar);\n    printf(\"%d\\n\", miktar);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "10",
+          "7",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid degistir(int deger) {\n    deger = 50;\n}\n\nint main() {\n    int deger = 20;\n    degistir(deger);\n    printf(\"%d\\n\", deger);\n    return 0;\n}",
+        "output": "20\n",
+        "options": [
+          "20",
+          "50",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid ekle(int puan) {\n    puan = puan + 10;\n}\n\nint main() {\n    int puan = 15;\n    ekle(puan);\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "15",
+          "25",
+          "10"
+        ]
       }
     ]
   }
