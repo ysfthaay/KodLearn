@@ -77,3 +77,17 @@ Map<String, ReviewEntry> parseDeck(Object? raw) => {
     for (final e in raw.entries)
       if (e.key is String && ReviewEntry.fromMap(e.value) != null) e.key as String: ReviewEntry.fromMap(e.value)!,
 };
+
+/// The block a review shows (Phase 4 of docs/next-steps-plan.md): the
+/// original the first time, then, when it has verified variations, a
+/// different one at each later review, so a card doesn't repeat word for
+/// word. Picked from the due day, so it stays the same within a day.
+LessonBlock reviewVariant(ReviewItem item, ReviewEntry? entry, List<LessonBlock> variations) {
+  if (entry == null || variations.isEmpty) return item.block;
+  final all = [item.block, ...variations];
+  return all[entry.due.difference(DateTime(2020)).inDays % all.length];
+}
+
+/// The block index in a review item's id (`<topic>_<card>_<block>`).
+int reviewBlockIndex(ReviewItem item) => int.parse(item.id.split('_').last);
+

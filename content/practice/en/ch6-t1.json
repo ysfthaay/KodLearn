@@ -1,0 +1,110 @@
+{
+  "topicId": "ch6-t1",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct point {\n    int x;\n};\n\nint main() {\n    struct point p1 = {10};\n    struct point p2 = p1;\n    p2.x = 20;\n    printf(\"%d %d\\n\", p1.x, p2.x);\n    return 0;\n}",
+        "output": "10 20\n",
+        "options": [
+          "10 20",
+          "20 20",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct score {\n    int points;\n};\n\nint main() {\n    struct score game1 = {50};\n    struct score game2 = game1;\n    game2.points = 100;\n    printf(\"%d %d\\n\", game1.points, game2.points);\n    return 0;\n}",
+        "output": "50 100\n",
+        "options": [
+          "50 100",
+          "100 100",
+          "50 50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct item {\n    int id;\n};\n\nint main() {\n    struct item a = {3};\n    struct item b = a;\n    b.id = 7;\n    printf(\"%d %d\\n\", a.id, b.id);\n    return 0;\n}",
+        "output": "3 7\n",
+        "options": [
+          "3 7",
+          "7 7",
+          "3 3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct box {\n    int size;\n};\n\nint main() {\n    struct box b1 = {12};\n    struct box b2 = b1;\n    b2.size = 24;\n    printf(\"%d %d\\n\", b1.size, b2.size);\n    return 0;\n}",
+        "output": "12 24\n",
+        "options": [
+          "12 24",
+          "24 24",
+          "12 12"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct cat {\n    int age;\n}\n\nint main() {\n    struct cat c = {3};\n    printf(\"%d\\n\", c.age);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "A struct definition ends with `};`: you need a semicolon after the closing curly brace.",
+        "lineHints": {
+          "8": "The variable is declared correctly."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct car {\n    int doors;\n}\n\nint main() {\n    struct car auto_mob = {4};\n    printf(\"%d\\n\", auto_mob.doors);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "A struct definition ends with `};`: you need a semicolon after the closing curly brace.",
+        "lineHints": {
+          "8": "The variable is declared correctly."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct dog {\n    int legs;\n}\n\nint main() {\n    struct dog d = {4};\n    printf(\"%d\\n\", d.legs);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "A struct definition ends with `};`: you need a semicolon after the closing curly brace.",
+        "lineHints": {
+          "8": "The variable is declared correctly."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nstruct pen {\n    int ink;\n}\n\nint main() {\n    struct pen p = {100};\n    printf(\"%d\\n\", p.ink);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "};",
+        "explanation": "A struct definition ends with `};`: you need a semicolon after the closing curly brace.",
+        "lineHints": {
+          "8": "The variable is declared correctly."
+        }
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nstruct car {\n    int speed;\n    int year;\n};\n\nint main() {\n    ___ car c = {120, 2021};\n    printf(\"%d\\n\", c.___);\n    return 0;\n}",
+        "answers": [
+          [
+            "struct"
+          ],
+          [
+            "speed"
+          ]
+        ],
+        "hints": [
+          "You need the keyword that defines a custom structure type.",
+          "Which field holds 120?"
+        ]
+      }
+    ]
+  }
+}

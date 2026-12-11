@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t7",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE * f = fopen(\"liste.txt\", \"w\");\n    fprintf(f, \"Eins\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"a\");\n    fprintf(f, \"Zwei\\n\");\n    fclose(f);\n    f = fopen(\"liste.txt\", \"r\");\n    char t[10];\n    while (fgets(t, 10, f) != NULL) {\n        printf(\"%s\", t);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "Eins\nZwei\n",
+        "options": [
+          "Eins\nZwei\n",
+          "Zwei\n",
+          "Eins\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *ort = fopen(\"buch.txt\", \"w\");\n    fprintf(ort, \"Start\\n\");\n    fclose(ort);\n    ort = fopen(\"buch.txt\", \"a\");\n    fprintf(ort, \"Ende\\n\");\n    fclose(ort);\n    ort = fopen(\"buch.txt\", \"r\");\n    char buf[10];\n    while (fgets(buf, 10, ort) != NULL) {\n        printf(\"%s\", buf);\n    }\n    fclose(ort);\n    return 0;\n}",
+        "output": "Start\nEnde\n",
+        "options": [
+          "Start\nEnde\n",
+          "Start\n",
+          "Ende\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"daten.txt\", \"w\");\n    fprintf(f, \"Apfel\\n\");\n    fclose(f);\n    f = fopen(\"daten.txt\", \"a\");\n    fprintf(f, \"Birne\\n\");\n    fclose(f);\n    f = fopen(\"daten.txt\", \"r\");\n    char puffer[10];\n    while (fgets(puffer, 10, f) != NULL) {\n        printf(\"%s\", puffer);\n    }\n    fclose(f);\n    return 0;\n}",
+        "output": "Apfel\nBirne\n",
+        "options": [
+          "Apfel\nBirne\n",
+          "Birne\n",
+          "Apfel\n"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *datei = fopen(\"test.txt\", \"w\");\n    fprintf(datei, \"Auto\\n\");\n    fclose(datei);\n    datei = fopen(\"test.txt\", \"a\");\n    fprintf(datei, \"Bus\\n\");\n    fclose(datei);\n    datei = fopen(\"test.txt\", \"r\");\n    char zeile[10];\n    while (fgets(zeile, 10, datei) != NULL) {\n        printf(\"%s\", zeile);\n    }\n    fclose(datei);\n    return 0;\n}",
+        "output": "Auto\nBus\n",
+        "options": [
+          "Auto\nBus\n",
+          "Bus\n",
+          "Auto\n"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "topicId": "ch2-t2",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 5; i > 0; i--) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "5 4 3 2 1 \n",
+        "options": [
+          "5 4 3 2 1",
+          "5 4 3 2",
+          "4 3 2 1 0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int count = 6; count >= 2; count -= 2) {\n        printf(\"%d \", count);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 4 2 \n",
+        "options": [
+          "6 4 2",
+          "6 4 2 0",
+          "5 3 1"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 8; i > 2; i -= 2) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "8 6 4 \n",
+        "options": [
+          "8 6 4",
+          "8 6 4 2",
+          "7 5 3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int n = 3; n > 0; n--) {\n        printf(\"%d \", n);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "3 2 1 \n",
+        "options": [
+          "3 2 1",
+          "3 2 1 0",
+          "2 1 0"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int n = 1; n ___ 5; n++) {\n        sum ___ n;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "Include the number 5 in the loop by using a comparison operator that means less than or equal.",
+          "Use the plus-equals shortcut to add each number to the sum."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int points = 0;\n    for (int game = 1; game ___ 3; game++) {\n        points ___ game;\n    }\n    printf(\"%d\\n\", points);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "The loop needs to run when game equals 3 as well.",
+          "Add the current game points to the total points variable."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 1; i ___ 4; i++) {\n        count ___ i;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "Keep the loop going up to and including 4.",
+          "Update the count variable by adding `i` to it."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int x = 1; x ___ 6; x++) {\n        total ___ x;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "Ensure the loop condition allows `x` to reach 6.",
+          "Accumulate the value of `x` into `total`."
+        ]
+      }
+    ]
+  }
+}

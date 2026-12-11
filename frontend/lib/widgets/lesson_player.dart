@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/error_help.dart';
 import '../data/lessons.dart';
+import '../data/practice.dart';
 import '../data/problems.dart';
 import '../l10n/languages.dart';
+import '../logic/mistakes.dart';
+import '../services/insights.dart';
+import '../services/mistake_store.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
@@ -14,6 +19,7 @@ import 'lesson_playgrounds.dart';
 import 'lesson_runnable.dart';
 import 'lesson_simpler.dart';
 import 'lesson_trace.dart';
+import 'practice_more.dart';
 import 'lesson_text.dart';
 import '../services/speech.dart';
 import 'read_aloud.dart';
@@ -40,6 +46,11 @@ class LessonPlayer extends StatefulWidget {
   final String topicId;
   final Lesson lesson;
   final int initialCard;
+
+  /// A card a link asked for (`/context/<topic>?card=n`). When it changes
+  /// while the lesson is open (a link into the same lesson, such as the
+  /// compiler error help's), the player jumps there.
+  final int? linkedCard;
   final ValueChanged<int>? onCardChanged;
   final Future<LessonCompletion?> Function()? onFinished;
   final VoidCallback? onPractice;
@@ -53,6 +64,7 @@ class LessonPlayer extends StatefulWidget {
     required this.topicId,
     required this.lesson,
     this.initialCard = 0,
+    this.linkedCard,
     this.onCardChanged,
     this.onFinished,
     this.onPractice,
@@ -81,6 +93,48 @@ class _LessonPlayerState extends State<LessonPlayer> {
     if (mounted && _tried.add(key)) setState(() {});
   }
 
+  // The mistakes notebook (docs/next-steps-plan.md, Phase 2): only the first
+  // answer to each question in this visit counts, like in the review deck.
+  final _answered = <String>{};
+  final _challengeMisses = <String, int>{};
+
+  void _noteAnswer(int card, int block, LessonBlock b, bool right) {
+    if (!_answered.add('$card:$block')) return;
+    _count(card, right ? 'right' : 'wrong');
+    if (right) return;
+    final type = mistakeTypeOf(b);
+    if (type != null) MistakeStoreScope.recorderOf(context)?.card(widget.topicId, card, block, type);
+  }
+
+  /// A challenge goes in the notebook after three runs that don't pass.
+  void _noteChallengeRun(int card, int block, bool passed) {
+    final key = '$card:$block';
+    if (passed || _answered.contains(key)) return;
+    final misses = (_challengeMisses[key] ?? 0) + 1;
+    _challengeMisses[key] = misses;
+    if (misses >= 3) {
+      _answered.add(key);
+      MistakeStoreScope.recorderOf(context)?.card(widget.topicId, card, block, MistakeType.challenge);
+    }
+  }
+
+  /// "One more" under an exercise with verified variations (Phase 4),
+  /// once it's been tried. The Column is always there when there are
+  /// variations, so the exercise keeps its state when the button appears.
+  Widget _withPractice(int c, int i, Widget block) {
+    final more = practiceFor(widget.topicId, c, i);
+    if (more.isEmpty) return block;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        block,
+        if (_tried.contains('$c:$i')) PracticeMore(key: ValueKey('more-$c-$i'), variations: more, build: practiceBlock),
+      ],
+    );
+  }
+
+  void _noteHelp(List<ErrorHelp> help) => MistakeStoreScope.recorderOf(context)?.errors(help);
+
   /// Blocks the learner has to try before the lesson counts as finished.
   static bool _isExercise(LessonBlock b) =>
       b is RunnableBlock ||
@@ -102,10 +156,52 @@ class _LessonPlayerState extends State<LessonPlayer> {
   int get _cardCount => widget.lesson.cards.length;
   bool get _atEnd => _index >= _cardCount;
 
+  // Card insights (docs/next-steps-plan.md, Phase 3), only with the
+  // learner's yes: kept from the last build, because dispose can't look up.
+  InsightsReporter? _insights;
+  int? _shownCard;
+  DateTime _shownAt = DateTime.now();
+
+  void _count(int card, String event) => _insights?.count(widget.topicId, card, event);
+
+  void _enterCard(int card) {
+    if (card >= _cardCount) return;
+    _shownCard = card;
+    _shownAt = DateTime.now();
+    _count(card, 'opened');
+  }
+
+  /// Time on the card left, and "skipped" when moving on past exercises
+  /// not tried.
+  void _leaveCard({bool forward = false}) {
+    final card = _shownCard;
+    if (card == null) return;
+    _shownCard = null;
+    _count(card, timeBucket(DateTime.now().difference(_shownAt)));
+    final untried = widget.lesson.cards[card].blocks.indexed.any((e) => _isExercise(e.$2) && !_tried.contains('$card:${e.$1}'));
+    if (forward && untried) _count(card, 'skipped');
+  }
+
   @override
   void initState() {
     super.initState();
     _index = widget.initialCard.clamp(0, _cardCount - 1);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final share = PreferencesScope.of(context).shareInsights == 'yes';
+    final first = _insights == null && _shownCard == null;
+    _insights = share ? InsightsScope.of(context) : null;
+    if (first && share) _enterCard(_index);
+  }
+
+  @override
+  void dispose() {
+    _leaveCard();
+    _insights?.flush();
+    super.dispose();
   }
 
   @override
@@ -115,10 +211,21 @@ class _LessonPlayerState extends State<LessonPlayer> {
     if (old.initialCard != widget.initialCard && _index == old.initialCard.clamp(0, _cardCount - 1)) {
       _index = widget.initialCard.clamp(0, _cardCount - 1);
     }
+    final linked = widget.linkedCard;
+    if (linked != null && linked != old.linkedCard) {
+      _index = linked.clamp(0, _cardCount - 1);
+      widget.onCardChanged?.call(_index);
+    }
+    if (_shownCard != null && _shownCard != _index) {
+      _leaveCard();
+      _enterCard(_index);
+    }
   }
 
   void _go(int index) {
     if (index < 0 || index > _cardCount || index == _index) return;
+    _leaveCard(forward: index > _index);
+    _enterCard(index);
     setState(() => _index = index);
     if (index < _cardCount) widget.onCardChanged?.call(index);
     if (index == _cardCount && _left.isEmpty) _finish();
@@ -270,6 +377,14 @@ class _LessonPlayerState extends State<LessonPlayer> {
 
   Widget _card(BuildContext context, LessonCard card) {
     final c = widget.lesson.cards.indexOf(card);
+    return CardInsights(
+      topicId: widget.topicId,
+      card: c,
+      child: _readAloudCard(context, card, c),
+    );
+  }
+
+  Widget _readAloudCard(BuildContext context, LessonCard card, int c) {
     return ValueListenableBuilder<String?>(
       valueListenable: ReadAloudSpeech.speakingId,
       builder: (context, speaking, _) => ValueListenableBuilder<int?>(
@@ -306,22 +421,33 @@ class _LessonPlayerState extends State<LessonPlayer> {
         for (final (i, b) in card.blocks.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: switch (b) {
+            child: _withPractice(c, i, switch (b) {
               TextBlock(:final text) => LessonText(text, highlight: partIn(starts[i], lessonParagraphs(text).length)),
               CodeBlock(:final code) => LessonCode(code),
-              RunnableBlock(:final code) =>
-                LessonRunnable(code: code, editKey: '$c:$i', edits: _edits, onTried: () => _markTried('$c:$i')),
+              RunnableBlock(:final code) => LessonRunnable(
+                  code: code,
+                  editKey: '$c:$i',
+                  edits: _edits,
+                  onTried: () => _markTried('$c:$i'),
+                  onHelp: _noteHelp,
+                ),
               ChallengeBlock(:final goal, :final code, :final expectedOutput) => LessonRunnable(
                   code: code,
                   editKey: '$c:$i',
                   edits: _edits,
                   goal: LessonGoal(goal: goal, expectedOutput: expectedOutput),
                   onTried: () => _markTried('$c:$i'),
+                  onChallengeRun: (passed) => _noteChallengeRun(c, i, passed),
+                  onHelp: _noteHelp,
                 ),
-              final PredictBlock b => LessonPredict(b, onTried: () => _markTried('$c:$i')),
-              final QuizBlock b => LessonQuiz(b, onTried: () => _markTried('$c:$i')),
-              final FillGapBlock b => LessonFillGap(b, onTried: () => _markTried('$c:$i')),
-              final SpotBugBlock b => LessonSpotBug(b, onTried: () => _markTried('$c:$i')),
+              final PredictBlock b =>
+                LessonPredict(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
+              final QuizBlock b =>
+                LessonQuiz(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
+              final FillGapBlock b =>
+                LessonFillGap(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
+              final SpotBugBlock b =>
+                LessonSpotBug(b, onTried: () => _markTried('$c:$i'), onResult: (r) => _noteAnswer(c, i, b, r)),
               SimplerBlock(:final text) => LessonSimpler(text),
               final TraceBlock b => LessonTrace(b, onTried: () => _markTried('$c:$i')),
               final PrintfBenchBlock b => LessonPrintfBench(b),
@@ -337,7 +463,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
                   prompt: prompt,
                   thread: _thread('$c:$i'),
                 ),
-            },
+            }),
           ),
         // Koda under every card: explain it differently, ask about the code.
         Padding(

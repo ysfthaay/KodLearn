@@ -9,6 +9,9 @@ import 'pages/dashboard_page.dart';
 import 'pages/editor_page.dart';
 import 'pages/profile_page.dart';
 import 'pages/context_page.dart';
+import 'pages/classes_page.dart';
+import 'pages/mistakes_page.dart';
+import 'pages/privacy_page.dart';
 import 'pages/review_page.dart';
 import 'pages/settings_page.dart';
 import 'pages/glossary_page.dart';
@@ -56,6 +59,9 @@ final _router = GoRouter(
     final atLogin = path == '/';
     final needsVerify = loggedIn && !user.emailVerified;
 
+    // The information notice (KVKK) can be read by anyone, before signing up.
+    if (path == '/privacy') return null;
+
     // Not signed in → only the login screen is reachable.
     if (!loggedIn) return atLogin ? null : '/';
 
@@ -75,6 +81,13 @@ final _router = GoRouter(
     GoRoute(path: '/profile',   pageBuilder: (c, s) => _fadePage(s, const ProfilePage())),
     GoRoute(path: '/settings',  pageBuilder: (c, s) => _fadePage(s, const SettingsPage())),
     GoRoute(path: '/review',    pageBuilder: (c, s) => _fadePage(s, const ReviewPage())),
+    GoRoute(path: '/mistakes',  pageBuilder: (c, s) => _fadePage(s, const MistakesPage())),
+    GoRoute(path: '/classes',   pageBuilder: (c, s) => _fadePage(s, const ClassesPage())),
+    GoRoute(
+      path: '/classes/:id',
+      pageBuilder: (c, s) => _fadePage(s, ClassPage(classId: s.pathParameters['id'] ?? '')),
+    ),
+    GoRoute(path: '/privacy',   pageBuilder: (c, s) => _fadePage(s, const PrivacyPage())),
     GoRoute(
       path: '/glossary',
       pageBuilder: (c, s) => _fadePage(s, GlossaryPage(term: s.uri.queryParameters['term'])),

@@ -1,0 +1,158 @@
+{
+  "topicId": "ch5-t1",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 5;\n    int *isaretci = &sayi;\n    *isaretci = *isaretci + 2;\n    printf(\"%d %d\\n\", sayi, *isaretci);\n    return 0;\n}",
+        "output": "7 7\n",
+        "options": [
+          "5 7",
+          "7 7",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 10;\n    int *p = &yas;\n    *p = *p * 3;\n    printf(\"%d %d\\n\", yas, *p);\n    return 0;\n}",
+        "output": "30 30\n",
+        "options": [
+          "10 30",
+          "30 30",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int boy = 100;\n    int *ptr = &boy;\n    *ptr = *ptr - 25;\n    printf(\"%d %d\\n\", boy, *ptr);\n    return 0;\n}",
+        "output": "75 75\n",
+        "options": [
+          "100 75",
+          "75 75",
+          "100 100"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kutu = 8;\n    int *p = &kutu;\n    *p = *p + 10;\n    printf(\"%d %d\\n\", kutu, *p);\n    return 0;\n}",
+        "output": "18 18\n",
+        "options": [
+          "8 18",
+          "18 18",
+          "8 8"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    int *adres = ___yas;\n    printf(\"%d\\n\", ___adres);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "`adres` isimli pointer `yas` degiskenini gostermeli.",
+          "`adres` degiskeninin icindeki degeri ekrana basmak istiyorsun."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 45;\n    int *ptr = ___sayi;\n    printf(\"%d\\n\", ___ptr);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "`ptr` icine `sayi` degiskeninin adresini atamalısın.",
+          "Pointer'in gosterdigi degeri yazdirmak icin isaret kullan."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int notu = 85;\n    int *pNot = ___notu;\n    printf(\"%d\\n\", ___pNot);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "`pNot` degiskenine `notu` degiskeninin adresini vermelisin.",
+          "`pNot` adresindeki degere ulasmak icin isaret kullan."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int boy = 175;\n    int *isaretci = ___boy;\n    printf(\"%d\\n\", ___isaretci);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "`boy` degiskeninin adresini almak icin uygun sembolu koy.",
+          "Pointer'in tuttugu adresteki degeri okumak istiyorsun."
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    double *oran = NULL;\n    *oran = 3.14;\n    printf(\"%f\\n\", *oran);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "double sayi = 3.14;\n    oran = &sayi;\n    *oran = 3.14;",
+        "explanation": "`oran` `NULL` olarak basladi ve henuz bir adresi gostermiyor. `*oran = 3.14` satiri olmayan bir adrese yazmaya calisir. Once `oran` isaretcisini gecerli bir degiskene baglamalisin.",
+        "lineHints": {
+          "4": "Bir isaretciyi baslangicta `NULL` yapmak guvenli bir aliskanliktir."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char *harf = NULL;\n    *harf = 'A';\n    printf(\"%c\\n\", *harf);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "char karakter = 'A';\n    harf = &karakter;\n    *harf = 'A';",
+        "explanation": "`harf` degeri `NULL` oldugu icin `*harf = 'A'` komutu hata verir cunku hafizada yazilacak bir yer yoktur. Once `harf` isaretcisine bir karakter adresini vermelisin.",
+        "lineHints": {
+          "6": "Yazdirma isleminden once isaretcinin gecerli bir yeri gostermesi gerekir."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int *puan = NULL;\n    printf(\"%d\\n\", *puan);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "int not_degeri = 85;\n    int *puan = &not_degeri;",
+        "explanation": "`puan` isaretcisi `NULL` oldugu halde `*puan` ile degeri okumaya calisiyorsun. Bos birisinden deger okuyamazsin, once bir adrese baglamalisin.",
+        "lineHints": {
+          "5": "Ekrana yazdirmak guvenlidir ancak gosterilen yerin ici bos olmamalidir."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    float *sicaklik = NULL;\n    *sicaklik = 25.5f;\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "float derece = 25.5f;\n    float *sicaklik = &derece;",
+        "explanation": "`sicaklik` isaretcisi `NULL` tanimlanmistir ve ardindan dogrudan icine yazilmak istenmistir. Bu durum programin cokmesine yol acar.",
+        "lineHints": {
+          "5": "Program burada basariyla sonlanirdi eger ust satirda hata olmasaydi."
+        }
+      }
+    ]
+  }
+}

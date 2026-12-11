@@ -1,0 +1,82 @@
+{
+  "topicId": "ch3-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint kup(int n) {\n    return n * 3;\n}\n\nint main() {\n    printf(\"4'un kupu: %d\\n\", kup(4));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "return n * n * n;",
+        "explanation": "`n * 3` sayının sadece üç katıdır. Küpünü almak için sayıyı kendisiyle üç kez çarp: `n * n * n`.",
+        "lineHints": {
+          "8": "Burada `kup` fonksiyonu doğru şekilde çağrılmış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint dikdortgenAlan(int uzunluk, int genislik) {\n    return uzunluk + genislik;\n}\n\nint main() {\n    printf(\"Dikdortgenin alani: %d\\n\", dikdortgenAlan(6, 5));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "return uzunluk * genislik;",
+        "explanation": "`uzunluk + genislik` dikdörtgenin çevresi veya kenar toplamıdır. Alanı bulmak için kenarları çarp: `uzunluk * genislik`.",
+        "lineHints": {
+          "8": "Fonksiyon çağrısı ve değerler doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint kendiniCarp(int sayi) {\n    return sayi + sayi;\n}\n\nint main() {\n    printf(\"Sonuc: %d\\n\", kendiniCarp(7));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "return sayi * sayi;",
+        "explanation": "`sayi + sayi` sayının iki katıdır. Sayıyı kendiyle çarpmak için `sayi * sayi` kullanmalısın.",
+        "lineHints": {
+          "8": "Ana fonksiyondaki çağrı doğru yapılmış."
+        }
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid iki_kat(int sayi) {\n    sayi = sayi * 2;\n}\n\nint main() {\n    int sayi = 4;\n    iki_kat(sayi);\n    printf(\"%d\\n\", sayi);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "4",
+          "8",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid azalt(int miktar) {\n    miktar = miktar - 3;\n}\n\nint main() {\n    int miktar = 10;\n    azalt(miktar);\n    printf(\"%d\\n\", miktar);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "10",
+          "7",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid degistir(int deger) {\n    deger = 50;\n}\n\nint main() {\n    int deger = 20;\n    degistir(deger);\n    printf(\"%d\\n\", deger);\n    return 0;\n}",
+        "output": "20\n",
+        "options": [
+          "20",
+          "50",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid ekle(int puan) {\n    puan = puan + 10;\n}\n\nint main() {\n    int puan = 15;\n    ekle(puan);\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "15",
+          "25",
+          "10"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "topicId": "ch6-t4",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion daten {\n    int wert;\n    double preis;\n};\n\nint main() {\n    union daten d;\n    d.wert = 42;\n    d.preis = 19.9;\n    printf(\"%.1f\\n\", d.preis);\n    return 0;\n}",
+        "output": "19.9\n",
+        "options": [
+          "42",
+          "19.9",
+          "61.9"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion speicher {\n    int a;\n    double b;\n};\n\nint main() {\n    union speicher s;\n    s.b = 7.8;\n    s.a = 5;\n    printf(\"%d\\n\", s.a);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "7.8",
+          "5",
+          "12.8"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion box {\n    int ganz;\n    double komma;\n};\n\nint main() {\n    union box b;\n    b.komma = 12.3;\n    b.ganz = 10;\n    printf(\"%d\\n\", b.ganz);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "12.3",
+          "10",
+          "22.3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nunion tasche {\n    int menge;\n    double gewicht;\n};\n\nint main() {\n    union tasche t;\n    t.menge = 3;\n    t.gewicht = 4.5;\n    printf(\"%.1f\\n\", t.gewicht);\n    return 0;\n}",
+        "output": "4.5\n",
+        "options": [
+          "3",
+          "4.5",
+          "7.5"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion daten {\n    int a;\n    double b;\n};\n\nint main() {\n    union daten d;\n    d.a = 42;\n    printf(\"%f\\n\", d.b);\n    return 0;\n}",
+        "bugLine": 10,
+        "fix": "    printf(\"%d\\n\", d.a);",
+        "explanation": "Zuletzt wurde `a` beschrieben; `b` liest dieselben Bytes als Kommazahl und liefert einen sinnlosen Wert. Es muss `printf(\"%d\\n\", d.a);` heißen.",
+        "lineHints": {
+          "9": "In `a` zu schreiben ist hier völlig korrekt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion wert {\n    float f;\n    int i;\n};\n\nint main() {\n    union wert w;\n    w.f = 3.14;\n    printf(\"%d\\n\", w.i);\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "    printf(\"%.2f\\n\", w.f);",
+        "explanation": "Du hast `f` gespeichert, aber `i` ausgelesen. Das ergibt eine falsche Bitinterpretation. Korrekt ist das Auslesen von `f`.",
+        "lineHints": {
+          "10": "Die Zuweisung an `w.f` ist vollkommen in Ordnung."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion speicher {\n    char c;\n    int zahl;\n};\n\nint main() {\n    union speicher s;\n    s.zahl = 500;\n    printf(\"%c\\n\", s.c);\n    return 0;\n}",
+        "bugLine": 10,
+        "fix": "    printf(\"%d\\n\", s.zahl);",
+        "explanation": "Es wurde `zahl` gesetzt, aber `c` ausgegeben. Da `c` nur ein Byte liest, wird der Wert abgeschnitten oder ist sinnlos. Gib stattdessen `s.zahl` aus.",
+        "lineHints": {
+          "9": "Die Zahl 500 wird korrekt in die Union geschrieben."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nunion paket {\n    double preis;\n    int menge;\n};\n\nint main() {\n    union paket p;\n    p.menge = 5;\n    printf(\"%f\\n\", p.preis);\n    return 0;\n}",
+        "bugLine": 10,
+        "fix": "    printf(\"%d\\n\", p.menge);",
+        "explanation": "Du hast `menge` als ganze Zahl gespeichert, liest sie aber als Kommazahl über `preis` aus. Das führt zu einer sinnlosen Ausgabe.",
+        "lineHints": {
+          "9": "Das Zuweisen der Menge ist hier genau richtig."
+        }
+      }
+    ]
+  }
+}

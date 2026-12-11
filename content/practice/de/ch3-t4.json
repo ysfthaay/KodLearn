@@ -1,0 +1,92 @@
+{
+  "topicId": "ch3-t4",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid zaehle(int x) {\n    if (x == 0) {\n        return;\n    }\n    zaehle(x - 1);\n    printf(\"%d\\n\", x);\n}\n\nint main() {\n    zaehle(2);\n    return 0;\n}",
+        "output": "1\n2\n",
+        "options": [
+          "1\n2",
+          "2\n1",
+          "2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid male(int a) {\n    if (a <= 0) {\n        return;\n    }\n    male(a - 1);\n    printf(\"%d\\n\", a);\n}\n\nint main() {\n    male(4);\n    return 0;\n}",
+        "output": "1\n2\n3\n4\n",
+        "options": [
+          "1\n2\n3\n4",
+          "4\n3\n2\n1",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid drucke(int n) {\n    if (n == 0) {\n        return;\n    }\n    drucke(n - 1);\n    printf(\"Nr %d\\n\", n);\n}\n\nint main() {\n    drucke(2);\n    return 0;\n}",
+        "output": "Nr 1\nNr 2\n",
+        "options": [
+          "Nr 1\nNr 2",
+          "Nr 2\nNr 1",
+          "Nr 1"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid zeige(int wert) {\n    if (wert == 0) {\n        return;\n    }\n    zeige(wert - 1);\n    printf(\"Wert: %d\\n\", wert);\n}\n\nint main() {\n    zeige(3);\n    return 0;\n}",
+        "output": "Wert: 1\nWert: 2\nWert: 3\n",
+        "options": [
+          "Wert: 1\nWert: 2\nWert: 3",
+          "Wert: 3\nWert: 2\nWert: 1",
+          "Wert: 3"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint zaehle(int n) {\n    return n + zaehle(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", zaehle(5));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    if (n <= 0) { return 0; }",
+        "explanation": "Es fehlt die Abbruchbedingung. Die Funktion ruft sich endlos selbst auf, bis der Speicher voll ist.",
+        "lineHints": {
+          "8": "Hier wird die Funktion mit dem Startwert 5 aufgerufen."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint fakultaet(int n) {\n    return n * fakultaet(n - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", fakultaet(4));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    if (n == 1) { return 1; }",
+        "explanation": "Die Rekursion hat kein Ende und läuft ewig weiter, da die Bedingung fuer n gleich 1 fehlt.",
+        "lineHints": {
+          "8": "Der Funktionsaufruf in der Ausgabe ist korrekt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint runter(int x) {\n    return runter(x - 1);\n}\n\nint main() {\n    printf(\"%d\\n\", runter(3));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    if (x == 0) { return 0; }",
+        "explanation": "Hier gibt es kein Stoppschild fuer x. Die Funktion ruft sich unendlich oft auf.",
+        "lineHints": {
+          "8": "Das Drucken des Ergebnisses ist syntaktisch richtig."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint schritte(int n) {\n    return n + schritte(n - 2);\n}\n\nint main() {\n    printf(\"%d\\n\", schritte(6));\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    if (n <= 0) { return 0; }",
+        "explanation": "Der Aufruf laeuft endlos, weil keine Bedingung den Ruecksprung ausloest wenn n null oder kleiner wird.",
+        "lineHints": {
+          "8": "Der Startwert 6 ist prinzipiell in Ordnung."
+        }
+      }
+    ]
+  }
+}

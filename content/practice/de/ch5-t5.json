@@ -1,0 +1,92 @@
+{
+  "topicId": "ch5-t5",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zahlen[3] = {10, 20, 30};\n    int *z = zahlen;\n    printf(\"%d\\n\", *z++);\n    printf(\"%d\\n\", *z);\n    return 0;\n}",
+        "output": "10\n20\n",
+        "options": [
+          "10\n20",
+          "20\n20",
+          "10\n10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte[3] = {3, 6, 9};\n    int *ptr = punkte;\n    printf(\"%d\\n\", *ptr++);\n    printf(\"%d\\n\", *ptr);\n    return 0;\n}",
+        "output": "3\n6\n",
+        "options": [
+          "3\n6",
+          "6\n6",
+          "3\n3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int werte[3] = {1, 2, 3};\n    int *p = werte;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "1\n2\n",
+        "options": [
+          "1\n2",
+          "2\n2",
+          "1\n1"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tage[3] = {7, 14, 21};\n    int *t = tage;\n    printf(\"%d\\n\", *t++);\n    printf(\"%d\\n\", *t);\n    return 0;\n}",
+        "output": "7\n14\n",
+        "options": [
+          "7\n14",
+          "14\n14",
+          "7\n7"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char w[] = \"Bus\";\n    char *p = w;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *p++);",
+        "explanation": "Der Zeiger `p` wird nie erhöht, weshalb die Schleife in einer Endlosschleife hängt. Du kannst in der Zeile `p++` schreiben, um zum nächsten Zeichen zu gehen.",
+        "lineHints": {
+          "6": "Die Schleife läuft korrekt, solange das Ende der Zeichenkette nicht erreicht ist."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char t[] = \"Glas\";\n    char *p = t;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *p);\n        p++;",
+        "explanation": "Da `p` immer auf denselben Buchstaben zeigt, wird unendlich oft derselbe Buchstabe ausgegeben. Ein zusätzliches `p++;` nach dem `printf` bewegt den Zeiger weiter.",
+        "lineHints": {
+          "6": "Die Bedingung prüft zu Recht auf das Ende der Zeichenkette mit `'\\0'`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char m[] = \"Salz\";\n    char *p = m;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *(p++));",
+        "explanation": "Der Zeiger bleibt stehen und das Programm läuft unendlich lang. Wenn du `*p++` schreibst, wird das Zeichen ausgegeben und der Zeiger direkt weitergerückt.",
+        "lineHints": {
+          "5": "Der Zeiger wird hier sauber auf den Anfang der Zeichenkette gesetzt."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char d[] = \"Brot\";\n    char *p = d;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *p); p++;",
+        "explanation": "Hier wird vergessen, den Zeiger nach dem Drucken zu erhöhen. Füge ein `p++;` hinzu, damit die Schleife zum nächsten Zeichen vorrückt.",
+        "lineHints": {
+          "8": "Diese Zeile gibt am Ende einen Zeilenumbruch aus, was völlig korrekt ist."
+        }
+      }
+    ]
+  }
+}

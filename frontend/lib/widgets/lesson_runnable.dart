@@ -4,12 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/error_help.dart';
 import '../l10n/languages.dart';
 import '../logic/output_diff.dart';
 import '../services/code_runner.dart';
 import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'c_syntax.dart';
+import 'error_help_panel.dart';
 
 /// Edits made to lesson code, kept while the lesson is open so leaving a
 /// card and coming back doesn't lose them. Keyed by "card:block".
@@ -38,6 +40,12 @@ class LessonRunnable extends StatefulWidget {
   /// Called after a run finishes: the learner tried it (lesson completion).
   final VoidCallback? onTried;
 
+  /// For a challenge: whether each finished run printed the expected output.
+  final ValueChanged<bool>? onChallengeRun;
+
+  /// The compiler help of a run (Phase 1), for the mistakes notebook.
+  final ValueChanged<List<ErrorHelp>>? onHelp;
+
   const LessonRunnable({
     super.key,
     required this.code,
@@ -45,6 +53,8 @@ class LessonRunnable extends StatefulWidget {
     required this.edits,
     this.goal,
     this.onTried,
+    this.onChallengeRun,
+    this.onHelp,
   });
 
   @override
@@ -62,6 +72,8 @@ class _LessonRunnableState extends State<LessonRunnable> {
   _Status _status = _Status.idle;
   String _output = '';
   String _errors = '';
+  String? _warnings;
+  List<ErrorHelp> _help = const [];
   bool _sawOutput = false;
 
   bool get _edited => _code.text != widget.code;
@@ -97,6 +109,8 @@ class _LessonRunnableState extends State<LessonRunnable> {
       _status = _Status.running;
       _output = '';
       _errors = '';
+      _warnings = null;
+      _help = const [];
       _sawOutput = false;
     });
     _sub = _runner!.run(_code.text).listen((event) {
@@ -109,12 +123,25 @@ class _LessonRunnableState extends State<LessonRunnable> {
             _output += text;
           case RunError(:final text):
             _errors += text;
+          case RunWarning(:final text):
+            _warnings = text;
+          case RunHelp(:final items):
+            _help = items;
           case RunDone():
             // No "started" means it never ran: a compile error, or no server.
             _status = _sawOutput ? _Status.done : (_errors.isEmpty ? _Status.unavailable : _Status.compileError);
         }
       });
-      if (event is RunDone) widget.onTried?.call();
+      if (event is RunHelp) widget.onHelp?.call(event.items);
+      if (event is RunDone) {
+        widget.onTried?.call();
+        final goal = widget.goal;
+        if (goal != null && _status != _Status.unavailable) {
+          widget.onChallengeRun?.call(
+            _status == _Status.done && !OutputDiff.compare(goal.expectedOutput, _output).hasDifferences,
+          );
+        }
+      }
     });
   }
 
@@ -273,6 +300,7 @@ class _LessonRunnableState extends State<LessonRunnable> {
                 Text(l.lessonNoOutput, style: const TextStyle(color: Colors.white38, fontSize: 12, fontStyle: FontStyle.italic)),
               if (_errors.isNotEmpty)
                 SelectableText(_errors, style: const TextStyle(fontFamily: 'monospace', fontSize: 12, color: Color(0xFFFDBA74), height: 1.45)),
+              if (!running && (_help.isNotEmpty || _warnings != null)) ErrorHelpPanel(items: _help, warnings: _warnings),
             ],
             if (running) ...[
               const SizedBox(height: 6),

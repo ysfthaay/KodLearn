@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
 
+import '../logic/mistakes.dart';
 import '../logic/review_deck.dart';
 import 'review_page.dart';
 import '../data/course_content.dart';
@@ -49,6 +50,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   /// The review deck (lessons Phase 10), from the user doc.
   Map<String, ReviewEntry> _reviewDeck = {};
+  Map<String, MistakeEntry> _mistakes = {};
 
   bool _filterKolay = false;
   bool _filterOrta = false;
@@ -210,6 +212,7 @@ class _DashboardPageState extends State<DashboardPage> {
           _completedProblems = List<String>.from(data['completedProblems'] ?? []);
           _completedLessons = List<String>.from(userData?['completedLessons'] ?? const []);
           _reviewDeck = parseDeck(userData?['reviewDeck']);
+          _mistakes = parseMistakes(userData?['mistakes']);
           _userName = '${userData?['name'] ?? ''} ${userData?['surname'] ?? ''}'.trim();
           _currentStreak = streakData['streak'] ?? 0;
           final lastLoginMs = streakData['lastLoginDate'];
@@ -515,7 +518,11 @@ class _DashboardPageState extends State<DashboardPage> {
     // own draft, so the resume row only shows for a different problem.
     final showResume = _resumeProblem != null && !(simple && _resumeProblem!.id == next?.id);
     final reviewDue = PreferencesScope.of(context).reviewDeck
-        ? dueItems(reviewItems(_completedLessons), _reviewDeck, DateTime.now()).length
+        ? dueItems(
+            deckItems(_completedLessons, PreferencesScope.of(context).mistakeNotebook ? _mistakes : const {}),
+            _reviewDeck,
+            DateTime.now(),
+          ).length
         : 0;
 
     return Scaffold(

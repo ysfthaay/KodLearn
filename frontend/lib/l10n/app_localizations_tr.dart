@@ -2000,4 +2000,410 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get setReviewDeckDesc =>
       'Bitirdiğin derslerden soruları birkaç gün sonra panoda yeniden göster.';
+
+  @override
+  String get errorHelpTitle => 'Ne olmuş olabilir?';
+
+  @override
+  String get errorHelpWarningTitle =>
+      'Program çalıştı, ama derleyici bir şey fark etti';
+
+  @override
+  String errorHelpLine(int line) {
+    return 'Satır $line';
+  }
+
+  @override
+  String errorHelpOpenCard(String title) {
+    return 'Konuyu aç: $title';
+  }
+
+  @override
+  String get errorHelpRawWarnings => 'Derleyici uyarıları';
+
+  @override
+  String get mistakesTitle => 'Hata defteri';
+
+  @override
+  String get mistakesSubtitle =>
+      'Zorlandığın yerler burada toplanır; konuyu açıp yeniden bakabilirsin. Bu defteri yalnızca sen görürsün.';
+
+  @override
+  String get mistakesCodeSection => 'Kodunda karşılaştıkların';
+
+  @override
+  String get mistakesQuestionsSection => 'Zorlandığın sorular';
+
+  @override
+  String get mistakesEmpty =>
+      'Defterin şimdilik boş. Bir soruda zorlandığında ya da kodun derlenmediğinde burada not alınır.';
+
+  @override
+  String get mistakesOff =>
+      'Hata defteri kapalı, yeni bir şey not edilmiyor. Ayarlar\'daki \"Hata defteri\" ile açabilirsin.';
+
+  @override
+  String get mistakesGotIt => 'Anladım';
+
+  @override
+  String get mistakesClear => 'Defteri temizle';
+
+  @override
+  String get mistakesClearConfirm =>
+      'Defterdeki her şey silinsin mi? Bu geri alınamaz.';
+
+  @override
+  String get mistakesClearYes => 'Temizle';
+
+  @override
+  String get mistakesInDeck => 'Tekrar kartlarında';
+
+  @override
+  String mistakesSeen(String date) {
+    return 'Son: $date';
+  }
+
+  @override
+  String get mistakesTypeQuiz => 'Soru';
+
+  @override
+  String get mistakesTypePredict => 'Tahmin';
+
+  @override
+  String get mistakesTypeFillGap => 'Boşluk doldurma';
+
+  @override
+  String get mistakesTypeSpotBug => 'Hatayı bul';
+
+  @override
+  String get mistakesTypeChallenge => 'Kendin dene';
+
+  @override
+  String get mistakesLink => 'Hata defterim';
+
+  @override
+  String get setMistakeNotebook => 'Hata defteri';
+
+  @override
+  String get setMistakeNotebookDesc =>
+      'Yanlış ilk cevaplarını, zorlandığın görevleri ve kodundaki derleyici hatalarını yalnızca senin görebileceğin bir deftere not et. Sık karşılaşılanlar tekrar kartlarına eklenir.';
+
+  @override
+  String get insightsAskTitle => 'Dersleri birlikte iyileştirelim mi?';
+
+  @override
+  String get insightsAskBody =>
+      'Hangi kartların kafa karıştırdığını bulmak için, kartlarda ne olduğunu isimsiz olarak sayabilir miyiz? Sadece sayılar gider: bir kartın kaç kez açıldığı, ilk cevabın doğru mu yanlış mı olduğu, atlandığı, \"Farklı anlat\" ya da ipucu istendiği ve kartta yaklaşık ne kadar kalındığı.';
+
+  @override
+  String get insightsAskWhat =>
+      'Adın, e-postan, cevapların, kodun ve kim olduğun gönderilmez. Kararını Ayarlar\'da her zaman değiştirebilirsin.';
+
+  @override
+  String get insightsAskYes => 'Evet, paylaş';
+
+  @override
+  String get insightsAskNo => 'Paylaşma';
+
+  @override
+  String get setShareInsights => 'Ders kartları için isimsiz sayılar';
+
+  @override
+  String get setShareInsightsDesc =>
+      'Kartların ne kadar açıldığını, ilk cevabın doğru mu yanlış mı olduğunu ve atlanıp atlanmadığını isimsiz olarak say. Kim olduğun, cevapların ya da kodun gönderilmez.';
+
+  @override
+  String get insightsChoiceYes => 'Paylaş';
+
+  @override
+  String get insightsChoiceNo => 'Paylaşma';
+
+  @override
+  String get insightsChoiceAsk => 'Sonra sor';
+
+  @override
+  String get privacyTitle => 'Aydınlatma metni';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Son güncelleme: $date';
+  }
+
+  @override
+  String get privacyRead => 'Aydınlatma metnini oku';
+
+  @override
+  String get privacyBeforeSignUp =>
+      'Kayıt olmadan önce: verilerin nasıl işlenir?';
+
+  @override
+  String get practiceOneMore => 'Bir tane daha';
+
+  @override
+  String practiceVariant(int n, int total) {
+    return 'Benzer bir alıştırma · $n/$total';
+  }
+
+  @override
+  String get runTimeout => 'Zaman aşımı (10s)';
+
+  @override
+  String get runOutputTooLong => 'Çıktı çok uzun (1 MB sınırı)';
+
+  @override
+  String get traceCantCompile =>
+      'Kod derlenmiyor, bu yüzden adım adım izlenemiyor. Önce Çalıştır\'a bas ve hatayı bul.';
+
+  @override
+  String traceNotSupported(String what, int line) {
+    return 'Adım adım izleme $line. satırdaki `$what` kısmını henüz desteklemiyor. Programı Çalıştır ile yine çalıştırabilirsin.';
+  }
+
+  @override
+  String traceStopped(String why) {
+    return 'Program burada durdu: $why';
+  }
+
+  @override
+  String traceWhyUninitialized(String name) {
+    return '`$name` henüz bir değer almadan kullanıldı.';
+  }
+
+  @override
+  String traceWhyOutOfBounds(String name) {
+    return '`$name` dizisinin dışına çıkıldı.';
+  }
+
+  @override
+  String get traceWhyAfterFree => '`free` ile geri verilmiş bellek kullanıldı.';
+
+  @override
+  String traceWhyGone(String name) {
+    return '`$name` artık yok: ait olduğu blok ya da fonksiyon bitti.';
+  }
+
+  @override
+  String get traceWhyNull =>
+      'NULL bir işaretçi kullanıldı; hiçbir yeri göstermiyor.';
+
+  @override
+  String get traceWhyDivZero => 'Sıfıra bölme.';
+
+  @override
+  String get traceWhyTooDeep =>
+      'Çok fazla iç içe fonksiyon çağrısı var; özyineleme hiç durmuyor olabilir.';
+
+  @override
+  String traceWhyNoReturn(String name) {
+    return '`$name` bir değer döndürmeden bitti.';
+  }
+
+  @override
+  String traceWhyNoTerminator(String name) {
+    return '`$name` içindeki metnin sonunda `\\0` yok.';
+  }
+
+  @override
+  String traceWhyOther(String detail) {
+    return 'C\'nin izin vermediği bir şey oldu ($detail).';
+  }
+
+  @override
+  String get traceStepLimit =>
+      'İzleme çok uzun sürdü ve burada durdu; program bitmeyen bir döngüde olabilir.';
+
+  @override
+  String get traceNeedsInput =>
+      'Program klavyeden daha fazla girdi istedi. İzleme, son çalıştırmada terminale yazdıklarını kullanır: önce Çalıştır\'a bas ve girdileri yaz.';
+
+  @override
+  String get traceNothing => 'Bu programda izlenecek bir adım yok.';
+
+  @override
+  String traceUsesInput(String input) {
+    return 'Girdi olarak son çalıştırmada yazdıkların kullanılıyor: $input';
+  }
+
+  @override
+  String get classesTitle => 'Sınıflar';
+
+  @override
+  String get classesSubtitle =>
+      'Öğretmeninin verdiği kodla bir sınıfa katıl ve ödevlerini burada gör.';
+
+  @override
+  String get classesLink => 'Sınıflarım';
+
+  @override
+  String get classesJoinTitle => 'Sınıfa katıl';
+
+  @override
+  String get classesJoinHint => 'Sınıf kodu (ör. K7M2QX)';
+
+  @override
+  String get classesJoin => 'Katıl';
+
+  @override
+  String classesJoinedNow(String name) {
+    return 'Sınıfa katıldın: $name';
+  }
+
+  @override
+  String get classesNone =>
+      'Henüz bir sınıfta değilsin. Öğretmenin sana bir kod verdiyse yukarıya yaz.';
+
+  @override
+  String classesTeacher(String name) {
+    return 'Öğretmen: $name';
+  }
+
+  @override
+  String get classesAssignments => 'Ödevler';
+
+  @override
+  String get classesNoAssignments => 'Henüz ödev yok.';
+
+  @override
+  String get classesDone => 'Bitti';
+
+  @override
+  String get classesLeave => 'Sınıftan ayrıl';
+
+  @override
+  String classesLeaveConfirm(String name) {
+    return 'Bu sınıftan ayrılmak istiyor musun? ($name) Öğretmenin artık ilerlemeni göremez.';
+  }
+
+  @override
+  String get classesLeaveYes => 'Ayrıl';
+
+  @override
+  String get classesWhatTeacherSees =>
+      'Öğretmenin adını, hangi ödevleri bitirdiğini ve derslerde hangi karta kadar geldiğini görür. Puanını, cevaplarını ve Hata defterini görmez. Sınıf arkadaşların adını görmez.';
+
+  @override
+  String get classesTeaching => 'Öğrettiğin sınıflar';
+
+  @override
+  String get classesCreateHint => 'Yeni sınıfın adı (ör. 9-A)';
+
+  @override
+  String get classesCreate => 'Sınıf oluştur';
+
+  @override
+  String classesCode(String code) {
+    return 'Kod: $code';
+  }
+
+  @override
+  String classesCounts(int members, int assignments) {
+    return 'Öğrenci: $members · Ödev: $assignments';
+  }
+
+  @override
+  String classShareCode(String code) {
+    return 'Öğrencilerine bu kodu ver: $code';
+  }
+
+  @override
+  String get classCopy => 'Kodu kopyala';
+
+  @override
+  String get classCopied => 'Kod kopyalandı.';
+
+  @override
+  String get classEditAssignments => 'Ödevleri düzenle';
+
+  @override
+  String get classSave => 'Kaydet';
+
+  @override
+  String get classSaved => 'Ödevler kaydedildi.';
+
+  @override
+  String get classLessons => 'Dersler';
+
+  @override
+  String get classProblems => 'Problemler';
+
+  @override
+  String get classStudents => 'Öğrenciler';
+
+  @override
+  String get classNoStudents =>
+      'Henüz katılan yok. Kodu öğrencilerinle paylaş.';
+
+  @override
+  String get classUnnamed => '(adsız)';
+
+  @override
+  String get classRemove => 'Sınıftan çıkar';
+
+  @override
+  String classRemoveConfirm(String name) {
+    return 'Bu öğrenci sınıftan çıkarılsın mı? ($name)';
+  }
+
+  @override
+  String get classRemoveYes => 'Çıkar';
+
+  @override
+  String get classHowFar => 'Derslerde nereye kadar geldiler';
+
+  @override
+  String classCardReached(int card, int n, int total) {
+    return 'Kart $card: $n/$total';
+  }
+
+  @override
+  String classFinished(int n, int total) {
+    return 'Bitiren: $n/$total';
+  }
+
+  @override
+  String classProblemStats(int done, int started, int total) {
+    return 'Bitiren $done · üzerinde çalışan $started · toplam $total';
+  }
+
+  @override
+  String get classNothingAssigned =>
+      'Henüz ödev vermedin. \"Ödevleri düzenle\" ile ders ve problem seç.';
+
+  @override
+  String get classDelete => 'Sınıfı sil';
+
+  @override
+  String get classDeleteConfirm =>
+      'Sınıf silinsin mi? Öğrenciler sınıftan çıkar; ilerlemeleri kendi hesaplarında kalır.';
+
+  @override
+  String get classDeleteYes => 'Sil';
+
+  @override
+  String get classErrBadCode => 'Bu kodla bir sınıf bulunamadı.';
+
+  @override
+  String get classErrNotTeacher =>
+      'Sınıf açmak için öğretmen hesabı gerekiyor.';
+
+  @override
+  String get classErrOwn => 'Kendi sınıfına öğrenci olarak katılamazsın.';
+
+  @override
+  String get classErrFull => 'Bu sınıf dolu.';
+
+  @override
+  String get classErrTooManyJoined => 'En fazla 10 sınıfta olabilirsin.';
+
+  @override
+  String get classErrTooManyClasses => 'En fazla 20 sınıf açabilirsin.';
+
+  @override
+  String get classErrBadName => 'Sınıfa 1–60 karakterlik bir ad ver.';
+
+  @override
+  String get classErrTooMany => 'Biraz bekleyip tekrar dene.';
+
+  @override
+  String get classErrGeneric => 'Bir şeyler ters gitti. Tekrar dene.';
 }

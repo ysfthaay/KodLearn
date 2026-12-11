@@ -1,0 +1,76 @@
+{
+  "kinds": {
+    "struct-semicolon": {
+      "title": "Yapı tanımının sonunda `;` eksik",
+      "text": "Bir `struct` tanımı `};` ile biter: kapanan süslü parantezden sonra noktalı virgül gerekir."
+    },
+    "missing-semicolon": {
+      "title": "Bir `;` eksik olabilir",
+      "text": "C'de her komut `;` ile biter. Bu satırın sonuna bak; derleyici eksikliği bazen bir sonraki satırda fark eder."
+    },
+    "unterminated-string": {
+      "title": "Bir tırnak kapanmamış",
+      "text": "Metin `\"` ile başlar ve aynı satırda yine `\"` ile biter. Bu satırdaki tırnak işaretlerini say."
+    },
+    "missing-brace": {
+      "title": "Bir `{` kapanmamış",
+      "text": "Açılan her `{` için bir `}` gerekir. Derleyici dosyanın sonuna kadar aradı ama bulamadı; blokları baştan sona say."
+    },
+    "undeclared": {
+      "title": "`{name}` tanımlı değil",
+      "text": "Derleyici `{name}` adında bir değişken bulamadı. Kullanmadan önce tanımladın mı? Adını tanımladığın gibi yazdığından emin ol (büyük-küçük harf de önemli). Tanımladığı bloğun dışında kullanıyor da olabilirsin."
+    },
+    "missing-include": {
+      "title": "`{name}` için `#include <{header}>` gerekli",
+      "text": "`{name}`, `{header}` kütüphanesindedir. Programın en üstüne `#include <{header}>` satırını ekle."
+    },
+    "unknown-function": {
+      "title": "`{name}` adında bir fonksiyon yok",
+      "text": "Adını doğru mu yazdın? C büyük-küçük harfe dikkat eder: `printf` doğru, `Printf` değil. Kendi fonksiyonunsa, onu `main`'den önce tanımla ya da önce bir prototip yaz."
+    },
+    "keyword-as-name": {
+      "title": "Bir anahtar kelime isim olarak kullanılmış",
+      "text": "`int`, `float`, `char` gibi kelimeler C'ye aittir; değişken adı olamazlar. Bu satırda başka bir isim seç."
+    },
+    "const-assign": {
+      "title": "Bir sabit değiştirilemez",
+      "text": "Bu değişken `const` olarak tanımlanmış; değeri sonradan değiştirilemez. Değişmesi gerekiyorsa tanımından `const`'u kaldır."
+    },
+    "array-assign": {
+      "title": "Bir diziye `=` ile atama yapılamaz",
+      "text": "Bir dizi (metin de bir `char` dizisidir) `=` ile bütünüyle değiştirilemez. Elemanlarını tek tek yaz; metin kopyalamak için `<string.h>`'deki `strcpy` kullanılır."
+    },
+    "argument-count": {
+      "title": "Fonksiyona yanlış sayıda değer verildi",
+      "text": "Bir fonksiyonu çağırırken, tanımındaki parametre sayısı kadar değer vermelisin. Tanımına bak: kaç parametre bekliyor?"
+    },
+    "int-to-pointer": {
+      "title": "Adres gereken yere bir sayı verildi",
+      "text": "Burada bir işaretçi, yani bir adres bekleniyor ama bir değer verilmiş. Bir değişkenin adresini vermek için önüne `&` koy."
+    },
+    "format-mismatch": {
+      "title": "Format tutucu ile değerin tipi uyuşmuyor",
+      "text": "`%d` tam sayı, `%f` ondalıklı sayı, `%c` karakter, `%s` metin içindir. Format tutucuyu değerin tipine göre seç; yoksa ekrana yanlış bir sayı yazılabilir."
+    },
+    "scanf-missing-address": {
+      "title": "`scanf`'te `&` eksik olabilir",
+      "text": "`scanf`, okuduğu değeri yazacağı adresi ister: değişkenin önüne `&` koy, örneğin `scanf(\"%d\", &sayi);`. Metin (`char` dizisi) okurken `&` gerekmez."
+    },
+    "assign-in-condition": {
+      "title": "Koşulda `=` mi, `==` mi?",
+      "text": "`=` atama yapar, `==` karşılaştırır. Koşulda iki değeri karşılaştırmak istiyorsan `==` yaz."
+    },
+    "uninitialized": {
+      "title": "`{name}` bir değer almadan kullanılıyor",
+      "text": "`{name}` için bir ilk değer verilmemiş; içinde rastgele bir sayı olabilir. Kullanmadan önce bir değer ver, örneğin `= 0`."
+    },
+    "missing-return": {
+      "title": "Fonksiyon her durumda bir değer döndürmüyor",
+      "text": "Bu fonksiyonun bir dönüş tipi var (`void` değil), ama bazı yollarda `return` olmadan bitiyor. Her yolun sonunda bir `return` olduğundan emin ol."
+    },
+    "no-main": {
+      "title": "`main` fonksiyonu bulunamadı",
+      "text": "Her C programı `int main()` fonksiyonundan başlar. Programında `main` olduğundan ve adını doğru yazdığından emin ol."
+    }
+  }
+}

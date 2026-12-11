@@ -1,0 +1,50 @@
+{
+  "topicId": "ch4-t3",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid aendern(int z[]) {\n    z[0] = 5;\n}\n\nint main() {\n    int werte[2] = {1, 2};\n    aendern(werte);\n    printf(\"%d %d\\n\", werte[0], werte[1]);\n    return 0;\n}",
+        "output": "5 2\n",
+        "options": [
+          "1 2",
+          "5 2",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid leeren(int arr[]) {\n    arr[1] = 0;\n}\n\nint main() {\n    int zahlen[2] = {4, 9};\n    leeren(zahlen);\n    printf(\"%d %d\\n\", zahlen[0], zahlen[1]);\n    return 0;\n}",
+        "output": "4 0\n",
+        "options": [
+          "4 9",
+          "4 0",
+          "0 0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid verdoppeln(int p[]) {\n    p[0] = p[0] * 2;\n}\n\nint main() {\n    int daten[2] = {3, 6};\n    verdoppeln(daten);\n    printf(\"%d %d\\n\", daten[0], daten[1]);\n    return 0;\n}",
+        "output": "6 6\n",
+        "options": [
+          "3 6",
+          "6 6",
+          "6 12"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid setzen(int t[]) {\n    t[1] = 10;\n}\n\nint main() {\n    int punkte[2] = {5, 5};\n    setzen(punkte);\n    printf(\"%d %d\\n\", punkte[0], punkte[1]);\n    return 0;\n}",
+        "output": "5 10\n",
+        "options": [
+          "5 5",
+          "5 10",
+          "10 10"
+        ]
+      }
+    ]
+  }
+}

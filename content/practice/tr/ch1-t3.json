@@ -1,0 +1,108 @@
+{
+  "topicId": "ch1-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 20;\n    yas = 25;\n    printf(\"%d\\n\", yas);\n    return 0;\n}",
+        "output": "25\n",
+        "options": [
+          "20",
+          "25",
+          "45"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int miktar = 100;\n    miktar = 50;\n    miktar = 75;\n    printf(\"%d\\n\", miktar);\n    return 0;\n}",
+        "output": "75\n",
+        "options": [
+          "100",
+          "50",
+          "75"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char harf = 'A';\n    harf = 'B';\n    printf(\"%c\\n\", harf);\n    return 0;\n}",
+        "output": "B\n",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puan = 10;\n    puan = puan + 5;\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+        "output": "15\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int para = 50;\n    para = para - 20;\n    printf(\"%d\\n\", para);\n    return 0;\n}",
+        "output": "30\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int hiz = 40;\n    hiz = hiz + 20;\n    hiz = hiz + 10;\n    printf(\"%d\\n\", hiz);\n    return 0;\n}",
+        "output": "70\n"
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kutu = 5;\n    kutu = kutu * 3;\n    printf(\"%d\\n\", kutu);\n    return 0;\n}",
+        "output": "15\n"
+      }
+    ],
+    "6_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const float pi = 3.14;\n    float yaricap = 5.0;\n    pi = 3.0;\n    printf(\"%f\\n\", pi * yaricap);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    // pi = 3.0;",
+        "explanation": "`pi` bir `const` olarak tanımlandı, bu yüzden değeri sonradan değiştirilemez. Değiştirmek istiyorsan `const` kelimesini kaldırmalısın.",
+        "lineHints": {
+          "4": "`const` tanımı doğru, ilk değer burada verildi.",
+          "5": "`yaricap` sıradan bir değişkendir, değeri değiştirilebilir."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int hizLimiti = 120;\n    int arabaHizi = 90;\n    hizLimiti = 130;\n    printf(\"%d\\n\", arabaHizi);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    // hizLimiti = 130;",
+        "explanation": "`hizLimiti` sabittir ve `const` ile korunmaktadır. Sonradan yeni bir değer atanamaz.",
+        "lineHints": {
+          "4": "Sabit değişken tanımı kuralına uygun.",
+          "5": "`arabaHizi` normal bir değişkendir, sorun yok."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int gunSayisi = 7;\n    int calisilanGun = 5;\n    gunSayisi = 6;\n    printf(\"%d\\n\", calisilanGun);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    // gunSayisi = 6;",
+        "explanation": "`gunSayisi` sabittir, programın ilerleyen kısmında değeri değiştirilemez.",
+        "lineHints": {
+          "4": "Bir haftadaki gün sayısı sabit olarak tanımlandı.",
+          "5": "`calisilanGun` değişkeninde `const` yoktur, değiştirilebilir."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    const int ogrenciSayisi = 30;\n    int gelenSayisi = 28;\n    ogrenciSayisi = 31;\n    printf(\"%d\\n\", gelenSayisi);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    // ogrenciSayisi = 31;",
+        "explanation": "`ogrenciSayisi` sabit bir değerdir ve `const` anahtar kelimesiyle kilitlenmiştir.",
+        "lineHints": {
+          "4": "`const` ile sabit tanımı doğru yapılmış.",
+          "5": "`gelenSayisi` normal bir değişkendir."
+        }
+      }
+    ]
+  }
+}

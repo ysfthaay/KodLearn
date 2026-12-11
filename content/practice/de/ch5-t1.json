@@ -1,0 +1,158 @@
+{
+  "topicId": "ch5-t1",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zahl = 5;\n    int *zeiger = &zahl;\n    *zeiger = *zeiger + 2;\n    printf(\"%d %d\\n\", zahl, *zeiger);\n    return 0;\n}",
+        "output": "7 7\n",
+        "options": [
+          "5 7",
+          "7 7",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 10;\n    int *ptr = &punkte;\n    *ptr = *ptr - 4;\n    printf(\"%d %d\\n\", punkte, *ptr);\n    return 0;\n}",
+        "output": "6 6\n",
+        "options": [
+          "10 6",
+          "6 6",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 20;\n    int *p = &alter;\n    *p = *p + 5;\n    printf(\"%d %d\\n\", alter, *p);\n    return 0;\n}",
+        "output": "25 25\n",
+        "options": [
+          "20 25",
+          "25 25",
+          "20 20"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 50;\n    int *pGeld = &geld;\n    *pGeld = *pGeld + 10;\n    printf(\"%d %d\\n\", geld, *pGeld);\n    return 0;\n}",
+        "output": "60 60\n",
+        "options": [
+          "50 60",
+          "60 60",
+          "50 50"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int alter = 25;\n    int *zeiger = ___alter;\n    printf(\"%d\\n\", ___zeiger);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Du brauchst die Speicheradresse von `alter`.",
+          "Du möchtest den Wert abrufen, auf den `zeiger` zeigt."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int punkte = 99;\n    int *ptr = ___punkte;\n    printf(\"%d\\n\", ___ptr);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Verwende das Adressoperator-Zeichen.",
+          "Benutze den Dereferenzierungsoperator."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int geld = 50;\n    int *pGeld = ___geld;\n    printf(\"%d\\n\", ___pGeld);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Der Zeiger soll auf `geld` zeigen.",
+          "Gib den Wert aus, der im Speicher von `pGeld` liegt."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int anzahl = 7;\n    int *adresse = ___anzahl;\n    printf(\"%d\\n\", ___adresse);\n    return 0;\n}",
+        "answers": [
+          [
+            "&"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "hints": [
+          "Ermittle die Adresse der Variable `anzahl`.",
+          "Greife auf den Inhalt des Zeigers zu."
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    float *preis = NULL;\n    *preis = 19.99;\n    printf(\"Preis: %.2f\\n\", *preis);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    float wert = 19.99;\n    preis = &wert;",
+        "explanation": "`preis` ist `NULL` und zeigt auf keinen Speicher. Mit `*preis = 19.99` schreibst du ins Nichts. Erstelle stattdessen eine Variable `wert` und weise dem Zeiger ihre Adresse zu.",
+        "lineHints": {
+          "4": "Hier wird der Zeiger sicher auf `NULL` gesetzt, das ist noch kein Fehler."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int *alter = NULL;\n    *alter = 25;\n    printf(\"Alter: %d\\n\", *alter);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    int jahre = 25;\n    alter = &jahre;",
+        "explanation": "Da `alter` den Wert `NULL` hat, führt der Schreibversuch `*alter = 25` zu einem Absturz. Du musst dem Zeiger zuerst die Adresse einer echten Variable geben.",
+        "lineHints": {
+          "4": "Der Zeiger startet sauber bei `NULL`, aber er braucht noch eine Zieladresse."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    double *guthaben = NULL;\n    *guthaben = 100.50;\n    printf(\"Guthaben: %.2f\\n\", *guthaben);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    double konto = 100.50;\n    guthaben = &konto;",
+        "explanation": "`guthaben` zeigt ins Leere, weil es `NULL` ist. Der Versuch, dort `100.50` zu speichern, schlägt fehl. Weise ihm die Adresse einer Variablen zu.",
+        "lineHints": {
+          "6": "Diese Ausgabe ist korrekt, wird aber erst nach der Fehlerbehebung erreicht."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int *anzahl = NULL;\n    *anzahl = 5;\n    printf(\"Anzahl: %d\\n\", *anzahl);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "    int stueck = 5;\n    anzahl = &stueck;",
+        "explanation": "Ein Zeiger mit dem Wert `NULL` hat kein Ziel. `*anzahl = 5` greift auf ungültigen Speicher zu. Gib ihm eine Variable als Ziel.",
+        "lineHints": {
+          "4": "Das Initialisieren mit `NULL` ist eine gute Gewohnheit, reicht aber allein nicht aus."
+        }
+      }
+    ]
+  }
+}

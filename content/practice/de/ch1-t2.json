@@ -1,0 +1,63 @@
+{
+  "topicId": "ch1-t2",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int haus = 5;\n    int Haus = 10;\n    printf(\"%d %d\\n\", haus, Haus);\n    return 0;\n}",
+        "output": "5 10\n",
+        "options": [
+          "5 5",
+          "5 10",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int auto_wert = 3;\n    int Auto_wert = 6;\n    printf(\"%d %d\\n\", auto_wert, Auto_wert);\n    return 0;\n}",
+        "output": "3 6\n",
+        "options": [
+          "3 3",
+          "3 6",
+          "6 6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int katze = 7;\n    int Katze = 9;\n    printf(\"%d %d\\n\", katze, Katze);\n    return 0;\n}",
+        "output": "7 9\n",
+        "options": [
+          "7 7",
+          "7 9",
+          "9 9"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int stuhl = 4;\n    int Stuhl = 8;\n    printf(\"%d %d\\n\", stuhl, Stuhl);\n    return 0;\n}",
+        "output": "4 8\n",
+        "options": [
+          "4 4",
+          "4 8",
+          "8 8"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int doerfer = 4;\n    int break = 2;\n    printf(\"%d\\n\", doerfer);\n    return 0;\n}",
+        "bugLine": 5,
+        "fix": "int pause = 2;",
+        "explanation": "`break` ist ein Schlüsselwort und kann kein Variablenname sein. Du könntest zum Beispiel `int pause = 2;` schreiben.",
+        "lineHints": {
+          "4": "`doerfer` ist ein gültiger Name: Er beginnt mit einem Buchstaben.",
+          "6": "Diese `printf`-Zeile ist richtig."
+        }
+      }
+    ]
+  }
+}

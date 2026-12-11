@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t5",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "4_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct kitap {\n    char ad[10];\n    int sayfa;\n};\n\nint main() {\n    struct kitap k[2] = {{\"Safahat\", 500}, {\"Nutuk\", 600}};\n    printf(\"%c %d\\n\", k[0].ad[0], k[1].sayfa);\n    return 0;\n}",
+        "output": "S 600\n",
+        "options": [
+          "S 600",
+          "N 500",
+          "Safahat 600"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct sehir {\n    char isim[10];\n    int nufus;\n};\n\nint main() {\n    struct sehir sehirler[2] = {{\"Ankara\", 5}, {\"Bursa\", 3}};\n    printf(\"%c %d\\n\", sehirler[1].isim[0], sehirler[0].nufus);\n    return 0;\n}",
+        "output": "B 5\n",
+        "options": [
+          "B 5",
+          "A 3",
+          "Bursa 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct araba {\n    char model[10];\n    int yil;\n};\n\nint main() {\n    struct araba a[2] = {{\"Tofas\", 1995}, {\"Toros\", 1998}};\n    printf(\"%c %d\\n\", a[0].model[0], a[1].yil);\n    return 0;\n}",
+        "output": "T 1998\n",
+        "options": [
+          "T 1998",
+          "T 1995",
+          "Tofas 1998"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct meyve {\n    char ad[10];\n    int fiyat;\n};\n\nint main() {\n    struct meyve m[2] = {{\"Elma\", 20}, {\"Armut\", 30}};\n    printf(\"%c %d\\n\", m[1].ad[0], m[0].fiyat);\n    return 0;\n}",
+        "output": "A 20\n",
+        "options": [
+          "A 20",
+          "E 30",
+          "Armut 20"
+        ]
+      }
+    ]
+  }
+}

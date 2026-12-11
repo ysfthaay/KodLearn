@@ -1,0 +1,162 @@
+{
+  "topicId": "ch1-t5",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Score: 50%%\\n\");\n    return 0;\n}",
+        "output": "Score: 50%\n",
+        "options": [
+          "Score: 50%%",
+          "Score: 50%",
+          "Score: 50"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"C:\\\\new_folder\\\\file.txt\\n\");\n    return 0;\n}",
+        "output": "C:\\new_folder\\file.txt\n",
+        "options": [
+          "C:\\new_folder\\file.txt",
+          "C:\\\new_folder\\\file.txt",
+          "C:new_folderfile.txt"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Discount: 20%% off!\\n\");\n    return 0;\n}",
+        "output": "Discount: 20% off!\n",
+        "options": [
+          "Discount: 20%% off!",
+          "Discount: 20% off!",
+          "Discount: 20 off!"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Line one\\nLine two\\n\");\n    return 0;\n}",
+        "output": "Line one\nLine two\n",
+        "options": [
+          "Line one\\nLine two",
+          "Line oneLine two",
+          "Line one\nLine two"
+        ]
+      }
+    ],
+    "5_0": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float weight = 0;\n    printf(\"Enter weight: \");\n    scanf(\"%___\", ___weight);\n    printf(\"Weight: %.1f\\n\", weight);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Use the format specifier for a float.",
+          "Use the address operator to store the value."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float price = 0;\n    printf(\"Enter price: \");\n    scanf(\"%___\", ___price);\n    printf(\"Price: %.2f\\n\", price);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "What letter reads a float?",
+          "What symbol comes before the variable name in scanf?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float speed = 0;\n    printf(\"Enter speed: \");\n    scanf(\"%___\", ___speed);\n    printf(\"Speed: %.1f\\n\", speed);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Remember the correct format letter for decimals.",
+          "Provide the memory address of the speed variable."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    float temp = 0;\n    printf(\"Enter temperature: \");\n    scanf(\"%___\", ___temp);\n    printf(\"Temp: %.2f\\n\", temp);\n    return 0;\n}",
+        "answers": [
+          [
+            "f"
+          ],
+          [
+            "&"
+          ]
+        ],
+        "hints": [
+          "Use the format letter for floating-point numbers.",
+          "Remember the address-of operator."
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 0;\n    printf(\"Enter your age: \");\n    scanf(\"%d\", age);\n    printf(\"You are %d years old.\\n\", age);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &age);",
+        "explanation": "`scanf` needs the address to write the value to: it should be `&age`. Without `&` the program can crash.",
+        "lineHints": {
+          "5": "This line prompts the user for input; it's fine.",
+          "7": "The line that prints the age is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 0;\n    printf(\"Enter your score: \");\n    scanf(\"%d\", score);\n    printf(\"Score: %d\\n\", score);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &score);",
+        "explanation": "`scanf` needs the address to write the value to: it should be `&score`. Without `&` the program can crash.",
+        "lineHints": {
+          "5": "This line prints the prompt; it's fine.",
+          "7": "The line that prints the score is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int price = 0;\n    printf(\"Enter item price: \");\n    scanf(\"%d\", price);\n    printf(\"Price is %d dollars.\\n\", price);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &price);",
+        "explanation": "`scanf` needs the address to write the value to: it should be `&price`. Without `&` the program can crash.",
+        "lineHints": {
+          "5": "This line asks for the price; it's fine.",
+          "7": "The line that displays the price is fine."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int hours = 0;\n    printf(\"Enter hours worked: \");\n    scanf(\"%d\", hours);\n    printf(\"Worked %d hours.\\n\", hours);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "    scanf(\"%d\", &hours);",
+        "explanation": "`scanf` needs the address to write the value to: it should be `&hours`. Without `&` the program can crash.",
+        "lineHints": {
+          "5": "This line prints the prompt; it's fine.",
+          "7": "The line that prints the hours is fine."
+        }
+      }
+    ]
+  }
+}

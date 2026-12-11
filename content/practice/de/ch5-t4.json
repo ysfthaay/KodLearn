@@ -1,0 +1,158 @@
+{
+  "topicId": "ch5-t4",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *a = malloc(sizeof(int));\n    *a = 4;\n    int *b = a;\n    *b = 8;\n    printf(\"%d\\n\", *a);\n    free(a);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "4",
+          "8",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *zwei = malloc(sizeof(int));\n    *zwei = 5;\n    int *drei = zwei;\n    *drei = 3;\n    printf(\"%d\\n\", *zwei);\n    free(zwei);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "5",
+          "3",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *geld = malloc(sizeof(int));\n    *geld = 50;\n    int *tasche = geld;\n    *tasche = 20;\n    printf(\"%d\\n\", *geld);\n    free(geld);\n    return 0;\n}",
+        "output": "20\n",
+        "options": [
+          "50",
+          "20",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *preis = malloc(sizeof(int));\n    *preis = 12;\n    int *rabatt = preis;\n    *rabatt = 6;\n    printf(\"%d\\n\", *preis);\n    free(preis);\n    return 0;\n}",
+        "output": "6\n",
+        "options": [
+          "12",
+          "6",
+          "0"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *geld = malloc(sizeof(int));\n    *geld = 100;\n    free(geld);\n    printf(\"%d\\n\", *geld);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"Erledigt\\n\");",
+        "explanation": "Nach `free(geld)` greifst du auf den Speicher zu, den du gerade freigegeben hast. Das ist ein Fehler. Gib stattdessen eine einfache Nachricht aus.",
+        "lineHints": {
+          "7": "`free(geld)` gibt den Speicher korrekt frei, danach darfst du `geld` nicht mehr nutzen."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    char *brief = malloc(10);\n    brief[0] = 'A';\n    free(brief);\n    printf(\"%c\\n\", brief[0]);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"Geloescht\\n\");",
+        "explanation": "Du liest ein Zeichen aus `brief`, obwohl der Speicher bereits mit `free(brief)` freigegeben wurde. Benutze den Wert vor dem Freigeben.",
+        "lineHints": {
+          "7": "`free(brief)` ist hier völlig in Ordnung, aber danach ist der Zeiger ungültig."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    double *preis = malloc(sizeof(double));\n    *preis = 19.99;\n    free(preis);\n    printf(\"%f\\n\", *preis);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"Bezahlt\\n\");",
+        "explanation": "Der Speicher von `preis` wurde freigegeben. Ein Zugriff mit `*printf` oder `*preis` danach ist verboten.",
+        "lineHints": {
+          "7": "`free(preis)` beendet die Gültigkeit des zugewiesenen Speichers."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *note = malloc(sizeof(int));\n    *note = 1;\n    free(note);\n    int ergebnis = *note;\n    printf(\"%d\\n\", ergebnis);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "int ergebnis = 1;",
+        "explanation": "Du speicherst den Wert von `*note` in einer Variable, nachdem der Speicher bereits mit `free(note)` freigegeben wurde. Nutze den Wert vorher.",
+        "lineHints": {
+          "7": "`free(note)` gibt den Speicher an das System zurück."
+        }
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *ziffern = malloc(5 * ___(int));\n    for (int i = 0; i < 5; i++) {\n        ziffern[i] = i + 1;\n    }\n    printf(\"%d\\n\", ziffern[4]);\n    ___(ziffern);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Du brauchst den Operator, der die Groesse eines Datentyps in Bytes liefert.",
+          "Am Ende gibst du den reservierten Speicher wieder frei."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *werte = malloc(3 * ___(int));\n    for (int i = 0; i < 3; i++) {\n        werte[i] = 10 * i;\n    }\n    printf(\"%d\\n\", werte[2]);\n    ___(werte);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Wie ermittelst du die Groesse von `int` fuer die Multiplikation?",
+          "Vergiss nicht, den Speicher am Ende freizugeben."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *punkte = malloc(6 * ___(int));\n    for (int i = 0; i < 6; i++) {\n        punkte[i] = i * 2;\n    }\n    printf(\"%d\\n\", punkte[5]);\n    ___(punkte);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Nutze den Operator zur Bestimmung der Bytezahl von `int`.",
+          "Gib den Zeiger am Ende wieder frei."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *daten = malloc(2 * ___(int));\n    daten[0] = 42;\n    daten[1] = 84;\n    printf(\"%d\\n\", daten[1]);\n    ___(daten);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Multipliziere die Anzahl der Elemente mit der Groesse von `int`.",
+          "raeume den Speicher am Ende auf."
+        ]
+      }
+    ]
+  }
+}

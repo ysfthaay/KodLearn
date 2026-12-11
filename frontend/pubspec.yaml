@@ -35,6 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.6.0
+  web: ^1.1.1
   go_router: ^17.2.2
   firebase_core: ^4.7.0
   firebase_auth: ^6.4.0
@@ -79,6 +80,9 @@ flutter:
     - assets/fonts/
     # Still frame of the background video for Sakin Mod (and video poster).
     - assets/images/orange-ink-still.jpg
+    # Koda's faces (tool/koda/koda.py).
+    - assets/koda/
+    - assets/koda/stage/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

@@ -1,0 +1,50 @@
+{
+  "topicId": "ch4-t2",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int feld[3][3] = {{5, 0, 0}, {0, 5, 0}, {0, 0, 5}};\n    int summe = 0;\n    for (int i = 0; i < 3; i++) {\n        summe += feld[i][i];\n    }\n    printf(\"%d\\n\", summe);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "15",
+          "45",
+          "5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int zahlen[2][2] = {{10, 20}, {30, 40}};\n    int ergebnis = 0;\n    for (int i = 0; i < 2; i++) {\n        ergebnis += zahlen[i][i];\n    }\n    printf(\"%d\\n\", ergebnis);\n    return 0;\n}",
+        "output": "50\n",
+        "options": [
+          "50",
+          "100",
+          "30"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{2, 1, 1}, {1, 3, 1}, {1, 1, 4}};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        total += m[i][i];\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "9",
+          "15",
+          "2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int raster[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int produkt = 1;\n    for (int i = 0; i < 3; i++) {\n        produkt *= raster[i][i];\n    }\n    printf(\"%d\\n\", produkt);\n    return 0;\n}",
+        "output": "45\n",
+        "options": [
+          "45",
+          "15",
+          "0"
+        ]
+      }
+    ]
+  }
+}

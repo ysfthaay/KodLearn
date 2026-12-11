@@ -17,7 +17,9 @@ const _hasGemini = !!(
 console.log(`🤖 AI provider: Gemini  |  key loaded: ${_hasGemini ? 'yes' : 'NO (check .env)'}`);
 
 const codeRoutes = require('./routes/code');
-const { createWorkspace, compile, programEnv, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const { createWorkspace, compile, programEnv, runCommand, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const sandbox = require('./services/sandbox');
+console.log(`🔒 Code sandbox: ${sandbox.MODE}${sandbox.unavailableReason() ? ' (runs disabled: no sandbox in production)' : ''}`);
 const { verifyToken } = require('./middleware/auth');
 const { language, pickLanguage, t } = require('./i18n');
 
@@ -85,6 +87,11 @@ wss.on('connection', (ws) => {
     // Another run started or the socket closed while we were compiling.
     if (workspace !== wsp) return;
 
+    // Help for the compile errors or warnings (Phase 1); older apps ignore
+    // these message types.
+    if (compiled.ok && compiled.warnings) send({ type: 'warning', data: compiled.warnings });
+    if (compiled.help.length) send({ type: 'help', items: compiled.help });
+
     if (!compiled.ok) {
       send({ type: 'error', data: compiled.output });
       send({ type: 'done' });
@@ -92,7 +99,8 @@ wss.on('connection', (ws) => {
       return;
     }
 
-    const proc = spawn(wsp.bin, [], { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'], env: programEnv(wsp) });
+    const cmd = runCommand(wsp);
+    const proc = spawn(cmd.file, cmd.args, { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'], env: programEnv(wsp) });
     child = proc;
     send({ type: 'started' });
 

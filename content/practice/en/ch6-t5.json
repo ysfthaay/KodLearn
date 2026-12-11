@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t5",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct book {\n    char title[10];\n    int pages;\n};\n\nint main() {\n    struct book b[2] = {{\"Art\", 120}, {\"Bio\", 250}};\n    printf(\"%c %d\\n\", b[0].title[0], b[1].pages);\n    return 0;\n}",
+        "output": "A 250\n",
+        "options": [
+          "A 250",
+          "B 120",
+          "Art 250"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct fruit {\n    char name[10];\n    int price;\n};\n\nint main() {\n    struct fruit f[2] = {{\"Pear\", 5}, {\"Nut\", 8}};\n    printf(\"%c %d\\n\", f[1].name[0], f[0].price);\n    return 0;\n}",
+        "output": "N 5\n",
+        "options": [
+          "N 5",
+          "P 8",
+          "Nut 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct city {\n    char name[10];\n    int code;\n};\n\nint main() {\n    struct city c[2] = {{\"Rome\", 6},\n{\"Paris\", 7}};\n    printf(\"%c %d\\n\", c[0].name[0], c[1].code);\n    return 0;\n}",
+        "output": "R 7\n",
+        "options": [
+          "R 7",
+          "P 6",
+          "Rome 7"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct pet {\n    char type[10];\n    int age;\n};\n\nint main() {\n    struct pet p[2] = {{\"Dog\", 3}, {\"Cat\", 5}};\n    printf(\"%c %d\\n\", p[1].type[0], p[0].age);\n    return 0;\n}",
+        "output": "C 3\n",
+        "options": [
+          "C 3",
+          "D 5",
+          "Cat 3"
+        ]
+      }
+    ]
+  }
+}

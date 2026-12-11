@@ -1,0 +1,92 @@
+{
+  "topicId": "ch4-t4",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char wort[] = \"Rad\";\n    printf(\"%c%c\\n\", wort[2], wort[0]);\n    return 0;\n}",
+        "output": "dR\n",
+        "options": [
+          "dR",
+          "da",
+          "Rd"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char text[] = \"Auto\";\n    printf(\"%c%c\\n\", text[3], text[1]);\n    return 0;\n}",
+        "output": "ou\n",
+        "options": [
+          "ou",
+          "Ao",
+          "ut"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char name[] = \"Tom\";\n    printf(\"%c%c\\n\", name[1], name[2]);\n    return 0;\n}",
+        "output": "om\n",
+        "options": [
+          "om",
+          "To",
+          "tm"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    char stadt[] = \"Ulm\";\n    printf(\"%c%c\\n\", stadt[2], stadt[1]);\n    return 0;\n}",
+        "output": "ml\n",
+        "options": [
+          "ml",
+          "Ul",
+          "lm"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char stadt[6] = \"Berlin\";\n    printf(\"%s\\n\", stadt);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    char stadt[7] = \"Berlin\";",
+        "explanation": "„Berlin“ hat 6 Buchstaben und braucht noch ein `'\\0'`, also 7 Kästen. In `stadt[6]` fehlt der Platz für das Nullzeichen, weshalb `%s` zufällige Zeichen anfügt. Es muss `char stadt[7]` (oder `char stadt[]`) heißen.",
+        "lineHints": {
+          "5": "Die Ausgabe mit `printf` ist richtig geschrieben."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char obst[4] = \"Apfel\";\n    printf(\"%s\\n\", obst);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    char obst[6] = \"Apfel\";",
+        "explanation": "Das Wort „Apfel“ besteht aus 5 Zeichen plus dem `'\\0'`, braucht also 6 Kästen. Mit `obst[4]` ist das Array zu klein für den gesamten Text und das Ende. Es muss `char obst[6]` (oder `char obst[]`) heißen.",
+        "lineHints": {
+          "5": "`%s` erwartet ein korrekt beendetes Text-Array."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char farbe[3] = \"Blau\";\n    printf(\"%s\\n\", farbe);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    char farbe[5] = \"Blau\";",
+        "explanation": "„Blau“ hat 4 Buchstaben plus das `'\\0'`, also 5 Kästen. Der Platz `farbe[3]` reicht nicht aus, weshalb das Ende fehlt und `%s` weitersucht. Es muss `char farbe[5]` (oder `char farbe[]`) heißen.",
+        "lineHints": {
+          "5": "Diese Zeile druckt das Array bis zum Nullzeichen aus."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char getraenk[4] = \"Kaffee\";\n    printf(\"%s\\n\", getraenk);\n    return 0;\n}",
+        "bugLine": 4,
+        "fix": "    char getraenk[7] = \"Kaffee\";",
+        "explanation": "„Kaffee“ hat 6 Buchstaben und das `'\\0'`, braucht also 7 Kästen. `getraenk[4]` ist viel zu klein für diesen Text. Es muss `char getraenk[7]` (oder `char getraenk[]`) heißen.",
+        "lineHints": {
+          "5": "Die Ausgabeübergabe an `printf` ist an sich korrekt."
+        }
+      }
+    ]
+  }
+}

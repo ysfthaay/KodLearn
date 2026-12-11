@@ -182,8 +182,11 @@ You should see:
 
 ```
 🤖 AI provider: Gemini  |  key loaded: yes
+🔒 Code sandbox: macos
 Server 3000 portunda çalışıyor...
 ```
+
+Learners' code (and gcc) always runs in a sandbox. On macOS that's `sandbox-exec`: only the toolchain and the run's own folder are readable, and there's no network. Production uses the Linux sandbox in the Docker image (below).
 
 ### 3️⃣ Set up the frontend
 
@@ -212,6 +215,33 @@ firebase deploy --only firestore:rules
 ```bash
 cd backend && npm test
 ```
+
+### 5️⃣ Deploy the backend (Docker)
+
+The image runs learners' code through `backend/sandbox/kodlearn-jail`. Each run:
+
+- runs as a separate unprivileged user that can't read the server's secrets;
+- has limits on memory, processes, CPU time and file size;
+- can't open sockets or start its own process group;
+- is cleaned up completely when it ends or is stopped.
+
+Build from the repository root:
+
+```bash
+docker build -f backend/Dockerfile -t kodlearn-backend .
+docker run --rm kodlearn-backend npm test     # every test, inside the sandbox
+```
+
+Run it with the secrets as environment variables, not files:
+
+```bash
+docker run -p 3000:3000 \
+  -e GEMINI_API_KEY=... \
+  -e FIREBASE_SERVICE_ACCOUNT="$(cat backend/firebase-key.json)" \
+  kodlearn-backend
+```
+
+With `NODE_ENV=production` the server refuses to run code when no sandbox is available.
 
 ---
 
@@ -277,7 +307,7 @@ KodLearn/
 ## 🗺 Roadmap
 
 - [ ] Fill in the theory content for every topic page
-- [ ] Run user code in a sandbox (Docker / nsjail) for production use
+- [x] Run user code in a sandbox (Docker image with `kodlearn-jail`; `sandbox-exec` on macOS)
 - [ ] More chapters: dynamic memory, linked lists, recursion
 - [ ] Mobile (iOS / Android) builds
 

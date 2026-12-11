@@ -1,0 +1,158 @@
+{
+  "topicId": "ch5-t4",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *a = malloc(sizeof(int));\n    *a = 4;\n    int *b = a;\n    *b = 8;\n    printf(\"%d\\n\", *a);\n    free(a);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "4",
+          "8",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *left = malloc(sizeof(int));\n    *left = 12;\n    int *right = left;\n    *right = 15;\n    printf(\"%d\\n\", *left);\n    free(left);\n    return 0;\n}",
+        "output": "15\n",
+        "options": [
+          "12",
+          "15",
+          "1"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *score = malloc(sizeof(int));\n    *score = 50;\n    int *alias = score;\n    *alias = 100;\n    printf(\"%d\\n\", *score);\n    free(score);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "50",
+          "100",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *first = malloc(sizeof(int));\n    *first = 3;\n    int *second = first;\n    *second = 6;\n    printf(\"%d\\n\", *first);\n    free(first);\n    return 0;\n}",
+        "output": "6\n",
+        "options": [
+          "3",
+          "6",
+          "9"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    float *score = malloc(sizeof(float));\n    *score = 95.5f;\n    free(score);\n    printf(\"Score: %.1f\\n\", *score);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Score: %.1f\\n\", 95.5f);",
+        "explanation": "Once you call `free(score)`, the memory is returned. Reading `*score` is undefined behavior, so you should print the value before freeing.",
+        "lineHints": {
+          "7": "`free` correctly releases the allocated memory."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *count = malloc(sizeof(int));\n    *count = 10;\n    free(count);\n    printf(\"Count is %d\\n\", *count);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Count is 10\\n\");",
+        "explanation": "You accessed `*count` after giving the memory back with `free(count)`. Print the number directly or before freeing.",
+        "lineHints": {
+          "7": "Releasing the memory with `free` is correct, but you cannot use the pointer afterwards."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *age = malloc(sizeof(int));\n    *age = 25;\n    free(age);\n    printf(\"Age: %d\\n\", *age);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Age: 25\\n\");",
+        "explanation": "After `free(age)` the pointer no longer points to valid memory. Trying to read `*age` is dangerous and undefined.",
+        "lineHints": {
+          "7": "Freeing the memory is fine, but it invalidates the pointer."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *id = malloc(sizeof(int));\n    *id = 42;\n    free(id);\n    printf(\"ID: %d\\n\", *id);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"ID: 42\\n\");",
+        "explanation": "You cannot use `*id` after calling `free(id)`. The memory block belongs to the system again.",
+        "lineHints": {
+          "7": "Calling `free` is required when you are done, but do not read the freed memory."
+        }
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(5 * ___(int));\n    p[4] = 42;\n    printf(\"%d\\n\", p[4]);\n    ___(p);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Use this operator to get the size of the int type in bytes.",
+          "Release the allocated memory before exiting."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    double *arr = malloc(2 * ___(double));\n    arr[1] = 7.5;\n    printf(\"%.1f\\n\", arr[1]);\n    ___(arr);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Find the byte size of double using this operator.",
+          "Clean up the heap memory using this function."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *nums = malloc(3 * ___(int));\n    nums[2] = 99;\n    printf(\"%d\\n\", nums[2]);\n    ___(nums);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Multiply the count by the size of an int.",
+          "Return the memory back to the system."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    float *vals = malloc(4 * ___(float));\n    vals[3] = 3.14f;\n    printf(\"%.2f\\n\", vals[3]);\n    ___(vals);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Get the byte size of a float type.",
+          "Deallocate the memory block."
+        ]
+      }
+    ]
+  }
+}

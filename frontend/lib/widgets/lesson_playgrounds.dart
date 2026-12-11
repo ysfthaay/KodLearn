@@ -187,7 +187,7 @@ Future<String?> _realRun(BuildContext context, String code) {
         started = true;
       case RunOutput(:final text):
         out += text;
-      case RunError():
+      case RunError() || RunWarning() || RunHelp():
         break;
       case RunDone():
         sub.cancel();

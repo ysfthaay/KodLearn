@@ -1,0 +1,92 @@
+{
+  "topicId": "ch5-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid artir(int sayi) {\n    sayi = sayi + 1;\n}\n\nvoid artir_adres(int *sayi) {\n    *sayi = *sayi + 1;\n}\n\nint main() {\n    int a = 10, b = 10;\n    artir(a);\n    artir_adres(&b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+        "output": "10 11\n",
+        "options": [
+          "10 11",
+          "11 11",
+          "10 10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid degistir(int k) {\n    k = 100;\n}\n\nvoid gercek_degistir(int *k) {\n    *k = 100;\n}\n\nint main() {\n    int puan = 50;\n    degistir(puan);\n    gercek_degistir(&puan);\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "100",
+          "50",
+          "150"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid ekle(int n) {\n    n += 5;\n}\n\nvoid gercek_ekle(int *n) {\n    *n += 5;\n}\n\nint main() {\n    int elma = 3;\n    ekle(elma);\n    gercek_ekle(&elma);\n    printf(\"%d\\n\", elma);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "8",
+          "3",
+          "13"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid carp(int x) {\n    x *= 3;\n}\n\nvoid gercek_carp(int *x) {\n    *x *= 3;\n}\n\nint main() {\n    int kutu = 4;\n    carp(kutu);\n    gercek_carp(&kutu);\n    printf(\"%d\\n\", kutu);\n    return 0;\n}",
+        "output": "12\n",
+        "options": [
+          "12",
+          "4",
+          "36"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid artir(int *sayi) {\n    *sayi = *sayi + 1;\n}\n\nint main() {\n    int yas = 20;\n    artir(yas);\n    printf(\"%d\\n\", yas);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "artir(&yas);",
+        "explanation": "`artir` fonksiyonu bir adres bekliyor ama sen `yas` değişkeninin değerini gönderiyorsun. `artir(&yas);` yazmalısın.",
+        "lineHints": {
+          "4": "Fonksiyon doğru yazılmış, gösterilen değer bir artırılıyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid ikiyeKatla(int *p) {\n    *p = *p * 2;\n}\n\nint main() {\n    int puan = 50;\n    ikiyeKatla(puan);\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "ikiyeKatla(&puan);",
+        "explanation": "`ikiyeKatla` fonksiyonu bir adres beklerken `puan` değişkeninin kendisini gönderdin. `ikiyeKatla(&puan);` şeklinde düzeltmelisin.",
+        "lineHints": {
+          "4": "Bu satırda adresteki değer 2 ile çarpılıyor, gayet iyi."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid bosalt(int *kutu) {\n    *kutu = 0;\n}\n\nint main() {\n    int para = 100;\n    bosalt(para);\n    printf(\"%d\\n\", para);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "bosalt(&para);",
+        "explanation": "`bosalt` fonksiyonuna `para` değişkeninin adresini değil değerini yolladın. `bosalt(&para);` yapmalısın.",
+        "lineHints": {
+          "4": "Gelen adresteki kutunun içi sıfırlanıyor, burası doğru."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nvoid guncelle(int *notu) {\n    *notu = 85;\n}\n\nint main() {\n    int sinav = 40;\n    guncelle(sinav);\n    printf(\"%d\\n\", sinav);\n    return 0;\n}",
+        "bugLine": 9,
+        "fix": "guncelle(&sinav);",
+        "explanation": "`guncelle` fonksiyonu adres bekliyor ancak sen sadece `sinav` değişkeninin değerini verdin. `guncelle(&sinav);` olmalı.",
+        "lineHints": {
+          "4": "Gösterilen adrese yeni not yazılıyor, bu satır sorunsuz."
+        }
+      }
+    ]
+  }
+}

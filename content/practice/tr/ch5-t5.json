@@ -1,0 +1,92 @@
+{
+  "topicId": "ch5-t5",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayilar[3] = {10, 20, 30};\n    int *p = sayilar;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "10\n20\n",
+        "options": [
+          "10\n20",
+          "20\n20",
+          "10\n10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int notlar[3] = {70, 80, 90};\n    int *ptr = notlar;\n    printf(\"%d\\n\", *ptr++);\n    printf(\"%d\\n\", *ptr);\n    return 0;\n}",
+        "output": "70\n80\n",
+        "options": [
+          "70\n80",
+          "80\n80",
+          "70\n70"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yaslar[3] = {18, 22, 25};\n    int *p = yaslar;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "18\n22\n",
+        "options": [
+          "18\n22",
+          "22\n22",
+          "18\n18"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puan[3] = {100, 200, 300};\n    int *p = puan;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "100\n200\n",
+        "options": [
+          "100\n200",
+          "200\n200",
+          "100\n100"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char kelime[] = \"ev\";\n    char *ptr = kelime;\n    while (*ptr != '\\0') {\n        printf(\"%c\", *ptr);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *ptr);\n        ptr++;",
+        "explanation": "`ptr` adresi ilerletilmediği için döngü sonsuza giriyor. Yazdırma işleminden sonra `ptr++;` eklemelisin.",
+        "lineHints": {
+          "6": "Bu satır metnin sonuna gelip gelmediğini kontrol eder."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char harfler[] = \"top\";\n    char *p = harfler;\n    while (*p != '\\0') {\n        printf(\"%c\\n\", *p);\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\\n\", *p);\n        p++;",
+        "explanation": "İşaretçi `p` yerinde sayıyor ve hep ilk harfi yazdırıyor. `p++;` yazarak sonraki harfe geçmelisin.",
+        "lineHints": {
+          "5": "Burada işaretçi dizinin başını gösteriyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char metin[] = \"su\";\n    char *p = metin;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *p);\n        p++;",
+        "explanation": "Döngü içinde `p` artırılmadığı için aynı harf tekrar tekrar yazılıyor. `p++;` ile ilerletmelisin.",
+        "lineHints": {
+          "4": "Bu dizi ekrana yazdırılacak karakterleri tutar."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char yazi[] = \"gul\";\n    char *p = yazi;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *p);\n        p++;",
+        "explanation": "`p` işaretçisi sabit kaldığı için döngü durmuyor. `p++;` komutuyla bir sonraki karaktere geçmelisin.",
+        "lineHints": {
+          "6": "Sonlandırıcı karaktere ulaşana kadar döngü devam eder."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "topicId": "ch3-t6",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble kaloriHesapla(double sure) {\n    return sure * 7.5;\n}\n\nint main() {\n    printf(\"%.1f\\n\", kaloriHesapla(30));\n    return 0;\n}",
+        "output": "225.0\n",
+        "options": [
+          "225.0",
+          "22.5",
+          "37.5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble kafeinSiniri(double agirlik) {\n    return agirlik * 3.0;\n}\n\nint main() {\n    printf(\"%.1f\\n\", kafeinSiniri(50));\n    return 0;\n}",
+        "output": "150.0\n",
+        "options": [
+          "150.0",
+          "15.0",
+          "53.0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble proteinIhtiyaci(double kilo) {\n    return kilo * 1.2;\n}\n\nint main() {\n    printf(\"%.1f\\n\", proteinIhtiyaci(70));\n    return 0;\n}",
+        "output": "84.0\n",
+        "options": [
+          "84.0",
+          "8.4",
+          "71.2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble uykuSuresi(double yas) {\n    return 10.0 - (yas * 0.1);\n}\n\nint main() {\n    printf(\"%.1f\\n\", uykuSuresi(20));\n    return 0;\n}",
+        "output": "8.0\n",
+        "options": [
+          "8.0",
+          "80.0",
+          "10.2"
+        ]
+      }
+    ]
+  }
+}

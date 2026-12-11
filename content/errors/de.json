@@ -1,0 +1,76 @@
+{
+  "kinds": {
+    "struct-semicolon": {
+      "title": "Nach der Struktur fehlt ein `;`",
+      "text": "Eine `struct`-Definition endet mit `};`: Nach der schließenden geschweiften Klammer braucht es ein Semikolon."
+    },
+    "missing-semicolon": {
+      "title": "Vielleicht fehlt ein `;`",
+      "text": "Jede Anweisung in C endet mit `;`. Sieh dir das Ende dieser Zeile an; manchmal bemerkt der Compiler das Fehlen erst in der nächsten Zeile."
+    },
+    "unterminated-string": {
+      "title": "Ein Anführungszeichen ist nicht geschlossen",
+      "text": "Text beginnt mit `\"` und endet in derselben Zeile wieder mit `\"`. Zähle die Anführungszeichen in dieser Zeile."
+    },
+    "missing-brace": {
+      "title": "Eine `{` ist nicht geschlossen",
+      "text": "Zu jeder `{` gehört eine `}`. Der Compiler hat bis zum Ende der Datei gesucht und keine gefunden; zähle die Blöcke von oben durch."
+    },
+    "undeclared": {
+      "title": "`{name}` ist nicht deklariert",
+      "text": "Der Compiler findet keine Variable namens `{name}`. Hast du sie deklariert, bevor du sie benutzt? Prüfe, ob du sie genauso geschrieben hast (Groß- und Kleinschreibung zählen). Vielleicht benutzt du sie auch außerhalb des Blocks, in dem sie deklariert wurde."
+    },
+    "missing-include": {
+      "title": "`{name}` braucht `#include <{header}>`",
+      "text": "`{name}` steht in der Bibliothek `{header}`. Füge ganz oben im Programm die Zeile `#include <{header}>` hinzu."
+    },
+    "unknown-function": {
+      "title": "Es gibt keine Funktion namens `{name}`",
+      "text": "Ist der Name richtig geschrieben? C unterscheidet Groß- und Kleinschreibung: `printf` ist richtig, `Printf` nicht. Ist es deine eigene Funktion, definiere sie vor `main` oder schreibe vorher einen Prototyp."
+    },
+    "keyword-as-name": {
+      "title": "Ein Schlüsselwort wird als Name benutzt",
+      "text": "Wörter wie `int`, `float` und `char` gehören zu C; sie können keine Variablennamen sein. Wähle in dieser Zeile einen anderen Namen."
+    },
+    "const-assign": {
+      "title": "Eine Konstante kann man nicht ändern",
+      "text": "Diese Variable ist als `const` deklariert; ihr Wert kann später nicht geändert werden. Soll er sich ändern, entferne `const` aus der Deklaration."
+    },
+    "array-assign": {
+      "title": "Einem Array kann man nicht mit `=` zuweisen",
+      "text": "Ein Array (auch Text ist ein `char`-Array) lässt sich nicht als Ganzes mit `=` ersetzen. Setze die Elemente einzeln; um Text zu kopieren, nimm `strcpy` aus `<string.h>`."
+    },
+    "argument-count": {
+      "title": "Die Funktion hat die falsche Anzahl an Werten bekommen",
+      "text": "Beim Aufruf einer Funktion übergibst du so viele Werte, wie ihre Definition Parameter hat. Sieh dir die Definition an: Wie viele erwartet sie?"
+    },
+    "int-to-pointer": {
+      "title": "Eine Zahl, wo eine Adresse gebraucht wird",
+      "text": "Hier wird ein Zeiger, also eine Adresse, erwartet, aber ein Wert übergeben. Um die Adresse einer Variable zu übergeben, setze `&` davor."
+    },
+    "format-mismatch": {
+      "title": "Formatplatzhalter und Typ passen nicht zusammen",
+      "text": "`%d` ist für ganze Zahlen, `%f` für Kommazahlen, `%c` für ein Zeichen und `%s` für Text. Wähle den Platzhalter passend zum Typ des Werts, sonst kann eine falsche Zahl ausgegeben werden."
+    },
+    "scanf-missing-address": {
+      "title": "In `scanf` fehlt vielleicht ein `&`",
+      "text": "`scanf` braucht die Adresse, an die es den gelesenen Wert schreibt: Setze `&` vor die Variable, zum Beispiel `scanf(\"%d\", &zahl);`. Beim Einlesen von Text (einem `char`-Array) braucht es kein `&`."
+    },
+    "assign-in-condition": {
+      "title": "`=` oder `==` in der Bedingung?",
+      "text": "`=` weist zu, `==` vergleicht. Willst du in einer Bedingung zwei Werte vergleichen, schreibe `==`."
+    },
+    "uninitialized": {
+      "title": "`{name}` wird benutzt, bevor es einen Wert hat",
+      "text": "`{name}` hat keinen Anfangswert; darin kann eine beliebige Zahl stehen. Gib ihm vor der Benutzung einen Wert, zum Beispiel `= 0`."
+    },
+    "missing-return": {
+      "title": "Die Funktion gibt nicht immer einen Wert zurück",
+      "text": "Diese Funktion hat einen Rückgabetyp (sie ist nicht `void`), aber manche Wege enden ohne `return`. Sorge dafür, dass jeder Weg mit einem `return` endet."
+    },
+    "no-main": {
+      "title": "Keine `main`-Funktion gefunden",
+      "text": "Jedes C-Programm beginnt in `int main()`. Prüfe, ob dein Programm ein `main` hat und ob der Name richtig geschrieben ist."
+    }
+  }
+}

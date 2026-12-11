@@ -276,7 +276,22 @@ class _ProfilePageState extends State<ProfilePage> {
     try {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) return;
-      await FirebaseFirestore.instance.collection('users').doc(user.uid).delete();
+      final doc = FirebaseFirestore.instance.collection('users').doc(user.uid);
+      // Deleting a doc leaves its subcollections behind, so the run history
+      // (with code) and editor drafts go first (KVKK: the right to erasure,
+      // docs/kvkk-review.md).
+      for (final sub in ['sessions', 'editorSessions']) {
+        while (true) {
+          final page = await doc.collection(sub).limit(200).get();
+          if (page.docs.isEmpty) break;
+          final batch = FirebaseFirestore.instance.batch();
+          for (final d in page.docs) {
+            batch.delete(d.reference);
+          }
+          await batch.commit();
+        }
+      }
+      await doc.delete();
       await user.delete();
       if (mounted) context.go('/');
     } catch (e) {
@@ -681,6 +696,18 @@ class _ProfilePageState extends State<ProfilePage> {
             label: context.l10n.pageAccessibility,
             iconOnly: true,
             onPressed: () => context.go('/settings'),
+          ),
+          BannerButton(
+            icon: Icons.menu_book_rounded,
+            label: context.l10n.mistakesLink,
+            iconOnly: true,
+            onPressed: () => context.go('/mistakes'),
+          ),
+          BannerButton(
+            icon: Icons.groups_rounded,
+            label: context.l10n.classesLink,
+            iconOnly: true,
+            onPressed: () => context.go('/classes'),
           ),
           BannerButton(icon: Icons.edit_rounded, label: context.l10n.profileEdit, onPressed: _showEditDialog),
         ],

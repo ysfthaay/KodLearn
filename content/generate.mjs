@@ -20,6 +20,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { LESSON_LANGUAGES, loadLessons, writeLessonsDart, writeLessonsServer, writeLessonsReview } from './lessons.mjs';
+import { loadErrorHelp, writeErrorHelp } from './errors.mjs';
+import { loadPractice, writePractice } from './practice.mjs';
 import { GLOSSARY_LANGUAGES, loadGlossary, checkGlossaryLinks, writeGlossaryDart, writeGlossaryReview } from './glossary.mjs';
 
 const require = createRequire(import.meta.url);
@@ -246,3 +248,12 @@ for (const lang of GLOSSARY_LANGUAGES) writeGlossaryDart(lang, glossary[lang]);
 writeGlossaryReview(glossary);
 console.log(`glossary: ok (${Object.keys(glossary.tr).length})`);
 console.log(`lessons: ok (${Object.keys(lessons.tr).length})`);
+
+// ── Compiler error help ─────────────────────────────────────────────────────
+writeErrorHelp(loadErrorHelp(lessons));
+console.log('error help: ok');
+
+// ── Verified practice (next steps, Phase 4) ─────────────────────────────────
+const practice = loadPractice(lessons);
+writePractice(practice, lessons);
+console.log(`practice: ok (${Object.values(practice).reduce((n, p) => n + Object.values(p).reduce((m, v) => m + v.length, 0), 0)} variations)`);

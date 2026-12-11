@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t3",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct stueck {\n    int wert;\n};\n\nvoid aendern_wert(struct stueck x) {\n    x.wert = 9;\n}\n\nint main() {\n    struct stueck s = {3};\n    aendern_wert(s);\n    printf(\"%d\\n\", s.wert);\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "9",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct stueck {\n    int wert;\n};\n\nvoid aendern_zeiger(struct stueck *x) {\n    x->wert = 9;\n}\n\nint main() {\n    struct stueck s = {3};\n    aendern_zeiger(&s);\n    printf(\"%d\\n\", s.wert);\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "3",
+          "9",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct auto_typ {\n    int ps;\n};\n\nvoid tuning(struct auto_typ a) {\n    a.ps = 200;\n}\n\nint main() {\n    struct auto_typ m = {75};\n    tuning(m);\n    printf(\"%d\\n\", m.ps);\n    return 0;\n}",
+        "output": "75\n",
+        "options": [
+          "75",
+          "200",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct auto_typ {\n    int ps;\n};\n\nvoid tuning_zeiger(struct auto_typ *a) {\n    a->ps = 200;\n}\n\nint main() {\n    struct auto_typ m = {75};\n    tuning_zeiger(&m);\n    printf(\"%d\\n\", m.ps);\n    return 0;\n}",
+        "output": "200\n",
+        "options": [
+          "75",
+          "200",
+          "0"
+        ]
+      }
+    ]
+  }
+}

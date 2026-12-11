@@ -6,10 +6,14 @@ import 'package:flutter/widgets.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../data/content_translation.dart';
+import '../data/error_help.dart';
 import 'api.dart';
+import 'browser_c.dart';
+import '../l10n/app_localizations.dart';
 
-/// What happens during a run, in order: [RunStarted], any number of
-/// [RunOutput]/[RunError] chunks, then exactly one [RunDone].
+/// What happens during a run, in order: maybe [RunWarning] and [RunHelp]
+/// (from compiling), [RunStarted], any number of [RunOutput]/[RunError]
+/// chunks, then exactly one [RunDone].
 sealed class RunEvent {
   const RunEvent();
 }
@@ -27,6 +31,19 @@ class RunOutput extends RunEvent {
 class RunError extends RunEvent {
   final String text;
   const RunError(this.text);
+}
+
+/// Compiler warnings for a program that still compiled and runs.
+class RunWarning extends RunEvent {
+  final String text;
+  const RunWarning(this.text);
+}
+
+/// What the compile errors or warnings probably mean, with the lesson card
+/// that helps (docs/next-steps-plan.md, Phase 1).
+class RunHelp extends RunEvent {
+  final List<ErrorHelp> items;
+  const RunHelp(this.items);
 }
 
 class RunDone extends RunEvent {
@@ -68,6 +85,11 @@ class WebSocketCodeRunner implements CodeRunner {
                 events.add(RunOutput('${data['data']}'));
               case 'error':
                 events.add(RunError('${data['data']}'));
+              case 'warning':
+                events.add(RunWarning('${data['data']}'));
+              case 'help':
+                final items = ErrorHelp.listFromJson(data['items']);
+                if (items.isNotEmpty) events.add(RunHelp(items));
               case 'done':
                 events.add(RunDone((data['exitCode'] as num?)?.toInt()));
                 _close();
@@ -123,8 +145,18 @@ class CodeRunnerScope extends InheritedWidget {
   final CodeRunner Function() create;
   const CodeRunnerScope({super.key, required this.create, required super.child});
 
-  static CodeRunner createFor(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<CodeRunnerScope>()?.create() ?? WebSocketCodeRunner();
+  /// The scope's runner, or by default the browser compiler with the server
+  /// as fallback (docs/next-steps-plan.md, Phase 5).
+  static CodeRunner createFor(BuildContext context) {
+    final scoped = context.getInheritedWidgetOfExactType<CodeRunnerScope>()?.create();
+    if (scoped != null) return scoped;
+    final l = Localizations.of<AppLocalizations>(context, AppLocalizations);
+    return HybridCodeRunner(
+      browser: createBrowserC(),
+      server: WebSocketCodeRunner.new,
+      messages: (timeout: l?.runTimeout ?? 'Time limit reached (10s)', outputTooLong: l?.runOutputTooLong ?? 'Output too long (1 MB limit)'),
+    );
+  }
 
   @override
   bool updateShouldNotify(CodeRunnerScope oldWidget) => false;

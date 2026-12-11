@@ -1,0 +1,92 @@
+{
+  "topicId": "ch5-t5",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int scores[3] = {10, 20, 30};\n    int *p = scores;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "10\n20\n",
+        "options": [
+          "10\n20",
+          "20\n20",
+          "10\n10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int data[3] = {100, 200, 300};\n    int *p = data;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "100\n200\n",
+        "options": [
+          "100\n200",
+          "200\n200",
+          "100\n100"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int days[3] = {1, 2, 3};\n    int *p = days;\n    printf(\"%d\\n\", *p++);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+        "output": "1\n2\n",
+        "options": [
+          "1\n2",
+          "2\n2",
+          "1\n1"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int ages[3] = {15, 25, 35};\n    int *ptr = ages;\n    printf(\"%d\\n\", *ptr++);\n    printf(\"%d\\n\", *ptr);\n    return 0;\n}",
+        "output": "15\n25\n",
+        "options": [
+          "15\n25",
+          "25\n25",
+          "15\n15"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char word[] = \"dog\";\n    char *ptr = word;\n    while (*ptr != '\\0') {\n        printf(\"%c\", *ptr);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *ptr++);",
+        "explanation": "`ptr` never advances, so the loop gets stuck printing 'd' forever. You can fix this by incrementing `ptr` inside the print statement.",
+        "lineHints": {
+          "6": "The loop condition correctly checks for the end of the string."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char text[] = \"sun\";\n    char *p = text;\n    while (*p != '\\0') {\n        printf(\"%c\\n\", *p);\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\\n\", *p++);",
+        "explanation": "Because `p` is not incremented, the loop reads the first letter endlessly. Incrementing `p` inside the print call lets it move forward.",
+        "lineHints": {
+          "5": "The pointer correctly starts at the beginning of `text`."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char msg[] = \"hi\";\n    char *cursor = msg;\n    while (*cursor != '\\0') {\n        printf(\"%c\", *cursor);\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *cursor++);",
+        "explanation": "`cursor` stays on 'h' forever. Adding `++` to `*cursor` inside the print statement makes it move to the next character.",
+        "lineHints": {
+          "4": "The character array is correctly defined."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char name[] = \"joe\";\n    char *p = name;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "        printf(\"%c\", *p++);",
+        "explanation": "The pointer `p` never changes, creating an infinite loop. Using `*p++` prints the current character and moves the pointer forward.",
+        "lineHints": {
+          "6": "The loop condition stops when it reaches the null terminator."
+        }
+      }
+    ]
+  }
+}

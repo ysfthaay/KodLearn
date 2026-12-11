@@ -1,0 +1,100 @@
+{
+  "topicId": "ch2-t4",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi;\n    for (sayi = 20; sayi <= 40; sayi++) {\n        if (sayi % 3 == 0) {\n            printf(\"%d\\n\", sayi);\n            ___;\n        }\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "İlk üçun katını bulunca döngüyü durdurman gerekiyor."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int deger;\n    for (deger = 10; deger <= 50; deger++) {\n        if (deger % 2 == 0 && deger % 5 == 0) {\n            printf(\"Aranan deger: %d\\n\", deger);\n            ___;\n        }\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "Hem 2'ye hem 5'e bölünen ilk sayıyı bulunca döngüyü sonlandır."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yil;\n    for (yil = 2001; yil <= 2020; yil++) {\n        if (yil % 4 == 0) {\n            printf(\"Ilk artik yil: %d\\n\", yil);\n            ___;\n        }\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "İlk artık yılı bulduktan sonra döngünün devam etmesine gerek yok."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi;\n    for (sayi = 1; sayi <= 15; sayi++) {\n        if (sayi * sayi > 100) {\n            printf(\"Karesi 100'den buyuk ilk sayi: %d\\n\", sayi);\n            ___;\n        }\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "break"
+          ]
+        ],
+        "hints": [
+          "Koşulu saglayan ilk sayıyı buldugunda döngüden çıkmalısın."
+        ]
+      }
+    ],
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 4; i++) {\n        if (i == 3) {\n            continue;\n        }\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "124\n",
+        "options": [
+          "124",
+          "1234",
+          "12"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int sayi = 0; sayi < 4; sayi++) {\n        if (sayi == 1) {\n            continue;\n        }\n        printf(\"%d\", sayi);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "023\n",
+        "options": [
+          "023",
+          "0123",
+          "01"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int adim = 1; adim <= 5; adim++) {\n        if (adim == 5) {\n            continue;\n        }\n        printf(\"%d\", adim);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "1234\n",
+        "options": [
+          "1234",
+          "12345",
+          "123"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 4; i++) {\n        if (i == 2 || i == 3) {\n            continue;\n        }\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "14\n",
+        "options": [
+          "14",
+          "1234",
+          "12"
+        ]
+      }
+    ]
+  }
+}

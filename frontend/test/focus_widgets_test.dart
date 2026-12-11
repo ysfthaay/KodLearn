@@ -61,11 +61,6 @@ void main() {
     expect(find.text('Molayı atla'), findsOneWidget);
   });
 
-  testWidgets('Koda button announces unread messages', (tester) async {
-    await tester.pumpWidget(_host(KodaToggleButton(unread: true, onTap: () {})));
-    expect(find.bySemanticsLabel('Koda panelini göster, yeni mesaj var'), findsOneWidget);
-  });
-
   testWidgets('next step fills its panel (no floating card) and shows chapter progress', (tester) async {
     final controller = PreferencesController()..setForTest(AppPreferences.defaults);
     await tester.pumpWidget(MaterialApp(

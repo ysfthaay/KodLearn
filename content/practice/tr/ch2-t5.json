@@ -1,0 +1,92 @@
+{
+  "topicId": "ch2-t5",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 1;\n    switch (sayi) {\n        case 1:\n            printf(\"A\\n\");\n        case 2:\n            printf(\"B\\n\");\n        default:\n            printf(\"C\\n\");\n    }\n    return 0;\n}",
+        "output": "A\nB\nC\n",
+        "options": [
+          "A",
+          "A\nB\nC",
+          "A\nC"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int gun = 3;\n    switch (gun) {\n        case 1:\n            printf(\"Pazartesi\\n\");\n            break;\n        case 3:\n            printf(\"Carsamba\\n\");\n        case 4:\n            printf(\"Persembe\\n\");\n            break;\n        default:\n            printf(\"Diger\\n\");\n    }\n    return 0;\n}",
+        "output": "Carsamba\nPersembe\n",
+        "options": [
+          "Carsamba",
+          "Carsamba\nPersembe",
+          "Pazartesi\nCarsamba\nPersembe"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int not_degeri = 2;\n    switch (not_degeri) {\n        case 5:\n            printf(\"Pekiyi\\n\");\n        case 4:\n            printf(\"Iyi\\n\");\n        case 3:\n            printf(\"Orta\\n\");\n        case 2:\n            printf(\"Gecer\\n\");\n        default:\n            printf(\"Zayif\\n\");\n    }\n    return 0;\n}",
+        "output": "Gecer\nZayif\n",
+        "options": [
+          "Gecer",
+          "Gecer\nZayif",
+          "Orta\nGecer\nZayif"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int kat = 1;\n    switch (kat) {\n        case 1:\n            printf(\"Zemin\\n\");\n        case 2:\n            printf(\"Birinci\\n\");\n            break;\n        case 3:\n            printf(\"Ikinci\\n\");\n            break;\n    }\n    return 0;\n}",
+        "output": "Zemin\nBirinci\n",
+        "options": [
+          "Zemin",
+          "Zemin\nBirinci",
+          "Birinci"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tercih = 1;\n    switch (tercih) {\n        case 1:\n            printf(\"Elma\\n\");\n        case 2:\n            printf(\n                \"Armut\\n\"\n            );\n            break;\n        default:\n            printf(\"Muz\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "break;",
+        "explanation": "\"Elma\" yazıldıktan sonra `break;` unutulmuş. Bu yüzden program `case 2` kodunu da çalıştırır ve ekrana \"Armut\" yazdırır.",
+        "lineHints": {
+          "12": "Bu `break` ekrana \"Armut\" yazdıktan sonra switch blogundan çıkmanı sağlar."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int renk = 1;\n    switch (renk) {\n        case 1:\n            printf(\"Kirmizi\\n\");\n        case 2:\n            printf(\"Mavi\\n\");\n            break;\n        default:\n            printf(\"Sari\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "break;",
+        "explanation": "`case 1` altında `break;` eksik olduğu için \"Kirmizi\" yazdıktan sonra durmaz ve \"Mavi\" yazısını da ekrana basar.",
+        "lineHints": {
+          "10": "Bu `break` sayesinde \"Mavi\" yazıldıktan sonra switch yapısından çıkılır."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sira = 1;\n    switch (sira) {\n        case 1:\n            printf(\"Bir\\n\");\n        case 2:\n            printf(\"Iki\\n\");\n            break;\n        default:\n            printf(\"Uc\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "break;",
+        "explanation": "`case 1` için `break;` koymadığın için \"Bir\" yazıldıktan sonra akış `case 2` içine girer ve \"Iki\" de yazılır.",
+        "lineHints": {
+          "10": "Bu `break` satırı ikinci seçeneğin bitişini ve çıkışı sağlar."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int ayar = 1;\n    switch (ayar) {\n        case 1:\n            printf(\"Dusuk\\n\");\n        case 2:\n            printf(\"Orta\\n\");\n            break;\n        default:\n            printf(\"Yuksek\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "break;",
+        "explanation": "İlk durumda `break;` komutu unutulduğu için \"Dusuk\" yazısının ardından \"Orta\" yazısı da ekranda belirir.",
+        "lineHints": {
+          "10": "Buradaki `break` doğru şekilde \"Orta\" yazısından sonra işlemi bitirir."
+        }
+      }
+    ]
+  }
+}

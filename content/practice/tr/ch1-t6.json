@@ -1,0 +1,184 @@
+{
+  "topicId": "ch1-t6",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "1_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int toplamCikolata = 30;\n    int herKutuya = 4;\n    printf(\"%d\\n\", toplamCikolata % herKutuya);\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "7",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 25;\n    printf(\"%d\\n\", sayi % 2);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "0",
+          "12"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int toplamKalem = 47;\n    int grupBoyutu = 10;\n    printf(\"%d\\n\", toplamKalem % grupBoyutu);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "4",
+          "0"
+        ]
+      }
+    ],
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas1 = 25;\n    int yas2 = 25;\n    printf(\"%d\\n\", yas1 == yas2);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "0",
+          "true"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int fiyat1 = 100;\n    int fiyat2 = 120;\n    printf(\"%d\\n\", fiyat1 != fiyat2);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "0",
+          "false"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sicaklik1 = 18;\n    int sicaklik2 = 20;\n    printf(\"%d\\n\", sicaklik1 < sicaklik2);\n    return 0;\n}",
+        "output": "1\n",
+        "options": [
+          "1",
+          "0",
+          "sicaklik1"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puan = 10;\n    puan += 5;\n    puan++;\n    printf(\"%d\\n\", puan);\n    return 0;\n}",
+        "output": "16\n",
+        "options": [
+          "15",
+          "16",
+          "17"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int adet = 0;\n    adet++;\n    adet++;\n    adet += 7;\n    printf(\"%d\\n\", adet);\n    return 0;\n}",
+        "output": "9\n",
+        "options": [
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int miktar = 20;\n    miktar += 10;\n    miktar++;\n    printf(\"%d\\n\", miktar);\n    return 0;\n}",
+        "output": "31\n",
+        "options": [
+          "30",
+          "31",
+          "32"
+        ]
+      }
+    ],
+    "7_0": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 15;\n    if (sayi ___ 2 == 1) {\n        printf(\"Tek\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "Tek sayıların 2'ye bölümünden kalan nedir?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi = 21;\n    if (sayi ___ 3 == 0) {\n        printf(\"Uc ile bolunebilir\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "Bir sayının 3 ile kalansız bölündüğünü nasıl anlarsın?"
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int miktar = 50;\n    if (miktar ___ 5 == 0) {\n        printf(\"Besin katidir\\n\");\n    }\n    return 0;\n}",
+        "answers": [
+          [
+            "%"
+          ]
+        ],
+        "hints": [
+          "`miktar` değişkeninin 5'in katı olup olmadığını kontrol etmek için hangi operatörü kullanmalısın?"
+        ]
+      }
+    ],
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 10 - 2 * 3);\n    return 0;\n}",
+        "output": "4\n",
+        "options": [
+          "24",
+          "4",
+          "16"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 5 + 10 / 2);\n    return 0;\n}",
+        "output": "10\n",
+        "options": [
+          "7",
+          "10",
+          "15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", (5 + 10) / 2);\n    return 0;\n}",
+        "output": "7\n",
+        "options": [
+          "7",
+          "10",
+          "15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\\n\", 20 - 4 + 2);\n    return 0;\n}",
+        "output": "18\n",
+        "options": [
+          "14",
+          "18",
+          "22"
+        ]
+      }
+    ]
+  }
+}

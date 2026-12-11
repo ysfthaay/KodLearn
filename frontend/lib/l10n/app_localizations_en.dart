@@ -2065,4 +2065,410 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setReviewDeckDesc =>
       'Bring questions from finished lessons back on the dashboard a few days later.';
+
+  @override
+  String get errorHelpTitle => 'What might be wrong?';
+
+  @override
+  String get errorHelpWarningTitle =>
+      'The program ran, but the compiler noticed something';
+
+  @override
+  String errorHelpLine(int line) {
+    return 'Line $line';
+  }
+
+  @override
+  String errorHelpOpenCard(String title) {
+    return 'Open the lesson: $title';
+  }
+
+  @override
+  String get errorHelpRawWarnings => 'Compiler warnings';
+
+  @override
+  String get mistakesTitle => 'Mistakes notebook';
+
+  @override
+  String get mistakesSubtitle =>
+      'The places you found tricky collect here, so you can open the topic and look again. Only you can see this notebook.';
+
+  @override
+  String get mistakesCodeSection => 'In your code';
+
+  @override
+  String get mistakesQuestionsSection => 'Tricky questions';
+
+  @override
+  String get mistakesEmpty =>
+      'Your notebook is empty for now. When a question is tricky or your code doesn\'t compile, it\'s noted here.';
+
+  @override
+  String get mistakesOff =>
+      'The mistakes notebook is off, so nothing new is noted. You can turn it on with \"Mistakes notebook\" in Settings.';
+
+  @override
+  String get mistakesGotIt => 'Got it';
+
+  @override
+  String get mistakesClear => 'Clear the notebook';
+
+  @override
+  String get mistakesClearConfirm =>
+      'Delete everything in the notebook? This can\'t be undone.';
+
+  @override
+  String get mistakesClearYes => 'Clear';
+
+  @override
+  String get mistakesInDeck => 'In your review cards';
+
+  @override
+  String mistakesSeen(String date) {
+    return 'Last: $date';
+  }
+
+  @override
+  String get mistakesTypeQuiz => 'Question';
+
+  @override
+  String get mistakesTypePredict => 'Prediction';
+
+  @override
+  String get mistakesTypeFillGap => 'Fill the gaps';
+
+  @override
+  String get mistakesTypeSpotBug => 'Spot the bug';
+
+  @override
+  String get mistakesTypeChallenge => 'Try it yourself';
+
+  @override
+  String get mistakesLink => 'My mistakes notebook';
+
+  @override
+  String get setMistakeNotebook => 'Mistakes notebook';
+
+  @override
+  String get setMistakeNotebookDesc =>
+      'Note your wrong first answers, the tasks you found hard and the compiler errors in your code in a notebook only you can see. Ones that come up often are added to your review cards.';
+
+  @override
+  String get insightsAskTitle => 'Help make the lessons better?';
+
+  @override
+  String get insightsAskBody =>
+      'To find the cards that confuse people, may we count what happens on the cards, anonymously? Only numbers are sent: how often a card is opened, whether the first answer was right or wrong, whether it was skipped, whether \"Explain it differently\" or a hint was used, and roughly how long you stayed on it.';
+
+  @override
+  String get insightsAskWhat =>
+      'Your name, email, answers, code and who you are are never sent. You can change this any time in Settings.';
+
+  @override
+  String get insightsAskYes => 'Yes, share';
+
+  @override
+  String get insightsAskNo => 'Don\'t share';
+
+  @override
+  String get setShareInsights => 'Anonymous counts for lesson cards';
+
+  @override
+  String get setShareInsightsDesc =>
+      'Count, anonymously, how often cards are opened, whether the first answer was right or wrong, and whether they were skipped. Who you are, your answers and your code are never sent.';
+
+  @override
+  String get insightsChoiceYes => 'Share';
+
+  @override
+  String get insightsChoiceNo => 'Don\'t share';
+
+  @override
+  String get insightsChoiceAsk => 'Ask me later';
+
+  @override
+  String get privacyTitle => 'Privacy notice';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String get privacyRead => 'Read the privacy notice';
+
+  @override
+  String get privacyBeforeSignUp =>
+      'Before you sign up: how your data is processed';
+
+  @override
+  String get practiceOneMore => 'One more';
+
+  @override
+  String practiceVariant(int n, int total) {
+    return 'A similar exercise · $n/$total';
+  }
+
+  @override
+  String get runTimeout => 'Time limit reached (10s)';
+
+  @override
+  String get runOutputTooLong => 'Output too long (1 MB limit)';
+
+  @override
+  String get traceCantCompile =>
+      'The code doesn\'t compile, so it can\'t be stepped through. Press Run first to see the error.';
+
+  @override
+  String traceNotSupported(String what, int line) {
+    return 'Step-through doesn\'t support `$what` (line $line) yet. You can still run the program.';
+  }
+
+  @override
+  String traceStopped(String why) {
+    return 'The program stopped here: $why';
+  }
+
+  @override
+  String traceWhyUninitialized(String name) {
+    return '`$name` was used before it got a value.';
+  }
+
+  @override
+  String traceWhyOutOfBounds(String name) {
+    return 'It went outside the array `$name`.';
+  }
+
+  @override
+  String get traceWhyAfterFree =>
+      'It used memory that was already given back with `free`.';
+
+  @override
+  String traceWhyGone(String name) {
+    return '`$name` no longer exists: the block or function it belonged to has ended.';
+  }
+
+  @override
+  String get traceWhyNull => 'It used a NULL pointer, which points nowhere.';
+
+  @override
+  String get traceWhyDivZero => 'Division by zero.';
+
+  @override
+  String get traceWhyTooDeep =>
+      'Too many calls inside each other; the recursion may never stop.';
+
+  @override
+  String traceWhyNoReturn(String name) {
+    return '`$name` ended without returning a value.';
+  }
+
+  @override
+  String traceWhyNoTerminator(String name) {
+    return 'The text in `$name` has no `\\0` at its end.';
+  }
+
+  @override
+  String traceWhyOther(String detail) {
+    return 'Something C doesn\'t allow happened ($detail).';
+  }
+
+  @override
+  String get traceStepLimit =>
+      'The trace went on too long and stopped here; the program may be in a loop that never ends.';
+
+  @override
+  String get traceNeedsInput =>
+      'The program wanted more keyboard input. Step-through uses what you typed in the terminal in the last run: press Run first and type the input.';
+
+  @override
+  String get traceNothing =>
+      'There\'s nothing to step through in this program.';
+
+  @override
+  String traceUsesInput(String input) {
+    return 'Using what you typed in the last run as input: $input';
+  }
+
+  @override
+  String get classesTitle => 'Classes';
+
+  @override
+  String get classesSubtitle =>
+      'Join a class with the code your teacher gave you and see your assignments here.';
+
+  @override
+  String get classesLink => 'My classes';
+
+  @override
+  String get classesJoinTitle => 'Join a class';
+
+  @override
+  String get classesJoinHint => 'Class code (e.g. K7M2QX)';
+
+  @override
+  String get classesJoin => 'Join';
+
+  @override
+  String classesJoinedNow(String name) {
+    return 'You joined $name.';
+  }
+
+  @override
+  String get classesNone =>
+      'You\'re not in a class yet. If your teacher gave you a code, type it above.';
+
+  @override
+  String classesTeacher(String name) {
+    return 'Teacher: $name';
+  }
+
+  @override
+  String get classesAssignments => 'Assignments';
+
+  @override
+  String get classesNoAssignments => 'No assignments yet.';
+
+  @override
+  String get classesDone => 'Done';
+
+  @override
+  String get classesLeave => 'Leave the class';
+
+  @override
+  String classesLeaveConfirm(String name) {
+    return 'Leave this class ($name)? Your teacher won\'t see your progress any more.';
+  }
+
+  @override
+  String get classesLeaveYes => 'Leave';
+
+  @override
+  String get classesWhatTeacherSees =>
+      'Your teacher sees your name, which assignments you finished and how far you got in each lesson. Not your points, your answers or your mistakes notebook. Your classmates don\'t see your name.';
+
+  @override
+  String get classesTeaching => 'Classes you teach';
+
+  @override
+  String get classesCreateHint => 'Name of the new class (e.g. 9A)';
+
+  @override
+  String get classesCreate => 'Create a class';
+
+  @override
+  String classesCode(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String classesCounts(int members, int assignments) {
+    return 'Learners: $members · Assignments: $assignments';
+  }
+
+  @override
+  String classShareCode(String code) {
+    return 'Give your learners this code: $code';
+  }
+
+  @override
+  String get classCopy => 'Copy the code';
+
+  @override
+  String get classCopied => 'Code copied.';
+
+  @override
+  String get classEditAssignments => 'Edit assignments';
+
+  @override
+  String get classSave => 'Save';
+
+  @override
+  String get classSaved => 'Assignments saved.';
+
+  @override
+  String get classLessons => 'Lessons';
+
+  @override
+  String get classProblems => 'Problems';
+
+  @override
+  String get classStudents => 'Learners';
+
+  @override
+  String get classNoStudents =>
+      'Nobody has joined yet. Share the code with your learners.';
+
+  @override
+  String get classUnnamed => '(no name)';
+
+  @override
+  String get classRemove => 'Remove from the class';
+
+  @override
+  String classRemoveConfirm(String name) {
+    return 'Remove this learner from the class? ($name)';
+  }
+
+  @override
+  String get classRemoveYes => 'Remove';
+
+  @override
+  String get classHowFar => 'How far they got in the lessons';
+
+  @override
+  String classCardReached(int card, int n, int total) {
+    return 'Card $card: $n/$total';
+  }
+
+  @override
+  String classFinished(int n, int total) {
+    return 'Finished: $n/$total';
+  }
+
+  @override
+  String classProblemStats(int done, int started, int total) {
+    return 'Finished $done · working on it $started · of $total';
+  }
+
+  @override
+  String get classNothingAssigned =>
+      'You haven\'t assigned anything yet. Pick lessons and problems with \"Edit assignments\".';
+
+  @override
+  String get classDelete => 'Delete the class';
+
+  @override
+  String get classDeleteConfirm =>
+      'Delete the class? Learners leave it; their progress stays in their own accounts.';
+
+  @override
+  String get classDeleteYes => 'Delete';
+
+  @override
+  String get classErrBadCode => 'No class has this code.';
+
+  @override
+  String get classErrNotTeacher => 'Creating classes needs a teacher account.';
+
+  @override
+  String get classErrOwn => 'You can\'t join your own class as a learner.';
+
+  @override
+  String get classErrFull => 'This class is full.';
+
+  @override
+  String get classErrTooManyJoined => 'You can be in at most 10 classes.';
+
+  @override
+  String get classErrTooManyClasses => 'You can create at most 20 classes.';
+
+  @override
+  String get classErrBadName => 'Give the class a name of 1–60 characters.';
+
+  @override
+  String get classErrTooMany => 'Wait a little and try again.';
+
+  @override
+  String get classErrGeneric => 'Something went wrong. Try again.';
 }

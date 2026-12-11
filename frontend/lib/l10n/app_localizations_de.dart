@@ -2080,4 +2080,415 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get setReviewDeckDesc =>
       'Fragen aus abgeschlossenen Lektionen ein paar Tage später auf dem Dashboard wieder zeigen.';
+
+  @override
+  String get errorHelpTitle => 'Was könnte los sein?';
+
+  @override
+  String get errorHelpWarningTitle =>
+      'Das Programm lief, aber dem Compiler ist etwas aufgefallen';
+
+  @override
+  String errorHelpLine(int line) {
+    return 'Zeile $line';
+  }
+
+  @override
+  String errorHelpOpenCard(String title) {
+    return 'Zur Lektion: $title';
+  }
+
+  @override
+  String get errorHelpRawWarnings => 'Compiler-Warnungen';
+
+  @override
+  String get mistakesTitle => 'Fehlerheft';
+
+  @override
+  String get mistakesSubtitle =>
+      'Hier sammeln sich die Stellen, die dir schwergefallen sind; du kannst das Thema öffnen und noch einmal hinsehen. Nur du siehst dieses Heft.';
+
+  @override
+  String get mistakesCodeSection => 'In deinem Code';
+
+  @override
+  String get mistakesQuestionsSection => 'Knifflige Fragen';
+
+  @override
+  String get mistakesEmpty =>
+      'Dein Heft ist noch leer. Wenn dir eine Frage schwerfällt oder dein Code sich nicht kompilieren lässt, wird es hier notiert.';
+
+  @override
+  String get mistakesOff =>
+      'Das Fehlerheft ist aus, es wird nichts Neues notiert. Du kannst es in den Einstellungen unter „Fehlerheft“ einschalten.';
+
+  @override
+  String get mistakesGotIt => 'Verstanden';
+
+  @override
+  String get mistakesClear => 'Heft leeren';
+
+  @override
+  String get mistakesClearConfirm =>
+      'Alles im Heft löschen? Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String get mistakesClearYes => 'Leeren';
+
+  @override
+  String get mistakesInDeck => 'In deinen Wiederholungskarten';
+
+  @override
+  String mistakesSeen(String date) {
+    return 'Zuletzt: $date';
+  }
+
+  @override
+  String get mistakesTypeQuiz => 'Frage';
+
+  @override
+  String get mistakesTypePredict => 'Vorhersage';
+
+  @override
+  String get mistakesTypeFillGap => 'Lücken füllen';
+
+  @override
+  String get mistakesTypeSpotBug => 'Finde den Fehler';
+
+  @override
+  String get mistakesTypeChallenge => 'Probier es selbst';
+
+  @override
+  String get mistakesLink => 'Mein Fehlerheft';
+
+  @override
+  String get setMistakeNotebook => 'Fehlerheft';
+
+  @override
+  String get setMistakeNotebookDesc =>
+      'Notiere deine falschen ersten Antworten, schwierige Aufgaben und Compilerfehler in deinem Code in einem Heft, das nur du siehst. Was oft vorkommt, kommt zu deinen Wiederholungskarten.';
+
+  @override
+  String get insightsAskTitle => 'Die Lektionen gemeinsam verbessern?';
+
+  @override
+  String get insightsAskBody =>
+      'Um die Karten zu finden, die verwirren, dürfen wir anonym zählen, was auf den Karten passiert? Es werden nur Zahlen gesendet: wie oft eine Karte geöffnet wird, ob die erste Antwort richtig oder falsch war, ob sie übersprungen wurde, ob „Anders erklären“ oder ein Tipp genutzt wurde und ungefähr wie lange du auf ihr warst.';
+
+  @override
+  String get insightsAskWhat =>
+      'Dein Name, deine E-Mail, deine Antworten, dein Code und wer du bist werden nie gesendet. Du kannst das jederzeit in den Einstellungen ändern.';
+
+  @override
+  String get insightsAskYes => 'Ja, teilen';
+
+  @override
+  String get insightsAskNo => 'Nicht teilen';
+
+  @override
+  String get setShareInsights => 'Anonyme Zahlen zu Lektionskarten';
+
+  @override
+  String get setShareInsightsDesc =>
+      'Zähle anonym, wie oft Karten geöffnet werden, ob die erste Antwort richtig oder falsch war und ob sie übersprungen wurden. Wer du bist, deine Antworten und dein Code werden nie gesendet.';
+
+  @override
+  String get insightsChoiceYes => 'Teilen';
+
+  @override
+  String get insightsChoiceNo => 'Nicht teilen';
+
+  @override
+  String get insightsChoiceAsk => 'Später fragen';
+
+  @override
+  String get privacyTitle => 'Datenschutzhinweis';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Zuletzt aktualisiert: $date';
+  }
+
+  @override
+  String get privacyRead => 'Datenschutzhinweis lesen';
+
+  @override
+  String get privacyBeforeSignUp =>
+      'Vor der Registrierung: wie deine Daten verarbeitet werden';
+
+  @override
+  String get practiceOneMore => 'Noch eine';
+
+  @override
+  String practiceVariant(int n, int total) {
+    return 'Eine ähnliche Übung · $n/$total';
+  }
+
+  @override
+  String get runTimeout => 'Zeitlimit erreicht (10 s)';
+
+  @override
+  String get runOutputTooLong => 'Ausgabe zu lang (Grenze 1 MB)';
+
+  @override
+  String get traceCantCompile =>
+      'Der Code lässt sich nicht kompilieren und kann deshalb nicht Schritt für Schritt verfolgt werden. Drück zuerst auf Ausführen, um den Fehler zu sehen.';
+
+  @override
+  String traceNotSupported(String what, int line) {
+    return 'Die Schritt-für-Schritt-Ansicht unterstützt `$what` (Zeile $line) noch nicht. Ausführen kannst du das Programm trotzdem.';
+  }
+
+  @override
+  String traceStopped(String why) {
+    return 'Das Programm hat hier angehalten: $why';
+  }
+
+  @override
+  String traceWhyUninitialized(String name) {
+    return '`$name` wurde benutzt, bevor es einen Wert bekommen hat.';
+  }
+
+  @override
+  String traceWhyOutOfBounds(String name) {
+    return 'Es wurde außerhalb des Arrays `$name` zugegriffen.';
+  }
+
+  @override
+  String get traceWhyAfterFree =>
+      'Es wurde Speicher benutzt, der mit `free` schon zurückgegeben war.';
+
+  @override
+  String traceWhyGone(String name) {
+    return '`$name` gibt es nicht mehr: Der Block oder die Funktion, zu der es gehörte, ist zu Ende.';
+  }
+
+  @override
+  String get traceWhyNull =>
+      'Es wurde ein NULL-Zeiger benutzt, der nirgendwohin zeigt.';
+
+  @override
+  String get traceWhyDivZero => 'Division durch null.';
+
+  @override
+  String get traceWhyTooDeep =>
+      'Zu viele verschachtelte Aufrufe; die Rekursion hört vielleicht nie auf.';
+
+  @override
+  String traceWhyNoReturn(String name) {
+    return '`$name` endete, ohne einen Wert zurückzugeben.';
+  }
+
+  @override
+  String traceWhyNoTerminator(String name) {
+    return 'Der Text in `$name` hat kein `\\0` am Ende.';
+  }
+
+  @override
+  String traceWhyOther(String detail) {
+    return 'Etwas, das C nicht erlaubt, ist passiert ($detail).';
+  }
+
+  @override
+  String get traceStepLimit =>
+      'Die Verfolgung dauerte zu lange und hat hier angehalten; das Programm steckt vielleicht in einer Schleife, die nie endet.';
+
+  @override
+  String get traceNeedsInput =>
+      'Das Programm wollte mehr Eingaben. Die Schritt-für-Schritt-Ansicht nimmt, was du beim letzten Ausführen im Terminal eingegeben hast: Drück zuerst auf Ausführen und gib die Eingaben ein.';
+
+  @override
+  String get traceNothing =>
+      'In diesem Programm gibt es keine Schritte zum Verfolgen.';
+
+  @override
+  String traceUsesInput(String input) {
+    return 'Als Eingabe dient, was du beim letzten Ausführen getippt hast: $input';
+  }
+
+  @override
+  String get classesTitle => 'Klassen';
+
+  @override
+  String get classesSubtitle =>
+      'Tritt mit dem Code deiner Lehrkraft einer Klasse bei und sieh hier deine Aufgaben.';
+
+  @override
+  String get classesLink => 'Meine Klassen';
+
+  @override
+  String get classesJoinTitle => 'Einer Klasse beitreten';
+
+  @override
+  String get classesJoinHint => 'Klassencode (z. B. K7M2QX)';
+
+  @override
+  String get classesJoin => 'Beitreten';
+
+  @override
+  String classesJoinedNow(String name) {
+    return 'Du bist $name beigetreten.';
+  }
+
+  @override
+  String get classesNone =>
+      'Du bist noch in keiner Klasse. Wenn deine Lehrkraft dir einen Code gegeben hat, gib ihn oben ein.';
+
+  @override
+  String classesTeacher(String name) {
+    return 'Lehrkraft: $name';
+  }
+
+  @override
+  String get classesAssignments => 'Aufgaben';
+
+  @override
+  String get classesNoAssignments => 'Noch keine Aufgaben.';
+
+  @override
+  String get classesDone => 'Erledigt';
+
+  @override
+  String get classesLeave => 'Klasse verlassen';
+
+  @override
+  String classesLeaveConfirm(String name) {
+    return 'Diese Klasse verlassen ($name)? Deine Lehrkraft sieht deinen Fortschritt dann nicht mehr.';
+  }
+
+  @override
+  String get classesLeaveYes => 'Verlassen';
+
+  @override
+  String get classesWhatTeacherSees =>
+      'Deine Lehrkraft sieht deinen Namen, welche Aufgaben du erledigt hast und wie weit du in jeder Lektion gekommen bist. Nicht deine Punkte, deine Antworten oder dein Fehlerheft. Deine Mitschüler sehen deinen Namen nicht.';
+
+  @override
+  String get classesTeaching => 'Deine Klassen als Lehrkraft';
+
+  @override
+  String get classesCreateHint => 'Name der neuen Klasse (z. B. 9a)';
+
+  @override
+  String get classesCreate => 'Klasse anlegen';
+
+  @override
+  String classesCode(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String classesCounts(int members, int assignments) {
+    return 'Lernende: $members · Aufgaben: $assignments';
+  }
+
+  @override
+  String classShareCode(String code) {
+    return 'Gib deinen Lernenden diesen Code: $code';
+  }
+
+  @override
+  String get classCopy => 'Code kopieren';
+
+  @override
+  String get classCopied => 'Code kopiert.';
+
+  @override
+  String get classEditAssignments => 'Aufgaben bearbeiten';
+
+  @override
+  String get classSave => 'Speichern';
+
+  @override
+  String get classSaved => 'Aufgaben gespeichert.';
+
+  @override
+  String get classLessons => 'Lektionen';
+
+  @override
+  String get classProblems => 'Aufgaben zum Programmieren';
+
+  @override
+  String get classStudents => 'Lernende';
+
+  @override
+  String get classNoStudents =>
+      'Noch ist niemand beigetreten. Teile den Code mit deinen Lernenden.';
+
+  @override
+  String get classUnnamed => '(ohne Namen)';
+
+  @override
+  String get classRemove => 'Aus der Klasse nehmen';
+
+  @override
+  String classRemoveConfirm(String name) {
+    return 'Diese Person aus der Klasse nehmen? ($name)';
+  }
+
+  @override
+  String get classRemoveYes => 'Entfernen';
+
+  @override
+  String get classHowFar => 'Wie weit sie in den Lektionen gekommen sind';
+
+  @override
+  String classCardReached(int card, int n, int total) {
+    return 'Karte $card: $n/$total';
+  }
+
+  @override
+  String classFinished(int n, int total) {
+    return 'Fertig: $n/$total';
+  }
+
+  @override
+  String classProblemStats(int done, int started, int total) {
+    return 'Fertig $done · daran gearbeitet $started · von $total';
+  }
+
+  @override
+  String get classNothingAssigned =>
+      'Du hast noch nichts aufgegeben. Wähle Lektionen und Aufgaben mit „Aufgaben bearbeiten“.';
+
+  @override
+  String get classDelete => 'Klasse löschen';
+
+  @override
+  String get classDeleteConfirm =>
+      'Die Klasse löschen? Die Lernenden verlassen sie; ihr Fortschritt bleibt in ihren eigenen Konten.';
+
+  @override
+  String get classDeleteYes => 'Löschen';
+
+  @override
+  String get classErrBadCode => 'Keine Klasse hat diesen Code.';
+
+  @override
+  String get classErrNotTeacher =>
+      'Zum Anlegen von Klassen brauchst du ein Lehrkraft-Konto.';
+
+  @override
+  String get classErrOwn =>
+      'Du kannst deiner eigenen Klasse nicht als Lernende(r) beitreten.';
+
+  @override
+  String get classErrFull => 'Diese Klasse ist voll.';
+
+  @override
+  String get classErrTooManyJoined => 'Du kannst in höchstens 10 Klassen sein.';
+
+  @override
+  String get classErrTooManyClasses =>
+      'Du kannst höchstens 20 Klassen anlegen.';
+
+  @override
+  String get classErrBadName => 'Gib der Klasse einen Namen mit 1–60 Zeichen.';
+
+  @override
+  String get classErrTooMany => 'Warte kurz und versuch es noch einmal.';
+
+  @override
+  String get classErrGeneric =>
+      'Etwas ist schiefgelaufen. Versuch es noch einmal.';
 }

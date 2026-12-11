@@ -1,0 +1,92 @@
+{
+  "topicId": "ch3-t5",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid sayac() {\n    static int sayi = 5;\n    sayi++;\n    printf(\"%d \", sayi);\n}\n\nint main() {\n    sayac();\n    sayac();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 7 \n",
+        "options": [
+          "6 7",
+          "6 6",
+          "5 6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid normal() {\n    int puan = 10;\n    puan += 5;\n    printf(\"%d \", puan);\n}\n\nint main() {\n    normal();\n    normal();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "15 15 \n",
+        "options": [
+          "15 15",
+          "15 20",
+          "10 15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid gizli() {\n    static int kutu = 2;\n    kutu *= 3;\n    printf(\"%d \", kutu);\n}\n\nint main() {\n    gizli();\n    gizli();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 18 \n",
+        "options": [
+          "6 18",
+          "6 6",
+          "2 6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid urun() {\n    int stok = 100;\n    stok -= 20;\n    printf(\"%d \", stok);\n}\n\nint main() {\n    urun();\n    urun();\n    urun();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "80 80 80 \n",
+        "options": [
+          "80 80 80",
+          "80 60 40",
+          "100 80 60"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sicaklik = 25;\n    if (sicaklik > 20) {\n        int mesaj = 1;\n    }\n    printf(\"%d\\n\", mesaj);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"%d\\n\", sicaklik);",
+        "explanation": "`mesaj` `if` blokunun icinde tanimlandi ve blok bitince silindi. Disarida kullanmak icin bloktan once tanimla.",
+        "lineHints": {
+          "6": "Burada `mesaj` tanimlaniyor; sorun onu nerede kullandigin."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas = 18;\n    if (yas >= 18) {\n        int onay = 5;\n    }\n    printf(\"%d\\n\", onay);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"%d\\n\", yas);",
+        "explanation": "`onay` `if` blokunun icinde tanimlandi ve blok bitince silindi. Disarida kullanmak icin bloktan once tanimla.",
+        "lineHints": {
+          "6": "Burada `onay` tanimlaniyor; sorun onu nerede kullandigin."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int bakiye = 100;\n    if (bakiye > 50) {\n        int indirim = 10;\n    }\n    printf(\"%d\\n\", indirim);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"%d\\n\", bakiye);",
+        "explanation": "`indirim` `if` blokunun icinde tanimlandi ve blok bitince silindi. Disarida kullanmak icin bloktan once tanimla.",
+        "lineHints": {
+          "6": "Burada `indirim` tanimlaniyor; sorun onu nerede kullandigin."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int hiz = 90;\n    if (hiz > 80) {\n        int ceza = 500;\n    }\n    printf(\"%d\\n\", ceza);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"%d\\n\", hiz);",
+        "explanation": "`ceza` `if` blokunun icinde tanimlandi ve blok bitince silindi. Disarida kullanmak icin bloktan once tanimla.",
+        "lineHints": {
+          "6": "Burada `ceza` tanimlaniyor; sorun onu nerede kullandigin."
+        }
+      }
+    ]
+  }
+}

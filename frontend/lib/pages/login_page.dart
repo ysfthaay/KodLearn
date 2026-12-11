@@ -406,6 +406,19 @@ class _LoginPageState extends State<LoginPage> {
         const SizedBox(height: 14),
         _buildErrorBox(),
       ],
+      if (isRegister) ...[
+        const SizedBox(height: 14),
+        // The information notice before an account is made (KVKK Art. 10).
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => context.push('/privacy'),
+            icon: const Icon(Icons.privacy_tip_outlined, size: 16),
+            label: Text(context.l10n.privacyBeforeSignUp),
+            style: TextButton.styleFrom(foregroundColor: _kAccent, padding: EdgeInsets.zero),
+          ),
+        ),
+      ],
       const SizedBox(height: 24),
       StaggeredChild(
         index: 5,

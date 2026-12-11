@@ -1,0 +1,50 @@
+{
+  "topicId": "ch2-t7",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int sayi = 1; sayi <= 5; sayi++) {\n        if (sayi % 2 == 0) {\n            printf(\"Cift\\n\");\n        } else {\n            printf(\"%d\\n\", sayi);\n        }\n    }\n    return 0;\n}",
+        "output": "1\nCift\n3\nCift\n5\n",
+        "options": [
+          "1\nCift\n3\nCift\n5",
+          "1\n2\n3\n4\n5",
+          "Cift\nCift"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int adim = 1; adim <= 4; adim++) {\n        if (adim % 4 == 0) {\n            printf(\"Son\\n\");\n        } else {\n            printf(\"%d\\n\", adim);\n        }\n    }\n    return 0;\n}",
+        "output": "1\n2\n3\nSon\n",
+        "options": [
+          "1\n2\n3\nSon",
+          "1\n2\n3\n4",
+          "Son\nSon"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 6; i++) {\n        if (i % 2 != 0) {\n            printf(\"Tek\\n\");\n        } else {\n            printf(\"%d\\n\", i);\n        }\n    }\n    return 0;\n}",
+        "output": "Tek\n2\nTek\n4\nTek\n6\n",
+        "options": [
+          "Tek\n2\nTek\n4\nTek\n6",
+          "1\n2\n3\n4\n5\n6",
+          "Tek\nTek\nTek"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int sira = 1; sira <= 6; sira++) {\n        if (sira % 3 == 0) {\n            printf(\"Uc\\n\");\n        } else {\n            printf(\"%d\\n\", sira);\n        }\n    }\n    return 0;\n}",
+        "output": "1\n2\nUc\n4\n5\nUc\n",
+        "options": [
+          "1\n2\nUc\n4\n5\nUc",
+          "1\n2\n3\n4\n5\n6",
+          "Uc\nUc"
+        ]
+      }
+    ]
+  }
+}

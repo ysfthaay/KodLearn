@@ -1,0 +1,92 @@
+{
+  "topicId": "ch2-t3",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int count = 10;\n    while (count < 5) {\n        printf(\"loop\\n\");\n        count++;\n    }\n    do {\n        printf(\"once\\n\");\n    } while (count < 5);\n    return 0;\n}",
+        "output": "once\n",
+        "options": [
+          "loop\nonce",
+          "once",
+          "loop"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 0;\n    while (score > 10) {\n        printf(\"win\\n\");\n        score++;\n    }\n    do {\n        printf(\"start\\n\");\n    } while (score > 10);\n    return 0;\n}",
+        "output": "start\n",
+        "options": [
+          "win\nstart",
+          "win",
+          "start"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int power = 100;\n    while (power < 50) {\n        printf(\"high\\n\");\n        power++;\n    }\n    do {\n        printf(\"ready\\n\");\n    } while (power < 50);\n    return 0;\n}",
+        "output": "ready\n",
+        "options": [
+          "high",
+          "ready",
+          "high\nready"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int items = 0;\n    while (items > 5) {\n        printf(\"item\\n\");\n        items++;\n    }\n    do {\n        printf(\"box\\n\");\n    } while (items > 5);\n    return 0;\n}",
+        "output": "box\n",
+        "options": [
+          "item\nbox",
+          "box",
+          "item"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int count = 10;\n    while (count > 0) {\n        printf(\"%d\\n\", count);\n        count++;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "count--;",
+        "explanation": "`count` goes up every round: 10, 11, 12… It never reaches 0 to stop the loop, so it runs forever. It should be `count--`.",
+        "lineHints": {
+          "5": "The loop condition checks if `count` is greater than 0, which is what you want."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int steps = 0;\n    while (steps < 3) {\n        printf(\"Step\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "steps++;",
+        "explanation": "`steps` never changes inside the loop, so `steps < 3` remains true forever. You need to increase `steps` with `steps++` inside the loop.",
+        "lineHints": {
+          "5": "The condition checks if `steps` is less than 3, which is correct."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int item = 5;\n    while (item > 1) {\n        printf(\"%d\\n\", item);\n        item += 2;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "item--;",
+        "explanation": "`item` increases by 2 every round, moving further away from 1. It should decrease with `item--` instead.",
+        "lineHints": {
+          "5": "The loop runs while `item` is greater than 1, which is set up correctly."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 0;\n    while (score != 6) {\n        printf(\"%d\\n\", score);\n        score += 2;\n    }\n    return 0;\n}",
+        "bugLine": 7,
+        "fix": "score++;",
+        "explanation": "`score` jumps by 2 each time: 0, 2, 4, 6, 8… It skips 6 entirely, so `score != 6` never becomes false. It should increase by 1 with `score++`.",
+        "lineHints": {
+          "5": "The condition checks that `score` is not equal to 6, which is a normal loop check."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "topicId": "ch5-t4",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *para = malloc(sizeof(int));\n    *para = 50;\n    int *kart = para;\n    *kart = 100;\n    printf(\"%d\\n\", *para);\n    free(para);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "50",
+          "100",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *not = malloc(sizeof(int));\n    *not = 45;\n    int *kopya = not;\n    *kopya = 85;\n    printf(\"%d\\n\", *not);\n    free(not);\n    return 0;\n}",
+        "output": "85\n",
+        "options": [
+          "45",
+          "85",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *boy = malloc(sizeof(int));\n    *boy = 160;\n    int *referans = boy;\n    *referans = 175;\n    printf(\"%d\\n\", *boy);\n    free(boy);\n    return 0;\n}",
+        "output": "175\n",
+        "options": [
+          "160",
+          "175",
+          "0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *yas = malloc(sizeof(int));\n    *yas = 20;\n    int *ikinci = yas;\n    *ikinci = 25;\n    printf(\"%d\\n\", *yas);\n    free(yas);\n    return 0;\n}",
+        "output": "25\n",
+        "options": [
+          "20",
+          "25",
+          "0"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *sayilar = malloc(5 * ___(int));\n    sayilar[4] = 25;\n    printf(\"%d\\n\", sayilar[4]);\n    ___(sayilar);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Bir `int` turunun bellekte kac bayt yer kapladigini bul.",
+          "Isin bittiginde bu bellegi sisteme geri ver."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    float *notlar = malloc(3 * ___(float));\n    notlar[2] = 75.5f;\n    printf(\"%.1f\\n\", notlar[2]);\n    ___(notlar);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Veri turunun boyutunu hesaplayan operatoru kullan.",
+          "Ayrilan alani serbest birak."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    double *puanlar = malloc(2 * ___(double));\n    puanlar[1] = 99.9;\n    printf(\"%.1lf\\n\", puanlar[1]);\n    ___(puanlar);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "`double` boyutunu ogrenmek icin hangi operatoru yazmalisin?",
+          "Kullandigin dinamik bellegi iptal et."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    char *isim = malloc(10 * ___(char));\n    isim[0] = 'A';\n    printf(\"%c\\n\", isim[0]);\n    ___(isim);\n    return 0;\n}",
+        "answers": [
+          [
+            "sizeof"
+          ],
+          [
+            "free"
+          ]
+        ],
+        "hints": [
+          "Karakter boyutunu `malloc` icinde carpma islemiyle belirt.",
+          "Isin bitince bellegi temizle."
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *sayi = malloc(sizeof(int));\n    *sayi = 10;\n    free(sayi);\n    printf(\"%d\\n\", *sayi);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Temizlendi\\n\");",
+        "explanation": "`free(sayi)` sonrasi `*sayi` okumak hatadir. Bellek serbest birakildiktan sonra o adrese erisemezsin.",
+        "lineHints": {
+          "7": "`free` fonksiyonu bellegi basariyla iade ediyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    float *notu = malloc(sizeof(float));\n    *notu = 85.5f;\n    free(notu);\n    printf(\"Not: %.1f\\n\", *notu);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Not verildi\\n\");",
+        "explanation": "Bellegi `free` ile biraktiktan sonra `*notu` degerini yazdirmak guvenli degildir.",
+        "lineHints": {
+          "6": "Bu satirda dinamik bellek aliniyor ve deger ataniyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    char *harf = malloc(sizeof(char));\n    *harf = 'A';\n    free(harf);\n    printf(\"Harf: %c\\n\", *harf);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Islem tamam\\n\");",
+        "explanation": "Serbest birakilan `harf` alanini tekrar okumaya calisiyorsun, bu hatadir.",
+        "lineHints": {
+          "7": "Burada `free` cagrilarak alan sisteme geri veriliyor."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    double *oran = malloc(sizeof(double));\n    *oran = 3.14;\n    free(oran);\n    printf(\"Oran: %f\\n\", *oran);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "    printf(\"Bitti\\n\");",
+        "explanation": "`free` sonrasi `*oran` degeri gecersizdir, ekrana yazdirilamaz.",
+        "lineHints": {
+          "5": "`malloc` ile yer tahsisi dogru sekilde yapilmis."
+        }
+      }
+    ]
+  }
+}

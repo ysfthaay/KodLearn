@@ -1,0 +1,199 @@
+{
+  "generatedFrom": "content/errors.mjs",
+  "kinds": [
+    {
+      "id": "struct-semicolon",
+      "patterns": [
+        "expected ';' after (struct|union)",
+        "expected ';', identifier or '\\(' before"
+      ],
+      "prevLine": true
+    },
+    {
+      "id": "missing-semicolon",
+      "patterns": [
+        "expected ';' (before|after expression|at end of declaration|after)",
+        "expected ',' or ';' before"
+      ],
+      "prevLine": true
+    },
+    {
+      "id": "unterminated-string",
+      "patterns": [
+        "missing terminating .{1,3} character"
+      ]
+    },
+    {
+      "id": "missing-brace",
+      "patterns": [
+        "expected declaration or statement at end of input",
+        "^expected '\\}'$"
+      ],
+      "noLine": true
+    },
+    {
+      "id": "undeclared",
+      "patterns": [
+        "'(?<name>[^']+)' undeclared",
+        "use of undeclared identifier '(?<name>[^']+)'"
+      ]
+    },
+    {
+      "id": "missing-include",
+      "patterns": [
+        "implicit declaration of function '(?<name>[^']+)'",
+        "call to undeclared (library )?function '(?<name>[^']+)'"
+      ]
+    },
+    {
+      "id": "unknown-function",
+      "patterns": []
+    },
+    {
+      "id": "keyword-as-name",
+      "patterns": [
+        "two or more data types in declaration specifiers",
+        "cannot combine with previous '[^']+' declaration specifier"
+      ]
+    },
+    {
+      "id": "const-assign",
+      "patterns": [
+        "assignment of read-only (variable|location)",
+        "with const-qualified type",
+        "read-only variable is not assignable"
+      ]
+    },
+    {
+      "id": "array-assign",
+      "patterns": [
+        "assignment to expression with array type",
+        "array type '[^']+' is not assignable"
+      ]
+    },
+    {
+      "id": "argument-count",
+      "patterns": [
+        "too (few|many) arguments to function"
+      ]
+    },
+    {
+      "id": "int-to-pointer",
+      "patterns": [
+        "makes pointer from integer without a cast",
+        "incompatible integer to pointer conversion"
+      ]
+    },
+    {
+      "id": "format-mismatch",
+      "patterns": [
+        "format '[^']*' expects argument of type '(?<type>[^']+)'",
+        "format specifies type '(?<type>[^']+)'"
+      ]
+    },
+    {
+      "id": "scanf-missing-address",
+      "patterns": []
+    },
+    {
+      "id": "assign-in-condition",
+      "patterns": [
+        "suggest parentheses around assignment used as truth value",
+        "using the result of an assignment as a condition"
+      ]
+    },
+    {
+      "id": "uninitialized",
+      "patterns": [
+        "'(?<name>[^']+)' (is|may be) used uninitialized",
+        "variable '(?<name>[^']+)' is uninitialized when used here"
+      ]
+    },
+    {
+      "id": "missing-return",
+      "patterns": [
+        "control reaches end of non-void function",
+        "non-void function does not return a value"
+      ]
+    },
+    {
+      "id": "no-main",
+      "patterns": [
+        "undefined reference to .main'",
+        "\"_main\", referenced from"
+      ],
+      "noLine": true
+    }
+  ],
+  "headers": {
+    "stdio.h": [
+      "printf",
+      "scanf",
+      "puts",
+      "putchar",
+      "getchar",
+      "gets",
+      "fgets",
+      "fopen",
+      "fclose",
+      "fprintf",
+      "fscanf",
+      "fputs",
+      "sprintf",
+      "snprintf",
+      "sscanf",
+      "fread",
+      "fwrite",
+      "perror"
+    ],
+    "stdlib.h": [
+      "malloc",
+      "calloc",
+      "realloc",
+      "free",
+      "exit",
+      "abs",
+      "rand",
+      "srand",
+      "atoi",
+      "atof",
+      "qsort"
+    ],
+    "string.h": [
+      "strlen",
+      "strcpy",
+      "strncpy",
+      "strcmp",
+      "strncmp",
+      "strcat",
+      "strncat",
+      "strchr",
+      "strstr",
+      "memset",
+      "memcpy"
+    ],
+    "math.h": [
+      "sqrt",
+      "pow",
+      "fabs",
+      "floor",
+      "ceil",
+      "round",
+      "sin",
+      "cos",
+      "tan",
+      "log",
+      "exp"
+    ],
+    "ctype.h": [
+      "toupper",
+      "tolower",
+      "isdigit",
+      "isalpha",
+      "isspace",
+      "isupper",
+      "islower",
+      "isalnum"
+    ]
+  }
+}

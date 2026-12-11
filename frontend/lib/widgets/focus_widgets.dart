@@ -31,6 +31,10 @@ String formatShortDate(BuildContext context, DateTime d) {
   return '${DateFormat.MMMd(locale).format(d)}, ${DateFormat.Hm(locale).format(d)}';
 }
 
+/// Just the day, in the app's language: 26 Kas / Nov 26.
+String formatShortDay(BuildContext context, DateTime d) =>
+    DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag()).format(d);
+
 class NextStepCard extends StatelessWidget {
   /// Null when every reachable problem is solved.
   final CourseProblem? problem;
@@ -303,54 +307,6 @@ class FocusTimerView {
     required this.workMinutes,
     required this.restMinutes,
   });
-}
-
-/// Shown in the editor navbar while Koda's panel is hidden. A dot means
-/// Koda wrote something new since the panel was hidden.
-class KodaToggleButton extends StatelessWidget {
-  final bool unread;
-  final VoidCallback onTap;
-  const KodaToggleButton({super.key, required this.unread, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: unread ? context.l10n.kodaShowUnread : context.l10n.kodaShow,
-      excludeSemantics: true,
-      child: Material(
-        color: _kAccent.withValues(alpha: 0.08),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: _kAccent.withValues(alpha: 0.4), width: 1.2),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.chat_bubble_outline_rounded, color: _kAccent, size: 16),
-                const SizedBox(width: 6),
-                Text('Koda', style: TextStyle(color: _kAccent, fontWeight: FontWeight.w700, fontSize: 13)),
-                const SizedBox(width: 6),
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: unread ? const Color(0xFFEF4444) : Colors.transparent,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Two dashboard rows (resume, review) side by side with the same height

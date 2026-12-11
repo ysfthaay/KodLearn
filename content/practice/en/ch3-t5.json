@@ -1,0 +1,92 @@
+{
+  "topicId": "ch3-t5",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid count_apples() {\n    int count = 5;\n    count++;\n    printf(\"%d \", count);\n}\n\nint main() {\n    count_apples();\n    count_apples();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 6 \n",
+        "options": [
+          "6 6 ",
+          "6 7 ",
+          "5 6 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid count_oranges() {\n    static int count = 5;\n    count++;\n    printf(\"%d \", count);\n}\n\nint main() {\n    count_oranges();\n    count_oranges();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "6 7 \n",
+        "options": [
+          "6 7 ",
+          "6 6 ",
+          "5 6 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid add_score() {\n    int score = 10;\n    score += 5;\n    printf(\"%d \", score);\n}\n\nint main() {\n    add_score();\n    add_score();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "15 15 \n",
+        "options": [
+          "15 15 ",
+          "15 20 ",
+          "10 15 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nvoid add_points() {\n    static int points = 10;\n    points += 5;\n    printf(\"%d \", points);\n}\n\nint main() {\n    add_points();\n    add_points();\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "15 20 \n",
+        "options": [
+          "15 20 ",
+          "15 15 ",
+          "10 15 "
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int level = 5;\n    if (level > 2) {\n        int bonus = 50;\n    }\n    printf(\"%d\\n\", bonus);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", level);",
+        "explanation": "`bonus` was declared inside the `if` block and does not exist here. You should print `level` instead.",
+        "lineHints": {
+          "6": "`bonus` is declared here inside the block."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sunny = 1;\n    if (sunny) {\n        char *mood = \"happy\";\n    }\n    printf(\"%s\\n\", mood);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"sunny\\n\");",
+        "explanation": "`mood` was declared inside the `if` block and is out of scope here. Print a literal string instead.",
+        "lineHints": {
+          "6": "`mood` lives only inside this block."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 20;\n    if (age >= 18) {\n        int fee = 10;\n    }\n    printf(\"%d\\n\", fee);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", age);",
+        "explanation": "`fee` is gone because it was declared inside the `if` block. Print `age` instead.",
+        "lineHints": {
+          "6": "`fee` is created here and destroyed at the closing brace."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int items = 3;\n    if (items > 0) {\n        int total = 100;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "bugLine": 8,
+        "fix": "printf(\"%d\\n\", items);",
+        "explanation": "`total` was created inside the `if` block and cannot be accessed outside. Print `items` instead.",
+        "lineHints": {
+          "6": "`total` is local to the block above."
+        }
+      }
+    ]
+  }
+}

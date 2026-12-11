@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
-import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../data/problems.dart';
 import '../services/api.dart';
@@ -20,6 +19,10 @@ import '../widgets/confetti_burst.dart';
 import '../widgets/focus_widgets.dart';
 import '../widgets/editor_clarity.dart';
 import '../widgets/notify.dart';
+import '../widgets/own_trace.dart';
+import '../widgets/koda_avatar.dart';
+import '../widgets/koda_dock.dart';
+import '../widgets/koda_panel.dart';
 import '../widgets/read_aloud.dart';
 import '../widgets/staggered_fade_in.dart';
 import '../widgets/tap_target.dart';
@@ -28,6 +31,10 @@ import '../l10n/languages.dart';
 import '../data/content_translation.dart';
 import '../widgets/c_syntax.dart';
 import '../data/lessons.dart';
+import '../data/error_help.dart';
+import '../widgets/error_help_panel.dart';
+import '../services/code_runner.dart';
+import '../services/mistake_store.dart';
 
 class EditorPage extends StatefulWidget {
   const EditorPage({super.key});
@@ -36,7 +43,7 @@ class EditorPage extends StatefulWidget {
   State<EditorPage> createState() => _EditorPageState();
 }
 
-class _EditorPageState extends State<EditorPage> {
+class _EditorPageState extends State<EditorPage> with SingleTickerProviderStateMixin {
   // Custom controller paints the same text with token-level colors via
   // `buildTextSpan`. The TextField itself doesn't need to know.
   final _codeController = CSyntaxController(text: starterCodeFor(null, greeting: 'Merhaba Dunya!'));
@@ -96,6 +103,10 @@ class _EditorPageState extends State<EditorPage> {
   // Koda's panel can be hidden; the editor opens with it hidden when
   // "Sade editör" is on. A dot on the navbar button marks new messages.
   bool _kodaHidden = false;
+
+  /// 0: Koda's panel is open; 1: tucked into the bubble (koda_dock.dart).
+  late final AnimationController _kodaDock =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
   bool _kodaHiddenInitialised = false;
   bool _kodaUnread = false;
   // Focus timer (starts only when the learner presses start) and the
@@ -121,6 +132,11 @@ class _EditorPageState extends State<EditorPage> {
   // code ends the sequence, so the label is refreshed when this flips.
   bool _hintButtonContinues = false;
   int _errorLine = 0;
+  // What the compile errors or warnings probably mean (Phase 1 of
+  // docs/next-steps-plan.md), kept apart from the terminal text because the
+  // server sends them before the program starts and 'started' clears it.
+  List<ErrorHelp> _help = const [];
+  String? _warnings;
   // Must match TextField fontSize * height in the code area. Keep them in
   // lock-step so the highlight band lines up exactly with the row glyphs.
   static const double _kCodeFontSize = 14.0;
@@ -133,8 +149,10 @@ class _EditorPageState extends State<EditorPage> {
   // graded on the same input the user actually gave them.
   final List<String> _stdinLog = [];
 
-  WebSocketChannel? _channel;
-  StreamSubscription? _subscription;
+  // Runs in the browser when it can, on the server otherwise
+  // (docs/next-steps-plan.md, Phase 5). Grading always goes to the server.
+  CodeRunner? _runner;
+  StreamSubscription<RunEvent>? _subscription;
 
   // ── Session persistence ──
   // Per-problem document at users/{uid}/editorSessions/{problemId}.
@@ -167,6 +185,7 @@ class _EditorPageState extends State<EditorPage> {
     if (!_kodaHiddenInitialised) {
       _kodaHiddenInitialised = true;
       _kodaHidden = PreferencesScope.of(context).editorFocus;
+      _kodaDock.value = _kodaHidden ? 1 : 0;
     }
     if (!_taskRequested && _problem != null) {
       _taskRequested = true;
@@ -347,6 +366,13 @@ class _EditorPageState extends State<EditorPage> {
       _kodaHidden = hidden;
       if (!hidden) _kodaUnread = false;
     });
+    if (PreferencesScope.reduceMotionOf(context)) {
+      _kodaDock.value = hidden ? 1 : 0;
+    } else if (hidden) {
+      _kodaDock.forward();
+    } else {
+      _kodaDock.reverse();
+    }
   }
 
   void _noteCodeChange() {
@@ -447,6 +473,7 @@ class _EditorPageState extends State<EditorPage> {
 
   @override
   void dispose() {
+    _kodaDock.dispose();
     _focusTick?.cancel();
     _activityTimer?.cancel();
     _focusTimer.dispose();
@@ -458,7 +485,7 @@ class _EditorPageState extends State<EditorPage> {
     // await because dispose is sync. The Firestore client batches and ships.
     _saveSession();
     _subscription?.cancel();
-    _channel?.sink.close();
+    _runner?.dispose();
     _terminalFocusNode.dispose();
     super.dispose();
   }
@@ -545,7 +572,7 @@ class _EditorPageState extends State<EditorPage> {
 
   Future<void> _connectAndRun() async {
     _subscription?.cancel();
-    _channel?.sink.close();
+    final runner = _runner ??= CodeRunnerScope.createFor(context);
 
     // Snapshot the code at run-time so the user's progress is persisted even
     // if they close the tab before the autosave timer fires.
@@ -557,29 +584,24 @@ class _EditorPageState extends State<EditorPage> {
       _accuracy = 0;
       _completed = false;
       _errorLine = 0; // stale highlight from previous hint no longer relevant
+      _help = const [];
+      _warnings = null;
       _phase = RunPhase.running;
       _outcome = null;
     });
     _stdinLog.clear();
 
-    _channel = WebSocketChannel.connect(kRunSocketUri);
-
-    _subscription = _channel!.stream.listen(
-      (message) {
-        final data = jsonDecode(message);
-        final type = data['type'];
-
-        if (type == 'output') {
-          setState(() {
-            _terminalOutput += data['data'];
-          });
+    _subscription = runner.run(_codeController.text).listen((event) {
+      if (!mounted) return;
+      switch (event) {
+        case RunOutput(:final text):
+          setState(() => _terminalOutput += text);
           _scrollTerminalToBottom();
-          // Çıktı geldiğinde terminale odaklan ki kullanıcı hemen yazabilsin
+          // Focus the terminal when output arrives so the user can type at once.
           _terminalFocusNode.requestFocus();
-        } else if (type == 'error') {
-          final chunk = data['data'] as String;
+        case RunError(:final text):
           setState(() {
-            _terminalOutput += chunk;
+            _terminalOutput += text;
             // Compile errors look like `.../foo.c:7:13: error: ...`. Pull the
             // first :LINE:COL: triple we see and pin _errorLine. Now that the
             // backend's setvbuf shim stays on one line, this number matches
@@ -591,9 +613,20 @@ class _EditorPageState extends State<EditorPage> {
             }
           });
           _scrollTerminalToBottom();
-        } else if (type == 'started') {
+        case RunWarning(:final text):
+          setState(() => _warnings = text);
+        case RunHelp(:final items):
+          MistakeStoreScope.recorderOf(context)?.errors(items);
+          setState(() {
+            _help = items;
+            // The help knows the real line of a missing `;` (gcc points at
+            // the next one); warnings don't paint the error band.
+            final first = items.where((h) => !h.warning && h.line != null).firstOrNull;
+            if (first != null) _errorLine = first.line!;
+          });
+        case RunStarted():
           setState(() => _terminalOutput = '');
-        } else if (type == 'done') {
+        case RunDone():
           setState(() {
             _isRunning = false;
             _phase = RunPhase.grading;
@@ -601,40 +634,61 @@ class _EditorPageState extends State<EditorPage> {
           _scrollTerminalToBottom();
           // Always grade — "your program printed nothing" is an answer too.
           _getAiFeedback();
-        }
-      },
-      onError: (e) {
-        setState(() {
-          _terminalOutput += '\n${context.l10n.connectionErrorDetail('$e')}';
-          _isRunning = false;
-          _phase = RunPhase.gradeFailed;
-        });
-      },
-      onDone: () {
-        setState(() => _isRunning = false);
-      },
-    );
+      }
+    });
+  }
 
-    final token = await FirebaseAuth.instance.currentUser?.getIdToken();
-    _channel?.sink.add(jsonEncode({
-      'type': 'run',
-      'code': _codeController.text,
-      'token': token,
-      'lang': contentLanguage,
-    }));
+  /// Koda's face follows what's happening: thinking while answering or
+  /// grading, happy once the problem passes, "hmm" over compiler errors.
+  KodaMood get _kodaMood {
+    if (_isChatLoading || _phase == RunPhase.grading) return KodaMood.thinking;
+    if (_completed) return KodaMood.happy;
+    if (_help.any((h) => !h.warning)) return KodaMood.hmm;
+    return KodaMood.neutral;
+  }
+
+  /// The chat history as lines for the Koda panel; the newest hint gets a
+  /// "next hint" button while there are more.
+  List<KodaLine> _kodaLines(BuildContext context) {
+    final lastHint = _chatHistory.lastIndexWhere((m) => m['role'] == 'hint');
+    return [
+      for (final (i, m) in _chatHistory.indexed)
+        if (m['role'] == 'user')
+          KodaLine(fromLearner: true, text: m['content'] ?? '')
+        else if (m['role'] == 'hint')
+          KodaLine(
+            fromLearner: false,
+            text: m['content'] ?? '',
+            hintLabel: m['level'] == null ? null : context.l10n.hintLevel(int.tryParse(m['level']!) ?? 0, HintSequence.maxLevel),
+            footer: m['level'] != null && i == lastHint && _hints.canContinue(_codeController.text)
+                ? Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _isHintLoading ? null : _fetchHint,
+                      icon: const Icon(Icons.lightbulb_outline_rounded, size: 16),
+                      label: Text(context.l10n.nextHint),
+                      style: TextButton.styleFrom(
+                        foregroundColor: accentColor,
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                      ),
+                    ),
+                  )
+                : null,
+          )
+        else
+          KodaLine(fromLearner: false, text: m['content'] ?? ''),
+    ];
   }
 
   void _sendTerminalInput(String input) {
-    if (_channel != null && _isRunning) {
+    if (_runner != null && _isRunning) {
       setState(() {
         // Kullanıcının yazdığını terminale kendimiz ekliyoruz ki ekranda kalsın
         _terminalOutput += '$input\n';
       });
       _stdinLog.add('$input\n');
-      _channel!.sink.add(jsonEncode({
-        'type': 'input',
-        'data': '$input\n', // Backend genelde enter (\n) karakterini bekler
-      }));
+      _runner!.sendInput(input);
       _terminalInputController.clear();
       _scrollTerminalToBottom();
       
@@ -869,7 +923,7 @@ class _EditorPageState extends State<EditorPage> {
                   child: KodTapTarget(
                   label: context.l10n.backToDashboard,
                   onTap: () {
-                    _channel?.sink.add(jsonEncode({'type': 'kill'}));
+                    _runner?.stop();
                     context.go('/dashboard');
                   },
                   child: Container(
@@ -954,10 +1008,6 @@ class _EditorPageState extends State<EditorPage> {
                     ),
                     onAction: _onFocusTimerAction,
                   ),
-                  const SizedBox(width: 10),
-                ],
-                if (_kodaHidden) ...[
-                  KodaToggleButton(unread: _kodaUnread, onTap: () => _setKodaHidden(false)),
                   const SizedBox(width: 10),
                 ],
                 // Secondary action — Get Hint. Distinct from "Çalıştır"
@@ -1244,6 +1294,15 @@ class _EditorPageState extends State<EditorPage> {
                                         onTap: () => setState(() => _bottomTab = 1),
                                       ),
                                       const Spacer(),
+                                      // Step through the learner's own code
+                                      // (docs/next-steps-plan.md, Phase 6),
+                                      // with what they typed in the last run.
+                                      _StepThroughButton(
+                                        onTap: _isRunning
+                                            ? null
+                                            : () => showOwnTrace(context, code: _codeController.text, input: _stdinLog.join()),
+                                      ),
+                                      const SizedBox(width: 6),
                                       // Secondary "Çalıştır" — same action as
                                       // the navbar button, placed here so the
                                       // user doesn't have to scroll back up
@@ -1291,7 +1350,7 @@ class _EditorPageState extends State<EditorPage> {
                                       child: SingleChildScrollView(
                                         controller: _terminalScrollController,
                                         padding: const EdgeInsets.all(16),
-                                        child: _terminalOutput.isEmpty && !_isRunning
+                                        child: _terminalOutput.isEmpty && !_isRunning && _help.isEmpty && _warnings == null
                                             ? RichText(
                                                 text: TextSpan(
                                                   style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
@@ -1346,6 +1405,8 @@ class _EditorPageState extends State<EditorPage> {
                                                         )
                                                       else if (lastLine.isNotEmpty)
                                                         Text(lastLine, style: const TextStyle(color: Colors.white, fontFamily: 'monospace', fontSize: 13, height: 1.5)),
+                                                      if (!_isRunning && (_help.isNotEmpty || _warnings != null))
+                                                        ErrorHelpPanel(items: _help, warnings: _warnings),
                                                     ],
                                                   );
                                                 },
@@ -1378,13 +1439,15 @@ class _EditorPageState extends State<EditorPage> {
                     ),
                   ),
 
-                // Chat panel — hidden in "Sade editör" until asked for.
-                if (!_kodaHidden)
+                // Chat panel — hidden in "Sade editör" until asked for; it
+                // tucks into the bubble at the bottom right.
                 StaggeredChild(
                   index: 1,
-                  child: Container(
+                  child: KodaPanelSlot(
+                  tucked: _kodaDock,
                   width: 320,
                   margin: const EdgeInsets.only(top: 12, right: 12, bottom: 12),
+                  child: Container(
                   decoration: BoxDecoration(
                     color: kod.surface.withValues(alpha: 0.65),
                     borderRadius: BorderRadius.circular(20),
@@ -1393,275 +1456,17 @@ class _EditorPageState extends State<EditorPage> {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: kod.surface.withValues(alpha: 0.8),
-                            border: Border(bottom: BorderSide(color: accentColor.withOpacity(0.12))),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 36,
-                                height: 36,
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [Colors.black, Color.fromARGB(255, 175, 76, 0),Colors.white],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                  ),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: const Center(
-                                  child: Text('K', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Koda', style: TextStyle(fontWeight: FontWeight.bold, color: textColor, fontSize: 14)),
-                                  Text(context.l10n.kodaSubtitle, style: TextStyle(color: subtitleColor, fontSize: 11)),
-                                ],
-                              ),
-                              const Spacer(),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF10B981).withOpacity(0.12),
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(context.l10n.online,
-                                    style: TextStyle(color: Color(0xFF10B981), fontSize: 10, fontWeight: FontWeight.w600)),
-                              ),
-                              IconButton(
-                                tooltip: context.l10n.kodaHide,
-                                onPressed: () => _setKodaHidden(true),
-                                icon: const Icon(Icons.keyboard_double_arrow_right_rounded, size: 20),
-                                color: subtitleColor,
-                                visualDensity: VisualDensity.compact,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: _chatHistory.isEmpty
-                              ? Center(
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Container(
-                                        width: 48,
-                                        height: 48,
-                                        decoration: BoxDecoration(color: accentColor.withOpacity(0.1), borderRadius: BorderRadius.circular(14)),
-                                        child: Icon(Icons.chat_bubble_outline_rounded, color: accentColor, size: 22),
-                                      ),
-                                      const SizedBox(height: 12),
-                                      Text(context.l10n.kodaEmpty,
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(color: subtitleColor, fontSize: 13)),
-                                    ],
-                                  ),
-                                )
-                              : ListView.builder(
-                                  controller: _chatScrollController,
-                                  padding: const EdgeInsets.all(12),
-                                  itemCount: _chatHistory.length + (_isChatLoading ? 1 : 0),
-                                  itemBuilder: (context, index) {
-                                    if (index == _chatHistory.length) {
-                                      return Padding(
-                                        padding: const EdgeInsets.all(8),
-                                        child: Row(
-                                          children: [
-                                            Container(width: 6, height: 6, decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle)),
-                                            const SizedBox(width: 6),
-                                            Text(context.l10n.kodaThinking, style: TextStyle(color: subtitleColor, fontSize: 12)),
-                                          ],
-                                        ),
-                                      );
-                                    }
-                                    final msg = _chatHistory[index];
-                                    final role = msg['role'];
-                                    final isUser = role == 'user';
-                                    final isHint = role == 'hint';
-                                    final hintLevel = msg['level'];
-                                    final showNextHint = isHint &&
-                                        hintLevel != null &&
-                                        index == _chatHistory.lastIndexWhere((m) => m['role'] == 'hint') &&
-                                        _hints.canContinue(_codeController.text);
-                                    return Align(
-                                      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Container(
-                                        margin: EdgeInsets.only(bottom: 10),
-                                        padding: EdgeInsets.all(12),
-                                        constraints: BoxConstraints(maxWidth: 240),
-                                        decoration: BoxDecoration(
-                                          color: isUser
-                                              ? accentColor
-                                              : (isHint
-                                                  ? kod.surfaceTint // warm hint cream
-                                                  : kod.surface),
-                                          borderRadius: BorderRadius.circular(14).copyWith(
-                                            bottomRight: isUser ? Radius.circular(4) : null,
-                                            bottomLeft: !isUser ? Radius.circular(4) : null,
-                                          ),
-                                          border: isUser
-                                              ? null
-                                              : Border.all(
-                                                  color: accentColor
-                                                      .withOpacity(isHint ? 0.45 : 0.15),
-                                                  width: isHint ? 1.2 : 1.0,
-                                                ),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: kod.ink.withValues(alpha: 0.05),
-                                              blurRadius: 8,
-                                              offset: Offset(0, 2),
-                                            ),
-                                          ],
-                                        ),
-                                        child: isHint
-                                            ? Row(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Icon(
-                                                    Icons.lightbulb_rounded,
-                                                    color: accentColor,
-                                                    size: 15,
-                                                  ),
-                                                  SizedBox(width: 8),
-                                                  Flexible(
-                                                    child: Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      mainAxisSize: MainAxisSize.min,
-                                                      children: [
-                                                        if (hintLevel != null)
-                                                          Padding(
-                                                            padding: EdgeInsets.only(bottom: 4),
-                                                            child: Text(
-                                                              context.l10n.hintLevel(int.tryParse(hintLevel) ?? 0, HintSequence.maxLevel),
-                                                              style: TextStyle(
-                                                                color: accentColor,
-                                                                fontSize: 11,
-                                                                fontWeight: FontWeight.w700,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        Text(
-                                                          msg['content'] ?? '',
-                                                          style: TextStyle(
-                                                            color: textColor,
-                                                            fontSize: 13,
-                                                            height: PreferencesScope.readingHeight(context, 1.5),
-                                                          ),
-                                                        ),
-                                                        if (showNextHint)
-                                                          Padding(
-                                                            padding: const EdgeInsets.only(top: 6),
-                                                            child: TextButton.icon(
-                                                              onPressed: _isHintLoading ? null : _fetchHint,
-                                                              icon: const Icon(Icons.lightbulb_outline_rounded, size: 16),
-                                                              label: Text(context.l10n.nextHint),
-                                                              style: TextButton.styleFrom(
-                                                                foregroundColor: accentColor,
-                                                                visualDensity: VisualDensity.compact,
-                                                                padding: const EdgeInsets.symmetric(horizontal: 6),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            : Text(
-                                                msg['content'] ?? '',
-                                                style: TextStyle(
-                                                  color: isUser ? Colors.white : textColor,
-                                                  fontSize: 13,
-                                                  height: PreferencesScope.readingHeight(context, 1.5),
-                                                ),
-                                              ),
-                                      ),
-                                          if (!isUser)
-                                            Padding(
-                                              padding: const EdgeInsets.only(bottom: 6),
-                                              child: ReadAloudButton(
-                                                id: 'chat-$index',
-                                                text: msg['content'] ?? '',
-                                              ),
-                                            ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: kod.surface.withValues(alpha: 0.8),
-                            border: Border(top: BorderSide(color: accentColor.withOpacity(0.12))),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _chatController,
-                                  style: TextStyle(fontSize: 13, color: textColor),
-                                  decoration: InputDecoration(
-                                    hintText: context.l10n.kodaInputHint,
-                                    hintStyle: TextStyle(color: subtitleColor, fontSize: 13),
-                                    filled: true,
-                                    fillColor: bg,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: accentColor.withOpacity(0.2)),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: accentColor.withOpacity(0.2)),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: accentColor, width: 1.5),
-                                    ),
-                                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                                  ),
-                                  onSubmitted: (_) => _sendMessage(),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              KodTapTarget(
-                                label: context.l10n.send,
-                                onTap: _isChatLoading ? null : _sendMessage,
-                                child: Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [Colors.black, Color.fromARGB(255, 175, 76, 0),Colors.white],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Icon(Icons.send_rounded, color: Colors.white, size: 16),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                    child: KodaPanel(
+                      lines: _kodaLines(context),
+                      thinking: _isChatLoading,
+                      mood: _kodaMood,
+                      input: _chatController,
+                      scroll: _chatScrollController,
+                      onSend: _sendMessage,
+                      onHide: () => _setKodaHidden(true),
                     ),
                   ),
+                ),
                 ),
                 ),
               ],
@@ -1670,6 +1475,16 @@ class _EditorPageState extends State<EditorPage> {
           ),
         ],
       ),
+          Positioned(
+            right: 24,
+            bottom: 24,
+            child: KodaBubble(
+              tucked: _kodaDock,
+              mood: _kodaMood,
+              unread: _kodaUnread,
+              onTap: () => _setKodaHidden(false),
+            ),
+          ),
           // Confetti overlay — fires on every transition into _completed.
           // Lives in its own Positioned.fill above the column so the burst
           // can spray across the entire viewport, including the chat panel.
@@ -1701,6 +1516,40 @@ class _TerminalRunButton extends StatefulWidget {
 
   @override
   State<_TerminalRunButton> createState() => _TerminalRunButtonState();
+}
+
+/// "Step through" beside the terminal's run button; just the icon when the
+/// header is narrow.
+class _StepThroughButton extends StatelessWidget {
+  final VoidCallback? onTap;
+  const _StepThroughButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.l10n.traceTitle;
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    const color = Color(0xFFFDBA74);
+    final style = TextButton.styleFrom(
+      foregroundColor: color,
+      disabledForegroundColor: const Color(0xFF555555),
+      visualDensity: VisualDensity.compact,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      minimumSize: Size.zero,
+    );
+    const icon = Icon(Icons.slow_motion_video_rounded, size: 14);
+    if (!wide) {
+      return Tooltip(
+        message: label,
+        child: TextButton(onPressed: onTap, style: style, child: Semantics(label: label, child: icon)),
+      );
+    }
+    return TextButton.icon(
+      onPressed: onTap,
+      style: style,
+      icon: icon,
+      label: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+    );
+  }
 }
 
 class _TerminalRunButtonState extends State<_TerminalRunButton> {

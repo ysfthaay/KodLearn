@@ -1,0 +1,116 @@
+{
+  "topicId": "ch2-t2",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-30",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int sayi = 5; sayi >= 1; sayi--) {\n        printf(\"%d \", sayi);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "5 4 3 2 1 \n",
+        "options": [
+          "5 4 3 2 1 0",
+          "5 4 3 2 1 ",
+          "5 4 3 2 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int deger = 20; deger > 5; deger -= 5) {\n        printf(\"%d \", deger);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "20 15 10 \n",
+        "options": [
+          "20 15 10 5 ",
+          "20 15 10 ",
+          "20 15 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int basamak = 15; basamak >= 2; basamak -= 2) {\n        printf(\"%d \", basamak);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "15 13 11 9 7 5 3 \n",
+        "options": [
+          "15 13 11 9 7 5 3 1 ",
+          "15 13 11 9 7 5 ",
+          "15 13 11 9 7 5 3 "
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int adim = 30; adim >= 10; adim -= 7) {\n        printf(\"%d \", adim);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+        "output": "30 23 16 \n",
+        "options": [
+          "30 23 ",
+          "30 23 16 9 ",
+          "30 23 16 "
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sonuc = 0;\n    for (int j = 1; j ___ 7; j++) {\n        sonuc ___ j;\n    }\n    printf(\"Toplam: %d\\n\", sonuc);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "7 de toplama girmeli: koşul `j` 7 olduğunda da doğru olmalı.",
+          "`sonuc`'a `j`'yi eklemek için kısaltılmış bir operatör kullan."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int genelToplam = 0;\n    for (int k = 3; k ___ 8; k++) {\n        genelToplam ___ k;\n    }\n    printf(\"Genel Toplam: %d\\n\", genelToplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "8 de toplama girmeli: koşul `k` 8 olduğunda da doğru olmalı.",
+          "`genelToplam`'a `k`'yı eklemek için kısaltılmış bir operatör kullan."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int ciftToplam = 0;\n    for (int sayi = 2; sayi <= 12; sayi ___ 2) {\n        ciftToplam ___ sayi;\n    }\n    printf(\"Cift sayilarin toplami: %d\\n\", ciftToplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "+="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "Sadece çift sayıları eklemek için `sayi` her adımda kaç artmalı?",
+          "`ciftToplam`'a `sayi`'yı ekle."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    int tekToplam = 0;\n    for (int sayac = 1; sayac ___ 9; sayac += 2) {\n        tekToplam ___ sayac;\n    }\n    printf(\"Tek sayilarin toplami: %d\\n\", tekToplam);\n    return 0;\n}",
+        "answers": [
+          [
+            "<="
+          ],
+          [
+            "+="
+          ]
+        ],
+        "hints": [
+          "9 da toplama girmeli: koşul `sayac` 9 olduğunda da doğru olmalı.",
+          "`tekToplam`'a `sayac`'ı eklemek için kısaltılmış bir operatör kullan."
+        ]
+      }
+    ]
+  }
+}

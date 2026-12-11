@@ -1,0 +1,50 @@
+{
+  "topicId": "ch3-t6",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble dailyCalories(double weight) {\n    return weight * 30.0;\n}\n\nint main() {\n    printf(\"%.1f\\n\", dailyCalories(50.0));\n    return 0;\n}",
+        "output": "1500.0\n",
+        "options": [
+          "1500.0",
+          "150",
+          "50.0"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble calculatePay(double hours) {\n    return hours * 12.5;\n}\n\nint main() {\n    printf(\"%.2f\\n\", calculatePay(8));\n    return 0;\n}",
+        "output": "100.00\n",
+        "options": [
+          "100.00",
+          "12.50",
+          "96.00"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble convertMiles(double kilometers) {\n    return kilometers * 0.62;\n}\n\nint main() {\n    printf(\"%.2f\\n\", convertMiles(10.0));\n    return 0;\n}",
+        "output": "6.20\n",
+        "options": [
+          "6.20",
+          "6.2",
+          "10.62"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\ndouble totalCost(double price) {\n    return price * 1.2;\n}\n\nint main() {\n    printf(\"%.1f\\n\", totalCost(45.0));\n    return 0;\n}",
+        "output": "54.0\n",
+        "options": [
+          "54.0",
+          "45.0",
+          "5.4"
+        ]
+      }
+    ]
+  }
+}

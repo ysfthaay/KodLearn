@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t5",
+  "lang": "de",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "4_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct buch {\n    char titel[20];\n    int seiten;\n};\n\nint main() {\n    struct buch b[2] = {{\"Roman\", 300}, {\"Atlas\", 500}};\n    printf(\"%c %d\\n\", b[0].titel[0], b[1].seiten);\n    return 0;\n}",
+        "output": "R 500\n",
+        "options": [
+          "R 500",
+          "R 300",
+          "A 500"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct auto_typ {\n    char marke[15];\n    int preis;\n};\n\nint main() {\n    struct auto_typ a[2] = {{\"Ford\", 20000}, {\"Audi\", 35000}};\n    printf(\"%c %d\\n\", a[1].marke[0], a[0].preis);\n    return 0;\n}",
+        "output": "A 20000\n",
+        "options": [
+          "A 20000",
+          "F 35000",
+          "Audi 20000"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct stadt {\n    char name[15];\n    int einwohner;\n};\n\nint main() {\n    struct stadt st[2] = {{\"Berlin\", 3800000}, {\"Wien\", 1900000}};\n    printf(\"%c %d\\n\", st[0].name[0], st[1].einwohner);\n    return 0;\n}",
+        "output": "B 1900000\n",
+        "options": [
+          "B 1900000",
+          "W 3800000",
+          "Berlin 1900000"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct tier {\n    char art[10];\n    int alter;\n};\n\nint main() {\n    struct tier t[2] = {{\"Hund\", 5}, {\"Katze\", 3}};\n    printf(\"%c %d\\n\", t[1].art[0], t[0].alter);\n    return 0;\n}",
+        "output": "K 5\n",
+        "options": [
+          "K 5",
+          "H 3",
+          "Katze 5"
+        ]
+      }
+    ]
+  }
+}

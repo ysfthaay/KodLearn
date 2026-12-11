@@ -1,0 +1,8 @@
+# Build context is the repository root; only backend/ and content/ are used.
+**
+!backend/package.json
+!backend/package-lock.json
+!backend/src/**
+!backend/test/**
+!backend/sandbox/**
+!content/**

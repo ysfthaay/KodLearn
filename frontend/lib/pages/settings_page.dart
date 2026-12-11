@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../state/preferences.dart';
 import '../widgets/kodlearn_page.dart';
@@ -191,6 +192,14 @@ List<_Group> _groupsFor(AppLocalizations l) => [
       available: true,
     ),
     _Item('reviewDeck', l.setReviewDeck, l.setReviewDeckDesc, available: true),
+    _Item('mistakeNotebook', l.setMistakeNotebook, l.setMistakeNotebookDesc, available: true),
+    _Item(
+      'shareInsights',
+      l.setShareInsights,
+      l.setShareInsightsDesc,
+      available: true,
+      choiceLabels: [('yes', l.insightsChoiceYes), ('no', l.insightsChoiceNo), ('ask', l.insightsChoiceAsk)],
+    ),
   ]),
   _Group(l.setGroupReading, Icons.record_voice_over_rounded, [
     _Item(
@@ -225,6 +234,12 @@ class SettingsPage extends StatelessWidget {
         title: context.l10n.pageAccessibility,
         subtitle: context.l10n.setBannerSubtitle,
         actions: [
+          BannerButton(
+            icon: Icons.privacy_tip_outlined,
+            label: context.l10n.privacyTitle,
+            iconOnly: true,
+            onPressed: () => context.push('/privacy'),
+          ),
           BannerButton(
             icon: Icons.restart_alt_rounded,
             label: context.l10n.setResetDefaults,

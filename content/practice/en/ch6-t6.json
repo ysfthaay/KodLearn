@@ -1,0 +1,158 @@
+{
+  "topicId": "ch6-t6",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"b.txt\", \"w\");\n    fprintf(f, \"red\\n\");\n    fclose(f);\n    f = fopen(\"b.txt\", \"w\");\n    fprintf(f, \"blue\\n\");\n    fclose(f);\n    f = fopen(\"b.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+        "output": "blue\n",
+        "options": [
+          "red",
+          "blue",
+          "red\nblue"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"c.txt\", \"w\");\n    fprintf(f, \"cat\\n\");\n    fclose(f);\n    f = fopen(\"c.txt\", \"w\");\n    fprintf(f, \"dog\\n\");\n    fclose(f);\n    f = fopen(\"c.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+        "output": "dog\n",
+        "options": [
+          "cat",
+          "dog",
+          "cat\ndog"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"d.txt\", \"w\");\n    fprintf(f, \"yes\\n\");\n    fclose(f);\n    f = fopen(\"d.txt\", \"w\");\n    fprintf(f, \"no\\n\");\n    fclose(f);\n    f = fopen(\"d.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+        "output": "no\n",
+        "options": [
+          "yes",
+          "no",
+          "yes\nno"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"e.txt\", \"w\");\n    fprintf(f, \"sun\\n\");\n    fclose(f);\n    f = fopen(\"e.txt\", \"w\");\n    fprintf(f, \"moon\\n\");\n    fclose(f);\n    f = fopen(\"e.txt\", \"r\");\n    char s[10];\n    fgets(s, 10, f);\n    printf(\"%s\", s);\n    fclose(f);\n    return 0;\n}",
+        "output": "moon\n",
+        "options": [
+          "sun",
+          "moon",
+          "sun\nmoon"
+        ]
+      }
+    ],
+    "6_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"notes.txt\", \"___\");\n    fputs(\"Hello\", f);\n    ___(f);\n    printf(\"Saved\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Use write mode for a new file.",
+          "Close the file after writing."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"score.txt\", \"___\");\n    fprintf(f, \"%d\", 100);\n    ___(f);\n    printf(\"Done\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "You need to write to the file.",
+          "Always close your file."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"data.txt\", \"___\");\n    fputc('A', f);\n    ___(f);\n    printf(\"Stored\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Open the file for writing.",
+          "Close the file handle."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"list.txt\", \"___\");\n    fprintf(f, \"Item\");\n    ___(f);\n    printf(\"Ready\\n\");\n    return 0;\n}",
+        "answers": [
+          [
+            "w"
+          ],
+          [
+            "fclose"
+          ]
+        ],
+        "hints": [
+          "Write mode uses a specific letter.",
+          "Call the close function."
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *log = fopen(\"history.log\", \"r\");\n    char line[50];\n    fgets(line, 50, log);\n    printf(\"%s\", line);\n    fclose(log);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (log != NULL) { printf(\"%s\", line); fclose(log); }",
+        "explanation": "If the history.log file is missing, log is NULL and passing it to fgets causes a crash. You need to check if log is not NULL before using it.",
+        "lineHints": {
+          "4": "Opening a file in read mode returns NULL if the file does not exist on disk."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *data = fopen(\"scores.txt\", \"r\");\n    char buffer[30];\n    fgets(buffer, 30, data);\n    printf(\"Score: %s\", buffer);\n    fclose(data);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (data != NULL) { printf(\"Score: %s\", buffer); fclose(data); }",
+        "explanation": "When scores.txt cannot be opened, data becomes NULL. Trying to read from it using fgets without checking leads to a crash.",
+        "lineHints": {
+          "7": "Printing the buffer is fine, but only if the read actually happened safely."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *file = fopen(\"notes.txt\", \"r\");\n    char text[100];\n    fgets(text, 100, file);\n    printf(\"Note: %s\", text);\n    fclose(file);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (file != NULL) { printf(\"Note: %s\", text); fclose(file); }",
+        "explanation": "If notes.txt is absent, file is NULL. You must check that file is not NULL before reading from it with fgets.",
+        "lineHints": {
+          "8": "Closing the file is correct, but should only happen if it was successfully opened."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    FILE *f = fopen(\"config.cfg\", \"r\");\n    char cfg[40];\n    fgets(cfg, 40, f);\n    printf(\"Config: %s\", cfg);\n    fclose(f);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "if (f != NULL) { printf(\"Config: %s\", cfg); fclose(f); }",
+        "explanation": "If config.cfg does not exist, fopen returns NULL. Reading from f with fgets without checking causes an error.",
+        "lineHints": {
+          "5": "Creating the character array to hold the read data is completely correct."
+        }
+      }
+    ]
+  }
+}

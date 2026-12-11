@@ -1,0 +1,96 @@
+{
+  "topicId": "ch1-t7",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-11-30",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int not1 = 5;\n    int not2 = 6;\n    printf(\"%d\\n\", (not1 + not2) / 2);\n    return 0;\n}",
+        "output": "5\n",
+        "options": [
+          "5",
+          "5.5",
+          "6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sayi1 = 10;\n    int sayi2 = 12;\n    printf(\"%d\\n\", (sayi1 + sayi2) / 2);\n    return 0;\n}",
+        "output": "11\n",
+        "options": [
+          "11",
+          "11.0",
+          "10"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int deger1 = 100;\n    int deger2 = 101;\n    printf(\"%d\\n\", (deger1 + deger2) / 2);\n    return 0;\n}",
+        "output": "100\n",
+        "options": [
+          "100",
+          "100.5",
+          "101"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int yas1 = 7;\n    int yas2 = 8;\n    int yas3 = 9;\n    printf(\"%d\\n\", (yas1 + yas2 + yas3) / 3);\n    return 0;\n}",
+        "output": "8\n",
+        "options": [
+          "8",
+          "7",
+          "9"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int puanlar = 250;\n    int dersSayisi = 4;\n    float ortalama = puanlar / dersSayisi;\n    printf(\"Ortalama puan: %.1f\\n\", ortalama);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "float ortalama = (float)puanlar / dersSayisi;",
+        "explanation": "`puanlar / dersSayisi` ifadesi iki tam sayının bölümüdür. Bu işlem önce `62` sonucunu verir ve sonra `float` türüne çevrilir. Eğer `(float)puanlar / dersSayisi` yazarsan, bölme ondalıklı olarak yapılır ve doğru sonuç `62.5` olur.",
+        "lineHints": {
+          "4": "`puanlar` tam sayı olabilir, sorun burada değil.",
+          "7": "`%.1f` doğru; yazdırılan değer zaten yanlış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int toplamFiyat = 75;\n    int urunAdedi = 20;\n    float birimFiyat = toplamFiyat / urunAdedi;\n    printf(\"Birim fiyat: %.2f TL\\n\", birimFiyat);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "float birimFiyat = (float)toplamFiyat / urunAdedi;",
+        "explanation": "`toplamFiyat / urunAdedi` ifadesi iki tam sayının bölümüdür. Bu işlem önce `3` sonucunu verir ve sonra `float` türüne çevrilir. Eğer `(float)toplamFiyat / urunAdedi` yazarsan, bölme ondalıklı olarak yapılır ve doğru sonuç `3.75` olur.",
+        "lineHints": {
+          "5": "`urunAdedi` tam sayı olabilir, sorun burada değil.",
+          "7": "`%.2f` doğru; yazdırılan değer zaten yanlış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int basariliDeneme = 7;\n    int toplamDeneme = 10;\n    float basariOrani = basariliDeneme / toplamDeneme;\n    printf(\"Basari orani: %.1f\\n\", basariOrani);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "float basariOrani = (float)basariliDeneme / toplamDeneme;",
+        "explanation": "`basariliDeneme / toplamDeneme` ifadesi iki tam sayının bölümüdür. Bu işlem önce `0` sonucunu verir ve sonra `float` türüne çevrilir. Eğer `(float)basariliDeneme / toplamDeneme` yazarsan, bölme ondalıklı olarak yapılır ve doğru sonuç `0.7` olur.",
+        "lineHints": {
+          "4": "`basariliDeneme` tam sayı olabilir, sorun burada değil.",
+          "7": "`%.1f` doğru; yazdırılan değer zaten yanlış."
+        }
+      },
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int mesafeKm = 125;\n    int sureSaat = 4;\n    float hiz = mesafeKm / sureSaat;\n    printf(\"Ortalama hiz: %.2f km/sa\\n\", hiz);\n    return 0;\n}",
+        "bugLine": 6,
+        "fix": "float hiz = (float)mesafeKm / sureSaat;",
+        "explanation": "`mesafeKm / sureSaat` ifadesi iki tam sayının bölümüdür. Bu işlem önce `31` sonucunu verir ve sonra `float` türüne çevrilir. Eğer `(float)mesafeKm / sureSaat` yazarsan, bölme ondalıklı olarak yapılır ve doğru sonuç `31.25` olur.",
+        "lineHints": {
+          "5": "`sureSaat` tam sayı olabilir, sorun burada değil.",
+          "7": "`%.2f` doğru; yazdırılan değer zaten yanlış."
+        }
+      }
+    ]
+  }
+}

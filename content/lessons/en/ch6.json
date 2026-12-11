@@ -1227,7 +1227,7 @@
                   "line": 10,
                   "vars": {
                     "f": "list.txt (r)",
-                    "line": "\"apple\"",
+                    "line": "\"apple\\n\"",
                     "n": "0"
                   },
                   "files": {
@@ -1239,7 +1239,7 @@
                   "line": 11,
                   "vars": {
                     "f": "list.txt (r)",
-                    "line": "\"apple\"",
+                    "line": "\"apple\\n\"",
                     "n": "1"
                   },
                   "files": {
@@ -1250,7 +1250,7 @@
                   "line": 10,
                   "vars": {
                     "f": "list.txt (r)",
-                    "line": "\"pear\"",
+                    "line": "\"pear\\n\"",
                     "n": "1"
                   },
                   "files": {
@@ -1261,7 +1261,7 @@
                   "line": 11,
                   "vars": {
                     "f": "list.txt (r)",
-                    "line": "\"pear\"",
+                    "line": "\"pear\\n\"",
                     "n": "2"
                   },
                   "files": {
@@ -1272,7 +1272,7 @@
                   "line": 10,
                   "vars": {
                     "f": "list.txt (r)",
-                    "line": "\"pear\"",
+                    "line": "\"pear\\n\"",
                     "n": "2"
                   },
                   "files": {
@@ -1284,7 +1284,7 @@
                   "line": 14,
                   "vars": {
                     "f": "list.txt (r)",
-                    "line": "\"pear\"",
+                    "line": "\"pear\\n\"",
                     "n": "2"
                   },
                   "files": {

@@ -1,0 +1,101 @@
+{
+  "topicId": "ch3-t3",
+  "lang": "tr",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-02",
+  "blocks": {
+    "4_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint ujeBol(int sayi) {\n    return sayi / 3;\n}\n\nint main() {\n    printf(\"%d\\n\", ujeBol(10));\n    return 0;\n}",
+        "output": "3\n",
+        "options": [
+          "3",
+          "3.33",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint dordeBol(int miktar) {\n    return miktar / 4;\n}\n\nint main() {\n    printf(\"%d\\n\", dordeBol(9));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.25",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint beseBol(int deger) {\n    return deger / 5;\n}\n\nint main() {\n    printf(\"%d\\n\", beseBol(12));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.4",
+          "3"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint ikiliPaylastir(int elma) {\n    return elma / 2;\n}\n\nint main() {\n    printf(\"%d\\n\", ikiliPaylastir(5));\n    return 0;\n}",
+        "output": "2\n",
+        "options": [
+          "2",
+          "2.5",
+          "3"
+        ]
+      }
+    ],
+    "5_1": [
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ carp(int x, int y) {\n    return x * y;\n}\n\nint main() {\n    int sonuc = carp(3, 4);\n    printf(\"%d\\n\", sonuc);\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ]
+        ],
+        "hints": [
+          "`carp` fonksiyonu iki tam sayiyi carpiyor ve sonucu donduruyor."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ ekrana_bas(void) {\n    printf(\"Merhaba\\n\");\n}\n\nint main() {\n    ekrana_bas();\n    return 0;\n}",
+        "answers": [
+          [
+            "void"
+          ]
+        ],
+        "hints": [
+          "`ekrana_bas` fonksiyonu ekrana yazi yaziyor ama disariya bir deger dondurmuyor."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ pi_sayisi(void) {\n    return 3.14;\n}\n\nint main() {\n    printf(\"%.2f\\n\", pi_sayisi());\n    return 0;\n}",
+        "answers": [
+          [
+            "float",
+            "double"
+          ]
+        ],
+        "hints": [
+          "`pi_sayisi` fonksiyonu ondalikli bir sayi donduruyor."
+        ]
+      },
+      {
+        "type": "fillGap",
+        "code": "#include <stdio.h>\n\n___ uzunluk(void) {\n    return 150;\n}\n\nint main() {\n    printf(\"%d\\n\", uzunluk());\n    return 0;\n}",
+        "answers": [
+          [
+            "int"
+          ]
+        ],
+        "hints": [
+          "`uzunluk` fonksiyonu tam sayi turunde bir olcu donduruyor."
+        ]
+      }
+    ]
+  }
+}

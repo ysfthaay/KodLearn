@@ -5369,12 +5369,12 @@ int main() {
 1. line 4 — main(f=liste.txt (w)) · files: liste.txt=``
 2. line 5 — main(f=liste.txt (w)) · files: liste.txt=`elma↵armut↵`
 3. line 7 — main(f=liste.txt (r)) · files: liste.txt=`elma↵armut↵` · Okumak için yeniden açıldı.
-4. line 10 — main(f=liste.txt (r), satir="elma", n=0) · files: liste.txt=`elma↵armut↵` · `fgets` ilk satırı okudu (sonundaki satır sonuyla birlikte).
-5. line 11 — main(f=liste.txt (r), satir="elma", n=1) · files: liste.txt=`elma↵armut↵`
-6. line 10 — main(f=liste.txt (r), satir="armut", n=1) · files: liste.txt=`elma↵armut↵`
-7. line 11 — main(f=liste.txt (r), satir="armut", n=2) · files: liste.txt=`elma↵armut↵`
-8. line 10 — main(f=liste.txt (r), satir="armut", n=2) · files: liste.txt=`elma↵armut↵` · Okunacak satır kalmadı: `fgets` `NULL` döndürdü, döngü bitti.
-9. line 14 — main(f=liste.txt (r), satir="armut", n=2) · files: liste.txt=`elma↵armut↵` · prints `2 satir↵`
+4. line 10 — main(f=liste.txt (r), satir="elma\n", n=0) · files: liste.txt=`elma↵armut↵` · `fgets` ilk satırı okudu (sonundaki satır sonuyla birlikte).
+5. line 11 — main(f=liste.txt (r), satir="elma\n", n=1) · files: liste.txt=`elma↵armut↵`
+6. line 10 — main(f=liste.txt (r), satir="armut\n", n=1) · files: liste.txt=`elma↵armut↵`
+7. line 11 — main(f=liste.txt (r), satir="armut\n", n=2) · files: liste.txt=`elma↵armut↵`
+8. line 10 — main(f=liste.txt (r), satir="armut\n", n=2) · files: liste.txt=`elma↵armut↵` · Okunacak satır kalmadı: `fgets` `NULL` döndürdü, döngü bitti.
+9. line 14 — main(f=liste.txt (r), satir="armut\n", n=2) · files: liste.txt=`elma↵armut↵` · prints `2 satir↵`
 
 ```c
 #include <stdio.h>

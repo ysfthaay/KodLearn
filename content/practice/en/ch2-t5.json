@@ -1,0 +1,62 @@
+{
+  "topicId": "ch2-t5",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int mode = 1;\n    switch (mode) {\n        case 1:\n            printf(\"start\\n\");\n        case 2:\n            printf(\"run\\n\");\n            break;\n        case 3:\n            printf(\"stop\\n\");\n    }\n    return 0;\n}",
+        "output": "start\nrun\n",
+        "options": [
+          "start",
+          "start\nrun",
+          "start\nrun\nstop"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int rating = 3;\n    switch (rating) {\n        case 1:\n            printf(\"bad\\n\");\n        case 2:\n            printf(\"okay\\n\");\n        case 3:\n            printf(\"good\\n\");\n        case 4:\n            printf(\"best\\n\");\n    }\n    return 0;\n}",
+        "output": "good\nbest\n",
+        "options": [
+          "good",
+          "good\nbest",
+          "okay\ngood\nbest"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int floor = 0;\n    switch (floor) {\n        case 0:\n            printf(\"ground\\n\");\n        case 1:\n            printf(\"first\\n\");\n            break;\n        case 2:\n            printf(\"second\\n\");\n    }\n    return 0;\n}",
+        "output": "ground\nfirst\n",
+        "options": [
+          "ground",
+          "ground\nfirst",
+          "ground\nfirst\nsecond"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int size = 2;\n    switch (size) {\n        case 1:\n            printf(\"small\\n\");\n        case 2:\n            printf(\"medium\\n\");\n        case 3:\n            printf(\"large\\n\");\n            break;\n    }\n    return 0;\n}",
+        "output": "medium\nlarge\n",
+        "options": [
+          "medium",
+          "medium\nlarge",
+          "small\nmedium\nlarge"
+        ]
+      }
+    ],
+    "4_1": [
+      {
+        "type": "spotBug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int size = 2;\n    switch (size) {\n        case 1:\n            printf(\"Small\\n\");\n            break;\n        case 2:\n            printf(\"Medium\\n\");\n        default:\n            printf(\"Large\\n\");\n    }\n    return 0;\n}",
+        "bugLine": 11,
+        "fix": "            printf(\"Medium\\n\");",
+        "explanation": "There is no `break;` after Medium is printed, so the program continues into default and prints Large.",
+        "lineHints": {
+          "8": "This `break` ensures Small does not fall through."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "topicId": "ch6-t3",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct box {\n    int w;\n};\n\nvoid set_val(struct box x) {\n    x.w = 10;\n}\n\nvoid set_ptr(struct box *x) {\n    x->w = 10;\n}\n\nint main() {\n    struct box m = {2}, n = {2};\n    set_val(m);\n    set_ptr(&n);\n    printf(\"%d %d\\n\", m.w, n.w);\n    return 0;\n}",
+        "output": "2 10\n",
+        "options": [
+          "2 10",
+          "10 10",
+          "2 2"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct item {\n    int price;\n};\n\nvoid change_val(struct item x) {\n    x.price = 50;\n}\n\nvoid change_ptr(struct item *x) {\n    x->price = 50;\n}\n\nint main() {\n    struct item a = {5}, b = {5};\n    change_val(a);\n    change_ptr(&b);\n    printf(\"%d %d\\n\", a.price, b.price);\n    return 0;\n}",
+        "output": "5 50\n",
+        "options": [
+          "5 50",
+          "50 50",
+          "5 5"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct cat {\n    int age;\n};\n\nvoid update_val(struct cat x) {\n    x.age = 3;\n}\n\nvoid update_ptr(struct cat *x) {\n    x->age = 3;\n}\n\nint main() {\n    struct cat c1 = {1}, c2 = {1};\n    update_val(c1);\n    update_ptr(&c2);\n    printf(\"%d %d\\n\", c1.age, c2.age);\n    return 0;\n}",
+        "output": "1 3\n",
+        "options": [
+          "1 3",
+          "3 3",
+          "1 1"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nstruct point {\n    int y;\n};\n\nvoid foo(struct point x) {\n    x.y = 9;\n}\n\nvoid bar(struct point *x) {\n    x->y = 9;\n}\n\nint main() {\n    struct point p = {1}, q = {1};\n    foo(p);\n    bar(&q);\n    printf(\"%d %d\\n\", p.y, q.y);\n    return 0;\n}",
+        "output": "1 9\n",
+        "options": [
+          "1 9",
+          "9 9",
+          "1 1"
+        ]
+      }
+    ]
+  }
+}

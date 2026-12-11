@@ -1,0 +1,50 @@
+{
+  "topicId": "ch5-t2",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "3_0": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int n[4] = {5, 10, 15, 20};\n    int *ptr = n + 2;\n    printf(\"%d %d\\n\", *ptr, *(ptr - 1));\n    return 0;\n}",
+        "output": "15 10\n",
+        "options": [
+          "15 10",
+          "10 15",
+          "5 15"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int val[5] = {2, 4, 6, 8, 10};\n    int *p = val;\n    p = p + 3;\n    printf(\"%d %d\\n\", *p, *(p - 2));\n    return 0;\n}",
+        "output": "8 4\n",
+        "options": [
+          "8 4",
+          "6 2",
+          "8 6"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int scores[4] = {50, 60, 70, 80};\n    int *s = scores + 1;\n    printf(\"%d %d\\n\", *s, *(s + 1));\n    return 0;\n}",
+        "output": "60 70\n",
+        "options": [
+          "60 70",
+          "50 60",
+          "70 80"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    int days[3] = {1, 2, 3};\n    int *d = days + 2;\n    printf(\"%d %d\\n\", *d, *(d - 2));\n    return 0;\n}",
+        "output": "3 1\n",
+        "options": [
+          "3 1",
+          "2 1",
+          "3 2"
+        ]
+      }
+    ]
+  }
+}

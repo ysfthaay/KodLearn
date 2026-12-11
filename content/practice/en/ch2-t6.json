@@ -1,0 +1,50 @@
+{
+  "topicId": "ch2-t6",
+  "lang": "en",
+  "generatedBy": "gemini-2.5-flash",
+  "date": "2026-12-10",
+  "blocks": {
+    "2_1": [
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Start\\n\");\n    goto jump;\n    printf(\"Middle\\n\");\njump:\n    printf(\"End\\n\");\n    return 0;\n}",
+        "output": "Start\nEnd\n",
+        "options": [
+          "Start\nMiddle\nEnd",
+          "Start\nEnd",
+          "End"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    goto skip;\n    printf(\"One\\n+\");\nskip:\n    printf(\"Two\\n\");\n    return 0;\n}",
+        "output": "Two\n",
+        "options": [
+          "One\nTwo",
+          "Two",
+          "One"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"1\\n\");\n    goto target;\n    printf(\"2\\n\");\n    printf(\"3\\n\");\ntarget:\n    printf(\"4\\n\");\n    return 0;\n}",
+        "output": "1\n4\n",
+        "options": [
+          "1\n2\n3\n4",
+          "1\n4",
+          "4"
+        ]
+      },
+      {
+        "type": "predict",
+        "code": "#include <stdio.h>\n\nint main() {\n    goto finish;\n    printf(\"Hello\\n\");\nfinish:\n    printf(\"Bye\\n\");\n    return 0;\n}",
+        "output": "Bye\n",
+        "options": [
+          "Hello\nBye",
+          "Bye",
+          "Hello"
+        ]
+      }
+    ]
+  }
+}
