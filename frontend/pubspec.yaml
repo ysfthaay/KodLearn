@@ -80,6 +80,9 @@ flutter:
     - assets/fonts/
     # Still frame of the background video for Sakin Mod (and video poster).
     - assets/images/orange-ink-still.jpg
+    # Koda's faces (tool/koda/koda.py).
+    - assets/koda/
+    - assets/koda/stage/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

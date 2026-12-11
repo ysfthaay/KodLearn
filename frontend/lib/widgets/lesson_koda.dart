@@ -6,6 +6,7 @@ import '../state/preferences.dart';
 import '../theme/kod_palette.dart';
 import 'lesson_text.dart';
 import '../services/insights.dart';
+import 'koda_avatar.dart';
 
 /// Koda's conversation about one card, kept by the player while the lesson
 /// is open so leaving the card doesn't lose it.
@@ -183,14 +184,9 @@ class KodaReplies extends StatelessWidget {
                 child: t.fromLearner
                     ? Text(t.text, style: TextStyle(fontSize: 14, color: kod.ink, height: PreferencesScope.readingHeight(context, 1.45)))
                     : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        ExcludeSemantics(
-                          child: Container(
-                            width: 22,
-                            height: 22,
-                            margin: const EdgeInsets.only(right: 8, top: 2),
-                            decoration: BoxDecoration(color: kod.accent, borderRadius: BorderRadius.circular(7)),
-                            child: Center(child: Text('K', style: TextStyle(color: kod.onAccent, fontWeight: FontWeight.w800, fontSize: 12))),
-                          ),
+                        const Padding(
+                          padding: EdgeInsets.only(right: 8, top: 1),
+                          child: KodaAvatar(size: 26),
                         ),
                         Expanded(child: LessonText(t.text)),
                       ]),
@@ -198,7 +194,7 @@ class KodaReplies extends StatelessWidget {
             ),
           if (waiting)
             Row(children: [
-              SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: kod.accent)),
+              const KodaAvatar(mood: KodaMood.thinking, size: 26),
               const SizedBox(width: 8),
               Text(l.kodaThinking, style: TextStyle(fontSize: 13, color: kod.inkMuted)),
             ]),
