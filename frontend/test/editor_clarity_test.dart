@@ -28,6 +28,21 @@ RunStatusBar _bar(RunPhase phase, [RunOutcome? outcome, int errorLine = 0]) => R
       onShowTerminal: () {},
     );
 
+// A problem graded with test cases: test 1 passed, test 2 failed, test 3 is
+// hidden and failed.
+const _testsFailed = RunOutcome(
+  status: 'SUCCESS',
+  accuracy: 33,
+  gradeCheck: 'tests',
+  expectedOutput: '7\n',
+  output: '12\n',
+  tests: [
+    TestCaseResult(hidden: false, passed: true, input: '5 7\n', expected: '12\n', actual: '12\n'),
+    TestCaseResult(hidden: false, passed: false, input: '-3 10\n', expected: '7\n', actual: '12\n'),
+    TestCaseResult(hidden: true, passed: false),
+  ],
+);
+
 const _wrong = RunOutcome(
   status: 'SUCCESS',
   accuracy: 80,
@@ -127,7 +142,7 @@ void main() {
       expect(steps, isNotNull, reason: p.id);
       expect(steps!.length, inInclusiveRange(3, 5), reason: p.id);
     }
-    expect(kProblemSteps.values.fold<int>(0, (a, s) => a + s.length), 110);
+    expect(kProblemSteps.values.fold<int>(0, (a, s) => a + s.length), 111);
   });
 
   testWidgets('checklist: ticking steps fills the progress and code is plain text for readers', (tester) async {
@@ -147,13 +162,13 @@ void main() {
         ),
       ),
     )));
-    expect(find.text('0/3 adım'), findsOneWidget);
-    expect(find.text('0/3'), findsOneWidget); // header badge
+    expect(find.text('0/4 adım'), findsOneWidget);
+    expect(find.text('0/4'), findsOneWidget); // header badge
     await tester.tap(find.byType(Checkbox).first);
     await tester.pump();
-    expect(find.text('1/3 adım'), findsOneWidget);
+    expect(find.text('1/4 adım'), findsOneWidget);
     // Later steps may sit below the cap, inside the card's own scroll.
-    for (final i in [1, 2]) {
+    for (final i in [1, 2, 3]) {
       await tester.ensureVisible(find.byType(Checkbox).at(i));
       await tester.tap(find.byType(Checkbox).at(i));
       await tester.pump();
@@ -278,5 +293,76 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('1/3'), findsOneWidget);
     expect(find.bySemanticsLabel('Görevi göster, 1/3 adım'), findsOneWidget);
+  });
+
+  testWidgets('test problems: the task card shows examples and how many tests are hidden', (tester) async {
+    await tester.pumpWidget(_host(SingleChildScrollView(
+      child: TaskCard(
+        description: 'Görev',
+        expectedOutput: '12\n',
+        fallbackSummary: '',
+        loading: false,
+        expanded: true,
+        onToggle: () {},
+        examples: const [TestExample('5 7\n', '12\n'), TestExample('-3 10\n', '7\n')],
+        hiddenTests: 3,
+      ),
+    )));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Örnekler'), findsOneWidget);
+    expect(find.text('Beklenen çıktı'), findsNothing);
+    expect(find.text('5 7'), findsOneWidget);
+    expect(find.text('-3 10'), findsOneWidget);
+    expect(find.text('Kodun ayrıca 3 gizli testle denenecek.'), findsOneWidget);
+  });
+
+  testWidgets('test problems: the status bar counts tests and the comparison lists them', (tester) async {
+    await tester.pumpWidget(_host(_bar(RunPhase.graded, _testsFailed)));
+    expect(find.text('1/3 test geçti. Hangi testlerin geçmediğine bak.'), findsOneWidget);
+    expect(find.text('Farkı göster'), findsOneWidget);
+
+    await tester.pumpWidget(_host(const SizedBox(
+      height: 400,
+      child: ComparisonView(expectedOutput: '12\n', outcome: _testsFailed),
+    )));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Testler: 1/3 geçti'), findsOneWidget);
+    expect(find.text('Test 2'), findsOneWidget);
+    expect(find.text('-3 10'), findsWidgets); // table row (and the comparison title)
+    expect(find.text('Gizli test 3'), findsOneWidget);
+    expect(find.text('Geçti'), findsOneWidget);
+    expect(find.text('Geçmedi'), findsNWidgets(2));
+    // The comparison below is for the first visible test that failed.
+    expect(find.text('Test 2 (girdi: -3 10) karşılaştırması:'), findsOneWidget);
+  });
+
+  testWidgets('test problems: same output for every input is called out, not counted', (tester) async {
+    const constant = RunOutcome(
+      status: 'SUCCESS',
+      accuracy: 0,
+      gradeCheck: 'constant',
+      expectedOutput: '7\n',
+      output: '12\n',
+      readsInput: false,
+      tests: [
+        TestCaseResult(hidden: false, passed: false, coincidental: true, input: '5 7\n', expected: '12\n', actual: '12\n'),
+        TestCaseResult(hidden: false, passed: false, input: '-3 10\n', expected: '7\n', actual: '12\n'),
+        TestCaseResult(hidden: true, passed: false),
+      ],
+    );
+    await tester.pumpWidget(_host(_bar(RunPhase.graded, constant)));
+    expect(find.text('Kodunda klavyeden okuma yok (örneğin scanf): program her girdide aynı sonucu verdi (12).'),
+        findsOneWidget);
+
+    await tester.pumpWidget(_host(const SizedBox(
+      height: 500,
+      child: ComparisonView(expectedOutput: '12\n', outcome: constant),
+    )));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Hesaplaman doğru olabilir, ama kodunda klavyeden okuma yok (örneğin scanf).'), findsOneWidget);
+    expect(find.textContaining('her girdide aynı sonucu verdi (12)'), findsOneWidget);
+    expect(find.text('Testler: 0/3 geçti'), findsOneWidget);
+    expect(find.text('Girdiyi kullanmıyor'), findsOneWidget);
+    expect(find.text('Geçti'), findsNothing);
   });
 }

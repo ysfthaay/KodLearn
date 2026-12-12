@@ -159,7 +159,7 @@ class _PresetChoices extends StatelessWidget {
       builder: (context, _) => Column(
         children: [
           for (final preset in kPreferencePresets)
-            CheckboxListTile(
+            Material(type: MaterialType.transparency, child: CheckboxListTile(
               value: appPreferences.prefs.presetActive(preset),
               onChanged: (_) => appPreferences.togglePreset(preset),
               controlAffinity: ListTileControlAffinity.leading,
@@ -170,7 +170,7 @@ class _PresetChoices extends StatelessWidget {
               title: Text(preset.titleIn(context.l10n),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: _kText)),
               subtitle: Text(preset.descriptionIn(context.l10n), style: TextStyle(fontSize: 12, color: _kSubtitle)),
-            ),
+            )),
         ],
       ),
     );

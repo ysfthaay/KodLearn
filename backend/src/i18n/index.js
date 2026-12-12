@@ -40,6 +40,11 @@ const MESSAGES = {
   },
   invalidMessage: { tr: 'Geçersiz mesaj.', en: 'Invalid message.', de: 'Ungültige Nachricht.' },
   timeout: { tr: 'Zaman aşımı (10s)', en: 'Time limit reached (10s)', de: 'Zeitlimit erreicht (10 s)' },
+  timeoutInput: {
+    tr: 'Zaman aşımı: program 60 saniye içinde bitmedi ya da girdi gelmedi.',
+    en: 'Time limit reached: the program did not finish, or got no input, within 60 seconds.',
+    de: 'Zeitlimit erreicht: Das Programm war nach 60 Sekunden nicht fertig oder hat keine Eingabe bekommen.',
+  },
   outputTooLong: { tr: 'Çıktı çok uzun (1 MB sınırı)', en: 'Output too long (1 MB limit)', de: 'Ausgabe zu lang (Grenze 1 MB)' },
   runFailed: { tr: 'Çalıştırma hatası: {error}', en: 'Run error: {error}', de: 'Fehler beim Ausführen: {error}' },
   feedbackUnavailable: {

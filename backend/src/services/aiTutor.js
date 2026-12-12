@@ -90,6 +90,20 @@ function toGeminiHistory(chatHistory, lang = 'tr') {
 // The expected output without its final newline, for prompts.
 const _expectedForPrompt = (problem) => problem.expectedOutput.replace(/\n$/, '');
 
+// What Koda is told about the expected output. Test problems: the visible
+// examples only; hidden tests are never in a prompt, so Koda can't give
+// them away.
+function _expectedLines(problem) {
+  const tests = Array.isArray(problem.tests) ? problem.tests : null;
+  if (!tests) return `Beklenen çıktı: ${_expectedForPrompt(problem)}`;
+  const examples = tests.filter((x) => !x.hidden)
+    .map((x) => `- girdi ${JSON.stringify((x.input || Object.entries(x.files || {}).map(([n, c]) => `${n}: ${String(c).trim()}`).join(', ')).trim())} → çıktı ${JSON.stringify(x.output.trim())}`);
+  const hidden = tests.filter((x) => x.hidden).length;
+  return `Program klavyeden girdi okuyor ve birkaç farklı girdiyle test ediliyor. Örnekler:
+${examples.join('\n')}${hidden ? `\nAyrıca ${hidden} gizli test var; onların girdilerini bilmiyorsun.` : ''}
+Öğrenci cevabı ekrana sabit yazarsa (örneğin sadece printf ile) testler geçmez; hesaplamayı programın yapması gerekir.`;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Koda's style (accessibility Phase 4, docs/accessibility-plan.md).
 //
@@ -154,12 +168,12 @@ ${styleRules(style)}
 ${problem ? `
 Şu an öğrenci "${problem.title}" problemini çözmeye çalışıyor.
 Problem açıklaması: ${problem.description}
-Beklenen çıktı: ${_expectedForPrompt(problem)}
+${_expectedLines(problem)}
 Bu problemde öğrencinin öğrenmesi gereken kavramlar: ${problem.concepts.join(', ')}
 Yönlendirmelerini bu kavramlara göre yap.
 ` : ''}${extraLines}${stepRule(step)}`;
 
-const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null, step = null, lang = 'tr' } = {}) => {
+const getFeedback = async (code, result, problemId = null, { chatHistory = [], style = null, step = null, lang = 'tr', testSummary = null } = {}) => {
   try {
     const statusMessages = {
       SUCCESS: 'Kod başarıyla çalıştı.',
@@ -177,7 +191,7 @@ ${code}
 
 Sonuç: ${statusMessages[result.status]}
 ${result.error ? `Hata mesajı: ${result.error}` : `Çıktı: ${result.output}`}
-
+${testSummary ? `\nKod, problemin test girdileriyle tek tek çalıştırıldı.\n${testSummary}\n` : ''}
 Lütfen öğrenciye bu problemi çözmesi için yardımcı ol.`;
 
     const model = genAI().getGenerativeModel({

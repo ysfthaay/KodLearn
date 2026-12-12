@@ -1822,6 +1822,138 @@ abstract class AppLocalizations {
   /// **'Beklenen çıktı'**
   String get expectedOutput;
 
+  /// No description provided for @examplesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnekler'**
+  String get examplesTitle;
+
+  /// No description provided for @exampleInput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Girdi'**
+  String get exampleInput;
+
+  /// No description provided for @exampleOutput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıktı'**
+  String get exampleOutput;
+
+  /// No description provided for @hiddenTestsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodun ayrıca {count} gizli testle denenecek.'**
+  String hiddenTestsNote(int count);
+
+  /// No description provided for @statusTestsFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{passed}/{total} test geçti. Hangi testlerin geçmediğine bak.'**
+  String statusTestsFailed(int passed, int total);
+
+  /// No description provided for @compareTestsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Testler: {passed}/{total} geçti'**
+  String compareTestsTitle(int passed, int total);
+
+  /// No description provided for @testCaseLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test {number}'**
+  String testCaseLabel(int number);
+
+  /// No description provided for @hiddenTestLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizli test {number}'**
+  String hiddenTestLabel(int number);
+
+  /// No description provided for @compareShownTest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test {number} (girdi: {input}) karşılaştırması:'**
+  String compareShownTest(int number, String input);
+
+  /// No description provided for @compareColTest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test'**
+  String get compareColTest;
+
+  /// No description provided for @compareColResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç'**
+  String get compareColResult;
+
+  /// No description provided for @testPassedPill.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçti'**
+  String get testPassedPill;
+
+  /// No description provided for @testFailedPill.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmedi'**
+  String get testFailedPill;
+
+  /// No description provided for @testCoincidentalPill.
+  ///
+  /// In tr, this message translates to:
+  /// **'Girdiyi kullanmıyor'**
+  String get testCoincidentalPill;
+
+  /// No description provided for @hiddenValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'gizli'**
+  String get hiddenValue;
+
+  /// No description provided for @constantNoInputTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesaplaman doğru olabilir, ama kodunda klavyeden okuma yok (örneğin scanf).'**
+  String get constantNoInputTitle;
+
+  /// No description provided for @constantNoInputBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerler kodun içinde sabit yazılı olduğu için program her girdide aynı sonucu verdi ({output}). Bu yüzden hiçbir test geçmiş sayılmadı.'**
+  String constantNoInputBody(String output);
+
+  /// No description provided for @constantWithInputTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Programın girdiyi okuyor ama her girdide aynı sonucu verdi ({output}).'**
+  String constantWithInputTitle(String output);
+
+  /// No description provided for @constantWithInputBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okuduğun değişkenleri hesapta kullandığından emin ol. Bu yüzden hiçbir test geçmiş sayılmadı.'**
+  String get constantWithInputBody;
+
+  /// No description provided for @statusConstantNoInput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodunda klavyeden okuma yok (örneğin scanf): program her girdide aynı sonucu verdi ({output}).'**
+  String statusConstantNoInput(String output);
+
+  /// No description provided for @statusConstantWithInput.
+  ///
+  /// In tr, this message translates to:
+  /// **'Programın girdiyi okuyor ama her girdide aynı sonucu verdi ({output}). Okuduğun değişkenleri hesapta kullan.'**
+  String statusConstantWithInput(String output);
+
+  /// No description provided for @terminalWaitingHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Program senden girdi bekliyor: yaz ve Enter\'a bas'**
+  String get terminalWaitingHint;
+
   /// No description provided for @taskShowWithSteps.
   ///
   /// In tr, this message translates to:

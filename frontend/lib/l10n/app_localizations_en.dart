@@ -1019,6 +1019,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expectedOutput => 'Expected output';
 
   @override
+  String get examplesTitle => 'Examples';
+
+  @override
+  String get exampleInput => 'Input';
+
+  @override
+  String get exampleOutput => 'Output';
+
+  @override
+  String hiddenTestsNote(int count) {
+    return 'Your code is also checked with $count hidden tests.';
+  }
+
+  @override
+  String statusTestsFailed(int passed, int total) {
+    return '$passed of $total tests passed. See which ones did not pass.';
+  }
+
+  @override
+  String compareTestsTitle(int passed, int total) {
+    return 'Tests: $passed/$total passed';
+  }
+
+  @override
+  String testCaseLabel(int number) {
+    return 'Test $number';
+  }
+
+  @override
+  String hiddenTestLabel(int number) {
+    return 'Hidden test $number';
+  }
+
+  @override
+  String compareShownTest(int number, String input) {
+    return 'Comparison for test $number (input: $input):';
+  }
+
+  @override
+  String get compareColTest => 'Test';
+
+  @override
+  String get compareColResult => 'Result';
+
+  @override
+  String get testPassedPill => 'Passed';
+
+  @override
+  String get testFailedPill => 'Failed';
+
+  @override
+  String get testCoincidentalPill => 'Ignores the input';
+
+  @override
+  String get hiddenValue => 'hidden';
+
+  @override
+  String get constantNoInputTitle =>
+      'Your calculation may be right, but your code doesn\'t read from the keyboard (for example with scanf).';
+
+  @override
+  String constantNoInputBody(String output) {
+    return 'Because the values are fixed in your code, the program gave the same result for every input ($output). So no test counts as passed.';
+  }
+
+  @override
+  String constantWithInputTitle(String output) {
+    return 'Your program reads the input but gave the same result for every input ($output).';
+  }
+
+  @override
+  String get constantWithInputBody =>
+      'Make sure the calculation uses the variables you read. Until then no test counts as passed.';
+
+  @override
+  String statusConstantNoInput(String output) {
+    return 'Your code doesn\'t read from the keyboard (for example with scanf): it gave the same result for every input ($output).';
+  }
+
+  @override
+  String statusConstantWithInput(String output) {
+    return 'Your program reads the input but gave the same result for every input ($output). Use the variables you read in the calculation.';
+  }
+
+  @override
+  String get terminalWaitingHint =>
+      'The program is waiting for your input: type it and press Enter';
+
+  @override
   String taskShowWithSteps(String progress) {
     return 'Show the task, $progress steps';
   }

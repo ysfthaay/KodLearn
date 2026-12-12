@@ -62,7 +62,7 @@ test('negations in every language block a false match', () => {
 test("Koda answers in the learner's language and sees the translated task", () => {
   const en = buildTutorSystemPrompt(getProblem('7', 'en'), '', null, null, 'en');
   assert.match(en, /Always reply in English only\./);
-  assert.match(en, /Beklenen çıktı: Even/);
+  assert.match(en, /çıktı "Even"/);
   assert.doesNotMatch(en, /Türkçe konuşuyorsun/);
 
   const de = buildHintSystemPrompt(getProblem('13', 'de'), { lang: 'de', level: 1 });
@@ -73,5 +73,5 @@ test("Koda answers in the learner's language and sees the translated task", () =
 
   const tr = buildTutorSystemPrompt(getProblem('7'), '', null, null);
   assert.match(tr, /Türkçe konuşuyorsun\./);
-  assert.match(tr, /Beklenen çıktı: Cift/);
+  assert.match(tr, /çıktı "Cift"/);
 });

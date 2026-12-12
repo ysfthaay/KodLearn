@@ -490,6 +490,107 @@
     }
   },
   "expectedOutput": "Beklenen çıktı",
+  "examplesTitle": "Örnekler",
+  "exampleInput": "Girdi",
+  "exampleOutput": "Çıktı",
+  "hiddenTestsNote": "Kodun ayrıca {count} gizli testle denenecek.",
+  "@hiddenTestsNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statusTestsFailed": "{passed}/{total} test geçti. Hangi testlerin geçmediğine bak.",
+  "@statusTestsFailed": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTestsTitle": "Testler: {passed}/{total} geçti",
+  "@compareTestsTitle": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "testCaseLabel": "Test {number}",
+  "@testCaseLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenTestLabel": "Gizli test {number}",
+  "@hiddenTestLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "compareShownTest": "Test {number} (girdi: {input}) karşılaştırması:",
+  "@compareShownTest": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "input": {
+        "type": "String"
+      }
+    }
+  },
+  "compareColTest": "Test",
+  "compareColResult": "Sonuç",
+  "testPassedPill": "Geçti",
+  "testFailedPill": "Geçmedi",
+  "testCoincidentalPill": "Girdiyi kullanmıyor",
+  "hiddenValue": "gizli",
+  "constantNoInputTitle": "Hesaplaman doğru olabilir, ama kodunda klavyeden okuma yok (örneğin scanf).",
+  "constantNoInputBody": "Değerler kodun içinde sabit yazılı olduğu için program her girdide aynı sonucu verdi ({output}). Bu yüzden hiçbir test geçmiş sayılmadı.",
+  "@constantNoInputBody": {
+    "placeholders": {
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "constantWithInputTitle": "Programın girdiyi okuyor ama her girdide aynı sonucu verdi ({output}).",
+  "@constantWithInputTitle": {
+    "placeholders": {
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "constantWithInputBody": "Okuduğun değişkenleri hesapta kullandığından emin ol. Bu yüzden hiçbir test geçmiş sayılmadı.",
+  "statusConstantNoInput": "Kodunda klavyeden okuma yok (örneğin scanf): program her girdide aynı sonucu verdi ({output}).",
+  "@statusConstantNoInput": {
+    "placeholders": {
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "statusConstantWithInput": "Programın girdiyi okuyor ama her girdide aynı sonucu verdi ({output}). Okuduğun değişkenleri hesapta kullan.",
+  "@statusConstantWithInput": {
+    "placeholders": {
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "terminalWaitingHint": "Program senden girdi bekliyor: yaz ve Enter'a bas",
   "taskShowWithSteps": "Görevi göster, {progress} adım",
   "@taskShowWithSteps": {
     "placeholders": {

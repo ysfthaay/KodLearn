@@ -290,5 +290,21 @@ Lesson? lessonFor(String topicId, [String? language]) => (_lessons[language ?? c
   return null;
 }
 
+/// Every lesson card a problem relies on, in course order: [refresherFor]
+/// first, then the rest (problem 2 needs both variables and scanf). Cards
+/// whose lesson isn't available in this language are left out.
+List<({String topicId, int card, String title})> refreshersFor(String problemId, [String? language]) {
+  final found = <({String topicId, int card, String title})>[];
+  for (final MapEntry(key: topicId, value: source) in kLessonsTr.entries) {
+    for (var c = 0; c < source.cards.length; c++) {
+      if (!source.cards[c].refreshes.contains(problemId)) continue;
+      final shown = lessonFor(topicId, language);
+      if (shown == null) continue;
+      found.add((topicId: topicId, card: c, title: shown.cards[c].title));
+    }
+  }
+  return found;
+}
+
 /// Points for finishing a lesson (decision 1); the server awards them.
 const kLessonPoints = 2;

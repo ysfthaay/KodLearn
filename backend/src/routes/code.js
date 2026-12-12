@@ -7,6 +7,7 @@ const { runCode } = require('../services/codeRunner');
 const { getFeedback, chat, getHint, lessonKoda } = require('../services/aiTutor');
 const { createLimiter } = require('../services/rateLimit');
 const { gradeDetails, PASS_THRESHOLD } = require('../services/grader');
+const { gradeWithTests, displayInput } = require('../services/testGrader');
 const { CHAPTERS, getProblem } = require('../data/problems');
 const { computeStreak } = require('../services/streak');
 const { buildLeaders } = require('../services/leaderboard');
@@ -80,14 +81,26 @@ router.post('/run', requireAuth, async (req, res) => {
       return res.status(400).json({ error: t(lang, 'codeEmpty') });
     }
 
-    const result = await runCode(code, typeof stdin === 'string' ? stdin : '', lang);
-    const feedback = await getFeedback(code, result, problem ? problem.id : null, { style, step, lang });
-
+    let result;
     let accuracy = 0;
     let gradeCheck = null;
-    if (result.status === 'SUCCESS' && problem) {
-      ({ score: accuracy, check: gradeCheck } = gradeDetails(problem.expectedOutput, result.output || '', lang));
+    let expectedOutput = problem ? problem.expectedOutput : null;
+    let tests = null;
+    let testSummary = null;
+    let readsInput = null;
+    if (problem && Array.isArray(problem.tests) && problem.tests.length > 0) {
+      // Graded with the problem's own inputs, not what the learner typed:
+      // printf("12") passes one test, not the others.
+      const graded = await gradeWithTests(code, problem, lang);
+      ({ result, accuracy, gradeCheck, expectedOutput, tests, readsInput } = graded);
+      testSummary = graded.summary;
+    } else {
+      result = await runCode(code, typeof stdin === 'string' ? stdin : '', lang);
+      if (result.status === 'SUCCESS' && problem) {
+        ({ score: accuracy, check: gradeCheck } = gradeDetails(problem.expectedOutput, result.output || '', lang));
+      }
     }
+    const feedback = await getFeedback(code, result, problem ? problem.id : null, { style, step, lang, testSummary });
 
     const userRef = db.collection('users').doc(uid);
     await userRef.collection('sessions').add({
@@ -117,7 +130,10 @@ router.post('/run', requireAuth, async (req, res) => {
       feedback,
       accuracy,
       gradeCheck,
-      expectedOutput: problem ? problem.expectedOutput : null,
+      expectedOutput,
+      // Per test: passed or not; input/expected/actual for visible tests only.
+      tests,
+      readsInput,
       newlyCompleted,
     });
 
@@ -134,7 +150,11 @@ router.get('/problem/:id', requireAuth, (req, res) => {
   const problem = getProblem(req.params.id, req.lang);
   if (!problem) return res.status(404).json({ error: t(req.lang, 'problemNotFound') });
   const { id, title, description, expectedOutput, difficulty, topic } = problem;
-  res.json({ id, title, description, expectedOutput, difficulty, topic });
+  // Test problems: the visible tests as examples, and how many are hidden.
+  const tests = Array.isArray(problem.tests) ? problem.tests : null;
+  const examples = tests ? tests.filter((x) => !x.hidden).map((x) => ({ input: displayInput(x), output: x.output })) : null;
+  const hiddenTests = tests ? tests.filter((x) => x.hidden).length : 0;
+  res.json({ id, title, description, expectedOutput, difficulty, topic, examples, hiddenTests });
 });
 
 router.get('/level/:uid', requireAuth, async (req, res) => {

@@ -14,244 +14,270 @@
     },
     "2": {
       "title": "Addition",
-      "description": "Addiere die Zahlen 5 und 7 und gib das Ergebnis aus.",
+      "description": "Lies zwei ganze Zahlen von der Tastatur ein (scanf) und gib ihre Summe aus. Gib nur die Summe aus. Tippe beim Ausführen zwei Zahlen ins Terminal und drücke Enter, zum Beispiel: 5 7",
       "concepts": [
         "Variablen",
+        "scanf",
         "arithmetische Operatoren",
         "int"
       ]
     },
     "3": {
       "title": "Kreisfläche",
-      "description": "Berechne die Fläche eines Kreises mit Radius 5 (pi=3.14) und gib sie mit Nachkommastellen aus.",
+      "description": "Lies den Radius eines Kreises von der Tastatur ein (er kann Nachkommastellen haben), berechne die Fläche (pi=3.14) und gib sie mit zwei Nachkommastellen aus.",
       "concepts": [
         "float",
         "Konstanten (#define oder const)",
-        "Rechnen"
+        "Rechnen",
+        "scanf"
       ]
     },
     "4": {
       "title": "Celsius in Fahrenheit",
-      "description": "Rechne 20 °C in Fahrenheit um (F = C * 1.8 + 32) und gib das Ergebnis als ganze Zahl aus.",
+      "description": "Lies eine Celsius-Temperatur (ganze Zahl) von der Tastatur ein, rechne sie in Fahrenheit um (F = C * 1.8 + 32) und gib sie als ganze Zahl aus.",
       "concepts": [
         "Typumwandlung",
         "einfache Mathematik",
-        "printf-Formate"
+        "printf-Formate",
+        "scanf"
       ]
     },
     "5": {
       "title": "Umfang eines Rechtecks",
-      "description": "Gib den Umfang eines Rechtecks mit der kurzen Seite 4 und der langen Seite 7 in der Form \"Umfang: 22\" aus.",
+      "description": "Lies die kurze und die lange Seite eines Rechtecks (zwei ganze Zahlen) von der Tastatur ein, berechne den Umfang und gib ihn als \"Umfang: X\" aus (für 4 und 7: \"Umfang: 22\").",
       "expectedOutput": "Umfang: 22\n",
       "concepts": [
         "Variablen",
         "einfache Mathematik",
-        "Ausgabeformat"
+        "Ausgabeformat",
+        "scanf"
       ]
     },
     "6": {
-      "title": "Von 1 bis 10 zählen",
-      "description": "Gib die Zahlen von 1 bis 10 mit einem Leerzeichen dazwischen aus.",
+      "title": "Zählen von 1 bis n",
+      "description": "Lies eine ganze Zahl (n) von der Tastatur ein und gib die Zahlen von 1 bis n mit Leerzeichen dazwischen aus.",
       "concepts": [
         "for-Schleife",
-        "Zählvariablen"
+        "Zählvariablen",
+        "scanf"
       ]
     },
     "7": {
       "title": "Gerade oder ungerade?",
-      "description": "Prüfe, ob die Zahl 14 gerade oder ungerade ist; gib \"Ungerade\" oder \"Gerade\" aus.",
+      "description": "Lies eine ganze Zahl von der Tastatur ein; gib \"Gerade\" aus, wenn sie gerade ist, und \"Ungerade\", wenn sie ungerade ist.",
       "expectedOutput": "Gerade\n",
       "concepts": [
         "if-else",
-        "der Modulo-Operator (%)"
+        "der Modulo-Operator (%)",
+        "scanf"
       ]
     },
     "8": {
-      "title": "Einmaleins (5er-Reihe)",
-      "description": "Gib die 5er-Reihe von 1 bis 10 in der Form \"5 x 1 = 5\" aus.",
+      "title": "Einmaleins",
+      "description": "Lies eine ganze Zahl (n) von der Tastatur ein und gib ihre Einmaleins-Reihe von 1 bis 10 im Format \"n x 1 = Ergebnis\" aus (für 5 ist die erste Zeile \"5 x 1 = 5\").",
       "concepts": [
         "for-Schleife",
-        "formatierte Strings (%d)"
+        "formatierte Strings (%d)",
+        "scanf"
       ]
     },
     "9": {
       "title": "Bestanden?",
-      "description": "Zwischenprüfung 45 (40 %), Abschlussprüfung 70 (60 %); Durchschnitt ≥ 60 → \"Bestanden\", sonst \"Durchgefallen\".",
+      "description": "Lies die Noten der Zwischen- und Abschlussprüfung (ganze Zahlen) von der Tastatur ein. Durchschnitt = Zwischenprüfung × 40 % + Abschlussprüfung × 60 %; gib \"Bestanden\" aus, wenn er 60 oder mehr ist, sonst \"Durchgefallen\".",
       "expectedOutput": "Bestanden\n",
       "concepts": [
         "if-else",
         "gewichteter Durchschnitt",
-        "bedingte Ausdrücke"
+        "bedingte Ausdrücke",
+        "scanf"
       ]
     },
     "10": {
       "title": "FizzBuzz",
-      "description": "Von 1 bis 15: Vielfache von 3 → Fizz, Vielfache von 5 → Buzz, Vielfache von beiden → FizzBuzz, alle anderen → die Zahl. Trenne sie mit Leerzeichen.",
+      "description": "Lies eine ganze Zahl (n) von der Tastatur ein. Von 1 bis n: Vielfaches von 3→Fizz, Vielfaches von 5→Buzz, Vielfaches von beiden→FizzBuzz, sonst→die Zahl. Mit Leerzeichen trennen.",
       "concepts": [
         "if-else if-else",
         "logische Operatoren (&&)",
-        "Schleifen"
+        "Schleifen",
+        "scanf"
       ]
     },
     "11": {
       "title": "Fakultät berechnen",
-      "description": "Schreib eine Funktion \"fakultaet\", ruf sie mit 5 auf und gib das Ergebnis aus.",
+      "description": "Schreib eine Funktion \"fakultaet\"; lies eine ganze Zahl (n, zwischen 0 und 10) von der Tastatur ein und gib fakultaet(n) aus.",
       "concepts": [
         "Funktionen definieren",
         "Parameter",
-        "die return-Anweisung"
+        "die return-Anweisung",
+        "scanf"
       ]
     },
     "12": {
       "title": "Maximum finden",
-      "description": "Schreib eine Funktion \"findeMax\"; übergib ihr 15 und 25 und gib die größere Zahl aus.",
+      "description": "Schreib eine Funktion \"findeMax\"; lies zwei ganze Zahlen von der Tastatur ein und gib die größere aus.",
       "concepts": [
         "Funktionen",
         "if-else",
-        "wie return funktioniert"
+        "wie return funktioniert",
+        "scanf"
       ]
     },
     "13": {
       "title": "Primzahltest",
-      "description": "Schreib eine Funktion, die prüft, ob 17 eine Primzahl ist; gib \"Primzahl\" oder \"Keine Primzahl\" aus.",
+      "description": "Schreib eine Funktion, die auf Primzahlen prüft; lies eine ganze Zahl von der Tastatur ein und gib \"Primzahl\" oder \"Keine Primzahl\" aus.",
       "expectedOutput": "Primzahl\n",
       "concepts": [
         "Hilfsfunktionen",
         "Teilbarkeit mit einer Schleife prüfen",
-        "boolesche Logik"
+        "boolesche Logik",
+        "scanf"
       ]
     },
     "14": {
       "title": "Potenzieren",
-      "description": "Schreib eine Funktion, die das Ergebnis für Basis=2 und Exponent=3 zurückgibt.",
+      "description": "Schreib eine Funktion, die Basis und Exponent bekommt und das Ergebnis zurückgibt; lies Basis und Exponent (ganze Zahlen, Exponent ≥ 0) von der Tastatur ein und gib das Ergebnis aus.",
       "concepts": [
         "Funktionsargumente",
-        "mit einer Schleife rechnen"
+        "mit einer Schleife rechnen",
+        "scanf"
       ]
     },
     "15": {
       "title": "Proteinziel",
-      "description": "70 kg × 2,0 g/kg → berechne den täglichen Proteinbedarf und gib ihn aus.",
+      "description": "Schreib eine Funktion, die das Körpergewicht mit den Gramm pro Kilo multipliziert; lies Gewicht und Faktor (sie können Nachkommastellen haben) von der Tastatur ein und gib den täglichen Proteinbedarf ohne Nachkommastellen aus (für 70 und 2.0: 140).",
       "concepts": [
         "Funktionsparameter",
         "float",
-        "return"
+        "return",
+        "scanf"
       ]
     },
     "16": {
       "title": "Größtes Element finden",
-      "description": "Finde die größte Zahl im Array {12,45,7,89,23} und gib sie aus.",
+      "description": "Lies 5 ganze Zahlen von der Tastatur ein, speichere sie in einem Array und gib die größte aus.",
       "concepts": [
         "Arrays durchlaufen",
-        "der Algorithmus für das Maximum"
+        "der Algorithmus für das Maximum",
+        "scanf"
       ]
     },
     "17": {
       "title": "Element im Array suchen",
-      "description": "Finde den Index von 30 im Array {10,25,30,45,50}; gib \"Gefunden: 2\" aus.",
+      "description": "Lies 5 verschiedene ganze Zahlen von der Tastatur ein, danach die gesuchte Zahl. Gib ihren Index als \"Gefunden: Index\" aus (die Zahl ist immer im Array).",
       "expectedOutput": "Gefunden: 2\n",
       "concepts": [
         "Arrays",
         "lineare Suche",
-        "die break-Anweisung"
+        "die break-Anweisung",
+        "scanf"
       ]
     },
     "18": {
       "title": "Array sortieren",
-      "description": "Sortiere das Array {5,2,8,1,3} aufsteigend und gib es mit Leerzeichen aus.",
+      "description": "Lies 5 ganze Zahlen von der Tastatur ein, sortiere sie aufsteigend und gib sie mit Leerzeichen dazwischen aus.",
       "concepts": [
         "Arrays",
         "verschachtelte Schleifen",
-        "die Idee von Bubble Sort"
+        "die Idee von Bubble Sort",
+        "scanf"
       ]
     },
     "19": {
       "title": "String umdrehen",
-      "description": "Dreh den String \"KodLearn\" um und gib ihn aus.",
+      "description": "Lies einen Text von der Tastatur ein (ein Wort, ohne Leerzeichen, höchstens 50 Zeichen), dreh ihn um und gib ihn aus.",
       "concepts": [
         "char-Arrays",
         "string.h",
-        "mit Indizes arbeiten"
+        "mit Indizes arbeiten",
+        "scanf"
       ]
     },
     "20": {
       "title": "Bauernumwandlung im Schach",
-      "description": "Gib im Array {0,0,0,0,0,0,0,1} \"Umwandlung\" aus, wenn der Bauer auf Index 7 steht, sonst \"Weiter\".",
+      "description": "Lies 8 ganze Zahlen (0 oder 1) von der Tastatur ein: das Feld mit dem Bauern ist 1, die anderen 0. Steht der Bauer auf dem letzten Feld (Index 7), gib \"Umwandlung\" aus, sonst \"Weiter\".",
       "expectedOutput": "Umwandlung\n",
       "concepts": [
         "Arrays",
         "einen Index prüfen",
-        "bedingte Ausdrücke"
+        "bedingte Ausdrücke",
+        "scanf"
       ]
     },
     "21": {
       "title": "Wert über einen Zeiger ändern",
-      "description": "Weise einer int-Variable 50 zu, ändere sie über einen Zeiger auf 100 und gib sie aus.",
+      "description": "Gib einer int-Variable den Wert 50. Lies einen neuen Wert von der Tastatur ein und schreib ihn über einen Zeiger (*ptr) in die Variable. Gib den neuen Wert der Variable aus.",
       "concepts": [
         "Zuweisung über einen Zeiger (*ptr = x)",
-        "mit Speicher arbeiten"
+        "mit Speicher arbeiten",
+        "scanf"
       ]
     },
     "22": {
       "title": "Zeichen für Zeichen ausgeben",
-      "description": "Gib den String \"C Programmierung\" mit einem char-Zeiger und einer Schleife bis \\0 aus.",
-      "expectedOutput": "C Programmierung\n",
+      "description": "Lies einen Text von der Tastatur ein (ein Wort, ohne Leerzeichen, höchstens 50 Zeichen) und gib ihn mit einem char-Zeiger und einer Schleife Zeichen für Zeichen bis \\0 aus.",
       "concepts": [
         "char-Zeiger",
-        "der Nullterminator (\\0)"
+        "der Nullterminator (\\0)",
+        "scanf"
       ]
     },
     "23": {
       "title": "Array-Summe mit einem Zeiger",
-      "description": "Berechne die Summe von {1,2,3,4,5} nur mit Zeigerarithmetik (ptr++).",
+      "description": "Lies 5 ganze Zahlen von der Tastatur ein, speichere sie in einem Array und berechne ihre Summe nur mit Zeigerarithmetik (ptr++).",
       "concepts": [
         "Zeigerarithmetik",
-        "wie Arrays und Zeiger zusammenhängen"
+        "wie Arrays und Zeiger zusammenhängen",
+        "scanf"
       ]
     },
     "24": {
       "title": "String-Länge mit einem Zeiger",
-      "description": "Berechne die Länge von \"KodLearn\" mit einem Zeiger, ohne strlen zu benutzen.",
+      "description": "Lies einen Text von der Tastatur ein (ein Wort, ohne Leerzeichen, höchstens 50 Zeichen) und bestimme seine Länge mit einem Zeiger, ohne strlen.",
       "concepts": [
         "Zeigerarithmetik",
-        "Schleifen über Strings"
+        "Schleifen über Strings",
+        "scanf"
       ]
     },
     "25": {
       "title": "Vertauschen mit Zeigern",
-      "description": "Vertausche die Variablen a=10 und b=20 mit einer swap-Funktion, die Zeiger benutzt; gib a, ein Leerzeichen und dann b aus.",
+      "description": "Schreib eine Funktion swap mit Zeigern; lies a und b (ganze Zahlen) von der Tastatur ein, vertausche sie damit und gib danach a, ein Leerzeichen und b aus.",
       "concepts": [
         "Zeiger (*)",
         "der Adressoperator (&)",
-        "Übergabe per Referenz"
+        "Übergabe per Referenz",
+        "scanf"
       ]
     },
     "26": {
       "title": "Notenliste",
-      "description": "Eine Struktur \"Schueler\": Name, Alter, Note. Gib mit Ali/20/85.5 \"Name: Ali, Note: 85.50\" aus.",
+      "description": "Struktur \"Schueler\": Name, Alter, Note. Lies Name (ein Wort), Alter und Note von der Tastatur ein, speichere sie in der Struktur und gib \"Name: Ali, Note: 85.50\" aus.",
       "expectedOutput": "Name: Ali, Note: 85.50\n",
       "concepts": [
         "struct",
         "typedef",
-        "der Punktoperator (.)"
+        "der Punktoperator (.)",
+        "scanf"
       ]
     },
     "27": {
       "title": "Trainingsprotokoll",
-      "description": "Eine Struktur \"Training\": Uebung, Saetze, Wiederholungen. Gib mit \"Bench Press\"/4/10 \"Uebung: Bench Press, Saetze: 4, Wiederholungen: 10\" aus.",
+      "description": "Struktur \"Training\": Uebung, Saetze, Wiederholungen. Die Uebung ist \"Bench Press\"; lies Saetze und Wiederholungen von der Tastatur ein und gib \"Uebung: Bench Press, Saetze: 4, Wiederholungen: 10\" aus.",
       "expectedOutput": "Uebung: Bench Press, Saetze: 4, Wiederholungen: 10\n",
       "concepts": [
         "struct",
-        "strcpy"
+        "strcpy",
+        "scanf"
       ]
     },
     "28": {
       "title": "Abstand zweier Punkte",
-      "description": "Berechne mit einer Struktur \"Punkt\" den Abstand zwischen (0,0) und (3,4); gib \"5.00\" aus.",
+      "description": "Berechne den Abstand zweier Punkte mit einer Struktur \"Punkt\": lies x1 y1 x2 y2 (ganze Zahlen) von der Tastatur ein und gib den Abstand mit zwei Nachkommastellen aus.",
       "concepts": [
         "math.h (sqrt, pow)",
         "struct",
-        "Funktionsargumente"
+        "Funktionsargumente",
+        "scanf"
       ]
     },
     "29": {
@@ -267,7 +293,7 @@
     },
     "30": {
       "title": "Daten aus einer Datei lesen",
-      "description": "Lies die Datei \"veri.txt\" (sie enthält \"KodLearn\") und gib den Inhalt auf dem Bildschirm aus.",
+      "description": "Lies die Datei \"veri.txt\" (sie enthält ein Wort) und gib dieses Wort aus. Der Inhalt ist in jedem Test anders; steht zum Beispiel \"KodLearn\" darin, gib \"KodLearn\" aus.",
       "concepts": [
         "fopen",
         "fscanf",

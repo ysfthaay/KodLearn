@@ -975,6 +975,95 @@ class AppLocalizationsTr extends AppLocalizations {
   String get expectedOutput => 'Beklenen çıktı';
 
   @override
+  String get examplesTitle => 'Örnekler';
+
+  @override
+  String get exampleInput => 'Girdi';
+
+  @override
+  String get exampleOutput => 'Çıktı';
+
+  @override
+  String hiddenTestsNote(int count) {
+    return 'Kodun ayrıca $count gizli testle denenecek.';
+  }
+
+  @override
+  String statusTestsFailed(int passed, int total) {
+    return '$passed/$total test geçti. Hangi testlerin geçmediğine bak.';
+  }
+
+  @override
+  String compareTestsTitle(int passed, int total) {
+    return 'Testler: $passed/$total geçti';
+  }
+
+  @override
+  String testCaseLabel(int number) {
+    return 'Test $number';
+  }
+
+  @override
+  String hiddenTestLabel(int number) {
+    return 'Gizli test $number';
+  }
+
+  @override
+  String compareShownTest(int number, String input) {
+    return 'Test $number (girdi: $input) karşılaştırması:';
+  }
+
+  @override
+  String get compareColTest => 'Test';
+
+  @override
+  String get compareColResult => 'Sonuç';
+
+  @override
+  String get testPassedPill => 'Geçti';
+
+  @override
+  String get testFailedPill => 'Geçmedi';
+
+  @override
+  String get testCoincidentalPill => 'Girdiyi kullanmıyor';
+
+  @override
+  String get hiddenValue => 'gizli';
+
+  @override
+  String get constantNoInputTitle =>
+      'Hesaplaman doğru olabilir, ama kodunda klavyeden okuma yok (örneğin scanf).';
+
+  @override
+  String constantNoInputBody(String output) {
+    return 'Değerler kodun içinde sabit yazılı olduğu için program her girdide aynı sonucu verdi ($output). Bu yüzden hiçbir test geçmiş sayılmadı.';
+  }
+
+  @override
+  String constantWithInputTitle(String output) {
+    return 'Programın girdiyi okuyor ama her girdide aynı sonucu verdi ($output).';
+  }
+
+  @override
+  String get constantWithInputBody =>
+      'Okuduğun değişkenleri hesapta kullandığından emin ol. Bu yüzden hiçbir test geçmiş sayılmadı.';
+
+  @override
+  String statusConstantNoInput(String output) {
+    return 'Kodunda klavyeden okuma yok (örneğin scanf): program her girdide aynı sonucu verdi ($output).';
+  }
+
+  @override
+  String statusConstantWithInput(String output) {
+    return 'Programın girdiyi okuyor ama her girdide aynı sonucu verdi ($output). Okuduğun değişkenleri hesapta kullan.';
+  }
+
+  @override
+  String get terminalWaitingHint =>
+      'Program senden girdi bekliyor: yaz ve Enter\'a bas';
+
+  @override
   String taskShowWithSteps(String progress) {
     return 'Görevi göster, $progress adım';
   }

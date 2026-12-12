@@ -1027,6 +1027,95 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expectedOutput => 'Erwartete Ausgabe';
 
   @override
+  String get examplesTitle => 'Beispiele';
+
+  @override
+  String get exampleInput => 'Eingabe';
+
+  @override
+  String get exampleOutput => 'Ausgabe';
+
+  @override
+  String hiddenTestsNote(int count) {
+    return 'Dein Code wird außerdem mit $count versteckten Tests geprüft.';
+  }
+
+  @override
+  String statusTestsFailed(int passed, int total) {
+    return '$passed von $total Tests bestanden. Sieh nach, welche nicht bestanden sind.';
+  }
+
+  @override
+  String compareTestsTitle(int passed, int total) {
+    return 'Tests: $passed/$total bestanden';
+  }
+
+  @override
+  String testCaseLabel(int number) {
+    return 'Test $number';
+  }
+
+  @override
+  String hiddenTestLabel(int number) {
+    return 'Versteckter Test $number';
+  }
+
+  @override
+  String compareShownTest(int number, String input) {
+    return 'Vergleich für Test $number (Eingabe: $input):';
+  }
+
+  @override
+  String get compareColTest => 'Test';
+
+  @override
+  String get compareColResult => 'Ergebnis';
+
+  @override
+  String get testPassedPill => 'Bestanden';
+
+  @override
+  String get testFailedPill => 'Nicht bestanden';
+
+  @override
+  String get testCoincidentalPill => 'Ignoriert die Eingabe';
+
+  @override
+  String get hiddenValue => 'versteckt';
+
+  @override
+  String get constantNoInputTitle =>
+      'Deine Rechnung kann stimmen, aber dein Code liest nichts von der Tastatur ein (zum Beispiel mit scanf).';
+
+  @override
+  String constantNoInputBody(String output) {
+    return 'Weil die Werte fest im Code stehen, hat das Programm bei jeder Eingabe dasselbe Ergebnis geliefert ($output). Deshalb zählt kein Test als bestanden.';
+  }
+
+  @override
+  String constantWithInputTitle(String output) {
+    return 'Dein Programm liest die Eingabe, hat aber bei jeder Eingabe dasselbe Ergebnis geliefert ($output).';
+  }
+
+  @override
+  String get constantWithInputBody =>
+      'Achte darauf, dass die Rechnung die eingelesenen Variablen verwendet. Bis dahin zählt kein Test als bestanden.';
+
+  @override
+  String statusConstantNoInput(String output) {
+    return 'Dein Code liest nichts von der Tastatur ein (zum Beispiel mit scanf): Er hat bei jeder Eingabe dasselbe Ergebnis geliefert ($output).';
+  }
+
+  @override
+  String statusConstantWithInput(String output) {
+    return 'Dein Programm liest die Eingabe, hat aber bei jeder Eingabe dasselbe Ergebnis geliefert ($output). Verwende die eingelesenen Variablen in der Rechnung.';
+  }
+
+  @override
+  String get terminalWaitingHint =>
+      'Das Programm wartet auf deine Eingabe: tippe sie ein und drücke Enter';
+
+  @override
   String taskShowWithSteps(String progress) {
     return 'Aufgabe anzeigen, $progress Schritte';
   }
