@@ -78,6 +78,14 @@ function _escRe(s) {
  *   'exact' | 'whitespace' | 'case' | 'contains' | 'similarity'.
  * The editor uses `check` to explain the score in plain words.
  */
+// The numbers in two texts, by value and in order, are the same.
+function _sameNumbers(e, a) {
+  const en = e.match(_NUMBER_TOKEN) || [];
+  if (en.length === 0) return true;
+  const an = a.match(_NUMBER_TOKEN) || [];
+  return en.length === an.length && en.every((x, i) => _numValue(x) === _numValue(an[i]));
+}
+
 function gradeDetails(expectedRaw, actualRaw, lang = 'tr') {
   const e0 = expectedRaw || '';
   const a0 = actualRaw || '';
@@ -109,8 +117,10 @@ function gradeDetails(expectedRaw, actualRaw, lang = 'tr') {
       }
     } else if (eL.length >= 2) {
       // Text answers: whole words inside the output; "Sonuç: Asal" passes.
+      // When the answer has numbers, the output's numbers must be exactly
+      // those: "Sonuç: 1 2 3" passes for "1 2 3", "1 2 3 4 5" doesn't.
       const re = new RegExp(`(?:^|\\W)${_escRe(eL)}(?:\\W|$)`, 'u');
-      if (re.test(aL)) return { score: 95, check: 'contains' };
+      if (re.test(aL) && _sameNumbers(eL, aL)) return { score: 95, check: 'contains' };
     }
   }
 

@@ -8,6 +8,18 @@ const os = require('os');
 // runner in server.js, so both compile and run user code the same way.
 
 const RUN_TIMEOUT_MS = 10000;
+
+// Interactive runs (the editor's terminal) of programs that read input: the
+// learner needs time to read the prompt and type, so the limit is longer and
+// starts again after every line they send. Programs that don't read input
+// keep RUN_TIMEOUT_MS, which is what stops endless loops.
+const INPUT_WAIT_MS = 60000;
+
+/** Whether the program reads from stdin (scanf, getchar, fgets, …). */
+function readsInput(code) {
+  return typeof code === 'string'
+    && /\b(scanf|getchar|getc|fgetc|fgets|gets|getline|getdelim|fscanf|fread|read)\s*\(/.test(code);
+}
 const COMPILE_TIMEOUT_MS = 15000;
 const MAX_OUTPUT_BYTES = 1024 * 1024;
 
@@ -56,11 +68,14 @@ function programEnv(workspace) {
  * Each run gets its own directory, so programs that write files (problem 29)
  * never touch the backend's own folder or collide with other runs.
  */
-function createWorkspace(code) {
+function createWorkspace(code, files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kodlearn-'));
   fs.writeFileSync(path.join(dir, 'main.c'), code);
   fs.writeFileSync(path.join(dir, '.kodlearn_shim.c'), UNBUFFER_SHIM);
-  for (const [name, content] of Object.entries(SEED_FILES)) {
+  // A test can bring its own files (problem 30: a different veri.txt per
+  // test). Plain names only, never paths.
+  for (const [name, content] of Object.entries({ ...SEED_FILES, ...files })) {
+    if (!/^[\w.-]+$/.test(name) || name.startsWith('.')) continue;
     fs.writeFileSync(path.join(dir, name), content);
   }
   return {
@@ -89,8 +104,8 @@ function compile(workspace) {
   });
 }
 
-const runCode = async (code, stdin = '', lang = 'tr') => {
-  const workspace = createWorkspace(code);
+const runCode = async (code, stdin = '', lang = 'tr', { files } = {}) => {
+  const workspace = createWorkspace(code, files);
   try {
     const compiled = await compile(workspace);
     if (!compiled.ok) {
@@ -124,4 +139,4 @@ const runCode = async (code, stdin = '', lang = 'tr') => {
   }
 };
 
-module.exports = { runCode, createWorkspace, compile, programEnv, RUN_TIMEOUT_MS };
+module.exports = { runCode, createWorkspace, compile, programEnv, readsInput, RUN_TIMEOUT_MS, INPUT_WAIT_MS };

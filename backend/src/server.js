@@ -17,7 +17,11 @@ const _hasGemini = !!(
 console.log(`🤖 AI provider: Gemini  |  key loaded: ${_hasGemini ? 'yes' : 'NO (check .env)'}`);
 
 const codeRoutes = require('./routes/code');
-const { createWorkspace, compile, programEnv, RUN_TIMEOUT_MS } = require('./services/codeRunner');
+const { createWorkspace, compile, programEnv, readsInput, RUN_TIMEOUT_MS, INPUT_WAIT_MS } = require('./services/codeRunner');
+
+// A program that reads input and has printed nothing for this long is most
+// likely waiting at scanf: the client is told, so it can say so.
+const WAITING_HINT_MS = 700;
 const { verifyToken } = require('./middleware/auth');
 const { language, pickLanguage, t } = require('./i18n');
 
@@ -44,7 +48,9 @@ const server = http.createServer(app);
 // Protocol: client sends {type:'run', code, token, lang}, {type:'input', data},
 // {type:'kill'}. `token` is the user's Firebase ID token; runs without a
 // valid one are refused.
-// Server sends 'started', 'output', 'error', and exactly one 'done' per run.
+// Server sends 'started', 'output', 'error', 'waiting' (the program reads input
+// and has gone quiet: probably waiting for the learner to type), and exactly
+// one 'done' per run.
 // ─────────────────────────────────────────────────────────────────────────────
 const wss = new WebSocket.Server({ server });
 
@@ -52,7 +58,9 @@ wss.on('connection', (ws) => {
   let child = null;     // the running program, if any
   let workspace = null; // temp dir of the current run
   let timer = null;     // run timeout
+  let idleTimer = null; // fires 'waiting' when an input-reading program goes quiet
   let lang = 'tr';      // the learner's language, sent with each run
+  let input = false;    // the current program reads input
 
   const send = (msg) => {
     if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
@@ -63,6 +71,8 @@ wss.on('connection', (ws) => {
   const stopRun = ({ superseded = false } = {}) => {
     clearTimeout(timer);
     timer = null;
+    clearTimeout(idleTimer);
+    idleTimer = null;
     if (child) {
       if (superseded) child.kodlearnSuperseded = true;
       child.kill();
@@ -94,9 +104,36 @@ wss.on('connection', (ws) => {
 
     const proc = spawn(wsp.bin, [], { cwd: wsp.dir, stdio: ['pipe', 'pipe', 'pipe'], env: programEnv(wsp) });
     child = proc;
+    input = readsInput(code);
     send({ type: 'started' });
 
-    proc.stdout.on('data', (chunk) => send({ type: 'output', data: chunk.toString() }));
+    // On timeout we only kill; the 'close' handler below sends the single
+    // 'done'. (Sending 'done' here too made the client grade the run twice.)
+    armTimeout = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (child === proc) {
+          send({ type: 'error', data: `\n${t(lang, input ? 'timeoutInput' : 'timeout')}` });
+          proc.kill();
+        }
+      }, input ? INPUT_WAIT_MS : RUN_TIMEOUT_MS);
+    };
+    // Restarted by every output chunk and every line typed.
+    noteActivity = () => {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+      if (!input) return;
+      idleTimer = setTimeout(() => {
+        if (child === proc) send({ type: 'waiting' });
+      }, WAITING_HINT_MS);
+    };
+    armTimeout();
+    noteActivity();
+
+    proc.stdout.on('data', (chunk) => {
+      send({ type: 'output', data: chunk.toString() });
+      noteActivity();
+    });
     proc.stderr.on('data', (chunk) => send({ type: 'error', data: chunk.toString() }));
     proc.stdin.on('error', () => {}); // program exited before reading input
     proc.on('error', (e) => send({ type: 'error', data: t(lang, 'runFailed', { error: e.message }) }));
@@ -106,21 +143,19 @@ wss.on('connection', (ws) => {
         child = null;
         clearTimeout(timer);
         timer = null;
+        clearTimeout(idleTimer);
+        idleTimer = null;
       }
       if (!proc.kodlearnSuperseded) send({ type: 'done', exitCode: code });
       wsp.cleanup();
       if (workspace === wsp) workspace = null;
     });
 
-    // On timeout we only kill; the 'close' handler above sends the single
-    // 'done'. (Sending 'done' here too made the client grade the run twice.)
-    timer = setTimeout(() => {
-      if (child === proc) {
-        send({ type: 'error', data: `\n${t(lang, 'timeout')}` });
-        proc.kill();
-      }
-    }, RUN_TIMEOUT_MS);
   };
+
+  // Set by startRun for the current program; no-ops when nothing runs.
+  let armTimeout = () => {};
+  let noteActivity = () => {};
 
   ws.on('message', async (message) => {
     let data;
@@ -149,6 +184,9 @@ wss.on('connection', (ws) => {
         // Kullanıcı girişini process'e gönder
         if (child && child.stdin.writable && typeof data.data === 'string') {
           child.stdin.write(data.data.endsWith('\n') ? data.data : `${data.data}\n`);
+          // The learner answered: their thinking time doesn't count.
+          if (input) armTimeout();
+          noteActivity();
         }
       } else if (data.type === 'kill') {
         // A killed run still ends with one 'done' from the close handler.

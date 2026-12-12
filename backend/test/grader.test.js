@@ -83,3 +83,12 @@ test('numeric answers: decorated answers pass, look-alike numbers fail', () => {
 test('partial scores are the same with Windows and Unix line endings', () => {
   assert.equal(gradeOutput('Cift\n', 'Tek\r\n'), gradeOutput('Cift\n', 'Tek\n'));
 });
+
+// A longer output that merely contains the answer's numbers doesn't pass.
+test('text answers with numbers: extra numbers in the output do not pass', () => {
+  assert.ok(gradeOutput('1 2 3 \n', 'Sonuç: 1 2 3\n') >= PASS_THRESHOLD);
+  assert.ok(gradeOutput('1 2 3 \n', '1 2 3 4 5 6 7 8 9 10 \n') < PASS_THRESHOLD);
+  assert.ok(gradeOutput('Bulundu: 2\n', 'Sonuç → Bulundu: 2\n') >= PASS_THRESHOLD);
+  assert.ok(gradeOutput('Bulundu: 2\n', 'Bulundu: 2 3\n') < PASS_THRESHOLD);
+  assert.ok(gradeOutput('Ad: Ali, Not: 85.50\n', 'Kayit -> Ad: Ali, Not: 85.50\n') >= PASS_THRESHOLD);
+});

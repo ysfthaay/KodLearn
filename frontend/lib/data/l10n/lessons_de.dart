@@ -166,7 +166,7 @@ const Map<String, Lesson> kLessonsDe = {
       TextBlock('Manche Zeichen schreibt man mit einem Backslash:\n\n- `\\n` neue Zeile\n- `\\t` Tabulator\n- `\\\\` Backslash\n- `%%` Prozentzeichen (weil ein einzelnes `%` einen Formatplatzhalter beginnt)\n\nRate:'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("100%%\\n");\n    return 0;\n}', output: '100%\n', options: ['100%%', '100%', '100']),
     ]),
-    LessonCard(title: 'Einlesen mit scanf', blocks: [
+    LessonCard(title: 'Einlesen mit scanf', refreshes: ['2', '3', '4', '5'], blocks: [
       TextBlock('`scanf` liest von der Tastatur. Das `&`-Zeichen sagt, in welche Variable der Wert geschrieben wird (die [[address|Adresse]] der Variable).\n\nDrücke **Ausführen**: Das Programm fragt dich nach einer Zahl. Tippe sie in das Feld im Terminal und drücke Enter.'),
       RunnableBlock('#include <stdio.h>\n\nint main() {\n    int alter = 0;\n    printf("Wie alt bist du? ");\n    scanf("%d", &alter);\n    printf("In einem Jahr bist du %d.\\n", alter + 1);\n    return 0;\n}'),
     ]),

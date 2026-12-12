@@ -75,34 +75,35 @@
     },
     "2": {
       "title": "Addition",
-      "summary": "Add 5 and 7 and print the result.",
-      "description": "Add the numbers 5 and 7 and print the result.",
-      "concepts": ["variables", "arithmetic operators", "int"],
+      "summary": "Read two numbers and print their sum.",
+      "description": "Read two integers from the keyboard (scanf) and print their sum. Print only the sum. When you run it, type two numbers in the terminal and press Enter, for example: 5 7",
+      "concepts": ["variables", "scanf", "arithmetic operators", "int"],
       "steps": [
-        "Declare two `int` variables with the values 5 and 7.",
+        "Declare two `int` variables.",
+        "Read two numbers from the keyboard with `scanf` (pass the variables' addresses with `&`).",
         "Calculate their sum in a third variable.",
-        "Print the result with `%d`."
+        "Print only the sum with `%d`."
       ]
     },
     "3": {
       "title": "Area of a Circle",
-      "summary": "Calculate the area of a circle with radius 5 (pi=3.14).",
-      "description": "Calculate the area of a circle with radius 5 (pi=3.14) and print it with decimals.",
-      "concepts": ["float", "constants (#define or const)", "arithmetic"],
+      "summary": "Read the radius and calculate the area of the circle (pi=3.14).",
+      "description": "Read the radius of a circle from the keyboard (it may have decimals), calculate the area (pi=3.14) and print it with two decimal places.",
+      "concepts": ["float", "constants (#define or const)", "arithmetic", "scanf"],
       "steps": [
         "Define pi (3.14) as a constant or a `float` variable.",
-        "Declare a `float` variable for the radius with the value 5.",
+        "Declare a `float` variable for the radius and read it with `scanf` (`%f`).",
         "Remember the formula for the area of a circle and calculate the area.",
         "Print the result with two decimal places (`%.2f`)."
       ]
     },
     "4": {
       "title": "Celsius to Fahrenheit",
-      "summary": "Convert 20°C to Fahrenheit.",
-      "description": "Convert 20°C to Fahrenheit (F = C * 1.8 + 32) and print it as a whole number.",
-      "concepts": ["type conversion", "basic maths", "printf formats"],
+      "summary": "Read Celsius and convert it to Fahrenheit.",
+      "description": "Read a Celsius temperature (a whole number) from the keyboard, convert it to Fahrenheit (F = C * 1.8 + 32) and print it as a whole number.",
+      "concepts": ["type conversion", "basic maths", "printf formats", "scanf"],
       "steps": [
-        "Store the Celsius value (20) in a variable.",
+        "Read the Celsius value from the keyboard with `scanf` and store it in a variable.",
         "Calculate Fahrenheit with the formula from the problem (F = C × 1.8 + 32).",
         "Convert the result to a whole number (type conversion).",
         "Print it with `%d`."
@@ -110,69 +111,69 @@
     },
     "5": {
       "title": "Perimeter of a Rectangle",
-      "summary": "Print the perimeter of a rectangle with sides 4 and 7.",
-      "description": "Print the perimeter of a rectangle with a short side of 4 and a long side of 7, in the form \"Perimeter: 22\".",
+      "summary": "Read the sides and print the rectangle's perimeter.",
+      "description": "Read the short and long side of a rectangle (two whole numbers) from the keyboard, calculate the perimeter and print it as \"Perimeter: X\" (for 4 and 7: \"Perimeter: 22\").",
       "expectedOutput": "Perimeter: 22\n",
-      "concepts": ["variables", "basic maths", "output formatting"],
+      "concepts": ["variables", "basic maths", "output formatting", "scanf"],
       "steps": [
-        "Declare two variables for the short and long side (4 and 7).",
+        "Declare two variables for the short and long side and read them with `scanf`.",
         "Remember the formula for the perimeter of a rectangle and calculate it.",
         "Print the output exactly as `Perimeter: 22` — there is one space after the colon."
       ]
     },
     "6": {
-      "title": "Counting from 1 to 10",
-      "summary": "Print 1 to 10 separated by spaces.",
-      "description": "Print the numbers from 1 to 10 with a space between them.",
-      "concepts": ["for loop", "counter variables"],
+      "title": "Counting from 1 to n",
+      "summary": "Read n, print 1 to n separated by spaces.",
+      "description": "Read a whole number (n) from the keyboard and print the numbers from 1 to n separated by spaces.",
+      "concepts": ["for loop", "counter variables", "scanf"],
       "steps": [
-        "Set up a `for` loop that starts at 1 and ends at 10.",
+        "Read n with `scanf`; set up a `for` loop that starts at 1 and ends at n.",
         "In the loop, print each number followed by a space.",
         "Print a newline after the loop ends."
       ]
     },
     "7": {
       "title": "Odd or Even?",
-      "summary": "Is the number 14 odd or even?",
-      "description": "Check whether the number 14 is odd or even; print \"Odd\" or \"Even\".",
+      "summary": "Is the number you read odd or even?",
+      "description": "Read a whole number from the keyboard; print \"Even\" if it is even and \"Odd\" if it is odd.",
       "expectedOutput": "Even\n",
-      "concepts": ["if-else", "the modulo operator (%)"],
+      "concepts": ["if-else", "the modulo operator (%)", "scanf"],
       "steps": [
-        "Store the number (14) in a variable.",
+        "Read the number from the keyboard with `scanf`.",
         "Find the remainder of dividing the number by 2 with the `%` operator.",
         "With `if-else`, print \"Even\" if the remainder is 0, otherwise \"Odd\"."
       ]
     },
     "8": {
-      "title": "Times Table (5s)",
-      "summary": "Print the 5 times table.",
-      "description": "Print the 5 times table from 1 to 10 in the form \"5 x 1 = 5\".",
-      "concepts": ["for loop", "formatted strings (%d)"],
+      "title": "Times Table",
+      "summary": "Read n and print its times table.",
+      "description": "Read a whole number (n) from the keyboard and print its times table from 1 to 10 in the format \"n x 1 = result\" (for 5 the first line is \"5 x 1 = 5\").",
+      "concepts": ["for loop", "formatted strings (%d)", "scanf"],
       "steps": [
-        "Set up a `for` loop from 1 to 10.",
-        "In each step, multiply 5 by the loop variable.",
-        "Print each line as `5 x i = result` followed by a newline — there is one space on each side of the `x`."
+        "Read n with `scanf`; set up a `for` loop from 1 to 10.",
+        "In each step, multiply n by the loop variable.",
+        "Print each line as `n x i = result` followed by a newline — there is one space on each side of the `x`."
       ]
     },
     "9": {
       "title": "Passing Grade",
-      "summary": "Midterm 45, final 70 → passed?",
-      "description": "Midterm 45 (40%), final 70 (60%); average ≥60 → \"Passed\", otherwise \"Failed\".",
+      "summary": "Read midterm and final → passed?",
+      "description": "Read the midterm and final grades (whole numbers) from the keyboard. Average = midterm × 40% + final × 60%; print \"Passed\" if the average is 60 or more, otherwise \"Failed\".",
       "expectedOutput": "Passed\n",
-      "concepts": ["if-else", "weighted average", "conditional expressions"],
+      "concepts": ["if-else", "weighted average", "conditional expressions", "scanf"],
       "steps": [
-        "Store the midterm (45) and final (70) grades in variables.",
+        "Read the midterm and final grades with `scanf`.",
         "Calculate the average: 40% of the midterm plus 60% of the final.",
         "Print \"Passed\" if the average is 60 or more, otherwise \"Failed\"."
       ]
     },
     "10": {
       "title": "FizzBuzz",
-      "summary": "FizzBuzz from 1 to 15.",
-      "description": "From 1 to 15: multiples of 3 → Fizz, multiples of 5 → Buzz, multiples of both → FizzBuzz, everything else → the number. Separate them with spaces.",
-      "concepts": ["if-else if-else", "logical operators (&&)", "loops"],
+      "summary": "FizzBuzz up to n.",
+      "description": "Read a whole number (n) from the keyboard. From 1 to n: multiple of 3→Fizz, multiple of 5→Buzz, multiple of both→FizzBuzz, otherwise→the number. Separate with spaces.",
+      "concepts": ["if-else if-else", "logical operators (&&)", "loops", "scanf"],
       "steps": [
-        "Set up a `for` loop from 1 to 15.",
+        "Read n with `scanf`; set up a `for` loop from 1 to n.",
         "Check whether the number is divisible by both 3 and 5 (\"FizzBuzz\").",
         "Then check for divisible only by 3 (\"Fizz\") and only by 5 (\"Buzz\").",
         "If it is none of these, print the number itself.",
@@ -181,70 +182,70 @@
     },
     "11": {
       "title": "Factorial",
-      "summary": "Write a factorial(5) function.",
-      "description": "Write a \"factorial\" function, call it with 5 and print the result.",
-      "concepts": ["defining functions", "parameters", "the return statement"],
+      "summary": "Read n, write a factorial(n) function.",
+      "description": "Write a \"factorial\" function; read a whole number (n, between 0 and 10) from the keyboard and print factorial(n).",
+      "concepts": ["defining functions", "parameters", "the return statement", "scanf"],
       "steps": [
         "Define a function called `factorial` that takes an `int` and returns an `int`.",
         "Inside the function, set up a loop that multiplies from 1 to n (or use recursion).",
         "Return the result with `return`.",
-        "In `main`, print the result of `factorial(5)`."
+        "In `main`, read n with `scanf` and print the result of `factorial(n)`."
       ]
     },
     "12": {
       "title": "Finding the Maximum",
-      "summary": "Write a findMax(15, 25) function.",
-      "description": "Write a \"findMax\" function; pass it 15 and 25 and print the larger one.",
-      "concepts": ["functions", "if-else", "how return works"],
+      "summary": "Read two numbers, write a findMax function.",
+      "description": "Write a \"findMax\" function; read two whole numbers from the keyboard and print the larger one.",
+      "concepts": ["functions", "if-else", "how return works", "scanf"],
       "steps": [
         "Define a function called `findMax` that takes two `int` parameters.",
         "Use `if-else` to `return` the larger one.",
-        "In `main`, print the result of `findMax(15, 25)`."
+        "In `main`, read two numbers with `scanf` and print the result of `findMax`."
       ]
     },
     "13": {
       "title": "Prime Number Check",
-      "summary": "Is 17 a prime number?",
-      "description": "Write a function that checks whether 17 is prime; print \"Prime\" or \"Not Prime\".",
+      "summary": "Is the number you read prime?",
+      "description": "Write a function that checks for primes; read a whole number from the keyboard and print \"Prime\" or \"Not Prime\".",
       "expectedOutput": "Prime\n",
-      "concepts": ["helper functions", "checking divisibility with a loop", "boolean logic"],
+      "concepts": ["helper functions", "checking divisibility with a loop", "boolean logic", "scanf"],
       "steps": [
         "Define a function that tells whether a number is prime.",
         "Starting from 2, use a loop to check whether any number divides it.",
         "If you find a divisor, return \"not prime\"; if you don't, return \"prime\".",
-        "In `main`, call it for 17 and print \"Prime\" or \"Not Prime\" depending on the result."
+        "In `main`, read the number with `scanf`, call the function and print \"Prime\" or \"Not Prime\" depending on the result."
       ]
     },
     "14": {
       "title": "Exponentiation",
-      "summary": "Calculate 2 to the power of 3.",
-      "description": "Write a function that returns the result for base=2 and exponent=3.",
-      "concepts": ["function arguments", "calculating with a loop"],
+      "summary": "Read a base and an exponent, calculate the power.",
+      "description": "Write a function that takes a base and an exponent and returns the result; read the base and the exponent (whole numbers, exponent ≥ 0) from the keyboard and print the result.",
+      "concepts": ["function arguments", "calculating with a loop", "scanf"],
       "steps": [
         "Define a function that takes a base and an exponent as parameters.",
         "Start the result at 1; in a loop, multiply it by the base as many times as the exponent.",
-        "Return the result; in `main`, print it for base 2 and exponent 3."
+        "Return the result; in `main`, read the base and the exponent with `scanf` and print the result."
       ]
     },
     "15": {
       "title": "Protein Goal",
-      "summary": "Calculate the daily protein for 70 kg.",
-      "description": "70 kg × 2.0 g/kg → calculate and print the daily protein need.",
-      "concepts": ["function parameters", "float", "return"],
+      "summary": "Read weight and factor, calculate protein.",
+      "description": "Write a function that multiplies the body weight by the grams per kilo; read the weight and the factor (they may have decimals) from the keyboard and print the daily protein without decimals (for 70 and 2.0: 140).",
+      "concepts": ["function parameters", "float", "return", "scanf"],
       "steps": [
         "Define a function that takes the body weight and the grams per kilo as parameters.",
         "Multiply the two and return the result.",
-        "In `main`, call it with 70 and 2.0.",
-        "Print the result without decimals — the expected output is `140`."
+        "In `main`, read the weight and the factor with `scanf` and call the function.",
+        "Print the result without decimals — for 70 and 2.0, `140`."
       ]
     },
     "16": {
       "title": "Finding the Largest Element",
-      "summary": "Find the largest in {12,45,7,89,23}.",
-      "description": "Find the largest number in the array {12,45,7,89,23} and print it.",
-      "concepts": ["walking through arrays", "the maximum-value algorithm"],
+      "summary": "Read 5 numbers, find the largest.",
+      "description": "Read 5 whole numbers from the keyboard, put them in an array and print the largest.",
+      "concepts": ["walking through arrays", "the maximum-value algorithm", "scanf"],
       "steps": [
-        "Define the array with the values `{12, 45, 7, 89, 23}`.",
+        "Declare an array of 5 elements and read the elements with `scanf` in a loop.",
         "Start the variable that holds the largest value with the first element of the array.",
         "Walk through the array with a loop; when you see a larger element, update the variable.",
         "Print the result."
@@ -252,23 +253,23 @@
     },
     "17": {
       "title": "Searching an Array",
-      "summary": "Search for 30 in {10,25,30,45,50}.",
-      "description": "Find the index of 30 in the array {10,25,30,45,50}; print \"Found: 2\".",
+      "summary": "Read 5 numbers and a target, find its index.",
+      "description": "Read 5 different whole numbers from the keyboard, then the number to search for. Print the index where it is as \"Found: index\" (the number is always in the array).",
       "expectedOutput": "Found: 2\n",
-      "concepts": ["arrays", "linear search", "the break statement"],
+      "concepts": ["arrays", "linear search", "the break statement", "scanf"],
       "steps": [
-        "Define the array with the values `{10, 25, 30, 45, 50}`.",
-        "Walk through the array with a loop and compare each element with 30.",
+        "Declare an array of 5 elements; read the elements and the number to search for with `scanf`.",
+        "Walk through the array with a loop and compare each element with the number you are looking for.",
         "When you find it, print the index as `Found: index` and leave the loop (`break`)."
       ]
     },
     "18": {
       "title": "Sorting an Array",
-      "summary": "Sort the array {5,2,8,1,3}.",
-      "description": "Sort the array {5,2,8,1,3} from smallest to largest and print it with spaces.",
-      "concepts": ["arrays", "nested loops", "the idea of Bubble Sort"],
+      "summary": "Read 5 numbers and sort them.",
+      "description": "Read 5 whole numbers from the keyboard, sort them from smallest to largest and print them separated by spaces.",
+      "concepts": ["arrays", "nested loops", "the idea of Bubble Sort", "scanf"],
       "steps": [
-        "Define the array with the values `{5, 2, 8, 1, 3}`.",
+        "Declare an array of 5 elements and read the elements with `scanf`.",
         "Set up two nested loops (Bubble Sort).",
         "If two neighbouring elements are in the wrong order, swap them.",
         "Print the sorted array with a space between the elements."
@@ -276,11 +277,11 @@
     },
     "19": {
       "title": "Reversing a String",
-      "summary": "Reverse the string \"KodLearn\".",
-      "description": "Reverse the string \"KodLearn\" and print it.",
-      "concepts": ["char arrays", "string.h", "working with indexes"],
+      "summary": "Read a word and reverse it.",
+      "description": "Read a text from the keyboard (one word, no spaces, at most 50 characters), reverse it and print it.",
+      "concepts": ["char arrays", "string.h", "working with indexes", "scanf"],
       "steps": [
-        "Store the text \"KodLearn\" in a `char` array.",
+        "Read the text into a `char` array with `scanf(\"%s\", ...)`.",
         "Find the length of the text (`strlen`).",
         "Set up a loop that goes from the last character to the first.",
         "Print the characters in that order and add a newline at the end."
@@ -288,36 +289,35 @@
     },
     "20": {
       "title": "Chess Pawn Promotion",
-      "summary": "Is the pawn at index 7? Promote!",
-      "description": "In the array {0,0,0,0,0,0,0,1}, print \"Promote\" if the pawn is at index 7, otherwise \"Continue\".",
+      "summary": "Read 8 squares; is the pawn on the last one?",
+      "description": "Read 8 whole numbers (0 or 1) from the keyboard: the square with the pawn is 1, the others 0. If the pawn is on the last square (index 7), print \"Promote\", otherwise \"Continue\".",
       "expectedOutput": "Promote\n",
-      "concepts": ["arrays", "checking an index", "conditional expressions"],
+      "concepts": ["arrays", "checking an index", "conditional expressions", "scanf"],
       "steps": [
-        "Define the array with the values `{0, 0, 0, 0, 0, 0, 0, 1}`.",
+        "Declare an array of 8 elements and read the elements with `scanf`.",
         "Check the value at index 7.",
         "If the pawn is there (value 1), print \"Promote\", otherwise \"Continue\"."
       ]
     },
     "21": {
       "title": "Updating a Value through a Pointer",
-      "summary": "Make the variable 100 using a pointer.",
-      "description": "Assign 50 to an int variable, change it to 100 through a pointer and print it.",
-      "concepts": ["assigning through a pointer (*ptr = x)", "working with memory"],
+      "summary": "Read a new value and set the variable through a pointer.",
+      "description": "Give an int variable the value 50. Read a new value from the keyboard and write it into the variable through a pointer (*ptr). Print the final value of the variable.",
+      "concepts": ["assigning through a pointer (*ptr = x)", "working with memory", "scanf"],
       "steps": [
         "Declare an `int` variable and give it the value 50.",
         "Declare a pointer that holds the address of this variable (`&`).",
-        "Set the value to 100 through the pointer (`*ptr`).",
+        "Read the new value with `scanf` and write it into the variable through the pointer (`*ptr`).",
         "Print the value of the variable."
       ]
     },
     "22": {
       "title": "Printing Character by Character",
-      "summary": "Print \"C Programming\" with a char pointer.",
-      "description": "Print the string \"C Programming\" with a char pointer and a loop that runs until \\0.",
-      "expectedOutput": "C Programming\n",
-      "concepts": ["char pointers", "the null terminator (\\0)"],
+      "summary": "Read a word and print it with a char pointer.",
+      "description": "Read a text from the keyboard (one word, no spaces, at most 50 characters) and print it character by character with a char pointer and a loop, up to \\0.",
+      "concepts": ["char pointers", "the null terminator (\\0)", "scanf"],
       "steps": [
-        "Declare a `char` pointer that points to the text \"C Programming\".",
+        "Read the text into a `char` array with `scanf(\"%s\", ...)` and declare a `char` pointer to its start.",
         "Set up a loop that runs until the character the pointer points to is `'\\0'`.",
         "In each step, print the character and move the pointer forward by one.",
         "Print a newline at the end."
@@ -325,11 +325,11 @@
     },
     "23": {
       "title": "Array Sum with a Pointer",
-      "summary": "Sum {1,2,3,4,5} using a pointer.",
-      "description": "Calculate the sum of {1,2,3,4,5} using only pointer arithmetic (ptr++).",
-      "concepts": ["pointer arithmetic", "how arrays and pointers relate"],
+      "summary": "Read 5 numbers and sum them using a pointer.",
+      "description": "Read 5 whole numbers from the keyboard, put them in an array and calculate their sum using only pointer arithmetic (ptr++).",
+      "concepts": ["pointer arithmetic", "how arrays and pointers relate", "scanf"],
       "steps": [
-        "Define the array with `{1, 2, 3, 4, 5}` and create a pointer to its first element.",
+        "Declare an array of 5 elements, read the elements with `scanf` and create a pointer to its first element.",
         "Start the sum at 0.",
         "In a loop, add the value the pointer points to and move the pointer forward (`ptr++`).",
         "Print the sum."
@@ -337,11 +337,11 @@
     },
     "24": {
       "title": "String Length with a Pointer",
-      "summary": "Find the length of \"KodLearn\" with a pointer.",
-      "description": "Calculate the length of \"KodLearn\" with a pointer, without using strlen.",
-      "concepts": ["pointer arithmetic", "looping over strings"],
+      "summary": "Read a word and find its length with a pointer.",
+      "description": "Read a text from the keyboard (one word, no spaces, at most 50 characters) and calculate its length with a pointer, without strlen.",
+      "concepts": ["pointer arithmetic", "looping over strings", "scanf"],
       "steps": [
-        "Declare a `char` pointer that points to the text \"KodLearn\".",
+        "Read the text into a `char` array with `scanf(\"%s\", ...)` and declare a `char` pointer to its start.",
         "Start a counter variable at 0.",
         "Move the pointer forward and increase the counter until you reach the `'\\0'` character.",
         "Print the counter."
@@ -349,49 +349,49 @@
     },
     "25": {
       "title": "Swapping with Pointers",
-      "summary": "Swap a=10 and b=20 using pointers.",
-      "description": "Swap the variables a=10 and b=20 with a swap function that uses pointers; print a, then a space, then b.",
-      "concepts": ["pointers (*)", "the address operator (&)", "pass by reference"],
+      "summary": "Read a and b and swap them using pointers.",
+      "description": "Write a swap function that uses pointers; read a and b (whole numbers) from the keyboard, swap them with it, then print a, a space and b.",
+      "concepts": ["pointers (*)", "the address operator (&)", "pass by reference", "scanf"],
       "steps": [
         "Define a `swap` function that takes two `int` pointer parameters.",
         "In the function, swap the two values using a temporary variable.",
-        "In `main`, declare a = 10 and b = 20 and pass their addresses (`&a`, `&b`) to `swap`.",
+        "In `main`, read a and b with `scanf` and pass their addresses (`&a`, `&b`) to `swap`.",
         "Print a and b with one space between them."
       ]
     },
     "26": {
       "title": "Student Grade Record",
-      "summary": "Print a Student struct: \"Name: Ali, Grade: 85.50\".",
-      "description": "A \"Student\" struct: name, age, grade. With Ali/20/85.5, print \"Name: Ali, Grade: 85.50\".",
+      "summary": "Read name, age and grade; print them with a Student struct.",
+      "description": "\"Student\" struct: name, age, grade. Read the name (one word), age and grade from the keyboard, store them in the struct and print \"Name: Ali, Grade: 85.50\".",
       "expectedOutput": "Name: Ali, Grade: 85.50\n",
-      "concepts": ["struct", "typedef", "the dot operator (.)"],
+      "concepts": ["struct", "typedef", "the dot operator (.)", "scanf"],
       "steps": [
         "Define a `struct` called `Student` with name, age and grade fields.",
-        "Create a variable with the values Ali, 20 and 85.5.",
+        "Read the name, age and grade with `scanf` and store them in a struct variable.",
         "Access the fields with the dot operator (`.`).",
         "Print it as `Name: Ali, Grade: 85.50` — use `%.2f` for the grade."
       ]
     },
     "27": {
       "title": "Workout Log",
-      "summary": "Print a Workout struct: exercise, sets and reps.",
-      "description": "A \"Workout\" struct: exercise, sets, reps. With \"Bench Press\"/4/10, print \"Exercise: Bench Press, Sets: 4, Reps: 10\".",
+      "summary": "Read sets and reps, print them with a Workout struct.",
+      "description": "\"Workout\" struct: exercise, sets, reps. Let the exercise be \"Bench Press\"; read the sets and reps from the keyboard and print \"Exercise: Bench Press, Sets: 4, Reps: 10\".",
       "expectedOutput": "Exercise: Bench Press, Sets: 4, Reps: 10\n",
-      "concepts": ["struct", "strcpy"],
+      "concepts": ["struct", "strcpy", "scanf"],
       "steps": [
         "Define a `struct` called `Workout` with exercise (text), sets and reps fields.",
-        "Create a variable; fill in the text with `strcpy` and the numbers by assignment.",
+        "Create a variable; fill in the text with `strcpy` and read the sets and reps with `scanf`.",
         "Print it as `Exercise: Bench Press, Sets: 4, Reps: 10`."
       ]
     },
     "28": {
       "title": "Distance between Two Points",
-      "summary": "Distance between (0,0) and (3,4) with a Point struct.",
-      "description": "Use a \"Point\" struct to calculate the distance between (0,0) and (3,4); print \"5.00\".",
-      "concepts": ["math.h (sqrt, pow)", "struct", "function arguments"],
+      "summary": "Read two points and calculate the distance.",
+      "description": "Calculate the distance between two points with a \"Point\" struct: read x1 y1 x2 y2 (whole numbers) from the keyboard and print the distance with two decimal places.",
+      "concepts": ["math.h (sqrt, pow)", "struct", "function arguments", "scanf"],
       "steps": [
         "Define a `struct` called `Point` with x and y fields.",
-        "Create two points for (0, 0) and (3, 4).",
+        "Read the coordinates of the two points (`x1 y1 x2 y2`) with `scanf` and create two points.",
         "Write a function that calculates the distance between two points with `sqrt` and `pow` (`math.h`).",
         "Print the result with two decimal places (`%.2f`)."
       ]
@@ -412,7 +412,7 @@
     "30": {
       "title": "Reading Data from a File",
       "summary": "Read from \"veri.txt\" and print it.",
-      "description": "Read the file \"veri.txt\" (it contains \"KodLearn\") and print it on the screen.",
+      "description": "Read the file \"veri.txt\" (it holds one word) and print that word. The file is different in every test; for example, if it holds \"KodLearn\", print \"KodLearn\".",
       "concepts": ["fopen", "fscanf", "fclose", "the r mode"],
       "steps": [
         "Open the file \"veri.txt\" in read mode (`\"r\"`).",

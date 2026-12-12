@@ -71,6 +71,9 @@ class _EditorPageState extends State<EditorPage> {
   bool _bandUpdateScheduled = false;
   final _terminalInputController = TextEditingController();
   final _terminalFocusNode = FocusNode();
+  // The running program reads input and has gone quiet: it is probably
+  // waiting at scanf, so the input line says so (server 'waiting').
+  bool _awaitingInput = false;
 
   String _terminalOutput = '';
   bool _isRunning = false;
@@ -86,6 +89,9 @@ class _EditorPageState extends State<EditorPage> {
   // ── Clarity (Phase 3): task text, run status, comparison ──
   String? _taskDescription;
   String? _expectedOutput;
+  // Test problems: visible input → output examples and the hidden count.
+  List<TestExample>? _examples;
+  int _hiddenTests = 0;
   bool _taskLoading = false;
   bool _taskRequested = false;
   RunPhase _phase = RunPhase.idle;
@@ -287,12 +293,19 @@ class _EditorPageState extends State<EditorPage> {
   /// The Görev card, above the code ([side] false) or as its own column.
   Widget _taskCard({required bool side}) {
     final refresher = _problem == null ? null : refresherFor(_problem!['id'] as String);
+    // Any further lesson cards the problem relies on (problem 2: scanf too).
+    final more = _problem == null ? const <({String topicId, int card, String title})>[] : refreshersFor(_problem!['id'] as String).skip(1);
     return TaskCard(
       side: side,
       refresherTitle: refresher?.title,
       onRefresher: refresher == null ? null : () => context.go('/context/${refresher.topicId}?card=${refresher.card}'),
+      moreRefreshers: [
+        for (final r in more) (title: r.title, onTap: () => context.go('/context/${r.topicId}?card=${r.card}')),
+      ],
       description: _taskDescription,
       expectedOutput: _expectedOutput,
+      examples: _examples,
+      hiddenTests: _hiddenTests,
       fallbackSummary: _problemDescription(),
       loading: _taskLoading,
       // Remembered as a setting (Odak Modu default: open).
@@ -317,6 +330,11 @@ class _EditorPageState extends State<EditorPage> {
       setState(() {
         _taskDescription = data['description'] as String?;
         _expectedOutput = data['expectedOutput'] as String?;
+        _examples = (data['examples'] as List?)
+            ?.whereType<Map>()
+            .map((m) => TestExample('${m['input'] ?? ''}', '${m['output'] ?? ''}'))
+            .toList();
+        _hiddenTests = (data['hiddenTests'] as num?)?.toInt() ?? 0;
       });
     } catch (e) {
       debugPrint('Görev yüklenemedi: $e');
@@ -554,6 +572,7 @@ class _EditorPageState extends State<EditorPage> {
     setState(() {
       _terminalOutput = '';
       _isRunning = true;
+      _awaitingInput = false;
       _accuracy = 0;
       _completed = false;
       _errorLine = 0; // stale highlight from previous hint no longer relevant
@@ -572,6 +591,7 @@ class _EditorPageState extends State<EditorPage> {
         if (type == 'output') {
           setState(() {
             _terminalOutput += data['data'];
+            _awaitingInput = false;
           });
           _scrollTerminalToBottom();
           // Çıktı geldiğinde terminale odaklan ki kullanıcı hemen yazabilsin
@@ -593,9 +613,13 @@ class _EditorPageState extends State<EditorPage> {
           _scrollTerminalToBottom();
         } else if (type == 'started') {
           setState(() => _terminalOutput = '');
+        } else if (type == 'waiting') {
+          setState(() => _awaitingInput = true);
+          _terminalFocusNode.requestFocus();
         } else if (type == 'done') {
           setState(() {
             _isRunning = false;
+            _awaitingInput = false;
             _phase = RunPhase.grading;
           });
           _scrollTerminalToBottom();
@@ -629,6 +653,7 @@ class _EditorPageState extends State<EditorPage> {
       setState(() {
         // Kullanıcının yazdığını terminale kendimiz ekliyoruz ki ekranda kalsın
         _terminalOutput += '$input\n';
+        _awaitingInput = false;
       });
       _stdinLog.add('$input\n');
       _channel!.sink.add(jsonEncode({
@@ -1330,10 +1355,18 @@ class _EditorPageState extends State<EditorPage> {
                                                                 style: const TextStyle(color: Colors.white, fontFamily: 'monospace', fontSize: 13, height: 1.5),
                                                                 cursorColor: Colors.white,
                                                                 cursorWidth: 2,
-                                                                decoration: const InputDecoration(
+                                                                decoration: InputDecoration(
                                                                   border: InputBorder.none,
                                                                   isDense: true,
                                                                   contentPadding: EdgeInsets.zero,
+                                                                  // "Program senden girdi bekliyor…"
+                                                                  hintText: _awaitingInput ? context.l10n.terminalWaitingHint : null,
+                                                                  hintStyle: const TextStyle(
+                                                                    color: Color(0xFF777777),
+                                                                    fontFamily: 'monospace',
+                                                                    fontSize: 13,
+                                                                    fontStyle: FontStyle.italic,
+                                                                  ),
                                                                 ),
                                                                 onSubmitted: (val) {
                                                                   if (val.isNotEmpty) {

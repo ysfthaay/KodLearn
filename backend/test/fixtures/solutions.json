@@ -1,0 +1,142 @@
+{
+  "2": {
+    "tr": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}"
+  },
+  "3": {
+    "tr": "#include <stdio.h>\n#define PI 3.14\nint main() {\n    float r;\n    scanf(\"%f\", &r);\n    printf(\"%.2f\\n\", PI * r * r);\n    return 0;\n}",
+    "en": "#include <stdio.h>\n#define PI 3.14\nint main() {\n    float r;\n    scanf(\"%f\", &r);\n    printf(\"%.2f\\n\", PI * r * r);\n    return 0;\n}",
+    "de": "#include <stdio.h>\n#define PI 3.14\nint main() {\n    float r;\n    scanf(\"%f\", &r);\n    printf(\"%.2f\\n\", PI * r * r);\n    return 0;\n}"
+  },
+  "4": {
+    "tr": "#include <stdio.h>\nint main() {\n    int c;\n    scanf(\"%d\", &c);\n    float f = c * 1.8 + 32;\n    printf(\"%d\\n\", (int)f);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int c;\n    scanf(\"%d\", &c);\n    float f = c * 1.8 + 32;\n    printf(\"%d\\n\", (int)f);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int c;\n    scanf(\"%d\", &c);\n    float f = c * 1.8 + 32;\n    printf(\"%d\\n\", (int)f);\n    return 0;\n}"
+  },
+  "5": {
+    "tr": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"Cevre: %d\\n\", 2 * (a + b));\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"Perimeter: %d\\n\", 2 * (a + b));\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"Umfang: %d\\n\", 2 * (a + b));\n    return 0;\n}"
+  },
+  "6": {
+    "tr": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) printf(\"%d \", i);\n    printf(\"\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) printf(\"%d \", i);\n    printf(\"\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) printf(\"%d \", i);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  "7": {
+    "tr": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) printf(\"Cift\\n\");\n    else printf(\"Tek\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) printf(\"Even\\n\");\n    else printf(\"Odd\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) printf(\"Gerade\\n\");\n    else printf(\"Ungerade\\n\");\n    return 0;\n}"
+  },
+  "8": {
+    "tr": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 10; i++) printf(\"%d x %d = %d\\n\", n, i, n * i);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 10; i++) printf(\"%d x %d = %d\\n\", n, i, n * i);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 10; i++) printf(\"%d x %d = %d\\n\", n, i, n * i);\n    return 0;\n}"
+  },
+  "9": {
+    "tr": "#include <stdio.h>\nint main() {\n    int vize, final;\n    scanf(\"%d %d\", &vize, &final);\n    float ort = vize * 0.4 + final * 0.6;\n    if (ort >= 60) printf(\"Gecti\\n\");\n    else printf(\"Kaldi\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int vize, final;\n    scanf(\"%d %d\", &vize, &final);\n    float ort = vize * 0.4 + final * 0.6;\n    if (ort >= 60) printf(\"Passed\\n\");\n    else printf(\"Failed\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int vize, final;\n    scanf(\"%d %d\", &vize, &final);\n    float ort = vize * 0.4 + final * 0.6;\n    if (ort >= 60) printf(\"Bestanden\\n\");\n    else printf(\"Durchgefallen\\n\");\n    return 0;\n}"
+  },
+  "10": {
+    "tr": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        if (i % 3 == 0 && i % 5 == 0) printf(\"FizzBuzz \");\n        else if (i % 3 == 0) printf(\"Fizz \");\n        else if (i % 5 == 0) printf(\"Buzz \");\n        else printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        if (i % 3 == 0 && i % 5 == 0) printf(\"FizzBuzz \");\n        else if (i % 3 == 0) printf(\"Fizz \");\n        else if (i % 5 == 0) printf(\"Buzz \");\n        else printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        if (i % 3 == 0 && i % 5 == 0) printf(\"FizzBuzz \");\n        else if (i % 3 == 0) printf(\"Fizz \");\n        else if (i % 5 == 0) printf(\"Buzz \");\n        else printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  "11": {
+    "tr": "#include <stdio.h>\nint faktoriyel(int n) {\n    int s = 1;\n    for (int i = 2; i <= n; i++) s *= i;\n    return s;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", faktoriyel(n));\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint faktoriyel(int n) {\n    int s = 1;\n    for (int i = 2; i <= n; i++) s *= i;\n    return s;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", faktoriyel(n));\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint faktoriyel(int n) {\n    int s = 1;\n    for (int i = 2; i <= n; i++) s *= i;\n    return s;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", faktoriyel(n));\n    return 0;\n}"
+  },
+  "12": {
+    "tr": "#include <stdio.h>\nint maxBul(int a, int b) {\n    if (a > b) return a;\n    return b;\n}\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", maxBul(a, b));\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint maxBul(int a, int b) {\n    if (a > b) return a;\n    return b;\n}\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", maxBul(a, b));\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint maxBul(int a, int b) {\n    if (a > b) return a;\n    return b;\n}\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", maxBul(a, b));\n    return 0;\n}"
+  },
+  "13": {
+    "tr": "#include <stdio.h>\nint asalMi(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) if (n % i == 0) return 0;\n    return 1;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (asalMi(n)) printf(\"Asal\\n\");\n    else printf(\"Asal Degil\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint asalMi(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) if (n % i == 0) return 0;\n    return 1;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (asalMi(n)) printf(\"Prime\\n\");\n    else printf(\"Not Prime\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint asalMi(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) if (n % i == 0) return 0;\n    return 1;\n}\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (asalMi(n)) printf(\"Primzahl\\n\");\n    else printf(\"Keine Primzahl\\n\");\n    return 0;\n}"
+  },
+  "14": {
+    "tr": "#include <stdio.h>\nint usAl(int taban, int us) {\n    int s = 1;\n    for (int i = 0; i < us; i++) s *= taban;\n    return s;\n}\nint main() {\n    int t, u;\n    scanf(\"%d %d\", &t, &u);\n    printf(\"%d\\n\", usAl(t, u));\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint usAl(int taban, int us) {\n    int s = 1;\n    for (int i = 0; i < us; i++) s *= taban;\n    return s;\n}\nint main() {\n    int t, u;\n    scanf(\"%d %d\", &t, &u);\n    printf(\"%d\\n\", usAl(t, u));\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint usAl(int taban, int us) {\n    int s = 1;\n    for (int i = 0; i < us; i++) s *= taban;\n    return s;\n}\nint main() {\n    int t, u;\n    scanf(\"%d %d\", &t, &u);\n    printf(\"%d\\n\", usAl(t, u));\n    return 0;\n}"
+  },
+  "15": {
+    "tr": "#include <stdio.h>\nfloat protein(float kilo, float katsayi) {\n    return kilo * katsayi;\n}\nint main() {\n    float k, g;\n    scanf(\"%f %f\", &k, &g);\n    printf(\"%.0f\\n\", protein(k, g));\n    return 0;\n}",
+    "en": "#include <stdio.h>\nfloat protein(float kilo, float katsayi) {\n    return kilo * katsayi;\n}\nint main() {\n    float k, g;\n    scanf(\"%f %f\", &k, &g);\n    printf(\"%.0f\\n\", protein(k, g));\n    return 0;\n}",
+    "de": "#include <stdio.h>\nfloat protein(float kilo, float katsayi) {\n    return kilo * katsayi;\n}\nint main() {\n    float k, g;\n    scanf(\"%f %f\", &k, &g);\n    printf(\"%.0f\\n\", protein(k, g));\n    return 0;\n}"
+  },
+  "16": {
+    "tr": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    int m = d[0];\n    for (int i = 1; i < 5; i++) if (d[i] > m) m = d[i];\n    printf(\"%d\\n\", m);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    int m = d[0];\n    for (int i = 1; i < 5; i++) if (d[i] > m) m = d[i];\n    printf(\"%d\\n\", m);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    int m = d[0];\n    for (int i = 1; i < 5; i++) if (d[i] > m) m = d[i];\n    printf(\"%d\\n\", m);\n    return 0;\n}"
+  },
+  "17": {
+    "tr": "#include <stdio.h>\nint main() {\n    int d[5], x;\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    scanf(\"%d\", &x);\n    for (int i = 0; i < 5; i++) {\n        if (d[i] == x) {\n            printf(\"Bulundu: %d\\n\", i);\n            break;\n        }\n    }\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int d[5], x;\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    scanf(\"%d\", &x);\n    for (int i = 0; i < 5; i++) {\n        if (d[i] == x) {\n            printf(\"Found: %d\\n\", i);\n            break;\n        }\n    }\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int d[5], x;\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    scanf(\"%d\", &x);\n    for (int i = 0; i < 5; i++) {\n        if (d[i] == x) {\n            printf(\"Gefunden: %d\\n\", i);\n            break;\n        }\n    }\n    return 0;\n}"
+  },
+  "18": {
+    "tr": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4 - i; j++)\n            if (d[j] > d[j + 1]) { int t = d[j]; d[j] = d[j + 1]; d[j + 1] = t; }\n    for (int i = 0; i < 5; i++) printf(\"%d \", d[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4 - i; j++)\n            if (d[j] > d[j + 1]) { int t = d[j]; d[j] = d[j + 1]; d[j + 1] = t; }\n    for (int i = 0; i < 5; i++) printf(\"%d \", d[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4 - i; j++)\n            if (d[j] > d[j + 1]) { int t = d[j]; d[j] = d[j + 1]; d[j + 1] = t; }\n    for (int i = 0; i < 5; i++) printf(\"%d \", d[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  "19": {
+    "tr": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    for (int i = strlen(s) - 1; i >= 0; i--) printf(\"%c\", s[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    for (int i = strlen(s) - 1; i >= 0; i--) printf(\"%c\", s[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    for (int i = strlen(s) - 1; i >= 0; i--) printf(\"%c\", s[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  "20": {
+    "tr": "#include <stdio.h>\nint main() {\n    int t[8];\n    for (int i = 0; i < 8; i++) scanf(\"%d\", &t[i]);\n    if (t[7] == 1) printf(\"Terfi\\n\");\n    else printf(\"Devam\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int t[8];\n    for (int i = 0; i < 8; i++) scanf(\"%d\", &t[i]);\n    if (t[7] == 1) printf(\"Promote\\n\");\n    else printf(\"Continue\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int t[8];\n    for (int i = 0; i < 8; i++) scanf(\"%d\", &t[i]);\n    if (t[7] == 1) printf(\"Umwandlung\\n\");\n    else printf(\"Weiter\\n\");\n    return 0;\n}"
+  },
+  "21": {
+    "tr": "#include <stdio.h>\nint main() {\n    int x = 50, yeni;\n    int *p = &x;\n    scanf(\"%d\", &yeni);\n    *p = yeni;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int x = 50, yeni;\n    int *p = &x;\n    scanf(\"%d\", &yeni);\n    *p = yeni;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int x = 50, yeni;\n    int *p = &x;\n    scanf(\"%d\", &yeni);\n    *p = yeni;\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+  },
+  "22": {
+    "tr": "#include <stdio.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    char *p = s;\n    while (*p != '\\0') {\n        printf(\"%c\", *p);\n        p++;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  "23": {
+    "tr": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    int *p = d, t = 0;\n    for (int i = 0; i < 5; i++) { t += *p; p++; }\n    printf(\"%d\\n\", t);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    int *p = d, t = 0;\n    for (int i = 0; i < 5; i++) { t += *p; p++; }\n    printf(\"%d\\n\", t);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    int d[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &d[i]);\n    int *p = d, t = 0;\n    for (int i = 0; i < 5; i++) { t += *p; p++; }\n    printf(\"%d\\n\", t);\n    return 0;\n}"
+  },
+  "24": {
+    "tr": "#include <stdio.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    char *p = s;\n    int n = 0;\n    while (*p) { n++; p++; }\n    printf(\"%d\\n\", n);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    char *p = s;\n    int n = 0;\n    while (*p) { n++; p++; }\n    printf(\"%d\\n\", n);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    char s[51];\n    scanf(\"%50s\", s);\n    char *p = s;\n    int n = 0;\n    while (*p) { n++; p++; }\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+  },
+  "25": {
+    "tr": "#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}"
+  },
+  "26": {
+    "tr": "#include <stdio.h>\ntypedef struct {\n    char ad[30];\n    int yas;\n    float not;\n} Ogrenci;\nint main() {\n    Ogrenci o;\n    scanf(\"%29s %d %f\", o.ad, &o.yas, &o.not);\n    printf(\"Ad: %s, Not: %.2f\\n\", o.ad, o.not);\n    return 0;\n}",
+    "en": "#include <stdio.h>\ntypedef struct {\n    char ad[30];\n    int yas;\n    float not;\n} Ogrenci;\nint main() {\n    Ogrenci o;\n    scanf(\"%29s %d %f\", o.ad, &o.yas, &o.not);\n    printf(\"Name: %s, Grade: %.2f\\n\", o.ad, o.not);\n    return 0;\n}",
+    "de": "#include <stdio.h>\ntypedef struct {\n    char ad[30];\n    int yas;\n    float not;\n} Ogrenci;\nint main() {\n    Ogrenci o;\n    scanf(\"%29s %d %f\", o.ad, &o.yas, &o.not);\n    printf(\"Name: %s, Note: %.2f\\n\", o.ad, o.not);\n    return 0;\n}"
+  },
+  "27": {
+    "tr": "#include <stdio.h>\n#include <string.h>\nstruct Antrenman {\n    char hareket[30];\n    int set;\n    int tekrar;\n};\nint main() {\n    struct Antrenman a;\n    strcpy(a.hareket, \"Bench Press\");\n    scanf(\"%d %d\", &a.set, &a.tekrar);\n    printf(\"Hareket: %s, Set: %d, Tekrar: %d\\n\", a.hareket, a.set, a.tekrar);\n    return 0;\n}",
+    "en": "#include <stdio.h>\n#include <string.h>\nstruct Antrenman {\n    char hareket[30];\n    int set;\n    int tekrar;\n};\nint main() {\n    struct Antrenman a;\n    strcpy(a.hareket, \"Bench Press\");\n    scanf(\"%d %d\", &a.set, &a.tekrar);\n    printf(\"Exercise: %s, Sets: %d, Reps: %d\\n\", a.hareket, a.set, a.tekrar);\n    return 0;\n}",
+    "de": "#include <stdio.h>\n#include <string.h>\nstruct Antrenman {\n    char hareket[30];\n    int set;\n    int tekrar;\n};\nint main() {\n    struct Antrenman a;\n    strcpy(a.hareket, \"Bench Press\");\n    scanf(\"%d %d\", &a.set, &a.tekrar);\n    printf(\"Uebung: %s, Saetze: %d, Wiederholungen: %d\\n\", a.hareket, a.set, a.tekrar);\n    return 0;\n}"
+  },
+  "28": {
+    "tr": "#include <stdio.h>\n#include <math.h>\ntypedef struct { double x, y; } Nokta;\ndouble mesafe(Nokta a, Nokta b) {\n    return sqrt(pow(b.x - a.x, 2) + pow(b.y - a.y, 2));\n}\nint main() {\n    int x1, y1, x2, y2;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    Nokta a = {x1, y1}, b = {x2, y2};\n    printf(\"%.2f\\n\", mesafe(a, b));\n    return 0;\n}",
+    "en": "#include <stdio.h>\n#include <math.h>\ntypedef struct { double x, y; } Nokta;\ndouble mesafe(Nokta a, Nokta b) {\n    return sqrt(pow(b.x - a.x, 2) + pow(b.y - a.y, 2));\n}\nint main() {\n    int x1, y1, x2, y2;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    Nokta a = {x1, y1}, b = {x2, y2};\n    printf(\"%.2f\\n\", mesafe(a, b));\n    return 0;\n}",
+    "de": "#include <stdio.h>\n#include <math.h>\ntypedef struct { double x, y; } Nokta;\ndouble mesafe(Nokta a, Nokta b) {\n    return sqrt(pow(b.x - a.x, 2) + pow(b.y - a.y, 2));\n}\nint main() {\n    int x1, y1, x2, y2;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    Nokta a = {x1, y1}, b = {x2, y2};\n    printf(\"%.2f\\n\", mesafe(a, b));\n    return 0;\n}"
+  },
+  "30": {
+    "tr": "#include <stdio.h>\nint main() {\n    char k[50];\n    FILE *f = fopen(\"veri.txt\", \"r\");\n    if (f == NULL) { printf(\"Dosya acilamadi\\n\"); return 1; }\n    fscanf(f, \"%49s\", k);\n    fclose(f);\n    printf(\"%s\\n\", k);\n    return 0;\n}",
+    "en": "#include <stdio.h>\nint main() {\n    char k[50];\n    FILE *f = fopen(\"veri.txt\", \"r\");\n    if (f == NULL) { printf(\"Dosya acilamadi\\n\"); return 1; }\n    fscanf(f, \"%49s\", k);\n    fclose(f);\n    printf(\"%s\\n\", k);\n    return 0;\n}",
+    "de": "#include <stdio.h>\nint main() {\n    char k[50];\n    FILE *f = fopen(\"veri.txt\", \"r\");\n    if (f == NULL) { printf(\"Dosya acilamadi\\n\"); return 1; }\n    fscanf(f, \"%49s\", k);\n    fclose(f);\n    printf(\"%s\\n\", k);\n    return 0;\n}"
+  }
+}

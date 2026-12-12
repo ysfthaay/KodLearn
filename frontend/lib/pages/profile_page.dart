@@ -364,7 +364,7 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Theme(
         // copyWith keeps the app theme (reading font, line spacing).
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
+        child: Material(type: MaterialType.transparency, child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           iconColor: _kAccent,
@@ -454,7 +454,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             );
           }).toList(),
-        ),
+        )),
       ),
     );
   }

@@ -27,6 +27,45 @@ Color get _kGentle => kod.gentle;
 
 enum RunPhase { idle, running, grading, graded, gradeFailed }
 
+/// One test of a problem graded with test cases (POST /run → tests).
+/// Hidden tests only say whether they passed.
+class TestCaseResult {
+  final bool hidden;
+  final bool passed;
+  final String? input;
+  final String? expected;
+  final String? actual;
+
+  /// A visible test whose output matched only because the program prints
+  /// the same thing for every input; it doesn't count as passed.
+  final bool coincidental;
+
+  const TestCaseResult({
+    required this.hidden,
+    required this.passed,
+    this.input,
+    this.expected,
+    this.actual,
+    this.coincidental = false,
+  });
+
+  factory TestCaseResult.fromJson(Map<String, dynamic> m) => TestCaseResult(
+        hidden: m['hidden'] == true,
+        passed: m['passed'] == true,
+        input: m['input'] as String?,
+        expected: m['expected'] as String?,
+        actual: m['actual'] as String?,
+        coincidental: m['coincidental'] == true,
+      );
+}
+
+/// A visible example of a test problem, shown on the task card.
+class TestExample {
+  final String input;
+  final String output;
+  const TestExample(this.input, this.output);
+}
+
 /// What the backend said about the last graded run (POST /run).
 class RunOutcome {
   /// SUCCESS | COMPILE_ERROR | RUNTIME_ERROR
@@ -39,6 +78,15 @@ class RunOutcome {
   final String? output;
   final bool newlyCompleted;
 
+  /// Per test, for problems graded with test cases; null otherwise. Then
+  /// [output] and [expectedOutput] belong to one visible test: the first
+  /// that failed, or the first.
+  final List<TestCaseResult>? tests;
+
+  /// Test problems: whether the code calls scanf, getchar, fgets, … (null
+  /// when the server didn't say).
+  final bool? readsInput;
+
   const RunOutcome({
     required this.status,
     required this.accuracy,
@@ -46,6 +94,8 @@ class RunOutcome {
     this.expectedOutput,
     this.output,
     this.newlyCompleted = false,
+    this.tests,
+    this.readsInput,
   });
 
   factory RunOutcome.fromResponse(Map<String, dynamic> data) {
@@ -57,10 +107,31 @@ class RunOutcome {
       expectedOutput: data['expectedOutput'] as String?,
       output: result['output'] as String?,
       newlyCompleted: data['newlyCompleted'] == true,
+      tests: (data['tests'] as List?)
+          ?.whereType<Map>()
+          .map((m) => TestCaseResult.fromJson(Map<String, dynamic>.from(m)))
+          .toList(),
+      readsInput: data['readsInput'] as bool?,
     );
   }
 
   bool get passed => accuracy >= 90;
+
+  int get testsPassed => tests?.where((t) => t.passed).length ?? 0;
+
+  /// The program printed the same output for every test input.
+  bool get constantOutput => gradeCheck == 'constant';
+
+  /// Index of the test whose output [output] is: the first visible test
+  /// that failed, else the first visible test (same rule as the backend).
+  int? get shownTest {
+    final list = tests;
+    if (list == null) return null;
+    final failed = list.indexWhere((t) => !t.hidden && !t.passed && !t.coincidental);
+    if (failed >= 0) return failed;
+    final first = list.indexWhere((t) => !t.hidden);
+    return first >= 0 ? first : null;
+  }
 
   /// Line-by-line comparison, when the program ran and there is an
   /// expected output to compare with.
@@ -98,6 +169,15 @@ class TaskCard extends StatelessWidget {
   final String? refresherTitle;
   final VoidCallback? onRefresher;
 
+  /// More lesson cards the problem relies on, after the first (problem 2:
+  /// variables, then reading input with scanf).
+  final List<({String title, VoidCallback onTap})> moreRefreshers;
+
+  /// Test problems: the visible tests as input → output examples, shown
+  /// instead of the single expected output, and how many tests are hidden.
+  final List<TestExample>? examples;
+  final int hiddenTests;
+
   const TaskCard({
     super.key,
     required this.description,
@@ -113,6 +193,9 @@ class TaskCard extends StatelessWidget {
     this.side = false,
     this.refresherTitle,
     this.onRefresher,
+    this.moreRefreshers = const [],
+    this.examples,
+    this.hiddenTests = 0,
   });
 
   Widget _fill(Widget body) => side ? Expanded(child: body) : body;
@@ -220,15 +303,18 @@ class TaskCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    if (refresherTitle != null && onRefresher != null)
+                    for (final r in [
+                      if (refresherTitle != null && onRefresher != null) (title: refresherTitle!, onTap: onRefresher!),
+                      ...moreRefreshers,
+                    ])
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Tooltip(
                           message: context.l10n.lessonRefresherHint,
                           child: TextButton.icon(
-                            onPressed: onRefresher,
+                            onPressed: r.onTap,
                             icon: const Icon(Icons.school_rounded, size: 16),
-                            label: Text(context.l10n.lessonRefresher(refresherTitle!)),
+                            label: Text(context.l10n.lessonRefresher(r.title)),
                             style: TextButton.styleFrom(
                               foregroundColor: _kAccent,
                               visualDensity: VisualDensity.compact,
@@ -237,7 +323,30 @@ class TaskCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    if (expectedOutput != null) ...[
+                    if (examples != null && examples!.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        context.l10n.examplesTitle,
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: _kSubtitle, letterSpacing: 0.3),
+                      ),
+                      for (final ex in examples!) ...[
+                        const SizedBox(height: 4),
+                        _ExampleBox(example: ex),
+                      ],
+                      if (hiddenTests > 0) ...[
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            Icon(Icons.lock_outline_rounded, size: 14, color: _kSubtitle),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(context.l10n.hiddenTestsNote(hiddenTests),
+                                  style: TextStyle(fontSize: 12, color: _kSubtitle)),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ] else if (expectedOutput != null) ...[
                       const SizedBox(height: 10),
                       Text(
                         context.l10n.expectedOutput,
@@ -304,6 +413,41 @@ class TaskCard extends StatelessWidget {
                 return ConstrainedBox(constraints: BoxConstraints(maxHeight: maxBodyHeight), child: body);
               }),
             )),
+        ],
+      ),
+    );
+  }
+}
+
+/// One input → output example of a test problem (dark, like the terminal).
+class _ExampleBox extends StatelessWidget {
+  final TestExample example;
+  const _ExampleBox({required this.example});
+
+  static const _mono = TextStyle(fontFamily: 'monospace', fontSize: 13, height: 1.5);
+
+  String _trim(String s) => s.replaceAll(RegExp(r'\n+$'), '');
+
+  @override
+  Widget build(BuildContext context) {
+    Widget line(String label, String value, Color color) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 64,
+              child: Text(label, style: _mono.copyWith(fontSize: 11, color: Colors.white54)),
+            ),
+            Expanded(child: SelectableText(_trim(value), style: _mono.copyWith(color: color))),
+          ],
+        );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(color: const Color(0xFF1A1A1A), borderRadius: BorderRadius.circular(10)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          line(context.l10n.exampleInput, example.input, Colors.white70),
+          line(context.l10n.exampleOutput, example.output, const Color(0xFF98C379)),
         ],
       ),
     );
@@ -408,7 +552,9 @@ class _StepChecklist extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         for (var i = 0; i < steps.length; i++)
-          CheckboxListTile(
+          // A ListTile on a coloured card needs its own Material for its ink
+          // (newer Flutter asserts on this).
+          Material(type: MaterialType.transparency, child: CheckboxListTile(
             value: done.contains(i),
             onChanged: onToggle == null ? null : (_) => onToggle!(i),
             controlAffinity: ListTileControlAffinity.leading,
@@ -421,7 +567,7 @@ class _StepChecklist extends StatelessWidget {
               done: done.contains(i),
               current: i == current,
             ),
-          ),
+          )),
       ],
     );
   }
@@ -594,6 +740,19 @@ class RunStatusBar extends StatelessWidget {
           return (Icons.check_rounded, _kSubtitle, context.l10n.statusSolvedOff(points, note), null, null);
       }
     }
+    if (o.tests != null) {
+      return (
+        o.constantOutput ? Icons.warning_amber_rounded : Icons.rule_rounded,
+        _kAccent,
+        !o.constantOutput
+            ? context.l10n.statusTestsFailed(o.testsPassed, o.tests!.length)
+            : o.readsInput == true
+                ? context.l10n.statusConstantWithInput((o.output ?? '').trim())
+                : context.l10n.statusConstantNoInput((o.output ?? '').trim()),
+        context.l10n.showDifference,
+        onShowComparison,
+      );
+    }
     final diff = o.diff!;
     final detail = diff.detail(context.l10n);
     return (
@@ -628,20 +787,41 @@ class ComparisonView extends StatelessWidget {
     if (o == null) {
       return _message(context.l10n.compareBeforeRun);
     }
+    final testList = o.tests == null ? null : _testList(context, o);
     if (o.status != 'SUCCESS') {
-      return _message(context.l10n.compareStopped);
+      if (testList == null) return _message(context.l10n.compareStopped);
+      return SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [testList, const SizedBox(height: 12), Text(context.l10n.compareStopped, style: _mono.copyWith(color: const Color(0xFF888888)))],
+        ),
+      );
     }
     final diff = o.diff!;
 
     final header = o.passed
         ? context.l10n.compareMatches
         : [diff.summary(context.l10n), if (diff.detail(context.l10n) != null) diff.detail(context.l10n)!].join(' ');
+    final shown = o.shownTest;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (testList != null) ...[
+            testList,
+            const SizedBox(height: 14),
+            if (shown != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  context.l10n.compareShownTest(shown + 1, (o.tests![shown].input ?? '').trim()),
+                  style: const TextStyle(color: Colors.white54, fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+              ),
+          ],
           Text(
             header,
             style: TextStyle(
@@ -665,6 +845,169 @@ class ComparisonView extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  static const _ok = Color(0xFF6EE7B7);
+  static const _okBg = Color(0xFF0F2A1F);
+  static const _no = Color(0xFFFDBA74);
+  static const _noBg = Color(0xFF3A250E);
+  static const _warn = Color(0xFFFCD34D);
+  static const _warnBg = Color(0xFF2A2410);
+  static const _rowBg = Color(0xFF151515);
+  static const _rowFailBg = Color(0xFF231A10);
+
+  /// The test table (problems graded with test cases): a note when the
+  /// program ignored its input, a progress bar, then one row per test.
+  /// Hidden tests show only whether they passed. Failures are orange, never
+  /// red (accessibility Phase 6).
+  Widget _testList(BuildContext context, RunOutcome o) {
+    final l = context.l10n;
+    final tests = o.tests!;
+    String oneLine(String? s) => (s ?? '').trim().replaceAll('\n', ' ⏎ ');
+
+    Widget head(String text) => Text(
+          text.toUpperCase(),
+          style: const TextStyle(color: Colors.white38, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1),
+        );
+    Widget hiddenCell() => Row(children: [
+          const Icon(Icons.lock_outline_rounded, size: 12, color: Colors.white38),
+          const SizedBox(width: 4),
+          Flexible(child: Text(l.hiddenValue, style: const TextStyle(color: Colors.white38, fontSize: 13))),
+        ]);
+    Widget code(String text, Color color) =>
+        Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: _mono.copyWith(color: color));
+
+    Widget pill(TestCaseResult t) {
+      final (IconData icon, String text, Color fg, Color bg) = t.coincidental
+          ? (Icons.warning_amber_rounded, l.testCoincidentalPill, _warn, _warnBg)
+          : t.passed
+              ? (Icons.check_rounded, l.testPassedPill, _ok, _okBg)
+              : (Icons.close_rounded, l.testFailedPill, _no, _noBg);
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 12, color: fg),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(text,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600)),
+            ),
+          ]),
+        ),
+      );
+    }
+
+    // Column widths: test | input | expected | yours | result.
+    const flex = [3, 4, 4, 4, 4];
+    Widget row(List<Widget> cells, {Color? background}) => Container(
+          margin: const EdgeInsets.only(top: 6),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: background == null ? 0 : 9),
+          decoration: background == null
+              ? null
+              : BoxDecoration(color: background, borderRadius: BorderRadius.circular(10)),
+          child: Row(children: [
+            for (final (i, c) in cells.indexed) Expanded(flex: flex[i], child: c),
+          ]),
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (o.constantOutput)
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xFF2A1D0C),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0xFF5A3A14)),
+            ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.warning_amber_rounded, size: 18, color: _no),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  // No scanf at all: the values are fixed in the code. With
+                  // scanf: the values read don't reach the calculation.
+                  Text(
+                      o.readsInput == true
+                          ? l.constantWithInputTitle(oneLine(o.output))
+                          : l.constantNoInputTitle,
+                      style: const TextStyle(color: _no, fontSize: 13, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 3),
+                  Text(
+                      o.readsInput == true ? l.constantWithInputBody : l.constantNoInputBody(oneLine(o.output)),
+                      style: const TextStyle(color: Color(0xFFC9A27A), fontSize: 12)),
+                ]),
+              ),
+            ]),
+          ),
+        Row(children: [
+          Text(
+            l.compareTestsTitle(o.testsPassed, tests.length),
+            style: TextStyle(color: o.passed ? _ok : _no, fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(width: 14),
+          // One segment per test: green passed, orange failed, dim yellow
+          // matched by chance.
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 260),
+              child: Row(children: [
+                for (final (i, t) in tests.indexed) ...[
+                  if (i > 0) const SizedBox(width: 3),
+                  Expanded(
+                    child: Container(
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: t.coincidental
+                            ? const Color(0xFFA16207).withValues(alpha: 0.7)
+                            : t.passed
+                                ? const Color(0xFF34D399)
+                                : const Color(0xFFF59E0B).withValues(alpha: 0.85),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                    ),
+                  ),
+                ],
+              ]),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 10),
+        row([
+          head(l.compareColTest),
+          head(l.exampleInput),
+          head(l.compareExpected),
+          head(l.compareYours),
+          head(l.compareColResult),
+        ]),
+        for (final (i, t) in tests.indexed)
+          row(
+            t.hidden
+                ? [
+                    Text(l.hiddenTestLabel(i + 1), style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                    hiddenCell(),
+                    hiddenCell(),
+                    const Text('—', style: TextStyle(color: Colors.white38)),
+                    pill(t),
+                  ]
+                : [
+                    Text(l.testCaseLabel(i + 1), style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                    code(oneLine(t.input), const Color(0xFFDDDDDD)),
+                    code(oneLine(t.expected), const Color(0xFF98C379)),
+                    code(oneLine(t.actual), t.passed || t.coincidental ? const Color(0xFFDDDDDD) : _no),
+                    pill(t),
+                  ],
+            background: t.passed ? _rowBg : _rowFailBg,
+          ),
+      ],
     );
   }
 

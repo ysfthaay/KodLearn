@@ -877,6 +877,12 @@
         },
         {
           "title": "scanf ile okumak",
+          "refreshes": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
           "blocks": [
             {
               "type": "text",

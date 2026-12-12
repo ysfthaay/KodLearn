@@ -166,7 +166,7 @@ const Map<String, Lesson> kLessonsTr = {
       TextBlock('Bazı karakterler ters bölüyle yazılır:\n\n- `\\n` yeni satır\n- `\\t` sekme (tab)\n- `\\\\` ters bölü\n- `%%` yüzde işareti (çünkü tek `%` bir format tutucuyu başlatır)\n\nTahmin et:'),
       PredictBlock(code: '#include <stdio.h>\n\nint main() {\n    printf("100%%\\n");\n    return 0;\n}', output: '100%\n', options: ['100%%', '100%', '100']),
     ]),
-    LessonCard(title: 'scanf ile okumak', blocks: [
+    LessonCard(title: 'scanf ile okumak', refreshes: ['2', '3', '4', '5'], blocks: [
       TextBlock('`scanf` klavyeden okur. `&` işareti, okunan değerin hangi değişkene yazılacağını söyler (değişkenin [[address|adresi]]).\n\n**Çalıştır**\'a bas: program senden bir sayı isteyecek. Terminaldeki kutuya yaz ve Enter\'a bas.'),
       RunnableBlock('#include <stdio.h>\n\nint main() {\n    int yas = 0;\n    printf("Yasini gir: ");\n    scanf("%d", &yas);\n    printf("Gelecek yil %d olacaksin.\\n", yas + 1);\n    return 0;\n}'),
     ]),
