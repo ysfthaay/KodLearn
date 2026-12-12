@@ -12,6 +12,7 @@
 //   2. Whitespace-normalised:                                 100
 //   3. Case-insensitive (in the learner's language):          98
 //   4. Expected appears as a word-bounded substring of actual: 95
+//      (numeric answers: the last number printed must equal it)
 //   5. Otherwise, character-similarity ratio (capped at 80):  variable
 //
 // A negation check blocks (4) when one side contains a negator and the
@@ -20,7 +21,10 @@
 // every language are checked, whatever the learner's language.
 //
 // Case folding follows the language: Turkish maps I → ı, which would make
-// "FILE WRITTEN" differ from "file written" in English.
+// "FILE WRITTEN" differ from "file written" in English. After lower-casing,
+// ı is folded to i in every language: otherwise a Turkish learner's "CIFT"
+// became "cıft" and failed against "Cift", and "ASAL DEGIL" became
+// "asal degıl", slipped past the negation guard and passed for "Asal".
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PASS_THRESHOLD = 90;
@@ -36,12 +40,29 @@ const _NEGATION_WORDS = [
 
 const _LOCALES = { tr: 'tr-TR', en: 'en-US', de: 'de-DE' };
 
+function _fold(s, locale) {
+  return s.toLocaleLowerCase(locale).replace(/ı/g, 'i');
+}
+
+// A purely numeric expected answer, e.g. "8", "120", "78.50".
+const _NUMERIC_ANSWER = /^-?\d+(?:[.,]\d+)?$/;
+// Every number printed in the output, sign and decimals kept together, so
+// "-12" and "12.5" are never mistaken for "12".
+const _NUMBER_TOKEN = /-?\d+(?:[.,]\d+)?/g;
+
+// "140.00", "140,00" and "140" are the same value; "12.5" and "12" aren't.
+function _numValue(token) {
+  return Number(token.replace(',', '.'));
+}
+
 function _hasNegation(s, word) {
   return new RegExp(`(?:^|\\W)${word}(?:\\W|$)`, 'u').test(s);
 }
 
+const _NEGATION_FOLDED = _NEGATION_WORDS.map((w) => _fold(w, 'tr-TR'));
+
 function _negationMismatch(eLower, aLower) {
-  for (const w of _NEGATION_WORDS) {
+  for (const w of _NEGATION_FOLDED) {
     if (_hasNegation(eLower, w) !== _hasNegation(aLower, w)) return true;
   }
   return false;
@@ -71,23 +92,35 @@ function gradeDetails(expectedRaw, actualRaw, lang = 'tr') {
 
   // 3) Case-insensitive match, folded the way the learner's language does it.
   const locale = _LOCALES[lang] || _LOCALES.tr;
-  const eL = eN.toLocaleLowerCase(locale);
-  const aL = aN.toLocaleLowerCase(locale);
+  const eL = _fold(eN, locale);
+  const aL = _fold(aN, locale);
   if (eL === aL) return { score: 98, check: 'case' };
 
-  // 4) Expected output appears verbatim inside the actual output, with word
-  //    boundaries on both sides: "Sonuç: 12" matches "12", "120" doesn't.
-  if (eL.length >= 2 && !_negationMismatch(eL, aL)) {
-    const re = new RegExp(`(?:^|\\W)${_escRe(eL)}(?:\\W|$)`, 'u');
-    if (re.test(aL)) return { score: 95, check: 'contains' };
+  // 4) The answer is there, just decorated ("Sonuç: 12", "Ogrenci Gecti").
+  if (!_negationMismatch(eL, aL)) {
+    if (_NUMERIC_ANSWER.test(eL)) {
+      // Numeric answers: the LAST number printed must have the answer's
+      // value. "Sonuç: 8", "5 + 7 = 12" and "140.00" (for 140) pass;
+      // "18", "-12", "12.5", "8.5" and "120" don't.
+      const numbers = aL.match(_NUMBER_TOKEN) || [];
+      if (numbers.length > 0 &&
+          _numValue(numbers[numbers.length - 1]) === _numValue(eL)) {
+        return { score: 95, check: 'contains' };
+      }
+    } else if (eL.length >= 2) {
+      // Text answers: whole words inside the output; "Sonuç: Asal" passes.
+      const re = new RegExp(`(?:^|\\W)${_escRe(eL)}(?:\\W|$)`, 'u');
+      if (re.test(aL)) return { score: 95, check: 'contains' };
+    }
   }
 
-  // 5) Fallback: character-similarity ratio, capped at 80 so a near-miss
+  // 5) Fallback: character-similarity ratio on the normalised text, so a
+  //    Windows "\r\n" doesn't change the score. Capped at 80 so a near-miss
   //    never crosses the pass threshold by accident.
-  const maxLen = Math.max(e0.length, a0.length) || 1;
+  const maxLen = Math.max(eL.length, aL.length) || 1;
   let matches = 0;
-  for (let i = 0; i < Math.min(e0.length, a0.length); i++) {
-    if (e0[i] === a0[i]) matches++;
+  for (let i = 0; i < Math.min(eL.length, aL.length); i++) {
+    if (eL[i] === aL[i]) matches++;
   }
   return { score: Math.min(80, Math.round((matches / maxLen) * 100)), check: 'similarity' };
 }

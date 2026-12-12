@@ -53,3 +53,33 @@ test('getProblem ignores prototype keys and non-strings', () => {
   assert.equal(getProblem(5), null);
   assert.equal(getProblem(undefined), null);
 });
+
+// Turkish lower-casing turns "I" into "ı": "CIFT" became "cıft" and failed
+// against "Cift", and "ASAL DEGIL" became "asal degıl", slipped past the
+// negation guard and passed for "Asal".
+test('Turkish I/ı: uppercase answers pass, uppercase negations still fail', () => {
+  assert.equal(gradeOutput('Cift\n', 'CIFT\n'), 98);
+  assert.ok(gradeOutput('Gecti\n', 'GECTI\n') >= PASS_THRESHOLD);
+  assert.ok(gradeOutput('Dosya yazildi\n', 'DOSYA YAZILDI\n') >= PASS_THRESHOLD);
+  assert.ok(gradeOutput('Asal\n', 'ASAL DEGIL\n') < PASS_THRESHOLD);
+  assert.ok(gradeOutput('Asal\n', 'ASAL DEĞİL\n') < PASS_THRESHOLD);
+  assert.ok(gradeOutput('Gecti\n', 'KALDI\n') < PASS_THRESHOLD);
+});
+
+// Numeric answers: the last number printed must have the answer's value.
+test('numeric answers: decorated answers pass, look-alike numbers fail', () => {
+  assert.equal(gradeOutput('8\n', 'Sonuç: 8\n'), 95);
+  assert.ok(gradeOutput('8\n', '2^3 = 8\n') >= PASS_THRESHOLD);
+  assert.ok(gradeOutput('12\n', '5 + 7 = 12\n') >= PASS_THRESHOLD);
+  assert.ok(gradeOutput('140\n', '140.00\n') >= PASS_THRESHOLD);
+  for (const wrong of ['18', 'Sonuç: 18', '8.5', 'Sonuç: 8,5', '-8', '80']) {
+    assert.ok(gradeOutput('8\n', wrong + '\n') < PASS_THRESHOLD, wrong);
+  }
+  for (const wrong of ['-12', 'Sonuç: -12', '12.5', '120']) {
+    assert.ok(gradeOutput('12\n', wrong + '\n') < PASS_THRESHOLD, wrong);
+  }
+});
+
+test('partial scores are the same with Windows and Unix line endings', () => {
+  assert.equal(gradeOutput('Cift\n', 'Tek\r\n'), gradeOutput('Cift\n', 'Tek\n'));
+});
